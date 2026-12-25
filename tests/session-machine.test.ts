@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { puzzles } from '../src/data/puzzles';
+import {
+  answerDiagnosis,
+  createSession,
+  playBlunder,
+  selectLine,
+  submitProphylaxis,
+  submitTreeMove,
+  useHint,
+  type SessionState,
+} from '../src/session/session-machine';
+
+describe('extended session', () => {
+  it('runs diagnosis, blunder, tree, and prophylaxis in order', () => {
+    const puzzle = puzzles[0]!;
+    let state = createSession(puzzle);
+
+    state = answerDiagnosis(state, 'black-advantage', puzzle.diagnosis);
+    expect(state.phase).toBe('diagnosis');
+    expect(state.diagnosisAttempts).toBe(1);
+
+    state = answerDiagnosis(state, puzzle.diagnosis, puzzle.diagnosis);
+    state = playBlunder(state);
+    state = selectLine(state, 0);
+    const treeResult = submitTreeMove(state, puzzle, puzzle.tree.lines[0]!.moves[0]!);
+    expect(treeResult.kind).toBe('correct');
+    if (treeResult.kind !== 'correct') return;
+
+    state = treeResult.state;
+    expect(state.phase).toBe('prophylaxis');
+    const defense = submitProphylaxis(state, puzzle, puzzle.prophylaxisUci);
+    expect(defense.correct).toBe(true);
+    expect(defense.state.phase).toBe('complete');
+  });
+
+  it('requires every stored branch before opening prophylaxis', () => {
+    const original = puzzles[0]!;
+    const puzzle = {
+      ...original,
+      tree: {
+        lines: [
+          ...original.tree.lines,
+          { ...original.tree.lines[0]!, id: 'second-mate', label: 'Second branch' },
+        ],
+      },
+    };
+    let state = playBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis));
+    state = selectLine(state, 0);
+    expect(selectLine(state, 1)).toBe(state);
+    const first = submitTreeMove(state, puzzle, puzzle.tree.lines[0]!.moves[0]!);
+    expect(first.kind).toBe('correct');
+    if (first.kind !== 'correct') return;
+    expect(first.allLinesComplete).toBe(false);
+    expect(first.state.phase).toBe('tree');
+
+    state = selectLine(first.state, 1);
+    const second = submitTreeMove(state, puzzle, puzzle.tree.lines[1]!.moves[0]!);
+    expect(second.kind).toBe('correct');
+    if (second.kind !== 'correct') return;
+    expect(second.allLinesComplete).toBe(true);
+    expect(second.state.phase).toBe('prophylaxis');
+  });
+
+  it('returns distinct hints without repeating them', () => {
+    const puzzle = puzzles[0]!;
+    let state: SessionState = { ...createSession(puzzle), phase: 'tree' };
+    const seen = new Set<string>();
+
+    for (let index = 0; index < puzzle.hints.length; index++) {
+      const result = useHint(state, puzzle);
+      expect(result.hint).toBeDefined();
+      seen.add(result.hint!);
+      state = result.state;
+    }
+
+    expect(seen.size).toBe(puzzle.hints.length);
+    expect(useHint(state, puzzle).hint).toBeUndefined();
+
+    state = { ...state, phase: 'prophylaxis' };
+    const prophylaxisHint = useHint(state, puzzle);
+    expect(prophylaxisHint.hint).toBeDefined();
+    expect(prophylaxisHint.state.prophylaxisHintsUsed).toHaveLength(1);
+  });
+});
