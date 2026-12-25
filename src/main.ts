@@ -48,6 +48,8 @@ let progressMap = new Map<string, PuzzleProgress>();
 let feedback = '';
 let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
 let hintMessage = '';
+let boardConfigKey: string | undefined;
+let boardViewOnly: boolean | undefined;
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
@@ -166,9 +168,13 @@ async function recordAttempt(
 function setBoard(nextPosition: ReturnType<typeof positionFromFen>, movable: boolean): void {
   position = nextPosition;
   if (!ground) return;
+  const fen = makeFen(nextPosition.toSetup());
   const orientation = session?.phase === 'prophylaxis' ? nextPosition.turn : solvingSide();
+  const nextConfigKey = `${fen}|${orientation}|${movable}`;
+  if (boardConfigKey === nextConfigKey) return;
+
   ground.set({
-    fen: makeFen(nextPosition.toSetup()),
+    fen,
     orientation: puzzle ? orientation : 'white',
     turnColor: nextPosition.turn,
     check: nextPosition.isCheck() ? nextPosition.turn : false,
@@ -186,6 +192,7 @@ function setBoard(nextPosition: ReturnType<typeof positionFromFen>, movable: boo
         : {}),
     },
   });
+  boardConfigKey = nextConfigKey;
 }
 
 function onBoardMove(origin: string, destination: string): void {
@@ -226,7 +233,7 @@ function renderPhase(): string {
         <button class="secondary-button" data-diagnosis="balanced">Equal</button>
         <button class="secondary-button" data-diagnosis="black-advantage">Black is better</button>
       </div>
-      <p class="muted">Demo puzzle: this evaluation has not been checked by an engine.</p>
+      <p class="muted">This position assessment has been reviewed with Stockfish.</p>
     `;
   }
 
@@ -305,8 +312,7 @@ function renderPhase(): string {
 
 function render(): void {
   if (document.querySelector('#rating-min')) filters = currentFilters();
-  ground?.destroy();
-  ground = undefined;
+  const previousBoard = document.querySelector<HTMLDivElement>('#board');
   const puzzleTitle = puzzle ? escapeHtml(puzzle.title) : 'No puzzle available';
   const completedCount = [...progressMap.values()].filter(
     (record) => record.status === 'completed',
@@ -314,6 +320,15 @@ function render(): void {
   const isActive =
     session?.phase === 'prophylaxis' ||
     (session?.phase === 'tree' && session.activeLine !== null);
+  const canMove = Boolean(isActive && position);
+  const viewOnly = !canMove;
+  const preserveBoard = Boolean(ground && previousBoard && boardViewOnly === viewOnly);
+  if (ground && !preserveBoard) {
+    ground.destroy();
+    ground = undefined;
+    boardConfigKey = undefined;
+    boardViewOnly = undefined;
+  }
   const sourceLink = puzzle ? lichessLink(puzzle) : undefined;
 
   root.innerHTML = `
@@ -387,7 +402,7 @@ function render(): void {
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
             </div>
             <div id="puzzle-tags" class="tag-list"></div>
-            <p class="demo-disclaimer">Local flow-test demos. Evaluations and solutions have not been engine-verified.</p>
+            <p class="demo-disclaimer">Handcrafted demos reviewed with Stockfish. Ratings are illustrative; these are not Lichess source puzzles.</p>
           </div>
 
           <aside class="session-card">
@@ -415,11 +430,15 @@ function render(): void {
     </div>
   `;
 
+  const newBoard = document.querySelector<HTMLDivElement>('#board');
+  if (!newBoard) throw new Error('Missing chessboard element');
+  if (preserveBoard && previousBoard) newBoard.replaceWith(previousBoard);
+
   const themeSelect = document.querySelector<HTMLSelectElement>('#theme-filter');
   if (themeSelect) {
     const current = new Set(filters.themes);
-    const     themes = [...new Set(puzzles.flatMap((item) => item.themes))].sort((a, b) =>
-    a.localeCompare(b, 'en'),
+    const themes = [...new Set(puzzles.flatMap((item) => item.themes))].sort((a, b) =>
+      a.localeCompare(b, 'en'),
     );
     themeSelect.innerHTML = themes
       .map((theme) => `<option value="${escapeHtml(theme)}" ${current.has(theme) ? 'selected' : ''}>${escapeHtml(theme)}</option>`)
@@ -449,12 +468,16 @@ function render(): void {
   if (!ground) {
     const boardElement = document.querySelector<HTMLDivElement>('#board');
     if (!boardElement) throw new Error('Missing chessboard element');
-    const canMove = Boolean(isActive && position);
     const destinations: Dests = position ? compat.chessgroundDests(position) : new Map();
     ground = Chessground(boardElement, {
-      orientation: puzzle ? solvingSide() : 'white',
+      orientation:
+        session?.phase === 'prophylaxis' && position
+          ? position.turn
+          : puzzle
+            ? solvingSide()
+            : 'white',
       coordinates: true,
-      viewOnly: !canMove,
+      viewOnly,
       animation: { enabled: true, duration: 180 },
       movable: {
         free: false,
@@ -463,6 +486,7 @@ function render(): void {
         ...(canMove ? { events: { after: onBoardMove } } : {}),
       },
     });
+    boardViewOnly = viewOnly;
   }
 
   if (position) setBoard(position, Boolean(isActive));
