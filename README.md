@@ -6,7 +6,6 @@ Repozytorium jest na wczesnym etapie planowania. Na początek aplikacja będzie 
 
 ## Status
 
-- [x] Wstępna specyfikacja i etapowanie prac
 - [ ] Aplikacja i mały zestaw zadań testowych
 - [ ] Zapis postępu lokalnie
 - [ ] Pipeline większego zbioru danych i publikacja
