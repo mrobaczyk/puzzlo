@@ -1,0 +1,720 @@
+import { Chessground } from 'chessground';
+import type { Api } from 'chessground/api';
+import type { Dests } from 'chessground/types';
+import 'chessground/assets/chessground.base.css';
+import 'chessground/assets/chessground.brown.css';
+import 'chessground/assets/chessground.cburnett.css';
+import { makeSan } from 'chessops/san';
+import { makeFen } from 'chessops/fen';
+import { opposite, parseUci } from 'chessops/util';
+import { compat } from 'chessops';
+import { puzzles } from './data/puzzles';
+import { chooseRandomPuzzle, filterPuzzles, type PuzzleFilters } from './data/filter-puzzles';
+import type { Diagnosis, Puzzle } from './domain/puzzle';
+import { applyUci, positionFromFen, replayMoves } from './chess/position';
+import { validatePuzzleSet } from './chess/validate-puzzles';
+import {
+  answerDiagnosis,
+  createSession,
+  playBlunder,
+  selectLine,
+  submitProphylaxis,
+  submitTreeMove,
+  useHint,
+  type SessionState,
+} from './session/session-machine';
+import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
+import './styles.css';
+
+const app = document.querySelector<HTMLDivElement>('#app');
+if (!app) throw new Error('Missing #app element');
+const root: HTMLDivElement = app;
+
+const store = new IndexedDbProgressStore();
+const defaultFilters: PuzzleFilters = {
+  ratingMin: 0,
+  ratingMax: 3000,
+  goal: 'all',
+  themes: [],
+  themeMode: 'or',
+  excludeCompleted: true,
+};
+let filters = defaultFilters;
+let ground: Api | undefined;
+let puzzle: Puzzle | undefined;
+let session: SessionState | undefined;
+let position: ReturnType<typeof positionFromFen> | undefined;
+let progressMap = new Map<string, PuzzleProgress>();
+let feedback = '';
+let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
+let hintMessage = '';
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+    return entities[character] ?? character;
+  });
+}
+
+function showFeedback(message: string, tone: typeof feedbackTone = 'neutral'): void {
+  feedback = message;
+  feedbackTone = tone;
+  const element = document.querySelector<HTMLParagraphElement>('#feedback');
+  if (element) {
+    element.textContent = message;
+    element.dataset.tone = tone;
+  }
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function reportError(action: string, error: unknown): void {
+  showFeedback(`${action}: ${errorMessage(error)}`, 'error');
+}
+
+function currentFilters(): PuzzleFilters {
+  const selectedThemes = document.querySelector<HTMLSelectElement>('#theme-filter');
+  return {
+    ratingMin: Number(document.querySelector<HTMLInputElement>('#rating-min')?.value ?? 0),
+    ratingMax: Number(document.querySelector<HTMLInputElement>('#rating-max')?.value ?? 3000),
+    goal: (document.querySelector<HTMLSelectElement>('#goal-filter')?.value ??
+      'all') as PuzzleFilters['goal'],
+    themes: selectedThemes
+      ? Array.from(selectedThemes.selectedOptions, (option) => option.value)
+      : [],
+    themeMode: (document.querySelector<HTMLSelectElement>('#theme-mode')?.value ??
+      'or') as 'and' | 'or',
+    excludeCompleted:
+      document.querySelector<HTMLInputElement>('#exclude-completed')?.checked ?? false,
+  };
+}
+
+function lichessLink(selectedPuzzle: Puzzle): { href: string; label: string } {
+  if (selectedPuzzle.sourceGameUrl) {
+    return {
+      href: selectedPuzzle.sourceGameUrl,
+      label: 'View source game on Lichess',
+    };
+  }
+  return {
+    href: `https://lichess.org/analysis/standard/${selectedPuzzle.start.fen.replaceAll(' ', '_')}`,
+    label: 'Analyze this position on Lichess',
+  };
+}
+
+function solvingSide(): 'white' | 'black' {
+  if (!puzzle) throw new Error('No puzzle selected');
+  return opposite(positionFromFen(puzzle.start.fen).turn);
+}
+
+function positionAfterBlunder() {
+  if (!puzzle) throw new Error('No puzzle selected');
+  const next = positionFromFen(puzzle.start.fen);
+  applyUci(next, puzzle.start.blunderUci);
+  return next;
+}
+
+function resumedPosition(selected: Puzzle, state: SessionState) {
+  if (state.phase === 'tree') {
+    const afterBlunder = positionAfterBlunder();
+    if (state.activeLine === null) return afterBlunder;
+    const line = selected.tree.lines[state.activeLine];
+    if (!line) throw new Error('Saved variation was not found');
+    return replayMoves(makeFen(afterBlunder.toSetup()), line.moves.slice(0, state.nextPly));
+  }
+  return positionFromFen(selected.start.fen);
+}
+
+async function persistProgress(): Promise<void> {
+  if (!puzzle || !session) return;
+  const progress: PuzzleProgress = {
+    puzzleId: puzzle.id,
+    rating: puzzle.rating,
+    status: session.phase === 'complete' ? 'completed' : 'in-progress',
+    phase: session.phase,
+    attempts: session.mistakes + session.diagnosisAttempts,
+    hintsUsed: session.hintsUsed.length + session.prophylaxisHintsUsed.length,
+    updatedAt: Date.now(),
+    session,
+  };
+  await store.upsertProgress(progress);
+  progressMap.set(puzzle.id, progress);
+}
+
+async function recordAttempt(
+  phase: SessionState['phase'],
+  correct: boolean,
+  moveUci?: string,
+): Promise<void> {
+  if (!puzzle) return;
+  await store.recordAttempt({
+    puzzleId: puzzle.id,
+    phase,
+    correct,
+    ...(moveUci ? { moveUci } : {}),
+  });
+}
+
+function setBoard(nextPosition: ReturnType<typeof positionFromFen>, movable: boolean): void {
+  position = nextPosition;
+  if (!ground) return;
+  const orientation = session?.phase === 'prophylaxis' ? nextPosition.turn : solvingSide();
+  ground.set({
+    fen: makeFen(nextPosition.toSetup()),
+    orientation: puzzle ? orientation : 'white',
+    turnColor: nextPosition.turn,
+    check: nextPosition.isCheck() ? nextPosition.turn : false,
+    lastMove: [],
+    movable: {
+      free: false,
+      color: movable ? nextPosition.turn : 'both',
+      dests: compat.chessgroundDests(nextPosition),
+      ...(movable
+        ? {
+            events: {
+              after: onBoardMove,
+            },
+          }
+        : {}),
+    },
+  });
+}
+
+function onBoardMove(origin: string, destination: string): void {
+  void handleBoardMove(origin, destination).catch((error: unknown) =>
+    reportError('Could not handle the move', error),
+  );
+}
+
+function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
+  puzzle = selected;
+  session = saved
+    ? {
+        ...saved.session,
+        prophylaxisHintsUsed: saved.session.prophylaxisHintsUsed ?? [],
+      }
+    : createSession(selected);
+  position = resumedPosition(selected, session);
+  hintMessage = '';
+  showFeedback(
+    saved ? 'Resumed your previous session.' : 'Choose an evaluation to begin.',
+    'neutral',
+  );
+  render();
+}
+
+function renderPhase(): string {
+  const selectedPuzzle = puzzle;
+  const currentSession = session;
+  if (!selectedPuzzle || !currentSession) return '<p>Select a puzzle to begin.</p>';
+
+  if (currentSession.phase === 'diagnosis') {
+    return `
+      <p class="phase-kicker">PHASE 1 / 4</p>
+      <h2>Position assessment</h2>
+      <p>How would you evaluate the position before the blunder?</p>
+      <div class="answer-grid">
+        <button class="secondary-button" data-diagnosis="white-advantage">White is better</button>
+        <button class="secondary-button" data-diagnosis="balanced">Equal</button>
+        <button class="secondary-button" data-diagnosis="black-advantage">Black is better</button>
+      </div>
+      <p class="muted">Demo puzzle: this evaluation has not been checked by an engine.</p>
+    `;
+  }
+
+  if (currentSession.phase === 'blunder') {
+    const before = positionFromFen(selectedPuzzle.start.fen);
+    const move = parseUci(selectedPuzzle.start.blunderUci);
+    const san = move ? makeSan(before, move) : selectedPuzzle.start.blunderUci;
+    return `
+      <p class="phase-kicker">PHASE 2 / 4</p>
+      <h2>The blunder</h2>
+      <p>The side to move played <strong>${escapeHtml(san)}</strong>.</p>
+      <button class="primary-button" id="play-blunder">Play the blunder</button>
+    `;
+  }
+
+  if (currentSession.phase === 'tree') {
+    const lineInstruction =
+      selectedPuzzle.goal === 'draw' ? 'Find a drawing line' : 'Find the punishment';
+    const treeInstruction =
+      selectedPuzzle.goal === 'draw'
+        ? 'Play the drawing line and explore every branch.'
+        : 'Play the winning line and explore every branch.';
+    const activeLine =
+      currentSession.activeLine === null
+        ? undefined
+        : selectedPuzzle.tree.lines[currentSession.activeLine];
+    const branchButtons = selectedPuzzle.tree.lines
+      .map((line, index) => {
+        const solved = currentSession.solvedLines[index];
+        const active = currentSession.activeLine === index;
+        const locked = currentSession.activeLine !== null && !active;
+        return `
+          <button
+            class="branch-button${active ? ' is-active' : ''}"
+            data-line="${index}"
+            ${solved || active || locked ? 'disabled' : ''}
+          >
+            <span>${escapeHtml(line.label)}</span>
+            <span>${solved ? 'Solved' : active ? 'In progress' : 'To explore'}</span>
+          </button>
+        `;
+      })
+      .join('');
+    return `
+      <p class="phase-kicker">PHASE 3 / 4</p>
+      <h2>${lineInstruction}</h2>
+      <p>${treeInstruction}</p>
+      <div class="branch-list">${branchButtons}</div>
+      ${activeLine ? `<p class="muted">Active branch: ${escapeHtml(activeLine.label)}</p>` : ''}
+      <button class="secondary-button" id="use-hint" ${currentSession.hintsUsed.length >= selectedPuzzle.hints.length ? 'disabled' : ''}>
+        Hint (${currentSession.hintsUsed.length}/${selectedPuzzle.hints.length})
+      </button>
+      ${hintMessage ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
+    `;
+  }
+
+  if (currentSession.phase === 'prophylaxis') {
+    return `
+      <p class="phase-kicker">PHASE 4 / 4</p>
+      <h2>Find the preventive move</h2>
+      <p>Return to the position before the blunder and find the move that avoids it.</p>
+      <button class="secondary-button" id="use-hint" ${currentSession.prophylaxisHintsUsed.length >= selectedPuzzle.prophylaxisHints.length ? 'disabled' : ''}>
+        Hint (${currentSession.prophylaxisHintsUsed.length}/${selectedPuzzle.prophylaxisHints.length})
+      </button>
+      ${hintMessage ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
+    `;
+  }
+
+  return `
+    <p class="phase-kicker">PUZZLE COMPLETE</p>
+    <h2>Well done!</h2>
+    <p>You solved every branch and found the preventive move.</p>
+    <button class="primary-button" id="next-puzzle">Choose another puzzle</button>
+  `;
+}
+
+function render(): void {
+  if (document.querySelector('#rating-min')) filters = currentFilters();
+  ground?.destroy();
+  ground = undefined;
+  const puzzleTitle = puzzle ? escapeHtml(puzzle.title) : 'No puzzle available';
+  const completedCount = [...progressMap.values()].filter(
+    (record) => record.status === 'completed',
+  ).length;
+  const isActive =
+    session?.phase === 'prophylaxis' ||
+    (session?.phase === 'tree' && session.activeLine !== null);
+  const sourceLink = puzzle ? lichessLink(puzzle) : undefined;
+
+  root.innerHTML = `
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Puzzlo home">
+          <span class="brand-mark">P</span>
+          <span>puzzlo</span>
+        </a>
+        <div class="topbar-meta">
+          <span class="demo-badge">DEMO PUZZLES</span>
+          <span class="completed-count">${completedCount} completed</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="filters-panel" aria-label="Puzzle filters">
+          <div class="filter-heading">
+            <div>
+              <p class="eyebrow">PUZZLE LIBRARY</p>
+              <h2>Choose a puzzle</h2>
+            </div>
+            <p id="available-count" class="muted"></p>
+          </div>
+          <div class="filter-grid">
+            <label>Rating from
+              <input id="rating-min" type="number" min="0" max="3000" value="${filters.ratingMin}" />
+            </label>
+            <label>Rating to
+              <input id="rating-max" type="number" min="0" max="3000" value="${filters.ratingMax}" />
+            </label>
+            <label>Goal
+              <select id="goal-filter">
+                <option value="all" ${filters.goal === 'all' ? 'selected' : ''}>Any</option>
+                <option value="win" ${filters.goal === 'win' ? 'selected' : ''}>Win</option>
+                <option value="draw" ${filters.goal === 'draw' ? 'selected' : ''}>Draw</option>
+              </select>
+            </label>
+            <label>Theme matching
+              <select id="theme-mode">
+                <option value="or" ${filters.themeMode === 'or' ? 'selected' : ''}>Any selected (OR)</option>
+                <option value="and" ${filters.themeMode === 'and' ? 'selected' : ''}>All selected (AND)</option>
+              </select>
+            </label>
+            <label class="theme-label">Themes
+              <select id="theme-filter" multiple size="2" aria-label="Select themes"></select>
+            </label>
+            <label class="check-label">
+              <input id="exclude-completed" type="checkbox" ${filters.excludeCompleted ? 'checked' : ''} />
+              Exclude completed
+            </label>
+            <button class="secondary-button filter-button" id="load-puzzle">Pick a puzzle</button>
+          </div>
+        </section>
+
+        <section class="workbench" aria-label="Puzzle session">
+          <div class="board-column">
+            <div class="puzzle-heading">
+              <div>
+                <p class="eyebrow">CURRENT PUZZLE</p>
+                <h2 id="puzzle-title">${puzzleTitle}</h2>
+                ${
+                  sourceLink
+                    ? `<a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>`
+                    : ''
+                }
+              </div>
+              <span id="puzzle-rating" class="rating-pill">${puzzle ? puzzle.rating : '—'}</span>
+            </div>
+            <div class="board-frame">
+              <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
+            </div>
+            <div id="puzzle-tags" class="tag-list"></div>
+            <p class="demo-disclaimer">Local flow-test demos. Evaluations and solutions have not been engine-verified.</p>
+          </div>
+
+          <aside class="session-card">
+            <div class="session-card-heading">
+              <div>
+                <p class="eyebrow">YOUR SESSION</p>
+                <h2>${session?.phase === 'complete' ? 'Summary' : 'Calculate'}</h2>
+              </div>
+              <span class="phase-index">${phaseNumber(session?.phase)}</span>
+            </div>
+            <div id="phase-content" class="phase-content">${renderPhase()}</div>
+            <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
+            <div class="session-stats">
+              <span>Mistakes: <strong>${session?.mistakes ?? 0}</strong></span>
+              <span>Hints: <strong>${(session?.hintsUsed.length ?? 0) + (session?.prophylaxisHintsUsed.length ?? 0)}</strong></span>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer>
+        <span>Puzzlo · local prototype</span>
+        <span>Progress is saved on this device.</span>
+      </footer>
+    </div>
+  `;
+
+  const themeSelect = document.querySelector<HTMLSelectElement>('#theme-filter');
+  if (themeSelect) {
+    const current = new Set(filters.themes);
+    const     themes = [...new Set(puzzles.flatMap((item) => item.themes))].sort((a, b) =>
+    a.localeCompare(b, 'en'),
+    );
+    themeSelect.innerHTML = themes
+      .map((theme) => `<option value="${escapeHtml(theme)}" ${current.has(theme) ? 'selected' : ''}>${escapeHtml(theme)}</option>`)
+      .join('');
+  }
+
+  const completedIds = new Set(
+    [...progressMap.values()]
+      .filter((record) => record.status === 'completed')
+      .map((record) => record.puzzleId),
+  );
+  const matching = filterPuzzles(puzzles, filters, completedIds);
+  const availableCount = document.querySelector<HTMLParagraphElement>('#available-count');
+  if (availableCount) availableCount.textContent = `${matching.length} of ${puzzles.length} puzzles`;
+
+  const title = document.querySelector<HTMLHeadingElement>('#puzzle-title');
+  if (title) title.textContent = puzzle?.title ?? 'No puzzle available';
+  const rating = document.querySelector<HTMLSpanElement>('#puzzle-rating');
+  if (rating) rating.textContent = puzzle ? `${puzzle.rating}` : '—';
+  const tagList = document.querySelector<HTMLDivElement>('#puzzle-tags');
+  if (tagList) {
+    tagList.innerHTML = puzzle
+      ? puzzle.themes.map((theme) => `<span class="tag">${escapeHtml(theme)}</span>`).join('')
+      : '';
+  }
+
+  if (!ground) {
+    const boardElement = document.querySelector<HTMLDivElement>('#board');
+    if (!boardElement) throw new Error('Missing chessboard element');
+    const canMove = Boolean(isActive && position);
+    const destinations: Dests = position ? compat.chessgroundDests(position) : new Map();
+    ground = Chessground(boardElement, {
+      orientation: puzzle ? solvingSide() : 'white',
+      coordinates: true,
+      viewOnly: !canMove,
+      animation: { enabled: true, duration: 180 },
+      movable: {
+        free: false,
+        color: canMove && position ? position.turn : 'both',
+        dests: destinations,
+        ...(canMove ? { events: { after: onBoardMove } } : {}),
+      },
+    });
+  }
+
+  if (position) setBoard(position, Boolean(isActive));
+  bindEvents();
+}
+
+function phaseNumber(phase: SessionState['phase'] | undefined): string {
+  if (phase === 'diagnosis') return '01 / 04';
+  if (phase === 'blunder') return '02 / 04';
+  if (phase === 'tree') return '03 / 04';
+  if (phase === 'prophylaxis') return '04 / 04';
+  return '✓';
+}
+
+function bindEvents(): void {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-diagnosis]')) {
+    button.addEventListener('click', () => {
+      void handleDiagnosis(button.dataset.diagnosis as Diagnosis).catch((error: unknown) =>
+          reportError('Could not save your answer', error),
+      );
+    });
+  }
+
+  document.querySelector<HTMLButtonElement>('#play-blunder')?.addEventListener('click', () => {
+    void handlePlayBlunder().catch((error: unknown) => reportError('Could not play the blunder', error));
+  });
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-line]')) {
+    button.addEventListener('click', () => {
+      void handleSelectLine(Number(button.dataset.line)).catch((error: unknown) =>
+        reportError('Could not open the variation', error),
+      );
+    });
+  }
+
+  document.querySelector<HTMLButtonElement>('#use-hint')?.addEventListener('click', () => {
+    void handleUseHint().catch((error: unknown) => reportError('Could not save the hint', error));
+  });
+  document.querySelector<HTMLButtonElement>('#load-puzzle')?.addEventListener('click', () => {
+    void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
+  });
+  document.querySelector<HTMLButtonElement>('#next-puzzle')?.addEventListener('click', () => {
+    void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
+  });
+  for (const id of ['rating-min', 'rating-max', 'goal-filter', 'theme-mode', 'theme-filter', 'exclude-completed']) {
+    document.querySelector(`#${id}`)?.addEventListener('change', () => {
+      filters = currentFilters();
+      render();
+    });
+  }
+}
+
+async function handleDiagnosis(answer: Diagnosis): Promise<void> {
+  if (!puzzle || !session) return;
+  const previousPhase = session.phase;
+  const next = answerDiagnosis(session, answer, puzzle.diagnosis);
+  const correct = next.phase !== previousPhase;
+  session = next;
+  showFeedback(
+    correct ? 'Correct. Now replay the blunder.' : 'Try evaluating the position again.',
+    correct ? 'success' : 'error',
+  );
+  await persistAction(previousPhase, correct);
+  render();
+}
+
+async function handlePlayBlunder(): Promise<void> {
+  if (!puzzle || !session || session.phase !== 'blunder') return;
+  const next = positionFromFen(puzzle.start.fen);
+  const sanMove = parseUci(puzzle.start.blunderUci);
+  if (!sanMove) throw new Error(`Invalid blunder ${puzzle.start.blunderUci}`);
+  const san = makeSan(next, sanMove);
+  applyUci(next, puzzle.start.blunderUci);
+  position = next;
+  session = playBlunder(session);
+  showFeedback(
+    `Played ${san}. ${puzzle.goal === 'draw' ? 'Find the drawing line.' : 'Find the best punishment.'}`,
+    'neutral',
+  );
+  await persistAction('blunder', true, puzzle.start.blunderUci);
+  render();
+}
+
+async function handleSelectLine(index: number): Promise<void> {
+  if (!puzzle || !session) return;
+  const nextSession = selectLine(session, index);
+  if (nextSession === session) return;
+  session = nextSession;
+  position = positionAfterBlunder();
+  showFeedback('Play the move shown by the position.', 'neutral');
+  await persistAction('tree', true);
+  render();
+}
+
+async function handleUseHint(): Promise<void> {
+  if (!puzzle || !session) return;
+  const treePhase = session.phase === 'tree';
+  const previousCount = treePhase
+    ? session.hintsUsed.length
+    : session.prophylaxisHintsUsed.length;
+  const result = useHint(session, puzzle);
+  const nextCount = treePhase
+    ? result.state.hintsUsed.length
+    : result.state.prophylaxisHintsUsed.length;
+  if (nextCount === previousCount || !result.hint) {
+    showFeedback('You have used all available hints.', 'neutral');
+    return;
+  }
+  session = result.state;
+  hintMessage = result.hint;
+  await recordAttempt(session.phase, true);
+  await persistProgress();
+  render();
+}
+
+async function handleLoadPuzzle(): Promise<void> {
+  filters = currentFilters();
+  if (filters.ratingMin > filters.ratingMax) {
+    showFeedback('Minimum rating cannot be higher than maximum rating.', 'error');
+    return;
+  }
+
+  const completedIds = filters.excludeCompleted
+    ? await store.listCompletedIds()
+    : new Set<string>();
+  const matching = filterPuzzles(puzzles, filters, completedIds);
+  const selected = chooseRandomPuzzle(
+    matching,
+    matching.length > 1 ? puzzle?.id : undefined,
+  );
+  if (!selected) {
+    showFeedback('No puzzles match these filters. Change your criteria.', 'error');
+    return;
+  }
+  setPuzzle(selected);
+  await persistProgress();
+  render();
+}
+
+async function handleBoardMove(origin: string, destination: string): Promise<void> {
+  if (!puzzle || !session || !position) return;
+  const moveUci = `${origin}${destination}`;
+  const beforeMove = position;
+  const nextPosition = position.clone();
+
+  if (session.phase === 'tree') {
+    const result = submitTreeMove(session, puzzle, moveUci);
+    if (result.kind === 'wrong') {
+      session = result.state;
+      setBoard(beforeMove, true);
+      showFeedback('That move is not part of the solution. Try again.', 'error');
+      await persistAction('tree', false, moveUci);
+      render();
+      return;
+    }
+
+    applyUci(nextPosition, moveUci);
+    if (result.opponentMove) applyUci(nextPosition, result.opponentMove);
+    session = result.state;
+    if (result.lineComplete && !result.allLinesComplete) {
+      position = positionAfterBlunder();
+      showFeedback('Variation complete. Explore another branch.', 'success');
+    } else if (result.allLinesComplete) {
+      position = positionFromFen(puzzle.start.fen);
+      showFeedback('All branches are solved. Now find the preventive move.', 'success');
+    } else {
+      position = nextPosition;
+      showFeedback(result.opponentMove ? 'Opponent replied. Continue the line.' : 'Good continuation.', 'success');
+    }
+    await persistAction('tree', true, moveUci);
+    render();
+    return;
+  }
+
+  if (session.phase === 'prophylaxis') {
+    const result = submitProphylaxis(session, puzzle, moveUci);
+    session = result.state;
+    if (!result.correct) {
+      setBoard(beforeMove, true);
+      showFeedback('This move does not prevent the blunder. Try again.', 'error');
+      await persistAction('prophylaxis', false, moveUci);
+      render();
+      return;
+    }
+    applyUci(nextPosition, moveUci);
+    position = nextPosition;
+    showFeedback('Puzzle complete. Progress saved locally.', 'success');
+    await persistAction('prophylaxis', true, moveUci);
+    render();
+  }
+}
+
+async function persistAction(
+  phase: SessionState['phase'],
+  correct: boolean,
+  moveUci?: string,
+): Promise<void> {
+  try {
+    await recordAttempt(phase, correct, moveUci);
+  } catch (error) {
+    reportError('Could not save progress', error);
+  }
+  try {
+    await persistProgress();
+  } catch (error) {
+    reportError('Could not save progress', error);
+  }
+}
+
+async function startApplication(): Promise<void> {
+  validatePuzzleSet(puzzles);
+  progressMap = await store.getProgressMap();
+  root.innerHTML = '<div class="loading-state">Loading Puzzlo…</div>';
+
+  const incomplete = [...progressMap.values()]
+    .filter((record) => record.status === 'in-progress')
+    .sort((left, right) => right.updatedAt - left.updatedAt)
+    .find((record) => puzzles.some((item) => item.id === record.puzzleId));
+
+  if (incomplete) {
+    const savedPuzzle = puzzles.find((item) => item.id === incomplete.puzzleId);
+    if (savedPuzzle) {
+      setPuzzle(savedPuzzle, incomplete);
+      return;
+    }
+  }
+
+  const completedIds = await store.listCompletedIds();
+  const remaining = puzzles.filter((item) => !completedIds.has(item.id));
+  const selected = chooseRandomPuzzle(remaining);
+  if (!selected) {
+    showFeedback('You have completed every demo puzzle. Disable "Exclude completed" to replay one.', 'success');
+    render();
+    return;
+  }
+  setPuzzle(selected);
+  await persistProgress();
+}
+
+async function initialize(): Promise<void> {
+  try {
+    await startApplication();
+  } catch (error) {
+    root.innerHTML = `
+      <main class="fatal-error">
+        <p class="eyebrow">PUZZLO</p>
+        <h1>Could not start Puzzlo</h1>
+        <p>${escapeHtml(errorMessage(error))}</p>
+        <p>Refresh the page. If the problem persists, check whether IndexedDB is enabled in your browser.</p>
+      </main>
+    `;
+  }
+}
+
+void initialize();

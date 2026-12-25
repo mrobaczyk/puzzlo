@@ -1,15 +1,29 @@
 # Puzzlo
 
-Puzzlo to planowana aplikacja webowa do treningu kalkulacji szachowej. Główny tryb nauki ma prowadzić przez diagnozę pozycji, błąd z partii, analizę wariantów i znalezienie ruchu profilaktycznego.
+Puzzlo is a web app for chess calculation training. Extended mode guides you through position assessment, a game blunder, tactical variations, and a preventive move.
 
-Repozytorium jest na wczesnym etapie planowania. Na początek aplikacja będzie rozwijana i testowana na małym, lokalnym zbiorze kilku zadań — pełna baza, shardy i publikowanie danych są etapem późniejszym.
+## Getting started
 
-## Status
+Requires Node.js 20.19 or newer.
 
-- [ ] Aplikacja i mały zestaw zadań testowych
-- [ ] Zapis postępu lokalnie
-- [ ] Pipeline większego zbioru danych i publikacja
+```sh
+npm install
+npm run dev
+```
 
-## Dane i licencje
+Run tests and create a production build:
 
-Docelowe dane z bazy Lichess mają licencję CC0-1.0. Planowana licencja kodu to GPL-3.0. Przed publikacją należy dodać odpowiednie pliki licencji oraz atrybucję i sprawdzić licencje zależności, silnika i grafik.
+```sh
+npm test
+npm run build
+```
+
+## Prototype
+
+The app includes six local demo puzzles. Their moves are validated as legal; the checkmate and insufficient-material outcomes are checked, but position evaluations are not engine-verified. You can play all four phases, filter by rating/goal/themes, use hints, and save progress to IndexedDB. Reloading resumes an unfinished session.
+
+The full puzzle dataset, Stockfish, PWA support, shard publishing, and GitHub Pages deployment are future work.
+
+## Licensing and data
+
+The code declares GPL-3.0-or-later. Before a public release, add the full license text and required dependency and artwork attributions. The planned Lichess puzzle dataset is CC0-1.0; the current demo puzzles are a separate local test set.
