@@ -165,13 +165,17 @@ async function recordAttempt(
   });
 }
 
-function setBoard(nextPosition: ReturnType<typeof positionFromFen>, movable: boolean): void {
+function setBoard(
+  nextPosition: ReturnType<typeof positionFromFen>,
+  movable: boolean,
+  force = false,
+): void {
   position = nextPosition;
   if (!ground) return;
   const fen = makeFen(nextPosition.toSetup());
   const orientation = session?.phase === 'prophylaxis' ? nextPosition.turn : solvingSide();
   const nextConfigKey = `${fen}|${orientation}|${movable}`;
-  if (boardConfigKey === nextConfigKey) return;
+  if (!force && boardConfigKey === nextConfigKey) return;
 
   ground.set({
     fen,
@@ -218,6 +222,66 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   render();
 }
 
+function renderLineMoves(
+  selectedPuzzle: Puzzle,
+  line: Puzzle['tree']['lines'][number],
+  lineIndex: number,
+  currentSession: SessionState,
+): string {
+  const cursor = positionFromFen(selectedPuzzle.start.fen);
+  applyUci(cursor, selectedPuzzle.start.blunderUci);
+
+  return line.moves
+    .map((moveUci, index) => {
+      const move = parseUci(moveUci);
+      if (!move) throw new Error(`Invalid move ${moveUci} in puzzle ${selectedPuzzle.id}`);
+      const moveNumber = Number(makeFen(cursor.toSetup()).split(' ')[5] ?? 1);
+      const prefix =
+        cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
+      const notation = `${prefix}${makeSan(cursor, move)}`;
+      const isCurrent =
+        currentSession.phase === 'tree' &&
+        currentSession.activeLine === lineIndex &&
+        currentSession.nextPly === index;
+      applyUci(cursor, moveUci);
+      return `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notation)}</span>`;
+    })
+    .join('');
+}
+
+function renderMoveTree(selectedPuzzle: Puzzle, currentSession: SessionState): string {
+  const interactive = currentSession.phase === 'tree';
+  const branches = selectedPuzzle.tree.lines
+    .map((line, index) => {
+      const solved = currentSession.solvedLines[index];
+      const active = currentSession.activeLine === index;
+      const locked = currentSession.activeLine !== null && !active;
+      const status = solved ? 'Solved' : active ? 'In progress' : 'To explore';
+      return `
+        <button
+          class="branch-button${active ? ' is-active' : ''}"
+          data-line="${index}"
+          ${!interactive || solved || active || locked ? 'disabled' : ''}
+        >
+          <span class="branch-heading">
+            <span class="branch-name">${escapeHtml(line.label)}</span>
+            <span class="branch-status">${status}</span>
+          </span>
+          <span class="branch-moves">${renderLineMoves(selectedPuzzle, line, index, currentSession)}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  return `
+    <section class="move-tree" aria-label="Move tree">
+      <h3 class="move-tree-heading">Move tree</h3>
+      <p class="move-tree-root">${interactive ? 'After the blunder' : 'Solution branches'}</p>
+      <div class="branch-list">${branches}</div>
+    </section>
+  `;
+}
+
 function renderPhase(): string {
   const selectedPuzzle = puzzle;
   const currentSession = session;
@@ -260,28 +324,11 @@ function renderPhase(): string {
       currentSession.activeLine === null
         ? undefined
         : selectedPuzzle.tree.lines[currentSession.activeLine];
-    const branchButtons = selectedPuzzle.tree.lines
-      .map((line, index) => {
-        const solved = currentSession.solvedLines[index];
-        const active = currentSession.activeLine === index;
-        const locked = currentSession.activeLine !== null && !active;
-        return `
-          <button
-            class="branch-button${active ? ' is-active' : ''}"
-            data-line="${index}"
-            ${solved || active || locked ? 'disabled' : ''}
-          >
-            <span>${escapeHtml(line.label)}</span>
-            <span>${solved ? 'Solved' : active ? 'In progress' : 'To explore'}</span>
-          </button>
-        `;
-      })
-      .join('');
     return `
       <p class="phase-kicker">PHASE 3 / 4</p>
       <h2>${lineInstruction}</h2>
       <p>${treeInstruction}</p>
-      <div class="branch-list">${branchButtons}</div>
+      ${renderMoveTree(selectedPuzzle, currentSession)}
       ${activeLine ? `<p class="muted">Active branch: ${escapeHtml(activeLine.label)}</p>` : ''}
       <button class="secondary-button" id="use-hint" ${currentSession.hintsUsed.length >= selectedPuzzle.hints.length ? 'disabled' : ''}>
         Hint (${currentSession.hintsUsed.length}/${selectedPuzzle.hints.length})
@@ -295,6 +342,7 @@ function renderPhase(): string {
       <p class="phase-kicker">PHASE 4 / 4</p>
       <h2>Find the preventive move</h2>
       <p>Return to the position before the blunder and find the move that avoids it.</p>
+      ${renderMoveTree(selectedPuzzle, currentSession)}
       <button class="secondary-button" id="use-hint" ${currentSession.prophylaxisHintsUsed.length >= selectedPuzzle.prophylaxisHints.length ? 'disabled' : ''}>
         Hint (${currentSession.prophylaxisHintsUsed.length}/${selectedPuzzle.prophylaxisHints.length})
       </button>
@@ -636,7 +684,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitTreeMove(session, puzzle, moveUci);
     if (result.kind === 'wrong') {
       session = result.state;
-      setBoard(beforeMove, true);
+      setBoard(beforeMove, true, true);
       showFeedback('That move is not part of the solution. Try again.', 'error');
       await persistAction('tree', false, moveUci);
       render();
@@ -665,7 +713,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitProphylaxis(session, puzzle, moveUci);
     session = result.state;
     if (!result.correct) {
-      setBoard(beforeMove, true);
+      setBoard(beforeMove, true, true);
       showFeedback('This move does not prevent the blunder. Try again.', 'error');
       await persistAction('prophylaxis', false, moveUci);
       render();

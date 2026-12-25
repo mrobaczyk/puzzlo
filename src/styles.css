@@ -376,15 +376,31 @@ h2 {
 .branch-list {
   display: grid;
   gap: 8px;
-  margin: 15px 0;
+  margin: 8px 0 15px 8px;
+  padding-left: 12px;
+  border-left: 1px solid #4b5d4c;
+}
+
+.move-tree-root {
+  margin: 13px 0 0;
+  padding: 9px 11px;
+  border: 1px solid #3a493b;
+  border-radius: 6px;
+  background: #202a23;
+  color: var(--green) !important;
+  font-size: 11px !important;
+}
+
+.move-tree-heading {
+  margin: 14px 0 0;
+  color: #dce5de;
+  font-size: 12px;
 }
 
 .branch-button {
-  display: flex;
-  min-height: 42px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  position: relative;
+  display: grid;
+  gap: 8px;
   padding: 9px 11px;
   border: 1px solid var(--line);
   border-radius: 7px;
@@ -394,9 +410,51 @@ h2 {
   text-align: left;
 }
 
-.branch-button span:last-child {
+.branch-button::before {
+  position: absolute;
+  top: 18px;
+  left: -13px;
+  width: 12px;
+  border-top: 1px solid #4b5d4c;
+  content: '';
+}
+
+.branch-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.branch-name {
+  color: #dce5de;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.branch-status {
   color: var(--muted);
   font-size: 10px;
+}
+
+.branch-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: #cbd7cc;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.move-token {
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.move-token.is-current {
+  background: #4c6130;
+  color: #f1ffd7;
 }
 
 .branch-button:not(:disabled):hover,
