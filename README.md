@@ -14,4 +14,3 @@ Repozytorium jest na wczesnym etapie planowania. Na początek aplikacja będzie 
 ## Dane i licencje
 
 Docelowe dane z bazy Lichess mają licencję CC0-1.0. Planowana licencja kodu to GPL-3.0. Przed publikacją należy dodać odpowiednie pliki licencji oraz atrybucję i sprawdzić licencje zależności, silnika i grafik.
-
