@@ -20,9 +20,23 @@ npm run build
 
 ## Prototype
 
-The app includes six local demo puzzles. Their moves are validated as legal; the checkmate and insufficient-material outcomes are checked, but position evaluations are not engine-verified. You can play all four phases, filter by rating/goal/themes, use hints, and save progress to IndexedDB. Reloading resumes an unfinished session.
+The app includes six handcrafted demo puzzles. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, use hints, and save progress to IndexedDB. Reloading resumes an unfinished session.
 
-The full puzzle dataset, Stockfish, PWA support, shard publishing, and GitHub Pages deployment are future work.
+## Local Stockfish evaluation
+
+The optional evaluation script uses a Stockfish executable already installed on your machine. It is not bundled with the app or committed to this repository.
+
+In PowerShell, set the executable path and run the evaluator:
+
+```powershell
+$env:STOCKFISH_PATH = 'C:\path\to\stockfish-windows-x86-64-universal.exe'
+$env:PUZZLO_STOCKFISH_DEPTH = '14'
+npm run evaluate:puzzles
+```
+
+The script reports evaluations before and after the blunder, the engine's preferred move, and the position after the preventive move. Scores are shown from White's perspective; position assessments use a ±1.5-pawn threshold. Results help review the demo data but do not automatically rewrite it.
+
+The full puzzle dataset, a bundled Stockfish engine, PWA support, shard publishing, and GitHub Pages deployment are future work.
 
 ## Licensing and data
 
