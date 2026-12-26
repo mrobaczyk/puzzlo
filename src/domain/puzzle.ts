@@ -11,7 +11,7 @@ export interface Puzzle {
   id: string;
   rating: number;
   themes: string[];
-  source: 'handcrafted-demo';
+  source: 'handcrafted-demo' | 'lichess-game';
   sourceGameUrl?: string;
   goal: PuzzleGoal;
   diagnosis: Diagnosis;

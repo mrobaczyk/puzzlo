@@ -5,8 +5,8 @@ import { validatePuzzleSet } from '../src/chess/validate-puzzles';
 import { puzzles } from '../src/data/puzzles';
 
 describe('demo puzzle set', () => {
-  it('contains five locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(5);
+  it('contains six locally bundled tasks with legal moves', () => {
+    expect(puzzles).toHaveLength(6);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
@@ -45,5 +45,14 @@ describe('demo puzzle set', () => {
     expect(pgn).toContain(`[FEN "${puzzle.start.fen}"]`);
     expect(pgn).toContain('2. g4 *');
     expect(blackPgn).toContain('3... Nf6 *');
+  });
+
+  it('links the game position to its source at the blunder', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-1cjjGGx0-29')!;
+    expect(lichessLink(puzzle).href).toBe('https://lichess.org/1cjjGGx0#57');
+    expect(puzzle.tree.lines.map((line) => line.moves)).toEqual([
+      ['c3c2', 'c1c2', 'd4a1'],
+      ['c3c2', 'b1a2', 'd4b2'],
+    ]);
   });
 });

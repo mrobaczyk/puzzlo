@@ -132,6 +132,24 @@ describe('extended session', () => {
     expect(second.state.phase).toBe('prophylaxis');
   });
 
+  it('plays both responses in the game-based puzzle before prophylaxis', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-1cjjGGx0-29')!;
+    let state = playBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis));
+    for (const [index, response] of ['c1c2', 'b1a2'].entries()) {
+      if (index > 0) state = selectLine(state, index);
+      const first = submitTreeMove(state, puzzle, 'c3c2');
+      expect(first.kind).toBe('correct');
+      if (first.kind !== 'correct') throw new Error('Expected the checking move to be correct');
+      expect(first.opponentMove).toBe(response);
+      const last = submitTreeMove(first.state, puzzle, puzzle.tree.lines[index]!.moves[2]!);
+      expect(last.kind).toBe('correct');
+      if (last.kind !== 'correct') throw new Error('Expected the mating move to be correct');
+      state = last.state;
+      expect(state.phase).toBe(index === 0 ? 'tree' : 'prophylaxis');
+    }
+    expect(submitProphylaxis(state, puzzle, 'c1c2').state.phase).toBe('complete');
+  });
+
   it('returns distinct hints without repeating them', () => {
     const puzzle = puzzles[0]!;
     let state: SessionState = { ...createSession(puzzle), phase: 'tree' };

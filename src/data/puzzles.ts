@@ -91,4 +91,26 @@ export const puzzles: Puzzle[] = [
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
+  {
+    id: 'lichess-1cjjGGx0-29',
+    rating: 1800,
+    themes: ['checkmate', 'advanced pawn'],
+    source: 'lichess-game',
+    sourceGameUrl: 'https://lichess.org/1cjjGGx0#57',
+    goal: 'win',
+    diagnosis: 'black-advantage',
+    start: {
+      fen: 'r1r5/4pQbk/n5Np/1p1P2p1/1P1q2P1/P1p4P/4B3/1KR4R w - - 3 29',
+      blunderUci: 'h1d1',
+    },
+    tree: {
+      lines: [
+        { id: 'rook-captures', moves: ['c3c2', 'c1c2', 'd4a1'] },
+        { id: 'king-escapes', moves: ['c3c2', 'b1a2', 'd4b2'] },
+      ],
+    },
+    prophylaxisUci: 'c1c2',
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
+  },
 ];
