@@ -301,6 +301,7 @@ h2 {
 }
 
 .board-frame {
+  position: relative;
   width: min(100%, 580px);
   margin: 0 auto;
   overflow: hidden;
@@ -308,6 +309,33 @@ h2 {
   border-radius: 6px;
   background: #b9c5a9;
   box-shadow: 0 18px 45px #0005;
+}
+
+.board-glyph {
+  position: absolute;
+  z-index: 12;
+  top: calc(var(--row) * 12.5% + 0.4%);
+  left: calc(var(--column) * 12.5% + 8.1%);
+  display: grid;
+  width: 4%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  color: white;
+  font-size: clamp(8px, 2vw, 15px);
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.board-glyph.is-blunder,
+.board-glyph.is-incorrect {
+  background: #d54b42;
+}
+
+.board-glyph.is-correct {
+  background: #519544;
 }
 
 .cg-wrap {
@@ -424,6 +452,9 @@ h2 {
 }
 
 .answer-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   text-align: left;
 }
 
