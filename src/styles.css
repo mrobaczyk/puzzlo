@@ -123,19 +123,12 @@ h2 {
   font-family: 'Segoe UI', sans-serif;
 }
 
-.filters-panel,
 .session-card {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
 }
 
-.filters-panel {
-  margin-bottom: 22px;
-  padding: 20px 22px;
-}
-
-.filter-heading,
 .puzzle-heading,
 .session-card-heading {
   display: flex;
@@ -143,11 +136,6 @@ h2 {
   justify-content: space-between;
 }
 
-.filter-heading {
-  margin-bottom: 16px;
-}
-
-.filter-heading h2,
 .puzzle-heading h2,
 .session-card-heading h2 {
   margin-bottom: 0;
@@ -155,74 +143,9 @@ h2 {
   letter-spacing: -0.3px;
 }
 
-.filter-heading .eyebrow,
 .puzzle-heading .eyebrow,
 .session-card-heading .eyebrow {
   margin-bottom: 5px;
-}
-
-.filter-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(90px, 1fr));
-  align-items: end;
-  gap: 12px;
-}
-
-.theme-filters {
-  margin-top: 12px;
-}
-
-.theme-filters summary {
-  color: #aab5ad;
-  cursor: pointer;
-  font-size: 11px;
-}
-
-.theme-filters .filter-grid {
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  margin-top: 10px;
-}
-
-.filter-grid label {
-  display: grid;
-  gap: 6px;
-  color: #aab5ad;
-  font-size: 11px;
-}
-
-.filter-grid input[type='number'],
-.filter-grid select {
-  width: 100%;
-  min-height: 37px;
-  padding: 7px 9px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  outline: none;
-  background: #121a15;
-  color: #e8ece8;
-  font-size: 12px;
-}
-
-.filter-grid select[multiple] {
-  min-height: 58px;
-  padding: 3px 7px;
-}
-
-.filter-grid select:focus,
-.filter-grid input:focus {
-  border-color: #71894a;
-}
-
-.check-label {
-  display: flex !important;
-  min-height: 37px;
-  align-items: center;
-  gap: 8px !important;
-  white-space: nowrap;
-}
-
-.check-label input {
-  accent-color: var(--green);
 }
 
 .secondary-button,
@@ -255,16 +178,12 @@ h2 {
   background: #d6ff85;
 }
 
-.filter-button {
-  min-height: 37px;
-  white-space: nowrap;
-}
-
 .workbench {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
   align-items: start;
   gap: 24px;
+  margin-top: 22px;
 }
 
 .board-column {
@@ -341,6 +260,23 @@ h2 {
 .cg-wrap {
   width: 100%;
   aspect-ratio: 1;
+}
+
+.board-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 580px);
+  margin: 10px auto 0;
+}
+
+.board-navigation button {
+  min-width: 44px;
+}
+
+.history-notice {
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .demo-disclaimer {
@@ -665,10 +601,6 @@ footer {
 }
 
 @media (max-width: 850px) {
-  .filter-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .workbench {
     grid-template-columns: 1fr;
   }
@@ -695,22 +627,8 @@ footer {
     gap: 0;
   }
 
-  .filters-panel,
   .session-card {
     padding: 16px;
-  }
-
-  .filter-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .theme-label {
-    grid-column: 1 / -1;
-  }
-
-  .filter-button {
-    width: 100%;
   }
 
   .board-frame {

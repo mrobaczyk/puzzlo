@@ -20,10 +20,11 @@ npm run build
 
 ## Prototype
 
-The app includes handcrafted demo puzzles and puzzles based on Lichess games. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. After solving or giving up, the session panel links to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
+The app includes handcrafted demo puzzles and puzzles based on Lichess games. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. After solving or giving up, the session panel links to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
 
 The board keeps the solver's perspective throughout a puzzle. The session panel highlights the current phase.
 Board badges mark the blunder and correct or incorrect moves; assessment answers also show feedback beside the selected button.
+Use the arrows below the board to review played moves; return to the latest position to continue. Once all puzzles are completed, they can be replayed.
 
 ## Deployment
 

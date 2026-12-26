@@ -9,7 +9,7 @@ import { makeFen } from 'chessops/fen';
 import { makeSquare, opposite, parseUci } from 'chessops/util';
 import { compat } from 'chessops';
 import { puzzles } from './data/puzzles';
-import { chooseRandomPuzzle, filterPuzzles, type PuzzleFilters } from './data/filter-puzzles';
+import { chooseRandomPuzzle } from './data/filter-puzzles';
 import type { Diagnosis, Puzzle } from './domain/puzzle';
 import { lichessLink } from './chess/lichess-link';
 import { boardGlyphPosition, type BoardGlyph } from './chess/board-glyph';
@@ -29,6 +29,7 @@ import {
   type SessionState,
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
+import { moveHistory } from './session/move-history';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -36,15 +37,6 @@ if (!app) throw new Error('Missing #app element');
 const root: HTMLDivElement = app;
 
 const store = new IndexedDbProgressStore();
-const defaultFilters: PuzzleFilters = {
-  ratingMin: 0,
-  ratingMax: 3000,
-  goal: 'all',
-  themes: [],
-  themeMode: 'or',
-  excludeCompleted: true,
-};
-let filters = defaultFilters;
 let ground: Api | undefined;
 let puzzle: Puzzle | undefined;
 let session: SessionState | undefined;
@@ -61,6 +53,7 @@ let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let awaitingFeedback = false;
 let solutionVisible = false;
 let boardConfigKey: string | undefined;
+let historyIndex: number | null = null;
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
@@ -91,23 +84,6 @@ function errorMessage(error: unknown): string {
 
 function reportError(action: string, error: unknown): void {
   showFeedback(`${action}: ${errorMessage(error)}`, 'error');
-}
-
-function currentFilters(): PuzzleFilters {
-  const selectedThemes = document.querySelector<HTMLSelectElement>('#theme-filter');
-  return {
-    ratingMin: Number(document.querySelector<HTMLInputElement>('#rating-min')?.value ?? 0),
-    ratingMax: Number(document.querySelector<HTMLInputElement>('#rating-max')?.value ?? 3000),
-    goal: (document.querySelector<HTMLSelectElement>('#goal-filter')?.value ??
-      'all') as PuzzleFilters['goal'],
-    themes: selectedThemes
-      ? Array.from(selectedThemes.selectedOptions, (option) => option.value)
-      : [],
-    themeMode: (document.querySelector<HTMLSelectElement>('#theme-mode')?.value ??
-      'or') as 'and' | 'or',
-    excludeCompleted:
-      document.querySelector<HTMLInputElement>('#exclude-completed')?.checked ?? false,
-  };
 }
 
 function solvingSide(): 'white' | 'black' {
@@ -191,10 +167,10 @@ function glyphMarkup(kind: BoardGlyph['kind']): string {
   return `<span class="move-glyph is-${kind}" aria-label="${glyph.label}">${glyph.symbol}</span>`;
 }
 
-function renderBoardGlyph(): string {
-  if (!boardGlyph || !puzzle) return '';
-  const { column, row } = boardGlyphPosition(boardGlyph.square, solvingSide());
-  return `<div class="board-glyph is-${boardGlyph.kind}" style="--column:${column};--row:${row}" role="img" aria-label="${boardGlyph.kind === 'blunder' ? 'Blunder' : boardGlyph.kind === 'correct' ? 'Correct move' : 'Incorrect move'} on ${boardGlyph.square}">${boardGlyph.kind === 'blunder' ? '??' : boardGlyph.kind === 'correct' ? '✓' : '✕'}</div>`;
+function renderBoardGlyph(glyph: BoardGlyph | undefined): string {
+  if (!glyph || !puzzle) return '';
+  const { column, row } = boardGlyphPosition(glyph.square, solvingSide());
+  return `<div class="board-glyph is-${glyph.kind}" style="--column:${column};--row:${row}" role="img" aria-label="${glyph.kind === 'blunder' ? 'Blunder' : glyph.kind === 'correct' ? 'Correct move' : 'Incorrect move'} on ${glyph.square}">${glyph.kind === 'blunder' ? '??' : glyph.kind === 'correct' ? '✓' : '✕'}</div>`;
 }
 
 function feedbackPause(): Promise<void> {
@@ -234,13 +210,13 @@ async function recordAttempt(
 function setBoard(
   nextPosition: ReturnType<typeof positionFromFen>,
   movable: boolean,
+  displayedMove: string | undefined,
   force = false,
 ): void {
-  position = nextPosition;
   if (!ground) return;
   const fen = makeFen(nextPosition.toSetup());
   const orientation = solvingSide();
-  const lastMove = chessgroundLastMove(lastMoveUci);
+  const lastMove = chessgroundLastMove(displayedMove);
   const nextConfigKey = `${fen}|${orientation}|${movable}|${lastMove.join(',')}`;
   if (!force && boardConfigKey === nextConfigKey) return;
 
@@ -270,6 +246,7 @@ function onBoardMove(origin: string, destination: string): void {
 }
 
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
+  historyIndex = null;
   puzzle = selected;
   session = saved
     ? migrateHintState(saved.session)
@@ -498,7 +475,7 @@ function renderPhase(): string {
       ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
       ${renderViewSolution(selectedPuzzle)}
       <p>${analysisLink}</p>
-      <button class="primary-button" id="next-puzzle">Choose another puzzle</button>
+      <button class="primary-button" id="next-puzzle">Next puzzle</button>
     `;
   }
 
@@ -507,7 +484,7 @@ function renderPhase(): string {
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
     <p>${analysisLink}</p>
-    <button class="primary-button" id="next-puzzle">Choose another puzzle</button>
+    <button class="primary-button" id="next-puzzle">Next puzzle</button>
   `;
 }
 
@@ -537,7 +514,6 @@ function renderPhaseSteps(currentSession: SessionState | undefined): string {
 }
 
 function render(): void {
-  if (document.querySelector('#rating-min')) filters = currentFilters();
   const previousBoard = document.querySelector<HTMLDivElement>('#board');
   const puzzleTitle = puzzle ? 'Puzzle' : 'No puzzle available';
   const completedCount = [...progressMap.values()].filter(
@@ -546,7 +522,19 @@ function render(): void {
   const isActive =
     session?.phase === 'prophylaxis' ||
     (session?.phase === 'tree' && session.activeLine !== null);
-  const canMove = Boolean(isActive && position && !awaitingFeedback);
+  const frames = puzzle && session ? moveHistory(puzzle, session) : [];
+  const currentIndex = historyIndex ?? frames.length - 1;
+  const reviewing = historyIndex !== null;
+  const displayedFrame = reviewing ? frames[currentIndex] : undefined;
+  if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
+  const displayedPosition = displayedFrame ? positionFromFen(displayedFrame.fen) : position;
+  const displayedMove = displayedFrame ? displayedFrame.lastMove : lastMoveUci;
+  const displayedGlyph = displayedFrame
+    ? displayedFrame.glyph && displayedFrame.lastMove
+      ? glyphForMove(displayedFrame.lastMove, displayedFrame.glyph)
+      : undefined
+    : boardGlyph;
+  const canMove = Boolean(isActive && position && !awaitingFeedback && !reviewing);
   const preserveBoard = Boolean(ground && previousBoard);
   if (ground && !preserveBoard) {
     ground.destroy();
@@ -568,50 +556,6 @@ function render(): void {
       </header>
 
       <main>
-        <section class="filters-panel" aria-label="Puzzle filters" ${awaitingFeedback ? 'inert' : ''}>
-          <div class="filter-heading">
-            <div>
-              <p class="eyebrow">PUZZLE LIBRARY</p>
-              <h2>Choose a puzzle</h2>
-            </div>
-            <p id="available-count" class="muted"></p>
-          </div>
-          <div class="filter-grid">
-            <label>Rating from
-              <input id="rating-min" type="number" min="0" max="3000" value="${filters.ratingMin}" />
-            </label>
-            <label>Rating to
-              <input id="rating-max" type="number" min="0" max="3000" value="${filters.ratingMax}" />
-            </label>
-            <label>Goal
-              <select id="goal-filter">
-                <option value="all" ${filters.goal === 'all' ? 'selected' : ''}>Any</option>
-                <option value="win" ${filters.goal === 'win' ? 'selected' : ''}>Win</option>
-                <option value="draw" ${filters.goal === 'draw' ? 'selected' : ''}>Draw</option>
-              </select>
-            </label>
-            <label class="check-label">
-              <input id="exclude-completed" type="checkbox" ${filters.excludeCompleted ? 'checked' : ''} />
-              Exclude completed
-            </label>
-            <button class="secondary-button filter-button" id="load-puzzle">Pick a puzzle</button>
-          </div>
-          <details class="theme-filters">
-            <summary>Filter by themes</summary>
-            <div class="filter-grid">
-              <label>Theme matching
-                <select id="theme-mode">
-                  <option value="or" ${filters.themeMode === 'or' ? 'selected' : ''}>Any selected (OR)</option>
-                  <option value="and" ${filters.themeMode === 'and' ? 'selected' : ''}>All selected (AND)</option>
-                </select>
-              </label>
-              <label class="theme-label">Themes
-                <select id="theme-filter" multiple size="2" aria-label="Select themes"></select>
-              </label>
-            </div>
-          </details>
-        </section>
-
         <section class="workbench" aria-label="Puzzle session">
           <div class="board-column">
             <div class="puzzle-heading">
@@ -623,12 +567,17 @@ function render(): void {
             </div>
             <div class="board-frame">
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
-              ${renderBoardGlyph()}
+              ${renderBoardGlyph(displayedGlyph)}
             </div>
+            <nav class="board-navigation" aria-label="Move history">
+              <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
+              <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+              ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
+            </nav>
             <p class="demo-disclaimer">${puzzle?.source === 'lichess-game' ? 'Based on a Lichess game and reviewed with Stockfish. Rating is illustrative.' : 'Handcrafted demos reviewed with Stockfish. Ratings are illustrative; these are not Lichess source puzzles.'}</p>
           </div>
 
-          <aside class="session-card" ${awaitingFeedback ? 'inert' : ''}>
+          <aside class="session-card" ${awaitingFeedback || reviewing ? 'inert' : ''}>
             <div class="session-card-heading">
               <div>
                 <p class="eyebrow">YOUR SESSION</p>
@@ -659,26 +608,6 @@ function render(): void {
   if (!newBoard) throw new Error('Missing chessboard element');
   if (preserveBoard && previousBoard) newBoard.replaceWith(previousBoard);
 
-  const themeSelect = document.querySelector<HTMLSelectElement>('#theme-filter');
-  if (themeSelect) {
-    const current = new Set(filters.themes);
-    const themes = [...new Set(puzzles.flatMap((item) => item.themes))].sort((a, b) =>
-      a.localeCompare(b, 'en'),
-    );
-    themeSelect.innerHTML = themes
-      .map((theme) => `<option value="${escapeHtml(theme)}" ${current.has(theme) ? 'selected' : ''}>${escapeHtml(theme)}</option>`)
-      .join('');
-  }
-
-  const completedIds = new Set(
-    [...progressMap.values()]
-      .filter((record) => record.status === 'completed')
-      .map((record) => record.puzzleId),
-  );
-  const matching = filterPuzzles(puzzles, filters, completedIds);
-  const availableCount = document.querySelector<HTMLParagraphElement>('#available-count');
-  if (availableCount) availableCount.textContent = `${matching.length} of ${puzzles.length} puzzles`;
-
   const title = document.querySelector<HTMLHeadingElement>('#puzzle-title');
   if (title) title.textContent = puzzle ? 'Puzzle' : 'No puzzle available';
   const rating = document.querySelector<HTMLSpanElement>('#puzzle-rating');
@@ -704,9 +633,9 @@ function render(): void {
     });
   }
 
-  if (position) setBoard(position, canMove);
+  if (displayedPosition) setBoard(displayedPosition, canMove, displayedMove);
   ground?.setAutoShapes(
-    hintedSquare ? [{ orig: hintedSquare, brush: 'yellow', modifiers: { hilite: true } }] : [],
+    hintedSquare && !reviewing ? [{ orig: hintedSquare, brush: 'yellow', modifiers: { hilite: true } }] : [],
   );
   bindEvents();
 }
@@ -720,6 +649,18 @@ function phaseNumber(phase: SessionState['phase'] | undefined): string {
 }
 
 function bindEvents(): void {
+  for (const [id, delta] of [['previous-move', -1], ['next-move', 1]] as const) {
+    document.querySelector<HTMLButtonElement>(`#${id}`)?.addEventListener('click', () => {
+      if (!puzzle || !session || awaitingFeedback) return;
+      const frames = moveHistory(puzzle, session);
+      const index = Math.max(0, Math.min(frames.length - 1, (historyIndex ?? frames.length - 1) + delta));
+      historyIndex = index === frames.length - 1 ? null : index;
+      render();
+      const currentButton = document.querySelector<HTMLButtonElement>(`#${id}`);
+      const oppositeButton = document.querySelector<HTMLButtonElement>(delta < 0 ? '#next-move' : '#previous-move');
+      (currentButton?.disabled ? oppositeButton : currentButton)?.focus({ preventScroll: true });
+    });
+  }
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-diagnosis]')) {
     button.addEventListener('click', () => {
       void handleDiagnosis(button.dataset.diagnosis as Diagnosis).catch((error: unknown) =>
@@ -756,18 +697,9 @@ function bindEvents(): void {
   document.querySelector<HTMLButtonElement>('#give-up')?.addEventListener('click', () => {
     void handleGiveUp().catch((error: unknown) => reportError('Could not save your progress', error));
   });
-  document.querySelector<HTMLButtonElement>('#load-puzzle')?.addEventListener('click', () => {
-    void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
-  });
   document.querySelector<HTMLButtonElement>('#next-puzzle')?.addEventListener('click', () => {
     void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
   });
-  for (const id of ['rating-min', 'rating-max', 'goal-filter', 'theme-mode', 'theme-filter', 'exclude-completed']) {
-    document.querySelector(`#${id}`)?.addEventListener('change', () => {
-      filters = currentFilters();
-      render();
-    });
-  }
 }
 
 async function handleGiveUp(): Promise<void> {
@@ -866,22 +798,15 @@ async function handleUseHint(): Promise<void> {
 }
 
 async function handleLoadPuzzle(): Promise<void> {
-  filters = currentFilters();
-  if (filters.ratingMin > filters.ratingMax) {
-    showFeedback('Minimum rating cannot be higher than maximum rating.', 'error');
-    return;
-  }
-
-  const completedIds = filters.excludeCompleted
-    ? await store.listCompletedIds()
-    : new Set<string>();
-  const matching = filterPuzzles(puzzles, filters, completedIds);
+  const completedIds = await store.listCompletedIds();
+  const remaining = puzzles.filter((item) => !completedIds.has(item.id));
+  const matching = remaining.length ? remaining : puzzles;
   const selected = chooseRandomPuzzle(
     matching,
     matching.length > 1 ? puzzle?.id : undefined,
   );
   if (!selected) {
-    showFeedback('No puzzles match these filters. Change your criteria.', 'error');
+    showFeedback('No puzzles are available.', 'error');
     return;
   }
   setPuzzle(selected);
@@ -901,7 +826,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
       session = result.state;
       failedMove = { phase: 'tree', notation: moveNotation(beforeMove, moveUci) };
       boardGlyph = glyphForMove(moveUci, 'incorrect');
-      setBoard(beforeMove, true, true);
+      setBoard(beforeMove, true, lastMoveUci, true);
       showFeedback('That move is not part of the solution. Try again.', 'error');
       await persistAction('tree', false, moveUci);
       render();
@@ -950,7 +875,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     if (!result.correct) {
       failedMove = { phase: 'prophylaxis', notation: moveNotation(beforeMove, moveUci) };
       boardGlyph = glyphForMove(moveUci, 'incorrect');
-      setBoard(beforeMove, true, true);
+      setBoard(beforeMove, true, lastMoveUci, true);
       showFeedback('This move does not prevent the blunder. Try again.', 'error');
       await persistAction('prophylaxis', false, moveUci);
       render();
@@ -1006,9 +931,9 @@ async function startApplication(): Promise<void> {
 
   const completedIds = await store.listCompletedIds();
   const remaining = puzzles.filter((item) => !completedIds.has(item.id));
-  const selected = chooseRandomPuzzle(remaining);
+  const selected = chooseRandomPuzzle(remaining.length ? remaining : puzzles);
   if (!selected) {
-    showFeedback('You have completed every demo puzzle. Disable "Exclude completed" to replay one.', 'success');
+    showFeedback('No puzzles are available.', 'neutral');
     render();
     return;
   }
