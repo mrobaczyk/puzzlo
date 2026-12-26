@@ -11,6 +11,12 @@ export function validatePuzzleSet(puzzles: Puzzle[]): void {
     const beforeBlunder = positionFromFen(puzzle.start.fen);
     const blunderingSide = beforeBlunder.turn;
     const solvingSide = blunderingSide === 'white' ? 'black' : 'white';
+    if (
+      (solvingSide === 'white' && puzzle.diagnosis === 'white-advantage') ||
+      (solvingSide === 'black' && puzzle.diagnosis === 'black-advantage')
+    ) {
+      throw new Error(`Puzzle ${puzzle.id} gives the solver an advantage before the blunder`);
+    }
     applyUci(beforeBlunder, puzzle.start.blunderUci);
 
     for (const line of puzzle.tree.lines) {
