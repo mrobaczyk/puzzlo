@@ -20,7 +20,7 @@ npm run build
 
 ## Prototype
 
-The app includes five handcrafted demo puzzles and one based on a Lichess game. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. After solving or giving up, the session panel links to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
+The app includes handcrafted demo puzzles and puzzles based on Lichess games. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. After solving or giving up, the session panel links to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
 
 The board keeps the solver's perspective throughout a puzzle. The session panel highlights the current phase.
 Board badges mark the blunder and correct or incorrect moves; assessment answers also show feedback beside the selected button.
@@ -42,6 +42,10 @@ npm run evaluate:puzzles
 ```
 
 The script reports evaluations before and after the blunder, the engine's preferred move, and the position after the preventive move. Scores are shown from White's perspective; position assessments use a ±1.5-pawn threshold. Results help review the demo data but do not automatically rewrite it.
+
+The repository's `puzzle-author` custom agent can create and review additional
+test puzzles, including longer variations and defensive branches.
+The `code-reviewer` custom agent reviews code changes and their assumptions.
 
 The full puzzle dataset, a bundled Stockfish engine, PWA support, and shard publishing are future work.
 
