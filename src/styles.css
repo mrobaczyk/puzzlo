@@ -342,6 +342,60 @@ h2 {
   font-size: 11px;
 }
 
+.phase-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phase-step {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.phase-step-number {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #28332a;
+  font-weight: 700;
+}
+
+.phase-step.is-current {
+  border-color: var(--green);
+  background: #2a3b20;
+  color: #f1ffd7;
+  font-weight: 700;
+}
+
+.phase-step.is-current .phase-step-number {
+  background: var(--green);
+  color: #18210e;
+}
+
+.phase-step.is-done {
+  color: #a9c49b;
+}
+
+.phase-step-current {
+  display: block;
+  color: var(--green);
+  font-size: 9px;
+}
+
 .phase-content {
   padding: 21px 0;
 }

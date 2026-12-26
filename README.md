@@ -22,6 +22,8 @@ npm run build
 
 The app includes five handcrafted demo puzzles and one based on a Lichess game. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. After solving or giving up, the session panel links to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
 
+The board keeps the solver's perspective throughout a puzzle. The session panel highlights the current phase.
+
 ## Deployment
 
 Pushes to `main` run the GitHub Pages workflow, which tests and builds the site for `/puzzlo/`. Configure Pages to use GitHub Actions as its source.

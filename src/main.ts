@@ -57,7 +57,6 @@ let lastMoveUci: string | undefined;
 let failedMove: { phase: 'tree' | 'prophylaxis'; notation: string } | undefined;
 let solutionVisible = false;
 let boardConfigKey: string | undefined;
-let boardViewOnly: boolean | undefined;
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
@@ -196,7 +195,7 @@ function setBoard(
   position = nextPosition;
   if (!ground) return;
   const fen = makeFen(nextPosition.toSetup());
-  const orientation = session?.phase === 'prophylaxis' ? nextPosition.turn : solvingSide();
+  const orientation = solvingSide();
   const lastMove = chessgroundLastMove(lastMoveUci);
   const nextConfigKey = `${fen}|${orientation}|${movable}|${lastMove.join(',')}`;
   if (!force && boardConfigKey === nextConfigKey) return;
@@ -210,15 +209,12 @@ function setBoard(
     movable: {
       free: false,
       color: movable ? nextPosition.turn : 'both',
-      dests: compat.chessgroundDests(nextPosition),
-      ...(movable
-        ? {
-            events: {
-              after: onBoardMove,
-            },
-          }
-        : {}),
+      dests: movable ? compat.chessgroundDests(nextPosition) : new Map(),
+      events: { after: onBoardMove },
     },
+    selectable: { enabled: movable },
+    draggable: { enabled: movable },
+    premovable: { enabled: false },
   });
   boardConfigKey = nextConfigKey;
 }
@@ -461,6 +457,31 @@ function renderPhase(): string {
   `;
 }
 
+function renderPhaseSteps(currentSession: SessionState | undefined): string {
+  if (!currentSession || currentSession.phase === 'given-up') return '';
+  const steps = [
+    { phase: 'diagnosis', label: 'Assessment' },
+    { phase: 'blunder', label: 'Blunder' },
+    { phase: 'tree', label: 'Calculate' },
+    { phase: 'prophylaxis', label: 'Prevent' },
+  ] as const;
+  const activeIndex = currentSession.phase === 'complete'
+    ? steps.length
+    : steps.findIndex((step) => step.phase === currentSession.phase);
+  return `
+    <ol class="phase-steps" aria-label="Puzzle phases">
+      ${steps.map((step, index) => {
+        const current = index === activeIndex;
+        const done = index < activeIndex;
+        return `<li class="phase-step${current ? ' is-current' : done ? ' is-done' : ''}"${current ? ' aria-current="step"' : ''}>
+          <span class="phase-step-number">${index + 1}</span>
+          <span>${step.label}${current ? '<span class="phase-step-current">Current</span>' : ''}</span>
+        </li>`;
+      }).join('')}
+    </ol>
+  `;
+}
+
 function render(): void {
   if (document.querySelector('#rating-min')) filters = currentFilters();
   const previousBoard = document.querySelector<HTMLDivElement>('#board');
@@ -472,13 +493,11 @@ function render(): void {
     session?.phase === 'prophylaxis' ||
     (session?.phase === 'tree' && session.activeLine !== null);
   const canMove = Boolean(isActive && position);
-  const viewOnly = !canMove;
-  const preserveBoard = Boolean(ground && previousBoard && boardViewOnly === viewOnly);
+  const preserveBoard = Boolean(ground && previousBoard);
   if (ground && !preserveBoard) {
     ground.destroy();
     ground = undefined;
     boardConfigKey = undefined;
-    boardViewOnly = undefined;
   }
 
   root.innerHTML = `
@@ -562,6 +581,7 @@ function render(): void {
               </div>
               <span class="phase-index">${phaseNumber(session?.phase)}</span>
             </div>
+            ${renderPhaseSteps(session)}
             <div id="phase-content" class="phase-content">${renderPhase()}</div>
             ${session && session.phase !== 'complete' && session.phase !== 'given-up' ? '<button class="secondary-button" id="give-up">Give up</button>' : ''}
             <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
@@ -614,23 +634,19 @@ function render(): void {
     if (!boardElement) throw new Error('Missing chessboard element');
     const destinations: Dests = position ? compat.chessgroundDests(position) : new Map();
     ground = Chessground(boardElement, {
-      orientation:
-        session?.phase === 'prophylaxis' && position
-          ? position.turn
-          : puzzle
-            ? solvingSide()
-            : 'white',
+      orientation: puzzle ? solvingSide() : 'white',
       coordinates: true,
-      viewOnly,
       animation: { enabled: true, duration: 180 },
       movable: {
         free: false,
         color: canMove && position ? position.turn : 'both',
-        dests: destinations,
-        ...(canMove ? { events: { after: onBoardMove } } : {}),
+        dests: canMove ? destinations : new Map(),
+        events: { after: onBoardMove },
       },
+      selectable: { enabled: canMove },
+      draggable: { enabled: canMove },
+      premovable: { enabled: false },
     });
-    boardViewOnly = viewOnly;
   }
 
   if (position) setBoard(position, Boolean(isActive));
