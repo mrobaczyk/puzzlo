@@ -4,12 +4,12 @@ import { validatePuzzleSet } from '../src/chess/validate-puzzles';
 import { puzzles } from '../src/data/puzzles';
 
 describe('demo puzzle set', () => {
-  it('contains six locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(6);
+  it('contains five locally bundled tasks with legal moves', () => {
+    expect(puzzles).toHaveLength(5);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
-  it('ends win lines in checkmate and the draw demo with insufficient material', () => {
+  it('ends winning lines in checkmate and drawn lines with insufficient material', () => {
     for (const puzzle of puzzles) {
       for (const line of puzzle.tree.lines) {
         const position = positionFromFen(puzzle.start.fen);

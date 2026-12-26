@@ -96,23 +96,4 @@ export const puzzles: Puzzle[] = [
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
-  {
-    id: 'demo-bare-kings',
-    title: 'Bare Kings',
-    rating: 500,
-    themes: ['endgame', 'insufficient material'],
-    source: 'handcrafted-demo',
-    goal: 'draw',
-    diagnosis: 'balanced',
-    start: {
-      fen: '7k/8/8/8/8/8/8/K7 w - - 0 1',
-      blunderUci: 'a1a2',
-    },
-    tree: {
-      lines: [{ id: 'draw', label: 'Drawn ending', moves: ['h8g8'] }],
-    },
-    prophylaxisUci: 'a1b2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
-    prophylaxisHints: ['piece', 'goal', 'moveKind'],
-  },
 ];

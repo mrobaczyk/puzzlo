@@ -40,21 +40,4 @@ describe('filterPuzzles', () => {
     expect(result.some((puzzle) => puzzle.id === 'demo-scholars-mate')).toBe(false);
     expect(result.length).toBeGreaterThan(0);
   });
-
-  it('returns the local draw demo for the draw goal', () => {
-    const result = filterPuzzles(
-      puzzles,
-      {
-        ratingMin: 0,
-        ratingMax: 3000,
-        goal: 'draw',
-        themes: [],
-        themeMode: 'or',
-        excludeCompleted: false,
-      },
-      new Set(),
-    );
-
-    expect(result.map((puzzle) => puzzle.id)).toEqual(['demo-bare-kings']);
-  });
 });
