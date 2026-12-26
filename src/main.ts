@@ -551,7 +551,7 @@ function render(): void {
             <div class="board-frame">
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
             </div>
-            <p class="demo-disclaimer">Handcrafted demos reviewed with Stockfish. Ratings are illustrative; these are not Lichess source puzzles.</p>
+            <p class="demo-disclaimer">${puzzle?.source === 'lichess-game' ? 'Based on a Lichess game and reviewed with Stockfish. Rating is illustrative.' : 'Handcrafted demos reviewed with Stockfish. Ratings are illustrative; these are not Lichess source puzzles.'}</p>
           </div>
 
           <aside class="session-card">
