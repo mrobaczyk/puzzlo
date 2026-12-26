@@ -17,6 +17,7 @@ import {
   answerDiagnosis,
   createSession,
   playBlunder,
+  revealedMoveCount,
   selectLine,
   submitProphylaxis,
   submitTreeMove,
@@ -230,8 +231,10 @@ function renderLineMoves(
 ): string {
   const cursor = positionFromFen(selectedPuzzle.start.fen);
   applyUci(cursor, selectedPuzzle.start.blunderUci);
+  const revealedCount = revealedMoveCount(currentSession, lineIndex, line.moves.length);
 
   return line.moves
+    .slice(0, revealedCount)
     .map((moveUci, index) => {
       const move = parseUci(moveUci);
       if (!move) throw new Error(`Invalid move ${moveUci} in puzzle ${selectedPuzzle.id}`);
@@ -239,12 +242,8 @@ function renderLineMoves(
       const prefix =
         cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
       const notation = `${prefix}${makeSan(cursor, move)}`;
-      const isCurrent =
-        currentSession.phase === 'tree' &&
-        currentSession.activeLine === lineIndex &&
-        currentSession.nextPly === index;
       applyUci(cursor, moveUci);
-      return `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notation)}</span>`;
+      return `<span class="move-token">${escapeHtml(notation)}</span>`;
     })
     .join('');
 }

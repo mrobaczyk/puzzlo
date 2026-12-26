@@ -4,6 +4,7 @@ import {
   answerDiagnosis,
   createSession,
   playBlunder,
+  revealedMoveCount,
   selectLine,
   submitProphylaxis,
   submitTreeMove,
@@ -12,6 +13,28 @@ import {
 } from '../src/session/session-machine';
 
 describe('extended session', () => {
+  it('reveals only moves already played in each variation', () => {
+    const puzzle = puzzles[0]!;
+    const extendedPuzzle = {
+      ...puzzle,
+      tree: {
+        lines: [{ ...puzzle.tree.lines[0]!, moves: ['d8h4', 'g2g3', 'h4e4'] }],
+      },
+    };
+    const initial = { ...createSession(extendedPuzzle), phase: 'tree' as const };
+    expect(revealedMoveCount(initial, 0, 3)).toBe(0);
+
+    const selected = selectLine(initial, 0);
+    expect(revealedMoveCount(selected, 0, 3)).toBe(0);
+    expect(revealedMoveCount(selected, 1, 3)).toBe(0);
+
+    const afterFirstMove = { ...selected, nextPly: 2 };
+    expect(revealedMoveCount(afterFirstMove, 0, 3)).toBe(2);
+    expect(revealedMoveCount(afterFirstMove, 1, 3)).toBe(0);
+
+    expect(revealedMoveCount({ ...afterFirstMove, solvedLines: [true] }, 0, 3)).toBe(3);
+  });
+
   it('runs diagnosis, blunder, tree, and prophylaxis in order', () => {
     const puzzle = puzzles[0]!;
     let state = createSession(puzzle);

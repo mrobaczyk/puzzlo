@@ -63,6 +63,16 @@ export function selectLine(state: SessionState, lineIndex: number): SessionState
   return { ...state, activeLine: lineIndex, nextPly: 0 };
 }
 
+export function revealedMoveCount(
+  state: SessionState,
+  lineIndex: number,
+  lineLength: number,
+): number {
+  if (state.solvedLines[lineIndex]) return lineLength;
+  if (state.phase !== 'tree' || state.activeLine !== lineIndex) return 0;
+  return Math.min(state.nextPly, lineLength);
+}
+
 export function submitTreeMove(
   state: SessionState,
   puzzle: Puzzle,
