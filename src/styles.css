@@ -452,6 +452,21 @@ h2 {
   border-radius: 3px;
 }
 
+.move-token.move-slot {
+  width: 2.4em;
+  min-height: 1.65em;
+  border: 1px dashed #647253;
+  background: #19211c;
+}
+
+.solution-reveal {
+  margin: 8px 0;
+  padding: 9px 11px;
+  border-left: 2px solid var(--green);
+  background: #20291d;
+  color: #d6e4c8 !important;
+}
+
 .move-token.is-current {
   background: #4c6130;
   color: #f1ffd7;

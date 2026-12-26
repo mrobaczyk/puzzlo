@@ -1,6 +1,6 @@
 import { Chessground } from 'chessground';
 import type { Api } from 'chessground/api';
-import type { Dests } from 'chessground/types';
+import type { Dests, Key } from 'chessground/types';
 import 'chessground/assets/chessground.base.css';
 import 'chessground/assets/chessground.brown.css';
 import 'chessground/assets/chessground.cburnett.css';
@@ -16,6 +16,7 @@ import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
   answerDiagnosis,
   createSession,
+  migrateHintState,
   playBlunder,
   revealedMoveCount,
   selectLine,
@@ -49,6 +50,8 @@ let progressMap = new Map<string, PuzzleProgress>();
 let feedback = '';
 let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
 let hintMessage = '';
+let hintedSquare: Key | undefined;
+let solutionVisible = false;
 let boardConfigKey: string | undefined;
 let boardViewOnly: boolean | undefined;
 
@@ -209,13 +212,12 @@ function onBoardMove(origin: string, destination: string): void {
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   puzzle = selected;
   session = saved
-    ? {
-        ...saved.session,
-        prophylaxisHintsUsed: saved.session.prophylaxisHintsUsed ?? [],
-      }
+    ? migrateHintState(saved.session)
     : createSession(selected);
   position = resumedPosition(selected, session);
   hintMessage = '';
+  hintedSquare = undefined;
+  solutionVisible = false;
   showFeedback(
     saved ? 'Resumed your previous session.' : 'Choose an evaluation to begin.',
     'neutral',
@@ -228,14 +230,22 @@ function renderLineMoves(
   line: Puzzle['tree']['lines'][number],
   lineIndex: number,
   currentSession: SessionState,
+  revealAll: boolean,
+  showShape: boolean,
 ): string {
   const cursor = positionFromFen(selectedPuzzle.start.fen);
   applyUci(cursor, selectedPuzzle.start.blunderUci);
-  const revealedCount = revealedMoveCount(currentSession, lineIndex, line.moves.length);
+  const revealedCount = revealAll
+    ? line.moves.length
+    : revealedMoveCount(currentSession, lineIndex, line.moves.length);
 
   return line.moves
-    .slice(0, revealedCount)
     .map((moveUci, index) => {
+      if (index >= revealedCount) {
+        return showShape
+          ? '<span class="move-token move-slot" aria-label="Unplayed move"></span>'
+          : '';
+      }
       const move = parseUci(moveUci);
       if (!move) throw new Error(`Invalid move ${moveUci} in puzzle ${selectedPuzzle.id}`);
       const moveNumber = Number(makeFen(cursor.toSetup()).split(' ')[5] ?? 1);
@@ -248,8 +258,15 @@ function renderLineMoves(
     .join('');
 }
 
-function renderMoveTree(selectedPuzzle: Puzzle, currentSession: SessionState): string {
+function renderMoveTree(
+  selectedPuzzle: Puzzle,
+  currentSession: SessionState,
+  revealAll: boolean,
+): string {
   const interactive = currentSession.phase === 'tree';
+  const showShape =
+    solutionVisible ||
+    currentSession.hintsUsed.some((hintIndex) => selectedPuzzle.hints[hintIndex] === 'treeShape');
   const branches = selectedPuzzle.tree.lines
     .map((line, index) => {
       const solved = currentSession.solvedLines[index];
@@ -266,7 +283,14 @@ function renderMoveTree(selectedPuzzle: Puzzle, currentSession: SessionState): s
             <span class="branch-name">${escapeHtml(line.label)}</span>
             <span class="branch-status">${status}</span>
           </span>
-          <span class="branch-moves">${renderLineMoves(selectedPuzzle, line, index, currentSession)}</span>
+          <span class="branch-moves">${renderLineMoves(
+            selectedPuzzle,
+            line,
+            index,
+            currentSession,
+            revealAll,
+            showShape,
+          )}</span>
         </button>
       `;
     })
@@ -278,6 +302,19 @@ function renderMoveTree(selectedPuzzle: Puzzle, currentSession: SessionState): s
       <p class="move-tree-root">${interactive ? 'After the blunder' : 'Solution branches'}</p>
       <div class="branch-list">${branches}</div>
     </section>
+  `;
+}
+
+function renderViewSolution(selectedPuzzle: Puzzle): string {
+  const positionBeforeBlunder = positionFromFen(selectedPuzzle.start.fen);
+  const preventiveMove = parseUci(selectedPuzzle.prophylaxisUci);
+  if (!preventiveMove) throw new Error(`Invalid preventive move in puzzle ${selectedPuzzle.id}`);
+  const preventiveSan = makeSan(positionBeforeBlunder, preventiveMove);
+  return `
+    <button class="secondary-button" id="toggle-solution">
+      ${solutionVisible ? 'Hide solution' : 'View solution'}
+    </button>
+    ${solutionVisible ? `<p class="solution-reveal">Preventive move: <strong>${escapeHtml(preventiveSan)}</strong></p>` : ''}
   `;
 }
 
@@ -327,8 +364,9 @@ function renderPhase(): string {
       <p class="phase-kicker">PHASE 3 / 4</p>
       <h2>${lineInstruction}</h2>
       <p>${treeInstruction}</p>
-      ${renderMoveTree(selectedPuzzle, currentSession)}
+      ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
       ${activeLine ? `<p class="muted">Active branch: ${escapeHtml(activeLine.label)}</p>` : ''}
+      ${renderViewSolution(selectedPuzzle)}
       <button class="secondary-button" id="use-hint" ${currentSession.hintsUsed.length >= selectedPuzzle.hints.length ? 'disabled' : ''}>
         Hint (${currentSession.hintsUsed.length}/${selectedPuzzle.hints.length})
       </button>
@@ -341,7 +379,8 @@ function renderPhase(): string {
       <p class="phase-kicker">PHASE 4 / 4</p>
       <h2>Find the preventive move</h2>
       <p>Return to the position before the blunder and find the move that avoids it.</p>
-      ${renderMoveTree(selectedPuzzle, currentSession)}
+      ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
+      ${renderViewSolution(selectedPuzzle)}
       <button class="secondary-button" id="use-hint" ${currentSession.prophylaxisHintsUsed.length >= selectedPuzzle.prophylaxisHints.length ? 'disabled' : ''}>
         Hint (${currentSession.prophylaxisHintsUsed.length}/${selectedPuzzle.prophylaxisHints.length})
       </button>
@@ -537,6 +576,9 @@ function render(): void {
   }
 
   if (position) setBoard(position, Boolean(isActive));
+  ground?.setAutoShapes(
+    hintedSquare ? [{ orig: hintedSquare, brush: 'yellow', modifiers: { hilite: true } }] : [],
+  );
   bindEvents();
 }
 
@@ -571,6 +613,10 @@ function bindEvents(): void {
 
   document.querySelector<HTMLButtonElement>('#use-hint')?.addEventListener('click', () => {
     void handleUseHint().catch((error: unknown) => reportError('Could not save the hint', error));
+  });
+  document.querySelector<HTMLButtonElement>('#toggle-solution')?.addEventListener('click', () => {
+    solutionVisible = !solutionVisible;
+    render();
   });
   document.querySelector<HTMLButtonElement>('#load-puzzle')?.addEventListener('click', () => {
     void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
@@ -644,6 +690,7 @@ async function handleUseHint(): Promise<void> {
   }
   session = result.state;
   hintMessage = result.hint;
+  hintedSquare = result.highlightedSquare;
   await recordAttempt(session.phase, true);
   await persistProgress();
   render();
@@ -693,6 +740,8 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     applyUci(nextPosition, moveUci);
     if (result.opponentMove) applyUci(nextPosition, result.opponentMove);
     session = result.state;
+    hintMessage = '';
+    hintedSquare = undefined;
     if (result.lineComplete && !result.allLinesComplete) {
       position = positionAfterBlunder();
       showFeedback('Variation complete. Explore another branch.', 'success');
@@ -720,6 +769,8 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     }
     applyUci(nextPosition, moveUci);
     position = nextPosition;
+    hintMessage = '';
+    hintedSquare = undefined;
     showFeedback('Puzzle complete. Progress saved locally.', 'success');
     await persistAction('prophylaxis', true, moveUci);
     render();
