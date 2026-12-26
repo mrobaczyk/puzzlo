@@ -709,9 +709,9 @@ async function handleGiveUp(): Promise<void> {
   hintMessage = '';
   hintedSquare = undefined;
   solutionVisible = true;
-  await persistProgress();
   showFeedback('You gave up this puzzle.', 'neutral');
   render();
+  await persistProgress();
 }
 
 async function handleDiagnosis(answer: Diagnosis): Promise<void> {
