@@ -17,10 +17,7 @@ describe('filterPuzzles', () => {
       new Set(),
     );
 
-    expect(result.map((puzzle) => puzzle.id)).toEqual([
-      'demo-scholars-mate',
-      'demo-tactic-one',
-    ]);
+    expect(result.map((puzzle) => puzzle.id)).toEqual(['demo-scholars-mate']);
   });
 
   it('supports OR theme matching and excludes completed IDs', () => {

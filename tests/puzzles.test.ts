@@ -4,10 +4,24 @@ import { applyUci, positionFromFen } from '../src/chess/position';
 import { validatePuzzleSet } from '../src/chess/validate-puzzles';
 import { puzzles } from '../src/data/puzzles';
 
-describe('demo puzzle set', () => {
-  it('contains six locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(6);
+describe('puzzle set', () => {
+  it('contains eight locally bundled tasks with legal moves', () => {
+    expect(puzzles).toHaveLength(8);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
+  });
+
+  it('includes extended tasks with multiple branches and longer lines', () => {
+    const extended = puzzles.filter((puzzle) => puzzle.id.startsWith('lichess-extended-'));
+    expect(extended).toHaveLength(5);
+    expect(
+      extended.reduce((count, puzzle) => count + puzzle.tree.lines.length, 0),
+    ).toBeGreaterThanOrEqual(7);
+    for (const puzzle of extended) {
+      expect(
+        Math.max(...puzzle.tree.lines.map((line) => line.moves.length)),
+        puzzle.id,
+      ).toBeGreaterThanOrEqual(5);
+    }
   });
 
   it('ends winning lines in checkmate and drawn lines with insufficient material', () => {
@@ -48,11 +62,12 @@ describe('demo puzzle set', () => {
   });
 
   it('links the game position to its source at the blunder', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-1cjjGGx0-29')!;
-    expect(lichessLink(puzzle).href).toBe('https://lichess.org/1cjjGGx0#57');
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
+    expect(lichessLink(puzzle).href).toBe('https://lichess.org/2vPFpEkA#51');
     expect(puzzle.tree.lines.map((line) => line.moves)).toEqual([
-      ['c3c2', 'c1c2', 'd4a1'],
-      ['c3c2', 'b1a2', 'd4b2'],
+      ['d7d8', 'g8d8', 'e1e8', 'd8e8', 'f7e8', 'c5f8', 'e8f8'],
+      ['d7d8', 'c5g1', 'h1g1', 'g8d8', 'e1e8', 'd8e8', 'f7e8'],
+      ['d7d8', 'g8f8', 'd8f8', 'c5f8', 'f7f8'],
     ]);
   });
 });

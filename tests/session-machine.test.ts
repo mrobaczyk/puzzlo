@@ -132,22 +132,25 @@ describe('extended session', () => {
     expect(second.state.phase).toBe('prophylaxis');
   });
 
-  it('plays both responses in the game-based puzzle before prophylaxis', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-1cjjGGx0-29')!;
+  it('plays every response in the branched game-based puzzle before prophylaxis', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
     let state = playBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis));
-    for (const [index, response] of ['c1c2', 'b1a2'].entries()) {
+    for (const [index, line] of puzzle.tree.lines.entries()) {
       if (index > 0) state = selectLine(state, index);
-      const first = submitTreeMove(state, puzzle, 'c3c2');
-      expect(first.kind).toBe('correct');
-      if (first.kind !== 'correct') throw new Error('Expected the checking move to be correct');
-      expect(first.opponentMove).toBe(response);
-      const last = submitTreeMove(first.state, puzzle, puzzle.tree.lines[index]!.moves[2]!);
-      expect(last.kind).toBe('correct');
-      if (last.kind !== 'correct') throw new Error('Expected the mating move to be correct');
-      state = last.state;
-      expect(state.phase).toBe(index === 0 ? 'tree' : 'prophylaxis');
+      for (let ply = 0; ply < line.moves.length; ply += 2) {
+        const move = submitTreeMove(state, puzzle, line.moves[ply]!);
+        expect(move.kind).toBe('correct');
+        if (move.kind !== 'correct') throw new Error('Expected a stored move to be correct');
+        if (ply + 1 < line.moves.length) {
+          expect(move.opponentMove).toBe(line.moves[ply + 1]);
+        }
+        state = move.state;
+      }
+      expect(state.phase).toBe(
+        index === puzzle.tree.lines.length - 1 ? 'prophylaxis' : 'tree',
+      );
     }
-    expect(submitProphylaxis(state, puzzle, 'c1c2').state.phase).toBe('complete');
+    expect(submitProphylaxis(state, puzzle, puzzle.prophylaxisUci).state.phase).toBe('complete');
   });
 
   it('returns distinct hints without repeating them', () => {
