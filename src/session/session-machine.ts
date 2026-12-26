@@ -1,4 +1,6 @@
 import type { Diagnosis, Puzzle } from '../domain/puzzle';
+import type { Key } from 'chessground/types';
+import { createHint } from './hints';
 
 export type SessionPhase = 'diagnosis' | 'blunder' | 'tree' | 'prophylaxis' | 'complete';
 
@@ -11,6 +13,7 @@ export interface SessionState {
   nextPly: number;
   hintsUsed: number[];
   prophylaxisHintsUsed: number[];
+  hintVersion?: 2;
 }
 
 export type TreeMoveResult =
@@ -33,6 +36,17 @@ export function createSession(puzzle: Puzzle): SessionState {
     nextPly: 0,
     hintsUsed: [],
     prophylaxisHintsUsed: [],
+    hintVersion: 2,
+  };
+}
+
+export function migrateHintState(state: SessionState): SessionState {
+  if (state.hintVersion === 2) return state;
+  return {
+    ...state,
+    hintsUsed: [],
+    prophylaxisHintsUsed: [],
+    hintVersion: 2,
   };
 }
 
@@ -126,20 +140,30 @@ export function submitProphylaxis(
   return { state: { ...state, phase: 'complete' }, correct: true };
 }
 
-export function useHint(state: SessionState, puzzle: Puzzle): { state: SessionState; hint?: string } {
+export function useHint(
+  state: SessionState,
+  puzzle: Puzzle,
+): { state: SessionState; hint?: string; highlightedSquare?: Key } {
   const treePhase = state.phase === 'tree';
   const hints =
     treePhase ? puzzle.hints : state.phase === 'prophylaxis' ? puzzle.prophylaxisHints : [];
   const hintsUsed = treePhase ? state.hintsUsed : state.prophylaxisHintsUsed;
-  const availableIndex = hints.findIndex((_, index) => !hintsUsed.includes(index));
-  if (availableIndex < 0) return { state };
+  const availableIndices = hints
+    .map((_, index) => index)
+    .filter((index) => !hintsUsed.includes(index));
+  if (availableIndices.length === 0) return { state };
 
-  const hint = hints[availableIndex]?.text;
-  if (!hint) return { state };
+  const selectedIndex = Math.floor(Math.random() * availableIndices.length);
+  const hintIndex = availableIndices[selectedIndex];
+  if (hintIndex === undefined) return { state };
+  const hintType = hints[hintIndex];
+  if (!hintType) return { state };
+  const generated = createHint(puzzle, state, hintType);
   return {
     state: treePhase
-      ? { ...state, hintsUsed: [...state.hintsUsed, availableIndex] }
-      : { ...state, prophylaxisHintsUsed: [...state.prophylaxisHintsUsed, availableIndex] },
-    hint,
+      ? { ...state, hintsUsed: [...state.hintsUsed, hintIndex] }
+      : { ...state, prophylaxisHintsUsed: [...state.prophylaxisHintsUsed, hintIndex] },
+    hint: generated.text,
+    ...(generated.highlightedSquare ? { highlightedSquare: generated.highlightedSquare } : {}),
   };
 }

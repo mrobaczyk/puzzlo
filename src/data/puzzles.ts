@@ -17,15 +17,8 @@ export const puzzles: Puzzle[] = [
       lines: [{ id: 'mate', label: 'Checkmate', moves: ['d8h4'] }],
     },
     prophylaxisUci: 'e2e3',
-    hints: [
-      { type: 'theme', text: 'Look for the exposed diagonal to the king.' },
-      { type: 'goal', text: 'The goal is checkmate.' },
-      { type: 'line', text: 'The queen can use the h4 square.' },
-    ],
-    prophylaxisHints: [
-      { type: 'theme', text: 'Watch the diagonal leading to the king.' },
-      { type: 'line', text: 'Free the e2 square as an escape route for the king.' },
-    ],
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
     id: 'demo-scholars-mate',
@@ -43,15 +36,8 @@ export const puzzles: Puzzle[] = [
       lines: [{ id: 'mate', label: 'Checkmate', moves: ['h5f7'] }],
     },
     prophylaxisUci: 'g7g6',
-    hints: [
-      { type: 'theme', text: 'The queen and bishop are aimed at f7.' },
-      { type: 'goal', text: 'Look for checkmate.' },
-      { type: 'line', text: 'The queen can capture the pawn on f7.' },
-    ],
-    prophylaxisHints: [
-      { type: 'theme', text: 'The f7 square is the key to the position.' },
-      { type: 'line', text: 'Use the g-pawn to challenge the queen.' },
-    ],
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
     id: 'demo-tactic-one',
@@ -69,15 +55,8 @@ export const puzzles: Puzzle[] = [
       lines: [{ id: 'mate', label: 'Checkmate', moves: ['g3e3'] }],
     },
     prophylaxisUci: 'g1h3',
-    hints: [
-      { type: 'theme', text: 'The king on d2 is vulnerable to checks.' },
-      { type: 'goal', text: 'The goal is checkmate.' },
-      { type: 'line', text: 'Look for possible queen captures.' },
-    ],
-    prophylaxisHints: [
-      { type: 'theme', text: "The knight on g1 can help with the king's danger." },
-      { type: 'line', text: 'Move the knight to h3.' },
-    ],
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
     id: 'demo-tactic-two',
@@ -95,15 +74,8 @@ export const puzzles: Puzzle[] = [
       lines: [{ id: 'mate', label: 'Checkmate', moves: ['h2f4'] }],
     },
     prophylaxisUci: 'h1h2',
-    hints: [
-      { type: 'theme', text: 'The king on e3 has few escape squares.' },
-      { type: 'goal', text: 'The goal is checkmate.' },
-      { type: 'line', text: 'Look for a queen check.' },
-    ],
-    prophylaxisHints: [
-      { type: 'theme', text: 'Look at the rook on h1.' },
-      { type: 'line', text: 'Move the rook to h2.' },
-    ],
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
     id: 'demo-tactic-three',
@@ -121,15 +93,8 @@ export const puzzles: Puzzle[] = [
       lines: [{ id: 'mate', label: 'Checkmate', moves: ['h2f4'] }],
     },
     prophylaxisUci: 'e4d4',
-    hints: [
-      { type: 'theme', text: 'Notice the exposed king.' },
-      { type: 'goal', text: 'The goal is checkmate.' },
-      { type: 'line', text: 'Look for a queen check.' },
-    ],
-    prophylaxisHints: [
-      { type: 'theme', text: 'The king is exposed on the fourth rank.' },
-      { type: 'line', text: 'Move the king toward d4.' },
-    ],
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
     id: 'demo-bare-kings',
@@ -147,14 +112,7 @@ export const puzzles: Puzzle[] = [
       lines: [{ id: 'draw', label: 'Drawn ending', moves: ['h8g8'] }],
     },
     prophylaxisUci: 'a1b2',
-    hints: [
-      { type: 'theme', text: 'Only the two kings remain.' },
-      { type: 'goal', text: 'The goal is a draw.' },
-      { type: 'line', text: 'Move the king one square toward the center.' },
-    ],
-    prophylaxisHints: [
-      { type: 'theme', text: 'The position has insufficient material to checkmate.' },
-      { type: 'goal', text: 'Keep the position drawn.' },
-    ],
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
 ];

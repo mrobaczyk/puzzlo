@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { puzzles } from '../src/data/puzzles';
+import { createHint } from '../src/session/hints';
 import {
   answerDiagnosis,
   createSession,
+  migrateHintState,
   playBlunder,
   revealedMoveCount,
   selectLine,
@@ -13,6 +15,40 @@ import {
 } from '../src/session/session-machine';
 
 describe('extended session', () => {
+  it('resets hint indices from older saved sessions after hint types change', () => {
+    const puzzle = puzzles[0]!;
+    const { hintVersion: _, ...legacyState } = {
+      ...createSession(puzzle),
+      hintsUsed: [0, 1],
+      prophylaxisHintsUsed: [0],
+    };
+
+    expect(migrateHintState(legacyState)).toMatchObject({
+      hintVersion: 2,
+      hintsUsed: [],
+      prophylaxisHintsUsed: [],
+    });
+  });
+
+  it('gives non-spoiling hints about goal, themes, tree shape, move type, and piece', () => {
+    const puzzle = puzzles[0]!;
+    const treeState = { ...createSession(puzzle), phase: 'tree' as const };
+
+    expect(createHint(puzzle, treeState, 'goal').text).toContain('winning continuation');
+    expect(createHint(puzzle, treeState, 'themes').text).toContain('king attack');
+    expect(createHint(puzzle, treeState, 'treeShape').text).toContain('1 branch');
+    expect(createHint(puzzle, treeState, 'moveKind').text).toContain('gives check');
+    expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('h4');
+    expect(createHint(puzzle, treeState, 'piece').text).toContain('queen on d8');
+    expect(createHint(puzzle, treeState, 'piece').text).not.toContain('h4');
+    expect(createHint(puzzle, treeState, 'piece').highlightedSquare).toBe('d8');
+
+    const defenseState = { ...treeState, phase: 'prophylaxis' as const };
+    expect(createHint(puzzle, defenseState, 'piece').text).toContain('pawn on e2');
+    expect(createHint(puzzle, defenseState, 'moveKind').text).toContain('quiet');
+    expect(createHint(puzzle, defenseState, 'piece').text).not.toContain('e3');
+  });
+
   it('reveals only moves already played in each variation', () => {
     const puzzle = puzzles[0]!;
     const extendedPuzzle = {

@@ -1,16 +1,11 @@
 export type PuzzleGoal = 'win' | 'draw';
 export type Diagnosis = 'balanced' | 'white-advantage' | 'black-advantage';
-export type HintType = 'goal' | 'theme' | 'line';
+export type HintType = 'goal' | 'themes' | 'treeShape' | 'moveKind' | 'piece';
 
 export interface PuzzleLine {
   id: string;
   label: string;
   moves: string[];
-}
-
-export interface PuzzleHint {
-  type: HintType;
-  text: string;
 }
 
 export interface Puzzle {
@@ -30,6 +25,6 @@ export interface Puzzle {
     lines: PuzzleLine[];
   };
   prophylaxisUci: string;
-  hints: PuzzleHint[];
-  prophylaxisHints: PuzzleHint[];
+  hints: HintType[];
+  prophylaxisHints: HintType[];
 }
