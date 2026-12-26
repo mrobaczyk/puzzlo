@@ -20,6 +20,13 @@ Follow the existing puzzle schema and coding conventions.
 - Choose an accurate position assessment and goal. Ratings are illustrative.
   Keep titles and initial UI free of hints and spoilers; use the existing
   optional hint types. Do not present an easy mate in one as a complex puzzle.
+- Accept positions where the solver was already winning before the opponent's
+  blunder and can force mate afterwards. The preventive move can avoid the
+  discovered mate while still leaving the defender worse or even lost; it
+  need not save a draw. Do not reject a puzzle solely because more than one
+  move wins. The current session model expects one move in an active line, so
+  explicitly report any important winning or mating alternatives it cannot
+  accept rather than claiming the solution is complete.
 - Use original positions or sources that permit reuse. Identify real game
   sources accurately; do not invent URLs, analysis, or attribution.
 
