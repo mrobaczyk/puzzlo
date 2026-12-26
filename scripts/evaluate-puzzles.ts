@@ -52,7 +52,7 @@ async function main(): Promise<void> {
           ? solvingSideScore >= thresholdCp
           : Math.abs(solvingSideScore) < thresholdCp;
 
-      console.log(`${puzzle.title} (${puzzle.id})`);
+      console.log(puzzle.id);
       console.log(
         `  Before blunder: ${formatEngineScore(before.scoreWhiteCp)}; ` +
           `diagnosis ${engineDiagnosis} (${engineDiagnosis === puzzle.diagnosis ? 'matches' : `data says ${puzzle.diagnosis}`})`,

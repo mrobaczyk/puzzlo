@@ -3,7 +3,6 @@ import type { Puzzle } from '../domain/puzzle';
 export const puzzles: Puzzle[] = [
   {
     id: 'demo-fools-mate',
-    title: "Fool's Mate",
     rating: 700,
     themes: ['checkmate', 'king attack'],
     source: 'handcrafted-demo',
@@ -14,7 +13,7 @@ export const puzzles: Puzzle[] = [
       blunderUci: 'g2g4',
     },
     tree: {
-      lines: [{ id: 'mate', label: 'Checkmate', moves: ['d8h4'] }],
+      lines: [{ id: 'mate', moves: ['d8h4'] }],
     },
     prophylaxisUci: 'e2e3',
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
@@ -22,7 +21,6 @@ export const puzzles: Puzzle[] = [
   },
   {
     id: 'demo-scholars-mate',
-    title: "Scholar's Mate",
     rating: 900,
     themes: ['checkmate', 'king attack'],
     source: 'handcrafted-demo',
@@ -33,7 +31,7 @@ export const puzzles: Puzzle[] = [
       blunderUci: 'g8f6',
     },
     tree: {
-      lines: [{ id: 'mate', label: 'Checkmate', moves: ['h5f7'] }],
+      lines: [{ id: 'mate', moves: ['h5f7'] }],
     },
     prophylaxisUci: 'g7g6',
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
@@ -41,7 +39,6 @@ export const puzzles: Puzzle[] = [
   },
   {
     id: 'demo-tactic-one',
-    title: 'Exposed King',
     rating: 1200,
     themes: ['checkmate', 'king attack'],
     source: 'handcrafted-demo',
@@ -52,7 +49,7 @@ export const puzzles: Puzzle[] = [
       blunderUci: 'e2e3',
     },
     tree: {
-      lines: [{ id: 'mate', label: 'Checkmate', moves: ['g3e3'] }],
+      lines: [{ id: 'mate', moves: ['g3e3'] }],
     },
     prophylaxisUci: 'g1h3',
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
@@ -60,7 +57,6 @@ export const puzzles: Puzzle[] = [
   },
   {
     id: 'demo-tactic-two',
-    title: 'Decisive Check',
     rating: 1400,
     themes: ['checkmate', 'check'],
     source: 'handcrafted-demo',
@@ -71,7 +67,7 @@ export const puzzles: Puzzle[] = [
       blunderUci: 'b1a1',
     },
     tree: {
-      lines: [{ id: 'mate', label: 'Checkmate', moves: ['h2f4'] }],
+      lines: [{ id: 'mate', moves: ['h2f4'] }],
     },
     prophylaxisUci: 'h1h2',
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
@@ -79,7 +75,6 @@ export const puzzles: Puzzle[] = [
   },
   {
     id: 'demo-tactic-three',
-    title: 'Diagonal Checkmate',
     rating: 1600,
     themes: ['checkmate', 'check'],
     source: 'handcrafted-demo',
@@ -90,7 +85,7 @@ export const puzzles: Puzzle[] = [
       blunderUci: 'e4e3',
     },
     tree: {
-      lines: [{ id: 'mate', label: 'Checkmate', moves: ['h2f4'] }],
+      lines: [{ id: 'mate', moves: ['h2f4'] }],
     },
     prophylaxisUci: 'e4d4',
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],

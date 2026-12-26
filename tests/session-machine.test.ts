@@ -81,6 +81,7 @@ describe('extended session', () => {
 
     state = answerDiagnosis(state, puzzle.diagnosis, puzzle.diagnosis);
     state = playBlunder(state);
+    expect(state.activeLine).toBe(0);
     state = selectLine(state, 0);
     const treeResult = submitTreeMove(state, puzzle, puzzle.tree.lines[0]!.moves[0]!);
     expect(treeResult.kind).toBe('correct');
@@ -100,7 +101,7 @@ describe('extended session', () => {
       tree: {
         lines: [
           ...original.tree.lines,
-          { ...original.tree.lines[0]!, id: 'second-mate', label: 'Second branch' },
+          { ...original.tree.lines[0]!, id: 'second-mate' },
         ],
       },
     };

@@ -4,13 +4,11 @@ export type HintType = 'goal' | 'themes' | 'treeShape' | 'moveKind' | 'piece';
 
 export interface PuzzleLine {
   id: string;
-  label: string;
   moves: string[];
 }
 
 export interface Puzzle {
   id: string;
-  title: string;
   rating: number;
   themes: string[];
   source: 'handcrafted-demo';

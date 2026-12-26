@@ -20,7 +20,7 @@ npm run build
 
 ## Prototype
 
-The app includes five handcrafted demo puzzles. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. Reloading resumes an unfinished session.
+The app includes five handcrafted demo puzzles. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. The Lichess analysis link opens after the blunder with its move history. Reloading resumes an unfinished session.
 
 ## Local Stockfish evaluation
 

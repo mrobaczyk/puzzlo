@@ -63,7 +63,14 @@ export function answerDiagnosis(
 }
 
 export function playBlunder(state: SessionState): SessionState {
-  return state.phase === 'blunder' ? { ...state, phase: 'tree' } : state;
+  if (state.phase !== 'blunder') return state;
+  const firstUnsolvedLine = state.solvedLines.findIndex((solved) => !solved);
+  return {
+    ...state,
+    phase: 'tree',
+    activeLine: firstUnsolvedLine >= 0 ? firstUnsolvedLine : null,
+    nextPly: 0,
+  };
 }
 
 export function selectLine(state: SessionState, lineIndex: number): SessionState {

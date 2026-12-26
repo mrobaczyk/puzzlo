@@ -168,6 +168,21 @@ h2 {
   gap: 12px;
 }
 
+.theme-filters {
+  margin-top: 12px;
+}
+
+.theme-filters summary {
+  color: #aab5ad;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.theme-filters .filter-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 10px;
+}
+
 .filter-grid label {
   display: grid;
   gap: 6px;
@@ -300,21 +315,6 @@ h2 {
   aspect-ratio: 1;
 }
 
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 13px;
-}
-
-.tag {
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  color: #acb8ad;
-  font-size: 10px;
-}
-
 .demo-disclaimer {
   margin: 12px 0 0;
   color: #839086;
@@ -445,6 +445,33 @@ h2 {
   font-family: Consolas, monospace;
   font-size: 11px;
   line-height: 1.7;
+}
+
+.blunder-move,
+.failed-move {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0;
+  color: #cbd7cc;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.move-glyph {
+  font-weight: 700;
+}
+
+.move-glyph.is-correct {
+  color: #82c98a;
+}
+
+.move-glyph.is-incorrect {
+  color: #f27776;
+}
+
+.move-glyph.is-blunder {
+  color: #e7a85a;
 }
 
 .move-token {

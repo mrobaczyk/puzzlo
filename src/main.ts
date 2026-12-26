@@ -6,11 +6,12 @@ import 'chessground/assets/chessground.brown.css';
 import 'chessground/assets/chessground.cburnett.css';
 import { makeSan } from 'chessops/san';
 import { makeFen } from 'chessops/fen';
-import { opposite, parseUci } from 'chessops/util';
+import { makeSquare, opposite, parseUci } from 'chessops/util';
 import { compat } from 'chessops';
 import { puzzles } from './data/puzzles';
 import { chooseRandomPuzzle, filterPuzzles, type PuzzleFilters } from './data/filter-puzzles';
 import type { Diagnosis, Puzzle } from './domain/puzzle';
+import { lichessLink } from './chess/lichess-link';
 import { applyUci, positionFromFen, replayMoves } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
@@ -51,6 +52,8 @@ let feedback = '';
 let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
 let hintMessage = '';
 let hintedSquare: Key | undefined;
+let lastMoveUci: string | undefined;
+let failedMove: { phase: 'tree' | 'prophylaxis'; notation: string } | undefined;
 let solutionVisible = false;
 let boardConfigKey: string | undefined;
 let boardViewOnly: boolean | undefined;
@@ -103,19 +106,6 @@ function currentFilters(): PuzzleFilters {
   };
 }
 
-function lichessLink(selectedPuzzle: Puzzle): { href: string; label: string } {
-  if (selectedPuzzle.sourceGameUrl) {
-    return {
-      href: selectedPuzzle.sourceGameUrl,
-      label: 'View source game on Lichess',
-    };
-  }
-  return {
-    href: `https://lichess.org/analysis/standard/${selectedPuzzle.start.fen.replaceAll(' ', '_')}`,
-    label: 'Analyze this position on Lichess',
-  };
-}
-
 function solvingSide(): 'white' | 'black' {
   if (!puzzle) throw new Error('No puzzle selected');
   return opposite(positionFromFen(puzzle.start.fen).turn);
@@ -137,6 +127,32 @@ function resumedPosition(selected: Puzzle, state: SessionState) {
     return replayMoves(makeFen(afterBlunder.toSetup()), line.moves.slice(0, state.nextPly));
   }
   return positionFromFen(selected.start.fen);
+}
+
+function lastMoveForSession(selected: Puzzle, state: SessionState): string | undefined {
+  if (state.phase === 'tree') {
+    if (state.activeLine === null || state.nextPly === 0) return selected.start.blunderUci;
+    const line = selected.tree.lines[state.activeLine];
+    return line?.moves[state.nextPly - 1] ?? selected.start.blunderUci;
+  }
+  return state.phase === 'complete' ? selected.prophylaxisUci : undefined;
+}
+
+function moveNotation(position: ReturnType<typeof positionFromFen>, moveUci: string): string {
+  const move = parseUci(moveUci);
+  if (!move) throw new Error(`Invalid move ${moveUci}`);
+  const moveNumber = Number(makeFen(position.toSetup()).split(' ')[5] ?? 1);
+  const prefix = position.turn === 'white' ? `${moveNumber}.` : `${moveNumber}...`;
+  return `${prefix} ${makeSan(position, move)}`;
+}
+
+function chessgroundLastMove(moveUci: string | undefined): Key[] {
+  if (!moveUci) return [];
+  const move = parseUci(moveUci);
+  if (!move || !('from' in move) || !('to' in move)) {
+    throw new Error(`Invalid last move ${moveUci}`);
+  }
+  return [makeSquare(move.from), makeSquare(move.to)];
 }
 
 async function persistProgress(): Promise<void> {
@@ -178,7 +194,8 @@ function setBoard(
   if (!ground) return;
   const fen = makeFen(nextPosition.toSetup());
   const orientation = session?.phase === 'prophylaxis' ? nextPosition.turn : solvingSide();
-  const nextConfigKey = `${fen}|${orientation}|${movable}`;
+  const lastMove = chessgroundLastMove(lastMoveUci);
+  const nextConfigKey = `${fen}|${orientation}|${movable}|${lastMove.join(',')}`;
   if (!force && boardConfigKey === nextConfigKey) return;
 
   ground.set({
@@ -186,7 +203,7 @@ function setBoard(
     orientation: puzzle ? orientation : 'white',
     turnColor: nextPosition.turn,
     check: nextPosition.isCheck() ? nextPosition.turn : false,
-    lastMove: [],
+    lastMove,
     movable: {
       free: false,
       color: movable ? nextPosition.turn : 'both',
@@ -214,7 +231,13 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   session = saved
     ? migrateHintState(saved.session)
     : createSession(selected);
+  if (session.phase === 'tree' && session.activeLine === null) {
+    const nextLine = session.solvedLines.findIndex((solved) => !solved);
+    if (nextLine >= 0) session = selectLine(session, nextLine);
+  }
   position = resumedPosition(selected, session);
+  lastMoveUci = lastMoveForSession(selected, session);
+  failedMove = undefined;
   hintMessage = '';
   hintedSquare = undefined;
   solutionVisible = false;
@@ -235,9 +258,10 @@ function renderLineMoves(
 ): string {
   const cursor = positionFromFen(selectedPuzzle.start.fen);
   applyUci(cursor, selectedPuzzle.start.blunderUci);
+  const playedCount = revealedMoveCount(currentSession, lineIndex, line.moves.length);
   const revealedCount = revealAll
     ? line.moves.length
-    : revealedMoveCount(currentSession, lineIndex, line.moves.length);
+    : playedCount;
 
   return line.moves
     .map((moveUci, index) => {
@@ -253,9 +277,34 @@ function renderLineMoves(
         cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
       const notation = `${prefix}${makeSan(cursor, move)}`;
       applyUci(cursor, moveUci);
-      return `<span class="move-token">${escapeHtml(notation)}</span>`;
+      const glyph =
+        index < playedCount && index % 2 === 0
+          ? '<span class="move-glyph is-correct" aria-label="Correct move">✓</span>'
+          : '';
+      return `<span class="move-token">${escapeHtml(notation)}${glyph}</span>`;
     })
     .join('');
+}
+
+function renderBlunderMove(selectedPuzzle: Puzzle): string {
+  const start = positionFromFen(selectedPuzzle.start.fen);
+  return `
+    <div class="blunder-move">
+      <span class="move-token">${escapeHtml(moveNotation(start, selectedPuzzle.start.blunderUci))}</span>
+      <span class="move-glyph is-blunder" aria-label="Blunder">??</span>
+    </div>
+  `;
+}
+
+function renderFailedMove(currentPhase: SessionState['phase']): string {
+  if (!failedMove || failedMove.phase !== currentPhase) return '';
+  return `
+    <div class="failed-move">
+      <span class="move-token">${escapeHtml(failedMove.notation)}</span>
+      <span class="move-glyph is-incorrect" aria-label="Incorrect move">✕</span>
+    </div>
+    <button class="secondary-button" id="retry-move">Retry</button>
+  `;
 }
 
 function renderMoveTree(
@@ -280,7 +329,7 @@ function renderMoveTree(
           ${!interactive || solved || active || locked ? 'disabled' : ''}
         >
           <span class="branch-heading">
-            <span class="branch-name">${escapeHtml(line.label)}</span>
+            <span class="branch-name">Line ${index + 1}</span>
             <span class="branch-status">${status}</span>
           </span>
           <span class="branch-moves">${renderLineMoves(
@@ -300,6 +349,7 @@ function renderMoveTree(
     <section class="move-tree" aria-label="Move tree">
       <h3 class="move-tree-heading">Move tree</h3>
       <p class="move-tree-root">${interactive ? 'After the blunder' : 'Solution branches'}</p>
+      ${renderBlunderMove(selectedPuzzle)}
       <div class="branch-list">${branches}</div>
     </section>
   `;
@@ -356,16 +406,13 @@ function renderPhase(): string {
       selectedPuzzle.goal === 'draw'
         ? 'Play the drawing line and explore every branch.'
         : 'Play the winning line and explore every branch.';
-    const activeLine =
-      currentSession.activeLine === null
-        ? undefined
-        : selectedPuzzle.tree.lines[currentSession.activeLine];
     return `
       <p class="phase-kicker">PHASE 3 / 4</p>
       <h2>${lineInstruction}</h2>
       <p>${treeInstruction}</p>
       ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
-      ${activeLine ? `<p class="muted">Active branch: ${escapeHtml(activeLine.label)}</p>` : ''}
+      ${currentSession.activeLine !== null ? `<p class="muted">Active line: ${currentSession.activeLine + 1}</p>` : ''}
+      ${renderFailedMove(currentSession.phase)}
       ${renderViewSolution(selectedPuzzle)}
       <button class="secondary-button" id="use-hint" ${currentSession.hintsUsed.length >= selectedPuzzle.hints.length ? 'disabled' : ''}>
         Hint (${currentSession.hintsUsed.length}/${selectedPuzzle.hints.length})
@@ -380,6 +427,7 @@ function renderPhase(): string {
       <h2>Find the preventive move</h2>
       <p>Return to the position before the blunder and find the move that avoids it.</p>
       ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
+      ${renderFailedMove(currentSession.phase)}
       ${renderViewSolution(selectedPuzzle)}
       <button class="secondary-button" id="use-hint" ${currentSession.prophylaxisHintsUsed.length >= selectedPuzzle.prophylaxisHints.length ? 'disabled' : ''}>
         Hint (${currentSession.prophylaxisHintsUsed.length}/${selectedPuzzle.prophylaxisHints.length})
@@ -399,7 +447,7 @@ function renderPhase(): string {
 function render(): void {
   if (document.querySelector('#rating-min')) filters = currentFilters();
   const previousBoard = document.querySelector<HTMLDivElement>('#board');
-  const puzzleTitle = puzzle ? escapeHtml(puzzle.title) : 'No puzzle available';
+  const puzzleTitle = puzzle ? 'Puzzle' : 'No puzzle available';
   const completedCount = [...progressMap.values()].filter(
     (record) => record.status === 'completed',
   ).length;
@@ -453,21 +501,26 @@ function render(): void {
                 <option value="draw" ${filters.goal === 'draw' ? 'selected' : ''}>Draw</option>
               </select>
             </label>
-            <label>Theme matching
-              <select id="theme-mode">
-                <option value="or" ${filters.themeMode === 'or' ? 'selected' : ''}>Any selected (OR)</option>
-                <option value="and" ${filters.themeMode === 'and' ? 'selected' : ''}>All selected (AND)</option>
-              </select>
-            </label>
-            <label class="theme-label">Themes
-              <select id="theme-filter" multiple size="2" aria-label="Select themes"></select>
-            </label>
             <label class="check-label">
               <input id="exclude-completed" type="checkbox" ${filters.excludeCompleted ? 'checked' : ''} />
               Exclude completed
             </label>
             <button class="secondary-button filter-button" id="load-puzzle">Pick a puzzle</button>
           </div>
+          <details class="theme-filters">
+            <summary>Filter by themes</summary>
+            <div class="filter-grid">
+              <label>Theme matching
+                <select id="theme-mode">
+                  <option value="or" ${filters.themeMode === 'or' ? 'selected' : ''}>Any selected (OR)</option>
+                  <option value="and" ${filters.themeMode === 'and' ? 'selected' : ''}>All selected (AND)</option>
+                </select>
+              </label>
+              <label class="theme-label">Themes
+                <select id="theme-filter" multiple size="2" aria-label="Select themes"></select>
+              </label>
+            </div>
+          </details>
         </section>
 
         <section class="workbench" aria-label="Puzzle session">
@@ -487,7 +540,6 @@ function render(): void {
             <div class="board-frame">
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
             </div>
-            <div id="puzzle-tags" class="tag-list"></div>
             <p class="demo-disclaimer">Handcrafted demos reviewed with Stockfish. Ratings are illustrative; these are not Lichess source puzzles.</p>
           </div>
 
@@ -541,15 +593,9 @@ function render(): void {
   if (availableCount) availableCount.textContent = `${matching.length} of ${puzzles.length} puzzles`;
 
   const title = document.querySelector<HTMLHeadingElement>('#puzzle-title');
-  if (title) title.textContent = puzzle?.title ?? 'No puzzle available';
+  if (title) title.textContent = puzzle ? 'Puzzle' : 'No puzzle available';
   const rating = document.querySelector<HTMLSpanElement>('#puzzle-rating');
   if (rating) rating.textContent = puzzle ? `${puzzle.rating}` : '—';
-  const tagList = document.querySelector<HTMLDivElement>('#puzzle-tags');
-  if (tagList) {
-    tagList.innerHTML = puzzle
-      ? puzzle.themes.map((theme) => `<span class="tag">${escapeHtml(theme)}</span>`).join('')
-      : '';
-  }
 
   if (!ground) {
     const boardElement = document.querySelector<HTMLDivElement>('#board');
@@ -611,6 +657,11 @@ function bindEvents(): void {
     });
   }
 
+  document.querySelector<HTMLButtonElement>('#retry-move')?.addEventListener('click', () => {
+    failedMove = undefined;
+    showFeedback('Try again.', 'neutral');
+    render();
+  });
   document.querySelector<HTMLButtonElement>('#use-hint')?.addEventListener('click', () => {
     void handleUseHint().catch((error: unknown) => reportError('Could not save the hint', error));
   });
@@ -654,6 +705,8 @@ async function handlePlayBlunder(): Promise<void> {
   const san = makeSan(next, sanMove);
   applyUci(next, puzzle.start.blunderUci);
   position = next;
+  lastMoveUci = puzzle.start.blunderUci;
+  failedMove = undefined;
   session = playBlunder(session);
   showFeedback(
     `Played ${san}. ${puzzle.goal === 'draw' ? 'Find the drawing line.' : 'Find the best punishment.'}`,
@@ -669,6 +722,8 @@ async function handleSelectLine(index: number): Promise<void> {
   if (nextSession === session) return;
   session = nextSession;
   position = positionAfterBlunder();
+  lastMoveUci = puzzle.start.blunderUci;
+  failedMove = undefined;
   showFeedback('Play the move shown by the position.', 'neutral');
   await persistAction('tree', true);
   render();
@@ -730,6 +785,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitTreeMove(session, puzzle, moveUci);
     if (result.kind === 'wrong') {
       session = result.state;
+      failedMove = { phase: 'tree', notation: moveNotation(beforeMove, moveUci) };
       setBoard(beforeMove, true, true);
       showFeedback('That move is not part of the solution. Try again.', 'error');
       await persistAction('tree', false, moveUci);
@@ -740,13 +796,17 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     applyUci(nextPosition, moveUci);
     if (result.opponentMove) applyUci(nextPosition, result.opponentMove);
     session = result.state;
+    failedMove = undefined;
+    lastMoveUci = result.opponentMove ?? moveUci;
     hintMessage = '';
     hintedSquare = undefined;
     if (result.lineComplete && !result.allLinesComplete) {
       position = positionAfterBlunder();
+      lastMoveUci = puzzle.start.blunderUci;
       showFeedback('Variation complete. Explore another branch.', 'success');
     } else if (result.allLinesComplete) {
       position = positionFromFen(puzzle.start.fen);
+      lastMoveUci = undefined;
       showFeedback('All branches are solved. Now find the preventive move.', 'success');
     } else {
       position = nextPosition;
@@ -761,6 +821,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitProphylaxis(session, puzzle, moveUci);
     session = result.state;
     if (!result.correct) {
+      failedMove = { phase: 'prophylaxis', notation: moveNotation(beforeMove, moveUci) };
       setBoard(beforeMove, true, true);
       showFeedback('This move does not prevent the blunder. Try again.', 'error');
       await persistAction('prophylaxis', false, moveUci);
@@ -769,6 +830,8 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     }
     applyUci(nextPosition, moveUci);
     position = nextPosition;
+    lastMoveUci = moveUci;
+    failedMove = undefined;
     hintMessage = '';
     hintedSquare = undefined;
     showFeedback('Puzzle complete. Progress saved locally.', 'success');
