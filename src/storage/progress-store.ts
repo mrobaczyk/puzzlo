@@ -4,7 +4,7 @@ import type { SessionPhase, SessionState } from '../session/session-machine';
 export const DB_NAME = 'puzzlo_db';
 const DB_VERSION = 1;
 
-export type ProgressStatus = 'in-progress' | 'completed';
+export type ProgressStatus = 'in-progress' | 'completed' | 'given-up';
 
 export interface PuzzleProgress {
   puzzleId: string;

@@ -4,6 +4,7 @@ import { createHint } from '../src/session/hints';
 import {
   answerDiagnosis,
   createSession,
+  giveUp,
   migrateHintState,
   playBlunder,
   revealedMoveCount,
@@ -15,6 +16,15 @@ import {
 } from '../src/session/session-machine';
 
 describe('extended session', () => {
+  it('ends a session on giving up without marking its lines solved', () => {
+    const state = { ...createSession(puzzles[0]!), phase: 'tree' as const };
+    const surrendered = giveUp(state);
+    expect(surrendered.phase).toBe('given-up');
+    expect(surrendered.solvedLines).toEqual(state.solvedLines);
+    expect(giveUp(surrendered)).toBe(surrendered);
+    const complete = { ...state, phase: 'complete' as const };
+    expect(giveUp(complete)).toBe(complete);
+  });
   it('resets hint indices from older saved sessions after hint types change', () => {
     const puzzle = puzzles[0]!;
     const { hintVersion: _, ...legacyState } = {

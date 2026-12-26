@@ -20,7 +20,11 @@ npm run build
 
 ## Prototype
 
-The app includes five handcrafted demo puzzles. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. The Lichess analysis link opens after the blunder with its move history. Reloading resumes an unfinished session.
+The app includes five handcrafted demo puzzles. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases, filter by rating/goal/themes, and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. After solving or giving up, the session panel links to the post-blunder position and move history on Lichess. Reloading resumes an unfinished session.
+
+## Deployment
+
+Pushes to `main` run the GitHub Pages workflow, which tests and builds the site for `/puzzlo/`. Configure Pages to use GitHub Actions as its source.
 
 ## Local Stockfish evaluation
 
@@ -36,7 +40,7 @@ npm run evaluate:puzzles
 
 The script reports evaluations before and after the blunder, the engine's preferred move, and the position after the preventive move. Scores are shown from White's perspective; position assessments use a ±1.5-pawn threshold. Results help review the demo data but do not automatically rewrite it.
 
-The full puzzle dataset, a bundled Stockfish engine, PWA support, shard publishing, and GitHub Pages deployment are future work.
+The full puzzle dataset, a bundled Stockfish engine, PWA support, and shard publishing are future work.
 
 ## Licensing and data
 

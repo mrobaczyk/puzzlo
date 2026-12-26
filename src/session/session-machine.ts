@@ -2,7 +2,7 @@ import type { Diagnosis, Puzzle } from '../domain/puzzle';
 import type { Key } from 'chessground/types';
 import { createHint } from './hints';
 
-export type SessionPhase = 'diagnosis' | 'blunder' | 'tree' | 'prophylaxis' | 'complete';
+export type SessionPhase = 'diagnosis' | 'blunder' | 'tree' | 'prophylaxis' | 'complete' | 'given-up';
 
 export interface SessionState {
   phase: SessionPhase;
@@ -38,6 +38,11 @@ export function createSession(puzzle: Puzzle): SessionState {
     prophylaxisHintsUsed: [],
     hintVersion: 2,
   };
+}
+
+export function giveUp(state: SessionState): SessionState {
+  if (state.phase === 'complete' || state.phase === 'given-up') return state;
+  return { ...state, phase: 'given-up' };
 }
 
 export function migrateHintState(state: SessionState): SessionState {

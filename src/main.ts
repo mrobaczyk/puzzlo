@@ -17,6 +17,7 @@ import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
   answerDiagnosis,
   createSession,
+  giveUp,
   migrateHintState,
   playBlunder,
   revealedMoveCount,
@@ -119,6 +120,7 @@ function positionAfterBlunder() {
 }
 
 function resumedPosition(selected: Puzzle, state: SessionState) {
+  if (state.phase === 'given-up') return positionAfterBlunder();
   if (state.phase === 'tree') {
     const afterBlunder = positionAfterBlunder();
     if (state.activeLine === null) return afterBlunder;
@@ -135,6 +137,7 @@ function lastMoveForSession(selected: Puzzle, state: SessionState): string | und
     const line = selected.tree.lines[state.activeLine];
     return line?.moves[state.nextPly - 1] ?? selected.start.blunderUci;
   }
+  if (state.phase === 'given-up') return selected.start.blunderUci;
   return state.phase === 'complete' ? selected.prophylaxisUci : undefined;
 }
 
@@ -160,7 +163,7 @@ async function persistProgress(): Promise<void> {
   const progress: PuzzleProgress = {
     puzzleId: puzzle.id,
     rating: puzzle.rating,
-    status: session.phase === 'complete' ? 'completed' : 'in-progress',
+    status: session.phase === 'complete' ? 'completed' : session.phase === 'given-up' ? 'given-up' : 'in-progress',
     phase: session.phase,
     attempts: session.mistakes + session.diagnosisAttempts,
     hintsUsed: session.hintsUsed.length + session.prophylaxisHintsUsed.length,
@@ -240,7 +243,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   failedMove = undefined;
   hintMessage = '';
   hintedSquare = undefined;
-  solutionVisible = false;
+  solutionVisible = session.phase === 'given-up';
   showFeedback(
     saved ? 'Resumed your previous session.' : 'Choose an evaluation to begin.',
     'neutral',
@@ -436,10 +439,24 @@ function renderPhase(): string {
     `;
   }
 
+  const sourceLink = lichessLink(selectedPuzzle);
+  const analysisLink = `<a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>`;
+  if (currentSession.phase === 'given-up') {
+    return `
+      <p class="phase-kicker">PUZZLE ENDED</p>
+      <h2>Solution</h2>
+      ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
+      ${renderViewSolution(selectedPuzzle)}
+      <p>${analysisLink}</p>
+      <button class="primary-button" id="next-puzzle">Choose another puzzle</button>
+    `;
+  }
+
   return `
     <p class="phase-kicker">PUZZLE COMPLETE</p>
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
+    <p>${analysisLink}</p>
     <button class="primary-button" id="next-puzzle">Choose another puzzle</button>
   `;
 }
@@ -463,12 +480,11 @@ function render(): void {
     boardConfigKey = undefined;
     boardViewOnly = undefined;
   }
-  const sourceLink = puzzle ? lichessLink(puzzle) : undefined;
 
   root.innerHTML = `
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="Puzzlo home">
+        <a class="brand" href="${import.meta.env.BASE_URL}" aria-label="Puzzlo home">
           <span class="brand-mark">P</span>
           <span>puzzlo</span>
         </a>
@@ -529,11 +545,6 @@ function render(): void {
               <div>
                 <p class="eyebrow">CURRENT PUZZLE</p>
                 <h2 id="puzzle-title">${puzzleTitle}</h2>
-                ${
-                  sourceLink
-                    ? `<a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>`
-                    : ''
-                }
               </div>
               <span id="puzzle-rating" class="rating-pill">${puzzle ? puzzle.rating : '—'}</span>
             </div>
@@ -547,11 +558,12 @@ function render(): void {
             <div class="session-card-heading">
               <div>
                 <p class="eyebrow">YOUR SESSION</p>
-                <h2>${session?.phase === 'complete' ? 'Summary' : 'Calculate'}</h2>
+                <h2>${session?.phase === 'complete' || session?.phase === 'given-up' ? 'Summary' : 'Calculate'}</h2>
               </div>
               <span class="phase-index">${phaseNumber(session?.phase)}</span>
             </div>
             <div id="phase-content" class="phase-content">${renderPhase()}</div>
+            ${session && session.phase !== 'complete' && session.phase !== 'given-up' ? '<button class="secondary-button" id="give-up">Give up</button>' : ''}
             <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
             <div class="session-stats">
               <span>Mistakes: <strong>${session?.mistakes ?? 0}</strong></span>
@@ -633,7 +645,7 @@ function phaseNumber(phase: SessionState['phase'] | undefined): string {
   if (phase === 'blunder') return '02 / 04';
   if (phase === 'tree') return '03 / 04';
   if (phase === 'prophylaxis') return '04 / 04';
-  return '✓';
+  return phase === 'complete' ? '✓' : '—';
 }
 
 function bindEvents(): void {
@@ -669,6 +681,9 @@ function bindEvents(): void {
     solutionVisible = !solutionVisible;
     render();
   });
+  document.querySelector<HTMLButtonElement>('#give-up')?.addEventListener('click', () => {
+    void handleGiveUp().catch((error: unknown) => reportError('Could not save your progress', error));
+  });
   document.querySelector<HTMLButtonElement>('#load-puzzle')?.addEventListener('click', () => {
     void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
   });
@@ -681,6 +696,22 @@ function bindEvents(): void {
       render();
     });
   }
+}
+
+async function handleGiveUp(): Promise<void> {
+  if (!puzzle || !session) return;
+  const next = giveUp(session);
+  if (next === session) return;
+  session = next;
+  position = positionAfterBlunder();
+  lastMoveUci = puzzle.start.blunderUci;
+  failedMove = undefined;
+  hintMessage = '';
+  hintedSquare = undefined;
+  solutionVisible = true;
+  await persistProgress();
+  showFeedback('You gave up this puzzle.', 'neutral');
+  render();
 }
 
 async function handleDiagnosis(answer: Diagnosis): Promise<void> {
@@ -863,7 +894,7 @@ async function startApplication(): Promise<void> {
   root.innerHTML = '<div class="loading-state">Loading Puzzlo…</div>';
 
   const incomplete = [...progressMap.values()]
-    .filter((record) => record.status === 'in-progress')
+    .filter((record) => record.status === 'in-progress' || record.status === 'given-up')
     .sort((left, right) => right.updatedAt - left.updatedAt)
     .find((record) => puzzles.some((item) => item.id === record.puzzleId));
 
