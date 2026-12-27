@@ -161,7 +161,8 @@ h2 {
 
 .workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  grid-template-columns: minmax(0, 580px) minmax(220px, 320px);
+  justify-content: center;
   align-items: start;
   gap: 24px;
   margin-top: 22px;
@@ -298,6 +299,28 @@ h2 {
 .session-card {
   min-height: 430px;
   padding: 22px;
+}
+
+.meta-card {
+  min-height: 0;
+  padding: 14px 18px;
+}
+
+.meta-card .puzzle-meta {
+  margin-bottom: 0;
+}
+
+.interaction-panel {
+  width: min(100%, 580px);
+  margin: 12px auto 0;
+  padding: 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.interaction-panel .phase-content {
+  padding: 0 0 16px;
 }
 
 .board-panel {

@@ -778,14 +778,16 @@ function render(): void {
                 ${renderNextButton()}
               </nav>
             </div>
+            <section class="interaction-panel" aria-label="Puzzle interaction" ${awaitingFeedback || reviewing ? 'inert' : ''}>
+              <div id="phase-content" class="phase-content">${renderPhase(displaySession)}</div>
+              ${renderPhaseActions()}
+              ${hintMessage && !previewingPhase ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
+              <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
+            </section>
           </div>
 
-          <aside class="session-card" ${awaitingFeedback || reviewing ? 'inert' : ''}>
+          <aside class="session-card meta-card">
             ${puzzle ? renderPuzzleMeta(puzzle) : ''}
-            <div id="phase-content" class="phase-content">${renderPhase(displaySession)}</div>
-            ${renderPhaseActions()}
-            ${hintMessage && !previewingPhase ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
-            <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
           </aside>
         </section>
       </main>
