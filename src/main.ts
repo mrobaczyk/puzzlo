@@ -652,6 +652,8 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     <p class="phase-kicker">PUZZLE COMPLETE</p>
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
+    ${renderMoveTree(selectedPuzzle, currentSession, true)}
+    ${renderSolutionReveal(selectedPuzzle)}
     <button class="primary-button" id="next-puzzle">Next puzzle</button>
   `;
 }
