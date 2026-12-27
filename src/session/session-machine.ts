@@ -2,7 +2,7 @@ import type { Diagnosis, Puzzle } from '../domain/puzzle';
 import type { Key } from '@lichess-org/chessground/types';
 import { createHint } from './hints';
 
-export type SessionPhase = 'diagnosis' | 'blunder' | 'tree' | 'prophylaxis' | 'complete' | 'given-up';
+export type SessionPhase = 'diagnosis' | 'tree' | 'prophylaxis' | 'complete' | 'given-up';
 
 export interface SessionState {
   phase: SessionPhase;
@@ -59,7 +59,20 @@ export function giveUpTree(state: SessionState, puzzle: Puzzle): SessionState {
 }
 
 export function migrateHintState(state: SessionState): SessionState {
-  if (state.hintVersion === 2) return state;
+  const legacyBlunder = (state.phase as string) === 'blunder';
+  if (state.hintVersion === 2 && !legacyBlunder) return state;
+  if (legacyBlunder) {
+    const nextLine = state.activeLine ?? state.solvedLines.findIndex((solved) => !solved);
+    return {
+      ...state,
+      phase: 'tree',
+      activeLine: nextLine >= 0 ? nextLine : null,
+      nextPly: 0,
+      hintsUsed: [],
+      prophylaxisHintsUsed: [],
+      hintVersion: 2,
+    };
+  }
   return {
     ...state,
     hintsUsed: [],
@@ -80,13 +93,8 @@ export function answerDiagnosis(
   return { ...state, diagnosisSolved: true };
 }
 
-export function advanceToBlunder(state: SessionState): SessionState {
+export function startTree(state: SessionState): SessionState {
   if (state.phase !== 'diagnosis' || !state.diagnosisSolved) return state;
-  return { ...state, phase: 'blunder' };
-}
-
-export function playBlunder(state: SessionState): SessionState {
-  if (state.phase !== 'blunder') return state;
   const firstUnsolvedLine = state.solvedLines.findIndex((solved) => !solved);
   return {
     ...state,

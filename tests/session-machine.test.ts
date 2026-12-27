@@ -2,16 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { puzzles } from '../src/data/puzzles';
 import { createHint } from '../src/session/hints';
 import {
-  advanceToBlunder,
   answerDiagnosis,
   branchStartPly,
   createSession,
   giveUp,
   giveUpTree,
   migrateHintState,
-  playBlunder,
   revealedMoveCount,
   selectLine,
+  startTree,
   submitProphylaxis,
   submitTreeMove,
   useHint,
@@ -108,9 +107,8 @@ describe('extended session', () => {
     state = answerDiagnosis(state, puzzle.diagnosis, puzzle.diagnosis);
     expect(state.phase).toBe('diagnosis');
     expect(state.diagnosisSolved).toBe(true);
-    state = advanceToBlunder(state);
-    expect(state.phase).toBe('blunder');
-    state = playBlunder(state);
+    state = startTree(state);
+    expect(state.phase).toBe('tree');
     expect(state.activeLine).toBe(0);
     state = selectLine(state, 0);
     const treeResult = submitTreeMove(state, puzzle, puzzle.tree.lines[0]!.moves[0]!);
@@ -135,8 +133,8 @@ describe('extended session', () => {
         ],
       },
     };
-    let state = playBlunder(
-      advanceToBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+    let state = startTree(
+      answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
     );
     state = selectLine(state, 0);
     expect(selectLine(state, 1)).toBe(state);
@@ -156,8 +154,8 @@ describe('extended session', () => {
 
   it('plays every response in the long game-based puzzle before prophylaxis', () => {
     const puzzle = puzzles.find((item) => item.id === 'lichess-extended-03')!;
-    let state = playBlunder(
-      advanceToBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+    let state = startTree(
+      answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
     );
     for (const [index, line] of puzzle.tree.lines.entries()) {
       if (index > 0) state = selectLine(state, index);

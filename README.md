@@ -1,6 +1,6 @@
 # Puzzlo
 
-Puzzlo is a web app for chess calculation training. Extended mode guides you through position assessment, a game blunder, tactical variations, and a preventive move.
+Puzzlo is a web app for chess calculation training. Extended mode guides you through position assessment, tactical calculation starting from an opponent blunder, and a preventive move.
 
 ## Getting started
 
@@ -20,7 +20,7 @@ npm run build
 
 ## Prototype
 
-The app includes a curated set of test puzzles based on Lichess games. Their moves are validated as legal, and every solver move was checked with Stockfish to be the only good move at that position. The preventive move is the only move that keeps at least a balanced position for the defender, or maintains the defender's existing advantage when the diagnosis favors them; ratings are illustrative. You can play all four phases and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **Give up** to reveal the solution line and preventive move. The session panel shows the puzzle number, rating, and a link to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
+The app includes a curated set of test puzzles based on Lichess games. Their moves are validated as legal, and every solver move was checked with Stockfish to be the only good move at that position. The preventive move is the only move that keeps at least a balanced position for the defender, or maintains the defender's existing advantage when the diagnosis favors them; ratings are illustrative. You can play all three phases and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **Give up** to reveal the solution line and preventive move. The session panel shows the puzzle number, rating, and a link to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
 
 The board keeps the solver's perspective throughout a puzzle. The session panel highlights the current phase.
 The board uses the official `@lichess-org/chessground` library with Lichess board and piece assets, coordinates inside the board, legal-move and last-move/check highlights, and right-click or shift-drag arrows and circles.

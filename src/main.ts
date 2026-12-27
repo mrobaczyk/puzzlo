@@ -22,15 +22,14 @@ import {
 import { applyUci, positionFromFen, replayMoves } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
-  advanceToBlunder,
   answerDiagnosis,
   createSession,
   giveUp,
   giveUpTree,
   migrateHintState,
-  playBlunder,
   revealedMoveCount,
   selectLine,
+  startTree,
   submitProphylaxis,
   submitTreeMove,
   useHint,
@@ -67,7 +66,6 @@ let previewPhase: SessionPhase | null = null;
 
 const PHASE_STEPS = [
   { phase: 'diagnosis', label: 'Assessment' },
-  { phase: 'blunder', label: 'Blunder' },
   { phase: 'tree', label: 'Calculate' },
   { phase: 'prophylaxis', label: 'Prevent' },
 ] as const;
@@ -120,7 +118,7 @@ function positionAfterBlunder() {
 }
 
 function resumedPosition(selected: Puzzle, state: SessionState) {
-  if (state.phase === 'blunder' || state.phase === 'given-up') return positionAfterBlunder();
+  if (state.phase === 'given-up') return positionAfterBlunder();
   if (state.phase === 'tree') {
     const afterBlunder = positionAfterBlunder();
     if (state.activeLine === null) return afterBlunder;
@@ -139,7 +137,7 @@ function lastMoveForSession(selected: Puzzle, state: SessionState): string | und
     const line = selected.tree.lines[state.activeLine];
     return line?.moves[state.nextPly - 1] ?? selected.start.blunderUci;
   }
-  if (state.phase === 'blunder' || state.phase === 'given-up') return selected.start.blunderUci;
+  if (state.phase === 'given-up') return selected.start.blunderUci;
   return state.phase === 'complete' ? selected.prophylaxisUci : undefined;
 }
 
@@ -186,7 +184,6 @@ function resumedGlyph(
   displayedPosition: ReturnType<typeof positionFromFen>,
 ): BoardGlyph | undefined {
   if (
-    state.phase === 'blunder' ||
     state.phase === 'given-up' ||
     (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0))
   ) {
@@ -543,9 +540,6 @@ function renderNextButton(): string {
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
     return '<button class="primary-button" id="next-phase">Next</button>';
   }
-  if (session.phase === 'blunder') {
-    return '<button class="primary-button" id="next-phase">Next</button>';
-  }
   if (
     session.phase === 'tree' &&
     session.activeLine === null &&
@@ -608,17 +602,12 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     `;
   }
 
-  if (currentSession.phase === 'blunder') {
-    const before = positionFromFen(selectedPuzzle.start.fen);
-    const move = parseUci(selectedPuzzle.start.blunderUci);
-    const san = move ? makeSan(before, move) : selectedPuzzle.start.blunderUci;
-    return `
-      <h2>The blunder</h2>
-      <p>Your opponent played <strong>${escapeHtml(san)}</strong> which is a blunder.</p>
-    `;
-  }
-
   if (currentSession.phase === 'tree') {
+    const before = positionFromFen(selectedPuzzle.start.fen);
+    const blunderMove = parseUci(selectedPuzzle.start.blunderUci);
+    const blunderSan = blunderMove
+      ? makeSan(before, blunderMove)
+      : selectedPuzzle.start.blunderUci;
     const lineInstruction =
       selectedPuzzle.goal === 'draw' ? 'Find a drawing line' : 'Find the punishment';
     const treeInstruction =
@@ -627,6 +616,7 @@ function renderPhase(currentSession: SessionState | undefined = session): string
         : 'Play the winning line and explore every branch.';
     return `
       <h2>${lineInstruction}</h2>
+      <p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
       <p>${treeInstruction}</p>
       ${renderMoveTree(selectedPuzzle, currentSession, false)}
       ${renderFailedMove(currentSession.phase)}
@@ -685,7 +675,6 @@ function previewSessionFor(currentSession: SessionState, phase: SessionPhase): S
   if (phase === 'diagnosis') {
     return { ...currentSession, phase: 'diagnosis', diagnosisSolved: true };
   }
-  if (phase === 'blunder') return { ...currentSession, phase: 'blunder' };
   if (phase === 'tree') return { ...currentSession, phase: 'tree', activeLine: null };
   if (phase === 'prophylaxis') {
     return { ...currentSession, phase: 'prophylaxis', activeLine: null };
@@ -921,7 +910,7 @@ async function handleGiveUp(): Promise<void> {
     if (session.diagnosisSolved) return;
     session = { ...session, diagnosisSolved: true };
     diagnosisFeedback = undefined;
-    showFeedback(`Correct evaluation: ${diagnosisLabel(puzzle.diagnosis)}. Continue to the blunder.`, 'neutral');
+    showFeedback(`Correct evaluation: ${diagnosisLabel(puzzle.diagnosis)}. Continue to the puzzle.`, 'neutral');
     await persistProgress();
     render();
     return;
@@ -971,7 +960,7 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
   diagnosisFeedback = { answer, correct };
   showFeedback(
     correct
-      ? 'Correct. Continue to the blunder.'
+      ? 'Correct. Continue to the puzzle.'
       : `Incorrect. Correct answer: ${diagnosisLabel(puzzle.diagnosis)}.`,
     correct ? 'success' : 'error',
   );
@@ -984,23 +973,13 @@ async function handleNextPhase(): Promise<void> {
   if (!puzzle || !session) return;
   previewPhase = null;
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
-    session = advanceToBlunder(session);
+    session = startTree(session);
     const afterBlunder = positionAfterBlunder();
     position = afterBlunder;
     lastMoveUci = puzzle.start.blunderUci;
     failedMove = undefined;
     boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
     diagnosisFeedback = undefined;
-    hintMessage = '';
-    hintedSquare = undefined;
-    showFeedback('The blunder has been played.', 'neutral');
-    await persistAction('blunder', true, puzzle.start.blunderUci);
-    render();
-    return;
-  }
-  if (session.phase === 'blunder') {
-    session = playBlunder(session);
-    failedMove = undefined;
     hintMessage = '';
     hintedSquare = undefined;
     showFeedback(
