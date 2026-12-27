@@ -197,6 +197,10 @@ function glyphMarkup(kind: BoardGlyphKind): string {
   return `<span class="move-glyph is-${kind}" aria-label="${glyph.label}">${glyph.symbol}</span>`;
 }
 
+function notationForGlyph(notation: string, kind: BoardGlyphKind): string {
+  return kind === 'checkmate' ? notation.replace(/#+$/, '') : notation;
+}
+
 function feedbackPause(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 800));
 }
@@ -337,7 +341,8 @@ function renderLineMoves(
         else if (cursor.isCheckmate()) glyphKind = 'checkmate';
       }
       const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
-      return `<span class="move-token">${escapeHtml(notation)}${glyph}</span>`;
+      const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
+      return `<span class="move-token">${escapeHtml(displayNotation)}${glyph}</span>`;
     })
     .join('');
 }
@@ -349,7 +354,7 @@ function renderBlunderMove(selectedPuzzle: Puzzle): string {
   const kind = glyphKindForMove('blunder', start);
   return `
     <div class="blunder-move">
-      <span class="move-token">${escapeHtml(notation)}</span>
+      <span class="move-token">${escapeHtml(notationForGlyph(notation, kind))}</span>
       ${glyphMarkup(kind)}
     </div>
   `;
@@ -359,7 +364,7 @@ function renderFailedMove(currentPhase: SessionState['phase']): string {
   if (!failedMove || failedMove.phase !== currentPhase) return '';
   return `
     ${currentPhase === 'prophylaxis' ? `<div class="failed-move">
-      <span class="move-token">${escapeHtml(failedMove.notation)}</span>
+      <span class="move-token">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}</span>
       ${glyphMarkup(failedMove.kind)}
     </div>` : ''}
     <button class="secondary-button" id="retry-move">Retry</button>
@@ -399,7 +404,7 @@ function renderMoveTree(
             revealAll,
             showShape,
           )}${active && failedMove?.phase === 'tree'
-            ? `<span class="move-token">${escapeHtml(failedMove.notation)}${glyphMarkup(failedMove.kind)}</span>`
+            ? `<span class="move-token">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
             : ''}</span>
         </button>
       `;
