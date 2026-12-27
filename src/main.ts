@@ -384,12 +384,21 @@ function renderBlunderMove(selectedPuzzle: Puzzle): string {
   const notation = moveNotation(start, selectedPuzzle.start.blunderUci);
   applyUci(start, selectedPuzzle.start.blunderUci);
   const kind = glyphKindForMove('blunder', start);
-  return `
-    <div class="blunder-move">
-      <span class="move-token">${escapeHtml(notationForGlyph(notation, kind))}</span>
-      ${glyphMarkup(kind)}
-    </div>
-  `;
+  return `<span class="move-token">${escapeHtml(notationForGlyph(notation, kind))}</span>${glyphMarkup(kind)}`;
+}
+
+function renderPreventiveMoveLine(selectedPuzzle: Puzzle): string {
+  const start = positionFromFen(selectedPuzzle.start.fen);
+  const notation = moveNotation(start, selectedPuzzle.prophylaxisUci);
+  const evaluation =
+    selectedPuzzle.diagnosis === 'white-advantage'
+      ? { symbol: '±', label: 'White is better', kind: 'white-better' }
+      : selectedPuzzle.diagnosis === 'black-advantage'
+        ? { symbol: '∓', label: 'Black is better', kind: 'black-better' }
+        : { symbol: '=', label: 'Equal position', kind: 'equal' };
+  return `<span class="move-token">${escapeHtml(notation)}</span>
+    <span class="move-glyph is-good" aria-label="Good move">!</span>
+    <span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span>`;
 }
 
 function renderFailedMove(currentPhase: SessionState['phase']): string {
@@ -517,12 +526,24 @@ function renderMoveTree(
     treeMarkup += renderSubtree(node, depth);
   }
 
+  const preventiveLine = revealAll
+    ? `<div class="branch-fork"><div class="branch-line preventive-line">${renderPreventiveMoveLine(selectedPuzzle)}</div></div>`
+    : '';
+  const blunderTree = treeMarkup.startsWith('<button')
+    ? `<div class="branch-list">${treeMarkup}</div>`
+    : treeMarkup;
+
   return `
     <section class="move-tree" aria-label="Move tree">
       <h3 class="move-tree-heading">Move tree</h3>
-      <p class="move-tree-root">${interactive ? 'After the blunder' : 'Solution branches'}</p>
-      ${renderBlunderMove(selectedPuzzle)}
-      ${treeMarkup}
+      <p class="move-tree-root">Starting position</p>
+      <div class="branch-list move-tree-root-list">
+        <div class="branch-fork">
+          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle)}</div>
+          ${blunderTree}
+        </div>
+        ${preventiveLine}
+      </div>
     </section>
   `;
 }

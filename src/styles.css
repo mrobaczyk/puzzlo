@@ -624,6 +624,26 @@ h2 {
   color: #f27776;
 }
 
+.move-glyph.is-good {
+  color: #82c98a;
+}
+
+.move-glyph.is-eval {
+  font-family: Consolas, monospace;
+}
+
+.move-glyph.is-eval-white-better {
+  color: #e8ece8;
+}
+
+.move-glyph.is-eval-black-better {
+  color: #98a69a;
+}
+
+.move-glyph.is-eval-equal {
+  color: #82c2ef;
+}
+
 .move-token {
   padding: 1px 4px;
   border-radius: 3px;
