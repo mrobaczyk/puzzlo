@@ -38,7 +38,11 @@ Zachowanie i wygląd planszy mają być jak najbliższe Lichessowi: rysowanie pl
 - Znika nagłówek nad planszą: `CURRENT PUZZLE` oraz tytuł `Puzzle` / `No puzzle available`; zostaje sam rating, przeniesiony nad planszę do prawej.
 - Znika nota pod planszą (w obu wariantach: handcrafted i Lichess game) wraz z klasą `.demo-disclaimer`.
 - Znika stopka (`<footer>` i jej style).
-- Zostają: topbar z logo i licznikiem ukończonych, rating, plansza, nawigacja ruchów, kroki faz (w tym etykieta `Calculate`), treść fazy, przyciski, feedback, statystyki.
+- Znikają etykiety `Current` w aktywnym kroku fazy (wystarcza zielona ramka) oraz powtarzające się nagłówki `PHASE 1 / 4`…`PHASE 4 / 4` w treści fazy.
+- Znikają liczniki `Mistakes` i `Hints` pod feedbackiem.
+- `View solution` jest usunięty jako duplikat `Give up`: `Give up` kończy podejście i pokazuje pełne rozwiązanie wraz z ruchem profilaktycznym i linkiem do Lichessa.
+- Przyciski `Hint` i `Give up` są w jednej linii w kontenerze `.session-actions`.
+- Zostają: topbar z logo i licznikiem ukończonych, rating, plansza, nawigacja ruchów, kroki faz (w tym etykieta `Calculate`), treść fazy, przyciski, feedback.
 - Porządkujemy nieużywane już style CSS.
 
 ## Podejście i alternatywy

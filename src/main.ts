@@ -56,7 +56,6 @@ let failedMove: { phase: 'tree' | 'prophylaxis'; notation: string; kind: BoardGl
 let boardGlyph: BoardGlyph | undefined;
 let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let awaitingFeedback = false;
-let solutionVisible = false;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
 
@@ -298,7 +297,6 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   diagnosisFeedback = undefined;
   hintMessage = '';
   hintedSquare = undefined;
-  solutionVisible = session.phase === 'given-up';
   showFeedback(
     saved ? 'Resumed your previous session.' : 'Choose an evaluation to begin.',
     'neutral',
@@ -378,7 +376,7 @@ function renderMoveTree(
 ): string {
   const interactive = currentSession.phase === 'tree';
   const showShape =
-    solutionVisible ||
+    revealAll ||
     currentSession.hintsUsed.some((hintIndex) => selectedPuzzle.hints[hintIndex] === 'treeShape');
   const branches = selectedPuzzle.tree.lines
     .map((line, index) => {
@@ -421,17 +419,28 @@ function renderMoveTree(
   `;
 }
 
-function renderViewSolution(selectedPuzzle: Puzzle): string {
+function renderSolutionReveal(selectedPuzzle: Puzzle): string {
   const positionBeforeBlunder = positionFromFen(selectedPuzzle.start.fen);
   const preventiveMove = parseUci(selectedPuzzle.prophylaxisUci);
   if (!preventiveMove) throw new Error(`Invalid preventive move in puzzle ${selectedPuzzle.id}`);
   const preventiveSan = makeSan(positionBeforeBlunder, preventiveMove);
-  return `
-    <button class="secondary-button" id="toggle-solution">
-      ${solutionVisible ? 'Hide solution' : 'View solution'}
-    </button>
-    ${solutionVisible ? `<p class="solution-reveal">Preventive move: <strong>${escapeHtml(preventiveSan)}</strong></p>` : ''}
-  `;
+  return `<p class="solution-reveal">Preventive move: <strong>${escapeHtml(preventiveSan)}</strong></p>`;
+}
+
+function renderPhaseActions(): string {
+  if (!puzzle || !session || session.phase === 'complete' || session.phase === 'given-up') return '';
+  const actions: string[] = [];
+  if (session.phase === 'tree') {
+    actions.push(`<button class="secondary-button" id="use-hint" ${session.hintsUsed.length >= puzzle.hints.length ? 'disabled' : ''}>
+      Hint (${session.hintsUsed.length}/${puzzle.hints.length})
+    </button>`);
+  } else if (session.phase === 'prophylaxis') {
+    actions.push(`<button class="secondary-button" id="use-hint" ${session.prophylaxisHintsUsed.length >= puzzle.prophylaxisHints.length ? 'disabled' : ''}>
+      Hint (${session.prophylaxisHintsUsed.length}/${puzzle.prophylaxisHints.length})
+    </button>`);
+  }
+  actions.push('<button class="secondary-button" id="give-up">Give up</button>');
+  return `<div class="session-actions">${actions.join('')}</div>`;
 }
 
 function renderPhase(): string {
@@ -447,7 +456,6 @@ function renderPhase(): string {
       return `<button class="secondary-button" data-diagnosis="${answer}"><span>${label}</span>${marker}</button>`;
     };
     return `
-      <p class="phase-kicker">PHASE 1 / 4</p>
       <h2>Position assessment</h2>
       <p>How would you evaluate the position before the blunder?</p>
       <div class="answer-grid">
@@ -464,7 +472,6 @@ function renderPhase(): string {
     const move = parseUci(selectedPuzzle.start.blunderUci);
     const san = move ? makeSan(before, move) : selectedPuzzle.start.blunderUci;
     return `
-      <p class="phase-kicker">PHASE 2 / 4</p>
       <h2>The blunder</h2>
       <p>The side to move played <strong>${escapeHtml(san)}</strong>.</p>
       <button class="primary-button" id="play-blunder">Play the blunder</button>
@@ -479,32 +486,20 @@ function renderPhase(): string {
         ? 'Play the drawing line and explore every branch.'
         : 'Play the winning line and explore every branch.';
     return `
-      <p class="phase-kicker">PHASE 3 / 4</p>
       <h2>${lineInstruction}</h2>
       <p>${treeInstruction}</p>
-      ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
+      ${renderMoveTree(selectedPuzzle, currentSession, false)}
       ${currentSession.activeLine !== null ? `<p class="muted">Active line: ${currentSession.activeLine + 1}</p>` : ''}
       ${renderFailedMove(currentSession.phase)}
-      ${renderViewSolution(selectedPuzzle)}
-      <button class="secondary-button" id="use-hint" ${currentSession.hintsUsed.length >= selectedPuzzle.hints.length ? 'disabled' : ''}>
-        Hint (${currentSession.hintsUsed.length}/${selectedPuzzle.hints.length})
-      </button>
-      ${hintMessage ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
     `;
   }
 
   if (currentSession.phase === 'prophylaxis') {
     return `
-      <p class="phase-kicker">PHASE 4 / 4</p>
       <h2>Find the preventive move</h2>
       <p>Return to the position before the blunder and find the move that avoids it.</p>
-      ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
+      ${renderMoveTree(selectedPuzzle, currentSession, false)}
       ${renderFailedMove(currentSession.phase)}
-      ${renderViewSolution(selectedPuzzle)}
-      <button class="secondary-button" id="use-hint" ${currentSession.prophylaxisHintsUsed.length >= selectedPuzzle.prophylaxisHints.length ? 'disabled' : ''}>
-        Hint (${currentSession.prophylaxisHintsUsed.length}/${selectedPuzzle.prophylaxisHints.length})
-      </button>
-      ${hintMessage ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
     `;
   }
 
@@ -514,8 +509,8 @@ function renderPhase(): string {
     return `
       <p class="phase-kicker">PUZZLE ENDED</p>
       <h2>Solution</h2>
-      ${renderMoveTree(selectedPuzzle, currentSession, solutionVisible)}
-      ${renderViewSolution(selectedPuzzle)}
+      ${renderMoveTree(selectedPuzzle, currentSession, true)}
+      ${renderSolutionReveal(selectedPuzzle)}
       <p>${analysisLink}</p>
       <button class="primary-button" id="next-puzzle">Next puzzle</button>
     `;
@@ -548,7 +543,7 @@ function renderPhaseSteps(currentSession: SessionState | undefined): string {
         const done = index < activeIndex;
         return `<li class="phase-step${current ? ' is-current' : done ? ' is-done' : ''}"${current ? ' aria-current="step"' : ''}>
           <span class="phase-step-number">${index + 1}</span>
-          <span>${step.label}${current ? '<span class="phase-step-current">Current</span>' : ''}</span>
+          <span>${step.label}</span>
         </li>`;
       }).join('')}
     </ol>
@@ -619,12 +614,9 @@ function render(): void {
           <aside class="session-card" ${awaitingFeedback || reviewing ? 'inert' : ''}>
             ${renderPhaseSteps(session)}
             <div id="phase-content" class="phase-content">${renderPhase()}</div>
-            ${session && session.phase !== 'complete' && session.phase !== 'given-up' ? '<button class="secondary-button" id="give-up">Give up</button>' : ''}
+            ${renderPhaseActions()}
+            ${hintMessage ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
             <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
-            <div class="session-stats">
-              <span>Mistakes: <strong>${session?.mistakes ?? 0}</strong></span>
-              <span>Hints: <strong>${(session?.hintsUsed.length ?? 0) + (session?.prophylaxisHintsUsed.length ?? 0)}</strong></span>
-            </div>
           </aside>
         </section>
       </main>
@@ -722,10 +714,6 @@ function bindEvents(): void {
   document.querySelector<HTMLButtonElement>('#use-hint')?.addEventListener('click', () => {
     void handleUseHint().catch((error: unknown) => reportError('Could not save the hint', error));
   });
-  document.querySelector<HTMLButtonElement>('#toggle-solution')?.addEventListener('click', () => {
-    solutionVisible = !solutionVisible;
-    render();
-  });
   document.querySelector<HTMLButtonElement>('#give-up')?.addEventListener('click', () => {
     void handleGiveUp().catch((error: unknown) => reportError('Could not save your progress', error));
   });
@@ -746,7 +734,6 @@ async function handleGiveUp(): Promise<void> {
   boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
   hintMessage = '';
   hintedSquare = undefined;
-  solutionVisible = true;
   showFeedback('You gave up this puzzle.', 'neutral');
   render();
   await persistProgress();
