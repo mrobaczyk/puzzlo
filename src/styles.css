@@ -449,6 +449,26 @@ h2 {
   text-align: center;
 }
 
+.answer-grid button.is-correct {
+  border-color: var(--green);
+  background: #24331e;
+  color: var(--green);
+}
+
+.answer-grid button.is-correct:disabled {
+  opacity: 1;
+}
+
+.answer-grid button.is-incorrect {
+  border-color: var(--red);
+  background: #35221e;
+  color: var(--red);
+}
+
+.answer-grid button.is-incorrect:disabled {
+  opacity: 0.85;
+}
+
 .move-tree-prefix {
   display: flex;
   flex-wrap: wrap;

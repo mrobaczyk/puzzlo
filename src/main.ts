@@ -586,12 +586,16 @@ function renderPhase(currentSession: SessionState | undefined = session): string
   if (currentSession.phase === 'diagnosis') {
     const solved = Boolean(currentSession.diagnosisSolved);
     const answerButton = (answer: Diagnosis, label: string) => {
-      const marker = diagnosisFeedback?.answer === answer
-        ? glyphMarkup(diagnosisFeedback.correct ? 'correct' : 'incorrect')
-        : solved && answer === selectedPuzzle.diagnosis
+      const isCorrect = (solved && answer === selectedPuzzle.diagnosis) ||
+        (diagnosisFeedback?.answer === answer && diagnosisFeedback.correct);
+      const isIncorrect = diagnosisFeedback?.answer === answer && !diagnosisFeedback.correct;
+      const marker = isIncorrect
+        ? glyphMarkup('incorrect')
+        : isCorrect
           ? glyphMarkup('correct')
           : '';
-      return `<button class="secondary-button" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
+      const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
+      return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
     };
     return `
       <h2>Position assessment</h2>
@@ -966,10 +970,12 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
   const correct = Boolean(next.diagnosisSolved);
   diagnosisFeedback = { answer, correct };
   showFeedback(
-    correct ? 'Correct. Continue to the blunder.' : 'Try evaluating the position again.',
+    correct
+      ? 'Correct. Continue to the blunder.'
+      : `Incorrect. Correct answer: ${diagnosisLabel(puzzle.diagnosis)}.`,
     correct ? 'success' : 'error',
   );
-  session = next;
+  session = correct ? next : { ...next, diagnosisSolved: true };
   render();
   await persistAction(previousPhase, correct);
 }
