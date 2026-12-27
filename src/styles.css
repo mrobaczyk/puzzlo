@@ -171,11 +171,23 @@ h2 {
   min-width: 0;
 }
 
-.puzzle-heading {
+.puzzle-meta {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  margin: 0 0 13px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.puzzle-number {
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.puzzle-meta .source-link {
+  margin-top: 0;
+  margin-left: auto;
 }
 
 .source-link {
@@ -455,6 +467,22 @@ h2 {
 .branch-fork > .branch-list > .branch-fork::before {
   left: -17px;
   width: 16px;
+}
+
+.branch-list > .branch-button:last-child::after,
+.branch-list > .branch-fork:last-child::after {
+  position: absolute;
+  top: 19px;
+  bottom: 0;
+  left: -14px;
+  width: 3px;
+  background: var(--surface);
+  content: '';
+  pointer-events: none;
+}
+
+.branch-list > .branch-fork:last-child::after {
+  top: 15px;
 }
 
 .branch-moves {

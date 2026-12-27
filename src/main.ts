@@ -611,15 +611,12 @@ function renderPhase(): string {
     `;
   }
 
-  const sourceLink = lichessLink(selectedPuzzle);
-  const analysisLink = `<a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>`;
   if (currentSession.phase === 'given-up') {
     return `
       <p class="phase-kicker">PUZZLE ENDED</p>
       <h2>Solution</h2>
       ${renderMoveTree(selectedPuzzle, currentSession, true)}
       ${renderSolutionReveal(selectedPuzzle)}
-      <p>${analysisLink}</p>
       <button class="primary-button" id="next-puzzle">Next puzzle</button>
     `;
   }
@@ -628,8 +625,19 @@ function renderPhase(): string {
     <p class="phase-kicker">PUZZLE COMPLETE</p>
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
-    <p>${analysisLink}</p>
     <button class="primary-button" id="next-puzzle">Next puzzle</button>
+  `;
+}
+
+function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
+  const puzzleNumber = puzzles.findIndex((item) => item.id === selectedPuzzle.id) + 1;
+  const sourceLink = lichessLink(selectedPuzzle);
+  return `
+    <div class="puzzle-meta">
+      <span class="puzzle-number">Puzzle ${puzzleNumber}/${puzzles.length}</span>
+      <span id="puzzle-rating" class="rating-pill">${selectedPuzzle.rating}</span>
+      <a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>
+    </div>
   `;
 }
 
@@ -706,9 +714,6 @@ function render(): void {
       <main>
         <section class="workbench" aria-label="Puzzle session">
           <div class="board-column">
-            <div class="puzzle-heading">
-              <span id="puzzle-rating" class="rating-pill">${puzzle ? puzzle.rating : '—'}</span>
-            </div>
             <div class="board-frame">
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
             </div>
@@ -720,6 +725,7 @@ function render(): void {
           </div>
 
           <aside class="session-card" ${awaitingFeedback || reviewing ? 'inert' : ''}>
+            ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             ${renderPhaseSteps(session)}
             <div id="phase-content" class="phase-content">${renderPhase()}</div>
             ${renderPhaseActions()}
@@ -734,9 +740,6 @@ function render(): void {
   const newBoard = document.querySelector<HTMLDivElement>('#board');
   if (!newBoard) throw new Error('Missing chessboard element');
   if (preserveBoard && previousBoard) newBoard.replaceWith(previousBoard);
-
-  const rating = document.querySelector<HTMLSpanElement>('#puzzle-rating');
-  if (rating) rating.textContent = puzzle ? `${puzzle.rating}` : '—';
 
   if (!ground) {
     const boardElement = document.querySelector<HTMLDivElement>('#board');
