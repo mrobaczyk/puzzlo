@@ -23,7 +23,8 @@ npm run build
 The app includes handcrafted demo puzzles and puzzles based on Lichess games. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **View solution** to reveal the line and preventive move. After solving or giving up, the session panel links to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
 
 The board keeps the solver's perspective throughout a puzzle. The session panel highlights the current phase.
-Board badges mark the blunder and correct or incorrect moves; assessment answers also show feedback beside the selected button.
+The board uses the official `@lichess-org/chessground` library with Lichess board and piece assets, coordinates inside the board, legal-move and last-move/check highlights, and right-click or shift-drag arrows and circles.
+Board glyphs are Lichess SVG badges: `??` for a blunder, `✓` for a correct move, `✗` for an incorrect move, and a red `#` for checkmate; multiple glyphs on one square stack like on Lichess. Assessment answers also show feedback beside the selected button.
 Use the arrows below the board to review played moves; return to the latest position to continue. Once all puzzles are completed, they can be replayed.
 
 ## Deployment

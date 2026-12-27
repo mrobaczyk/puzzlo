@@ -198,7 +198,6 @@ describe('Lichess glyph stacking', () => {
     expect(shapes[2]).toEqual({
       orig: 'd4',
       brush: 'yellow',
-      modifiers: { hilite: true },
     });
   });
 });
@@ -240,7 +239,7 @@ export function boardGlyphShapes(glyphs: readonly BoardGlyph[], hintSquare?: Key
   const shapes: DrawShape[] = stackedBoardGlyphs(glyphs)
     .map((glyph) => ({ orig: glyph.square, customSvg: { html: boardGlyphSvg(glyph.kind, glyph.stack) } }))
     .reverse();
-  if (hintSquare) shapes.push({ orig: hintSquare, brush: 'yellow', modifiers: { hilite: true } });
+  if (hintSquare) shapes.push({ orig: hintSquare, brush: 'yellow' });
   return shapes;
 }
 ```
