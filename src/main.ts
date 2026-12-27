@@ -15,6 +15,7 @@ import { lichessLink } from './chess/lichess-link';
 import {
   boardGlyphShapes,
   glyphKindForMove,
+  notationForGlyph,
   type BoardGlyph,
   type BoardGlyphKind,
 } from './chess/board-glyph';
@@ -194,10 +195,6 @@ function glyphMarkup(kind: BoardGlyphKind): string {
   };
   const glyph = glyphs[kind];
   return `<span class="move-glyph is-${kind}" aria-label="${glyph.label}">${glyph.symbol}</span>`;
-}
-
-function notationForGlyph(notation: string, kind: BoardGlyphKind): string {
-  return kind === 'checkmate' ? notation.replace(/#+$/, '') : notation;
 }
 
 function feedbackPause(): Promise<void> {

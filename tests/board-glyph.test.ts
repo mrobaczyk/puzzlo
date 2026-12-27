@@ -4,6 +4,7 @@ import {
   boardGlyphShapes,
   boardGlyphSvg,
   glyphKindForMove,
+  notationForGlyph,
   stackedBoardGlyphs,
   type BoardGlyph,
 } from '../src/chess/board-glyph';
@@ -33,6 +34,14 @@ describe('checkmate glyph resolution', () => {
     );
     applyUci(quiet, 'e2e4');
     expect(glyphKindForMove('correct', quiet)).toBe('correct');
+  });
+});
+
+describe('checkmate notation', () => {
+  it('strips the trailing mate suffix only for checkmate glyphs', () => {
+    expect(notationForGlyph('4. Qxf7#', 'checkmate')).toBe('4. Qxf7');
+    expect(notationForGlyph('4. Qxf7#', 'correct')).toBe('4. Qxf7#');
+    expect(notationForGlyph('3... Nf6', 'blunder')).toBe('3... Nf6');
   });
 });
 

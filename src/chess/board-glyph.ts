@@ -19,6 +19,10 @@ export function glyphKindForMove(kind: BoardGlyphKind, positionAfterMove: Chess)
   return positionAfterMove.isCheckmate() ? 'checkmate' : kind;
 }
 
+export function notationForGlyph(notation: string, kind: BoardGlyphKind): string {
+  return kind === 'checkmate' ? notation.replace(/#+$/, '') : notation;
+}
+
 export function boardGlyphPosition(square: Key, orientation: 'white' | 'black') {
   const file = square.charCodeAt(0) - 'a'.charCodeAt(0);
   const rank = Number(square[1]) - 1;
