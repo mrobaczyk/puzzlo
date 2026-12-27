@@ -1,4 +1,5 @@
 import { makeFen } from 'chessops/fen';
+import { glyphKindForMove, type BoardGlyphKind } from '../chess/board-glyph';
 import { applyUci, positionFromFen } from '../chess/position';
 import type { Puzzle } from '../domain/puzzle';
 import type { SessionState } from './session-machine';
@@ -6,7 +7,7 @@ import type { SessionState } from './session-machine';
 export interface MoveFrame {
   fen: string;
   lastMove?: string;
-  glyph?: 'blunder' | 'correct';
+  glyph?: BoardGlyphKind;
 }
 
 export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] {
@@ -19,14 +20,14 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
     frames.push({
       fen: makeFen(position.toSetup()),
       lastMove: puzzle.start.blunderUci,
-      glyph: 'blunder',
+      glyph: glyphKindForMove('blunder', position),
     });
     moves.forEach((move, index) => {
       applyUci(position, move);
       frames.push({
         fen: makeFen(position.toSetup()),
         lastMove: move,
-        ...(index % 2 === 0 ? { glyph: 'correct' as const } : {}),
+        ...(index % 2 === 0 ? { glyph: glyphKindForMove('correct', position) } : {}),
       });
     });
   };
@@ -50,7 +51,7 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
       frames.push({
         fen: makeFen(position.toSetup()),
         lastMove: puzzle.prophylaxisUci,
-        glyph: 'correct',
+        glyph: glyphKindForMove('correct', position),
       });
     }
   } else if (session.phase === 'given-up' && frames.at(-1)?.lastMove !== puzzle.start.blunderUci) {

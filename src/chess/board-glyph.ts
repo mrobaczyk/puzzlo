@@ -1,9 +1,23 @@
+import type { DrawShape } from '@lichess-org/chessground/draw';
+import { endgameGlyphs, glyphToSvg } from '@lichess-org/chessground/glyph';
 import type { Key } from '@lichess-org/chessground/types';
+import type { Chess } from 'chessops/chess';
+
+export type BoardGlyphKind = 'blunder' | 'correct' | 'incorrect' | 'checkmate';
 
 export type BoardGlyph = {
   square: Key;
-  kind: 'blunder' | 'correct' | 'incorrect';
+  kind: BoardGlyphKind;
 };
+
+export const MAX_BOARD_GLYPHS_PER_SQUARE = 4;
+
+const glyphs = glyphToSvg(MAX_BOARD_GLYPHS_PER_SQUARE);
+const endgames = endgameGlyphs(MAX_BOARD_GLYPHS_PER_SQUARE);
+
+export function glyphKindForMove(kind: BoardGlyphKind, positionAfterMove: Chess): BoardGlyphKind {
+  return positionAfterMove.isCheckmate() ? 'checkmate' : kind;
+}
 
 export function boardGlyphPosition(square: Key, orientation: 'white' | 'black') {
   const file = square.charCodeAt(0) - 'a'.charCodeAt(0);
@@ -12,4 +26,40 @@ export function boardGlyphPosition(square: Key, orientation: 'white' | 'black') 
     column: orientation === 'white' ? file : 7 - file,
     row: orientation === 'white' ? 7 - rank : rank,
   };
+}
+
+export function stackedBoardGlyphs(
+  boardGlyphs: readonly BoardGlyph[],
+): Array<BoardGlyph & { stack: number }> {
+  const counts = new Map<Key, number>();
+  const result: Array<BoardGlyph & { stack: number }> = [];
+  for (const glyph of boardGlyphs) {
+    const stack = counts.get(glyph.square) ?? 0;
+    if (stack >= MAX_BOARD_GLYPHS_PER_SQUARE) continue;
+    counts.set(glyph.square, stack + 1);
+    result.push({ ...glyph, stack });
+  }
+  return result;
+}
+
+export function boardGlyphSvg(kind: BoardGlyphKind, stack: number): string {
+  if (kind === 'checkmate') return endgames.mate(stack);
+  const key = kind === 'blunder' ? '??' : kind === 'correct' ? '✓' : '✗';
+  const render = glyphs[key];
+  if (!render) throw new Error(`Missing board glyph ${key}`);
+  return render(stack);
+}
+
+export function boardGlyphShapes(
+  boardGlyphs: readonly BoardGlyph[],
+  hintSquare?: Key,
+): DrawShape[] {
+  const shapes: DrawShape[] = stackedBoardGlyphs(boardGlyphs)
+    .map((glyph) => ({
+      orig: glyph.square,
+      customSvg: { html: boardGlyphSvg(glyph.kind, glyph.stack) },
+    }))
+    .reverse();
+  if (hintSquare) shapes.push({ orig: hintSquare, brush: 'yellow' });
+  return shapes;
 }

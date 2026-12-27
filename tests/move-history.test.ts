@@ -74,4 +74,25 @@ describe('move history', () => {
     expect(frames.map((frame) => frame.lastMove))
       .toEqual([undefined, 'e2e4', 'e7e5', 'g1f3', 'e2e4']);
   });
+
+  it('marks a mating solution move with the checkmate glyph', () => {
+    const matePuzzle: Puzzle = {
+      ...puzzle,
+      start: {
+        fen: 'rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2',
+        blunderUci: 'g2g4',
+      },
+      tree: { lines: [{ id: 'mate', moves: ['d8h4'] }] },
+      prophylaxisUci: 'e2e3',
+    };
+    const started = playBlunder(
+      answerDiagnosis(createSession(matePuzzle), 'balanced', matePuzzle.diagnosis),
+    );
+    const result = submitTreeMove(started, matePuzzle, 'd8h4');
+    expect(result.kind).toBe('correct');
+    const matingFrame = moveHistory(matePuzzle, result.state).find(
+      (frame) => frame.lastMove === 'd8h4',
+    );
+    expect(matingFrame?.glyph).toBe('checkmate');
+  });
 });
