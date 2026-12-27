@@ -270,33 +270,6 @@ h2 {
   padding-left: 4px;
 }
 
-.board-glyph {
-  position: absolute;
-  z-index: 12;
-  top: calc(var(--row) * 12.5% + 0.4%);
-  left: calc(var(--column) * 12.5% + 8.1%);
-  display: grid;
-  width: 4%;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid #fff9;
-  border-radius: 50%;
-  color: white;
-  font-size: clamp(8px, 2vw, 15px);
-  font-weight: 800;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.board-glyph.is-blunder,
-.board-glyph.is-incorrect {
-  background: #d54b42;
-}
-
-.board-glyph.is-correct {
-  background: #519544;
-}
-
 .cg-wrap {
   width: 100%;
   aspect-ratio: 1;
@@ -533,6 +506,10 @@ h2 {
 
 .move-glyph.is-blunder {
   color: #e7a85a;
+}
+
+.move-glyph.is-checkmate {
+  color: #f27776;
 }
 
 .move-token {

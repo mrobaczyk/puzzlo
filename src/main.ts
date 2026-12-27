@@ -12,7 +12,12 @@ import { puzzles } from './data/puzzles';
 import { chooseRandomPuzzle } from './data/filter-puzzles';
 import type { Diagnosis, Puzzle } from './domain/puzzle';
 import { lichessLink } from './chess/lichess-link';
-import { boardGlyphPosition, type BoardGlyph } from './chess/board-glyph';
+import {
+  boardGlyphShapes,
+  glyphKindForMove,
+  type BoardGlyph,
+  type BoardGlyphKind,
+} from './chess/board-glyph';
 import { applyUci, positionFromFen, replayMoves } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
@@ -47,7 +52,7 @@ let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
 let hintMessage = '';
 let hintedSquare: Key | undefined;
 let lastMoveUci: string | undefined;
-let failedMove: { phase: 'tree' | 'prophylaxis'; notation: string } | undefined;
+let failedMove: { phase: 'tree' | 'prophylaxis'; notation: string; kind: BoardGlyphKind } | undefined;
 let boardGlyph: BoardGlyph | undefined;
 let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let awaitingFeedback = false;
@@ -143,38 +148,53 @@ function chessgroundLastMove(moveUci: string | undefined): Key[] {
   return [makeSquare(move.from), makeSquare(move.to)];
 }
 
-function glyphForMove(moveUci: string, kind: BoardGlyph['kind']): BoardGlyph {
+function glyphForMove(
+  moveUci: string,
+  kind: BoardGlyphKind,
+  positionAfterMove: ReturnType<typeof positionFromFen>,
+): BoardGlyph {
   const destination = chessgroundLastMove(moveUci)[1];
   if (!destination) throw new Error(`Missing destination for move ${moveUci}`);
-  return { square: destination, kind };
+  return { square: destination, kind: glyphKindForMove(kind, positionAfterMove) };
 }
 
-function resumedGlyph(selected: Puzzle, state: SessionState): BoardGlyph | undefined {
+function glyphForAttempt(
+  beforeMove: ReturnType<typeof positionFromFen>,
+  moveUci: string,
+  kind: BoardGlyphKind,
+): BoardGlyph {
+  const afterMove = beforeMove.clone();
+  applyUci(afterMove, moveUci);
+  return glyphForMove(moveUci, kind, afterMove);
+}
+
+function resumedGlyph(
+  selected: Puzzle,
+  state: SessionState,
+  displayedPosition: ReturnType<typeof positionFromFen>,
+): BoardGlyph | undefined {
   if (state.phase === 'given-up' || (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0))) {
-    return glyphForMove(selected.start.blunderUci, 'blunder');
+    return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
-  if (state.phase === 'complete') return glyphForMove(selected.prophylaxisUci, 'correct');
+  if (state.phase === 'complete') {
+    return glyphForMove(selected.prophylaxisUci, 'correct', displayedPosition);
+  }
   if (state.phase === 'tree' && state.activeLine !== null && state.nextPly % 2 === 1) {
     const move = selected.tree.lines[state.activeLine]?.moves[state.nextPly - 1];
-    if (move) return glyphForMove(move, 'correct');
+    if (move) return glyphForMove(move, 'correct', displayedPosition);
   }
   return undefined;
 }
 
-function glyphMarkup(kind: BoardGlyph['kind']): string {
+function glyphMarkup(kind: BoardGlyphKind): string {
   const glyphs = {
     blunder: { symbol: '??', label: 'Blunder' },
     correct: { symbol: '✓', label: 'Correct' },
     incorrect: { symbol: '✕', label: 'Incorrect' },
+    checkmate: { symbol: '#', label: 'Checkmate' },
   };
   const glyph = glyphs[kind];
   return `<span class="move-glyph is-${kind}" aria-label="${glyph.label}">${glyph.symbol}</span>`;
-}
-
-function renderBoardGlyph(glyph: BoardGlyph | undefined): string {
-  if (!glyph || !puzzle) return '';
-  const { column, row } = boardGlyphPosition(glyph.square, solvingSide());
-  return `<div class="board-glyph is-${glyph.kind}" style="--column:${column};--row:${row}" role="img" aria-label="${glyph.kind === 'blunder' ? 'Blunder' : glyph.kind === 'correct' ? 'Correct move' : 'Incorrect move'} on ${glyph.square}">${glyph.kind === 'blunder' ? '??' : glyph.kind === 'correct' ? '✓' : '✕'}</div>`;
 }
 
 function feedbackPause(): Promise<void> {
@@ -270,7 +290,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   position = resumedPosition(selected, session);
   lastMoveUci = lastMoveForSession(selected, session);
   failedMove = undefined;
-  boardGlyph = resumedGlyph(selected, session);
+  boardGlyph = resumedGlyph(selected, session, position);
   diagnosisFeedback = undefined;
   hintMessage = '';
   hintedSquare = undefined;
@@ -311,10 +331,12 @@ function renderLineMoves(
         cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
       const notation = `${prefix}${makeSan(cursor, move)}`;
       applyUci(cursor, moveUci);
-      const glyph =
-        index < playedCount && index % 2 === 0
-          ? glyphMarkup('correct')
-          : '';
+      let glyphKind: BoardGlyphKind | undefined;
+      if (index < playedCount) {
+        if (index % 2 === 0) glyphKind = glyphKindForMove('correct', cursor);
+        else if (cursor.isCheckmate()) glyphKind = 'checkmate';
+      }
+      const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
       return `<span class="move-token">${escapeHtml(notation)}${glyph}</span>`;
     })
     .join('');
@@ -322,10 +344,13 @@ function renderLineMoves(
 
 function renderBlunderMove(selectedPuzzle: Puzzle): string {
   const start = positionFromFen(selectedPuzzle.start.fen);
+  const notation = moveNotation(start, selectedPuzzle.start.blunderUci);
+  applyUci(start, selectedPuzzle.start.blunderUci);
+  const kind = glyphKindForMove('blunder', start);
   return `
     <div class="blunder-move">
-      <span class="move-token">${escapeHtml(moveNotation(start, selectedPuzzle.start.blunderUci))}</span>
-      ${glyphMarkup('blunder')}
+      <span class="move-token">${escapeHtml(notation)}</span>
+      ${glyphMarkup(kind)}
     </div>
   `;
 }
@@ -335,7 +360,7 @@ function renderFailedMove(currentPhase: SessionState['phase']): string {
   return `
     ${currentPhase === 'prophylaxis' ? `<div class="failed-move">
       <span class="move-token">${escapeHtml(failedMove.notation)}</span>
-      ${glyphMarkup('incorrect')}
+      ${glyphMarkup(failedMove.kind)}
     </div>` : ''}
     <button class="secondary-button" id="retry-move">Retry</button>
   `;
@@ -374,7 +399,7 @@ function renderMoveTree(
             revealAll,
             showShape,
           )}${active && failedMove?.phase === 'tree'
-            ? `<span class="move-token">${escapeHtml(failedMove.notation)}${glyphMarkup('incorrect')}</span>`
+            ? `<span class="move-token">${escapeHtml(failedMove.notation)}${glyphMarkup(failedMove.kind)}</span>`
             : ''}</span>
         </button>
       `;
@@ -543,7 +568,11 @@ function render(): void {
   const displayedMove = displayedFrame ? displayedFrame.lastMove : lastMoveUci;
   const displayedGlyph = displayedFrame
     ? displayedFrame.glyph && displayedFrame.lastMove
-      ? glyphForMove(displayedFrame.lastMove, displayedFrame.glyph)
+      ? glyphForMove(
+          displayedFrame.lastMove,
+          displayedFrame.glyph,
+          positionFromFen(displayedFrame.fen),
+        )
       : undefined
     : boardGlyph;
   const canMove = Boolean(isActive && position && !awaitingFeedback && !reviewing);
@@ -579,7 +608,6 @@ function render(): void {
             </div>
             <div class="board-frame">
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
-              ${renderBoardGlyph(displayedGlyph)}
             </div>
             <nav class="board-navigation" aria-label="Move history">
               <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
@@ -659,7 +687,10 @@ function render(): void {
 
   if (displayedPosition) setBoard(displayedPosition, canMove, displayedMove);
   ground?.setAutoShapes(
-    hintedSquare && !reviewing ? [{ orig: hintedSquare, brush: 'yellow' }] : [],
+    boardGlyphShapes(
+      displayedGlyph ? [displayedGlyph] : [],
+      hintedSquare && !reviewing ? hintedSquare : undefined,
+    ),
   );
   bindEvents();
 }
@@ -731,10 +762,11 @@ async function handleGiveUp(): Promise<void> {
   const next = giveUp(session);
   if (next === session) return;
   session = next;
-  position = positionAfterBlunder();
+  const afterBlunder = positionAfterBlunder();
+  position = afterBlunder;
   lastMoveUci = puzzle.start.blunderUci;
   failedMove = undefined;
-  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder');
+  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
   hintMessage = '';
   hintedSquare = undefined;
   solutionVisible = true;
@@ -775,7 +807,7 @@ async function handlePlayBlunder(): Promise<void> {
   position = next;
   lastMoveUci = puzzle.start.blunderUci;
   failedMove = undefined;
-  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder');
+  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', next);
   session = playBlunder(session);
   showFeedback(
     `Played ${san}. ${puzzle.goal === 'draw' ? 'Find the drawing line.' : 'Find the best punishment.'}`,
@@ -790,10 +822,11 @@ async function handleSelectLine(index: number): Promise<void> {
   const nextSession = selectLine(session, index);
   if (nextSession === session) return;
   session = nextSession;
-  position = positionAfterBlunder();
+  const afterBlunder = positionAfterBlunder();
+  position = afterBlunder;
   lastMoveUci = puzzle.start.blunderUci;
   failedMove = undefined;
-  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder');
+  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
   showFeedback('Play the move shown by the position.', 'neutral');
   await persistAction('tree', true);
   render();
@@ -848,8 +881,9 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitTreeMove(session, puzzle, moveUci);
     if (result.kind === 'wrong') {
       session = result.state;
-      failedMove = { phase: 'tree', notation: moveNotation(beforeMove, moveUci) };
-      boardGlyph = glyphForMove(moveUci, 'incorrect');
+      const glyph = glyphForAttempt(beforeMove, moveUci, 'incorrect');
+      failedMove = { phase: 'tree', notation: moveNotation(beforeMove, moveUci), kind: glyph.kind };
+      boardGlyph = glyph;
       setBoard(beforeMove, true, lastMoveUci, true);
       showFeedback('That move is not part of the solution. Try again.', 'error');
       await persistAction('tree', false, moveUci);
@@ -860,7 +894,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     applyUci(nextPosition, moveUci);
     position = nextPosition.clone();
     lastMoveUci = moveUci;
-    boardGlyph = glyphForMove(moveUci, 'correct');
+    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition);
     failedMove = undefined;
     awaitingFeedback = true;
     showFeedback('Correct move.', 'success');
@@ -874,9 +908,10 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     hintMessage = '';
     hintedSquare = undefined;
     if (result.lineComplete && !result.allLinesComplete) {
-      position = positionAfterBlunder();
+      const afterBlunder = positionAfterBlunder();
+      position = afterBlunder;
       lastMoveUci = puzzle.start.blunderUci;
-      boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder');
+      boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
       showFeedback('Variation complete. Explore another branch.', 'success');
     } else if (result.allLinesComplete) {
       position = positionFromFen(puzzle.start.fen);
@@ -885,7 +920,11 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
       showFeedback('All branches are solved. Now find the preventive move.', 'success');
     } else {
       position = nextPosition;
-      if (result.opponentMove) boardGlyph = undefined;
+      if (result.opponentMove) {
+        boardGlyph = nextPosition.isCheckmate()
+          ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
+          : undefined;
+      }
       showFeedback(result.opponentMove ? 'Opponent replied. Continue the line.' : 'Good continuation.', 'success');
     }
     await persistAction('tree', true, moveUci);
@@ -897,8 +936,13 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitProphylaxis(session, puzzle, moveUci);
     session = result.state;
     if (!result.correct) {
-      failedMove = { phase: 'prophylaxis', notation: moveNotation(beforeMove, moveUci) };
-      boardGlyph = glyphForMove(moveUci, 'incorrect');
+      const glyph = glyphForAttempt(beforeMove, moveUci, 'incorrect');
+      failedMove = {
+        phase: 'prophylaxis',
+        notation: moveNotation(beforeMove, moveUci),
+        kind: glyph.kind,
+      };
+      boardGlyph = glyph;
       setBoard(beforeMove, true, lastMoveUci, true);
       showFeedback('This move does not prevent the blunder. Try again.', 'error');
       await persistAction('prophylaxis', false, moveUci);
@@ -908,7 +952,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     applyUci(nextPosition, moveUci);
     position = nextPosition;
     lastMoveUci = moveUci;
-    boardGlyph = glyphForMove(moveUci, 'correct');
+    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition);
     failedMove = undefined;
     hintMessage = '';
     hintedSquare = undefined;

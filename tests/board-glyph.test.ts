@@ -5,6 +5,7 @@ import {
   boardGlyphSvg,
   glyphKindForMove,
   stackedBoardGlyphs,
+  type BoardGlyph,
 } from '../src/chess/board-glyph';
 import { applyUci, positionFromFen } from '../src/chess/position';
 
@@ -37,14 +38,14 @@ describe('checkmate glyph resolution', () => {
 
 describe('Lichess glyph stacking', () => {
   it('stacks multiple glyphs on one square and caps them at four', () => {
-    const glyphs = [
-      { square: 'e4', kind: 'correct' as const },
-      { square: 'd5', kind: 'blunder' as const },
-      { square: 'e4', kind: 'checkmate' as const },
-      { square: 'e4', kind: 'incorrect' as const },
-      { square: 'e4', kind: 'blunder' as const },
-      { square: 'e4', kind: 'correct' as const },
-      { square: 'd5', kind: 'correct' as const },
+    const glyphs: BoardGlyph[] = [
+      { square: 'e4', kind: 'correct' },
+      { square: 'd5', kind: 'blunder' },
+      { square: 'e4', kind: 'checkmate' },
+      { square: 'e4', kind: 'incorrect' },
+      { square: 'e4', kind: 'blunder' },
+      { square: 'e4', kind: 'correct' },
+      { square: 'd5', kind: 'correct' },
     ];
     expect(stackedBoardGlyphs(glyphs).map(({ square, kind, stack }) => ({ square, kind, stack })))
       .toEqual([

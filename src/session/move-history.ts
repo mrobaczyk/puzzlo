@@ -24,10 +24,16 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
     });
     moves.forEach((move, index) => {
       applyUci(position, move);
+      const glyph =
+        index % 2 === 0
+          ? glyphKindForMove('correct', position)
+          : position.isCheckmate()
+            ? 'checkmate'
+            : undefined;
       frames.push({
         fen: makeFen(position.toSetup()),
         lastMove: move,
-        ...(index % 2 === 0 ? { glyph: glyphKindForMove('correct', position) } : {}),
+        ...(glyph ? { glyph } : {}),
       });
     });
   };
