@@ -4,7 +4,7 @@ Puzzlo is a web app for chess calculation training. Extended mode guides you thr
 
 ## Getting started
 
-Requires Node.js 20.19 or newer.
+Requires Node.js 24 or newer.
 
 ```sh
 npm install
