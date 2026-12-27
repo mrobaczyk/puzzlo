@@ -552,7 +552,6 @@ function renderPhaseSteps(currentSession: SessionState | undefined): string {
 
 function render(): void {
   const previousBoard = document.querySelector<HTMLDivElement>('#board');
-  const puzzleTitle = puzzle ? 'Puzzle' : 'No puzzle available';
   const completedCount = [...progressMap.values()].filter(
     (record) => record.status === 'completed',
   ).length;
@@ -600,10 +599,6 @@ function render(): void {
         <section class="workbench" aria-label="Puzzle session">
           <div class="board-column">
             <div class="puzzle-heading">
-              <div>
-                <p class="eyebrow">CURRENT PUZZLE</p>
-                <h2 id="puzzle-title">${puzzleTitle}</h2>
-              </div>
               <span id="puzzle-rating" class="rating-pill">${puzzle ? puzzle.rating : '—'}</span>
             </div>
             <div class="board-frame">
@@ -614,17 +609,9 @@ function render(): void {
               <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
               ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
             </nav>
-            <p class="demo-disclaimer">${puzzle?.source === 'lichess-game' ? 'Based on a Lichess game and reviewed with Stockfish. Rating is illustrative.' : 'Handcrafted demos reviewed with Stockfish. Ratings are illustrative; these are not Lichess source puzzles.'}</p>
           </div>
 
           <aside class="session-card" ${awaitingFeedback || reviewing ? 'inert' : ''}>
-            <div class="session-card-heading">
-              <div>
-                <p class="eyebrow">YOUR SESSION</p>
-                <h2>${session?.phase === 'complete' || session?.phase === 'given-up' ? 'Summary' : 'Calculate'}</h2>
-              </div>
-              <span class="phase-index">${phaseNumber(session?.phase)}</span>
-            </div>
             ${renderPhaseSteps(session)}
             <div id="phase-content" class="phase-content">${renderPhase()}</div>
             ${session && session.phase !== 'complete' && session.phase !== 'given-up' ? '<button class="secondary-button" id="give-up">Give up</button>' : ''}
@@ -636,11 +623,6 @@ function render(): void {
           </aside>
         </section>
       </main>
-
-      <footer>
-        <span>Puzzlo · local prototype</span>
-        <span>Progress is saved on this device.</span>
-      </footer>
     </div>
   `;
 
@@ -648,8 +630,6 @@ function render(): void {
   if (!newBoard) throw new Error('Missing chessboard element');
   if (preserveBoard && previousBoard) newBoard.replaceWith(previousBoard);
 
-  const title = document.querySelector<HTMLHeadingElement>('#puzzle-title');
-  if (title) title.textContent = puzzle ? 'Puzzle' : 'No puzzle available';
   const rating = document.querySelector<HTMLSpanElement>('#puzzle-rating');
   if (rating) rating.textContent = puzzle ? `${puzzle.rating}` : '—';
 
@@ -693,14 +673,6 @@ function render(): void {
     ),
   );
   bindEvents();
-}
-
-function phaseNumber(phase: SessionState['phase'] | undefined): string {
-  if (phase === 'diagnosis') return '01 / 04';
-  if (phase === 'blunder') return '02 / 04';
-  if (phase === 'tree') return '03 / 04';
-  if (phase === 'prophylaxis') return '04 / 04';
-  return phase === 'complete' ? '✓' : '—';
 }
 
 function bindEvents(): void {

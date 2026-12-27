@@ -129,25 +129,6 @@ h2 {
   background: var(--surface);
 }
 
-.puzzle-heading,
-.session-card-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.puzzle-heading h2,
-.session-card-heading h2 {
-  margin-bottom: 0;
-  font-size: 17px;
-  letter-spacing: -0.3px;
-}
-
-.puzzle-heading .eyebrow,
-.session-card-heading .eyebrow {
-  margin-bottom: 5px;
-}
-
 .secondary-button,
 .primary-button {
   min-height: 40px;
@@ -191,11 +172,10 @@ h2 {
 }
 
 .puzzle-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   margin: 0 0 13px;
-}
-
-.puzzle-heading h2 {
-  font-size: 19px;
 }
 
 .source-link {
@@ -292,38 +272,16 @@ h2 {
   font-size: 11px;
 }
 
-.demo-disclaimer {
-  margin: 12px 0 0;
-  color: #839086;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
 .session-card {
   min-height: 430px;
   padding: 22px;
-}
-
-.session-card-heading {
-  padding-bottom: 17px;
-  border-bottom: 1px solid var(--line);
-}
-
-.session-card-heading h2 {
-  font-size: 20px;
-}
-
-.phase-index {
-  color: var(--green);
-  font-family: Consolas, monospace;
-  font-size: 11px;
 }
 
 .phase-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
-  margin: 16px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -587,17 +545,6 @@ h2 {
   font-weight: 500;
 }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 38px 0 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  color: #78867b;
-  font-size: 10px;
-}
-
 .loading-state,
 .fatal-error {
   max-width: 620px;
@@ -650,9 +597,5 @@ footer {
 
   .board-frame {
     border-width: 4px;
-  }
-
-  footer {
-    flex-direction: column;
   }
 }
