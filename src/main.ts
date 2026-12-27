@@ -22,6 +22,7 @@ import {
 import { applyUci, positionFromFen, replayMoves } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
+  advanceToBlunder,
   answerDiagnosis,
   createSession,
   giveUp,
@@ -36,6 +37,7 @@ import {
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
 import { moveHistory } from './session/move-history';
+import { buildVariationTree, type VariationTreeChild, type VariationTreeNode } from './session/variation-tree';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -108,7 +110,7 @@ function positionAfterBlunder() {
 }
 
 function resumedPosition(selected: Puzzle, state: SessionState) {
-  if (state.phase === 'given-up') return positionAfterBlunder();
+  if (state.phase === 'blunder' || state.phase === 'given-up') return positionAfterBlunder();
   if (state.phase === 'tree') {
     const afterBlunder = positionAfterBlunder();
     if (state.activeLine === null) return afterBlunder;
@@ -127,7 +129,7 @@ function lastMoveForSession(selected: Puzzle, state: SessionState): string | und
     const line = selected.tree.lines[state.activeLine];
     return line?.moves[state.nextPly - 1] ?? selected.start.blunderUci;
   }
-  if (state.phase === 'given-up') return selected.start.blunderUci;
+  if (state.phase === 'blunder' || state.phase === 'given-up') return selected.start.blunderUci;
   return state.phase === 'complete' ? selected.prophylaxisUci : undefined;
 }
 
@@ -173,7 +175,11 @@ function resumedGlyph(
   state: SessionState,
   displayedPosition: ReturnType<typeof positionFromFen>,
 ): BoardGlyph | undefined {
-  if (state.phase === 'given-up' || (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0))) {
+  if (
+    state.phase === 'blunder' ||
+    state.phase === 'given-up' ||
+    (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0))
+  ) {
     return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
   if (state.phase === 'complete') {
@@ -277,6 +283,17 @@ function onBoardMove(origin: string, destination: string): void {
   );
 }
 
+function syncBoardToSession(): void {
+  if (!puzzle || !session) return;
+  const nextPosition = resumedPosition(puzzle, session);
+  position = nextPosition;
+  lastMoveUci = lastMoveForSession(puzzle, session);
+  boardGlyph = resumedGlyph(puzzle, session, nextPosition);
+  failedMove = undefined;
+  hintMessage = '';
+  hintedSquare = undefined;
+}
+
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   historyIndex = null;
   puzzle = selected;
@@ -285,7 +302,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
     : createSession(selected);
   if (session.phase === 'tree' && session.activeLine === null) {
     const nextLine = session.solvedLines.findIndex((solved) => !solved);
-    if (nextLine >= 0) session = selectLine(session, nextLine);
+    if (nextLine >= 0) session = selectLine(session, nextLine, selected);
   }
   position = resumedPosition(selected, session);
   lastMoveUci = lastMoveForSession(selected, session);
@@ -308,38 +325,50 @@ function renderLineMoves(
   currentSession: SessionState,
   revealAll: boolean,
   showShape: boolean,
+  fromIndex = 0,
+  toIndex = line.moves.length,
 ): string {
   const cursor = positionFromFen(selectedPuzzle.start.fen);
   applyUci(cursor, selectedPuzzle.start.blunderUci);
+  for (let index = 0; index < fromIndex; index++) {
+    const moveUci = line.moves[index];
+    if (!moveUci) break;
+    applyUci(cursor, moveUci);
+  }
   const playedCount = revealedMoveCount(currentSession, lineIndex, line.moves.length);
-  const revealedCount = revealAll
-    ? line.moves.length
-    : playedCount;
+  const revealedCount = revealAll ? line.moves.length : playedCount;
+  const tokens: string[] = [];
 
-  return line.moves
-    .map((moveUci, index) => {
-      if (index >= revealedCount) {
-        return showShape
-          ? '<span class="move-token move-slot" aria-label="Unplayed move"></span>'
+  for (let index = fromIndex; index < Math.min(toIndex, line.moves.length); index++) {
+    const moveUci = line.moves[index];
+    if (!moveUci) continue;
+    if (index >= revealedCount) {
+      if (showShape) {
+        tokens.push('<span class="move-token move-slot" aria-label="Unplayed move"></span>');
+      }
+      continue;
+    }
+    const move = parseUci(moveUci);
+    if (!move) throw new Error(`Invalid move ${moveUci} in puzzle ${selectedPuzzle.id}`);
+    const moveNumber = Number(makeFen(cursor.toSetup()).split(' ')[5] ?? 1);
+    const prefix =
+      cursor.turn === 'white'
+        ? `${moveNumber}. `
+        : index === fromIndex
+          ? `${moveNumber}... `
           : '';
-      }
-      const move = parseUci(moveUci);
-      if (!move) throw new Error(`Invalid move ${moveUci} in puzzle ${selectedPuzzle.id}`);
-      const moveNumber = Number(makeFen(cursor.toSetup()).split(' ')[5] ?? 1);
-      const prefix =
-        cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
-      const notation = `${prefix}${makeSan(cursor, move)}`;
-      applyUci(cursor, moveUci);
-      let glyphKind: BoardGlyphKind | undefined;
-      if (index < playedCount) {
-        if (index % 2 === 0) glyphKind = glyphKindForMove('correct', cursor);
-        else if (cursor.isCheckmate()) glyphKind = 'checkmate';
-      }
-      const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
-      const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
-      return `<span class="move-token">${escapeHtml(displayNotation)}${glyph}</span>`;
-    })
-    .join('');
+    const notation = `${prefix}${makeSan(cursor, move)}`;
+    applyUci(cursor, moveUci);
+    let glyphKind: BoardGlyphKind | undefined;
+    if (index < playedCount) {
+      if (index % 2 === 0) glyphKind = glyphKindForMove('correct', cursor);
+      else if (cursor.isCheckmate()) glyphKind = 'checkmate';
+    }
+    const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
+    const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
+    tokens.push(`<span class="move-token">${escapeHtml(displayNotation)}${glyph}</span>`);
+  }
+  return tokens.join('');
 }
 
 function renderBlunderMove(selectedPuzzle: Puzzle): string {
@@ -375,43 +404,117 @@ function renderMoveTree(
   const showShape =
     revealAll ||
     currentSession.hintsUsed.some((hintIndex) => selectedPuzzle.hints[hintIndex] === 'treeShape');
-  const branches = selectedPuzzle.tree.lines
-    .map((line, index) => {
-      const solved = currentSession.solvedLines[index];
-      const active = currentSession.activeLine === index;
-      const locked = currentSession.activeLine !== null && !active;
-      const status = solved ? 'Solved' : active ? 'In progress' : 'To explore';
-      return `
-        <button
-          class="branch-button${active ? ' is-active' : ''}"
-          data-line="${index}"
-          ${!interactive || solved || active || locked ? 'disabled' : ''}
-        >
-          <span class="branch-heading">
-            <span class="branch-name">Line ${index + 1}</span>
-            <span class="branch-status">${status}</span>
-          </span>
-          <span class="branch-moves">${renderLineMoves(
-            selectedPuzzle,
-            line,
-            index,
-            currentSession,
-            revealAll,
-            showShape,
-          )}${active && failedMove?.phase === 'tree'
-            ? `<span class="move-token">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
-            : ''}</span>
-        </button>
-      `;
-    })
-    .join('');
+  const lines = selectedPuzzle.tree.lines;
+  const tree = buildVariationTree(lines);
+
+  function representativeIndex(indices: readonly number[]): number {
+    if (
+      currentSession.activeLine !== null &&
+      indices.includes(currentSession.activeLine)
+    ) {
+      return currentSession.activeLine;
+    }
+    return indices.find((index) => currentSession.solvedLines[index]) ?? indices[0] ?? 0;
+  }
+
+  function edgeToken(child: VariationTreeChild, depth: number): string {
+    const lineIndex = representativeIndex(child.node.lineIndices);
+    const line = lines[lineIndex];
+    if (!line) return '';
+    const token = renderLineMoves(
+      selectedPuzzle,
+      line,
+      lineIndex,
+      currentSession,
+      revealAll,
+      showShape,
+      depth,
+      depth + 1,
+    );
+    return token || '<span class="move-token move-slot" aria-label="Unplayed move"></span>';
+  }
+
+  function leafButton(lineIndex: number, depth: number): string {
+    const line = lines[lineIndex];
+    if (!line) return '';
+    const solved = currentSession.solvedLines[lineIndex];
+    const active = currentSession.activeLine === lineIndex;
+    const locked = currentSession.activeLine !== null && !active;
+    const suffixMoves = renderLineMoves(
+      selectedPuzzle,
+      line,
+      lineIndex,
+      currentSession,
+      revealAll,
+      showShape,
+      depth,
+    );
+    const failed =
+      active && failedMove?.phase === 'tree'
+        ? `<span class="move-token">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
+        : '';
+    const body = `${suffixMoves}${failed}` ||
+      '<span class="move-token move-slot" aria-label="Unplayed variation"></span>';
+    return `
+      <button
+        class="branch-button${active ? ' is-active' : ''}${solved ? ' is-solved' : ''}"
+        data-line="${lineIndex}"
+        aria-label="Variation ${lineIndex + 1}"
+        ${!interactive || solved || active || locked ? 'disabled' : ''}
+      >
+        <span class="branch-moves">${body}</span>
+      </button>
+    `;
+  }
+
+  function renderSubtree(node: VariationTreeNode, depth: number): string {
+    if (node.children.length === 0) return '';
+    if (node.children.length === 1) {
+      const child = node.children[0]!;
+      if (child.node.lineIndices.length === 1) {
+        return leafButton(child.node.lineIndices[0]!, depth);
+      }
+      return `<div class="branch-line">${edgeToken(child, depth)}</div>${renderSubtree(child.node, depth + 1)}`;
+    }
+    const children = node.children
+      .map((child) => {
+        if (child.node.lineIndices.length === 1) {
+          return leafButton(child.node.lineIndices[0]!, depth);
+        }
+        const token = edgeToken(child, depth);
+        const nested = renderSubtree(child.node, depth + 1);
+        return `<div class="branch-fork"><div class="branch-line">${token}</div>${nested}</div>`;
+      })
+      .join('');
+    return `<div class="branch-list">${children}</div>`;
+  }
+
+  let treeMarkup = '';
+  if (lines.length === 1) {
+    treeMarkup = leafButton(0, 0);
+  } else {
+    let node = tree;
+    let depth = 0;
+    const prefixTokens: string[] = [];
+    while (node.children.length === 1) {
+      const child = node.children[0]!;
+      if (child.node.lineIndices.length === 1) break;
+      prefixTokens.push(edgeToken(child, depth));
+      node = child.node;
+      depth += 1;
+    }
+    if (prefixTokens.length > 0) {
+      treeMarkup += `<div class="move-tree-prefix">${prefixTokens.join('')}</div>`;
+    }
+    treeMarkup += renderSubtree(node, depth);
+  }
 
   return `
     <section class="move-tree" aria-label="Move tree">
       <h3 class="move-tree-heading">Move tree</h3>
       <p class="move-tree-root">${interactive ? 'After the blunder' : 'Solution branches'}</p>
       ${renderBlunderMove(selectedPuzzle)}
-      <div class="branch-list">${branches}</div>
+      ${treeMarkup}
     </section>
   `;
 }
@@ -427,7 +530,15 @@ function renderSolutionReveal(selectedPuzzle: Puzzle): string {
 function renderPhaseActions(): string {
   if (!puzzle || !session || session.phase === 'complete' || session.phase === 'given-up') return '';
   const actions: string[] = [];
-  if (session.phase === 'tree') {
+  const nextButton = '<button class="primary-button" id="next-phase">Next</button>';
+  if (session.phase === 'diagnosis' && session.diagnosisSolved) {
+    actions.push(nextButton);
+  } else if (session.phase === 'blunder') {
+    actions.push(nextButton);
+  } else if (session.phase === 'tree') {
+    if (session.activeLine === null && session.solvedLines.some((solved) => !solved)) {
+      actions.push(nextButton);
+    }
     actions.push(`<button class="secondary-button" id="use-hint" ${session.hintsUsed.length >= puzzle.hints.length ? 'disabled' : ''}>
       Hint (${session.hintsUsed.length}/${puzzle.hints.length})
     </button>`);
@@ -446,11 +557,14 @@ function renderPhase(): string {
   if (!selectedPuzzle || !currentSession) return '<p>Select a puzzle to begin.</p>';
 
   if (currentSession.phase === 'diagnosis') {
+    const solved = Boolean(currentSession.diagnosisSolved);
     const answerButton = (answer: Diagnosis, label: string) => {
       const marker = diagnosisFeedback?.answer === answer
         ? glyphMarkup(diagnosisFeedback.correct ? 'correct' : 'incorrect')
-        : '';
-      return `<button class="secondary-button" data-diagnosis="${answer}"><span>${label}</span>${marker}</button>`;
+        : solved && answer === selectedPuzzle.diagnosis
+          ? glyphMarkup('correct')
+          : '';
+      return `<button class="secondary-button" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
     };
     return `
       <h2>Position assessment</h2>
@@ -469,8 +583,7 @@ function renderPhase(): string {
     const san = move ? makeSan(before, move) : selectedPuzzle.start.blunderUci;
     return `
       <h2>The blunder</h2>
-      <p>The side to move played <strong>${escapeHtml(san)}</strong>.</p>
-      <button class="primary-button" id="play-blunder">Play the blunder</button>
+      <p>Your opponent played <strong>${escapeHtml(san)}</strong> which is a blunder.</p>
     `;
   }
 
@@ -485,7 +598,6 @@ function renderPhase(): string {
       <h2>${lineInstruction}</h2>
       <p>${treeInstruction}</p>
       ${renderMoveTree(selectedPuzzle, currentSession, false)}
-      ${currentSession.activeLine !== null ? `<p class="muted">Active line: ${currentSession.activeLine + 1}</p>` : ''}
       ${renderFailedMove(currentSession.phase)}
     `;
   }
@@ -689,8 +801,10 @@ function bindEvents(): void {
     });
   }
 
-  document.querySelector<HTMLButtonElement>('#play-blunder')?.addEventListener('click', () => {
-    void handlePlayBlunder().catch((error: unknown) => reportError('Could not play the blunder', error));
+  document.querySelector<HTMLButtonElement>('#next-phase')?.addEventListener('click', () => {
+    void handleNextPhase().catch((error: unknown) =>
+      reportError('Could not continue to the next phase', error),
+    );
   });
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-line]')) {
@@ -736,57 +850,83 @@ async function handleGiveUp(): Promise<void> {
 }
 
 async function handleDiagnosis(answer: Diagnosis): Promise<void> {
-  if (!puzzle || !session || awaitingFeedback || session.phase !== 'diagnosis') return;
+  if (
+    !puzzle ||
+    !session ||
+    awaitingFeedback ||
+    session.phase !== 'diagnosis' ||
+    session.diagnosisSolved
+  ) return;
   const previousPhase = session.phase;
   const next = answerDiagnosis(session, answer, puzzle.diagnosis);
-  const correct = next.phase !== previousPhase;
+  const correct = Boolean(next.diagnosisSolved);
   diagnosisFeedback = { answer, correct };
   showFeedback(
-    correct ? 'Correct. Now replay the blunder.' : 'Try evaluating the position again.',
+    correct ? 'Correct. Continue to the blunder.' : 'Try evaluating the position again.',
     correct ? 'success' : 'error',
   );
-  if (correct) {
-    awaitingFeedback = true;
-    render();
-    await feedbackPause();
-    awaitingFeedback = false;
-    diagnosisFeedback = undefined;
-  }
   session = next;
   render();
   await persistAction(previousPhase, correct);
 }
 
-async function handlePlayBlunder(): Promise<void> {
-  if (!puzzle || !session || session.phase !== 'blunder') return;
-  const next = positionFromFen(puzzle.start.fen);
-  const sanMove = parseUci(puzzle.start.blunderUci);
-  if (!sanMove) throw new Error(`Invalid blunder ${puzzle.start.blunderUci}`);
-  const san = makeSan(next, sanMove);
-  applyUci(next, puzzle.start.blunderUci);
-  position = next;
-  lastMoveUci = puzzle.start.blunderUci;
-  failedMove = undefined;
-  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', next);
-  session = playBlunder(session);
-  showFeedback(
-    `Played ${san}. ${puzzle.goal === 'draw' ? 'Find the drawing line.' : 'Find the best punishment.'}`,
-    'neutral',
-  );
-  await persistAction('blunder', true, puzzle.start.blunderUci);
-  render();
+async function handleNextPhase(): Promise<void> {
+  if (!puzzle || !session) return;
+  if (session.phase === 'diagnosis' && session.diagnosisSolved) {
+    session = advanceToBlunder(session);
+    const afterBlunder = positionAfterBlunder();
+    position = afterBlunder;
+    lastMoveUci = puzzle.start.blunderUci;
+    failedMove = undefined;
+    boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
+    diagnosisFeedback = undefined;
+    hintMessage = '';
+    hintedSquare = undefined;
+    showFeedback('The blunder has been played.', 'neutral');
+    await persistAction('blunder', true, puzzle.start.blunderUci);
+    render();
+    return;
+  }
+  if (session.phase === 'blunder') {
+    session = playBlunder(session);
+    failedMove = undefined;
+    hintMessage = '';
+    hintedSquare = undefined;
+    showFeedback(
+      puzzle.goal === 'draw' ? 'Find the drawing line.' : 'Find the best punishment.',
+      'neutral',
+    );
+    try {
+      await persistProgress();
+    } catch (error) {
+      reportError('Could not save progress', error);
+    }
+    render();
+    return;
+  }
+  if (session.phase === 'tree' && session.activeLine === null) {
+    const nextLine = session.solvedLines.findIndex((solved) => !solved);
+    if (nextLine < 0) return;
+    const nextSession = selectLine(session, nextLine, puzzle);
+    if (nextSession === session) return;
+    session = nextSession;
+    syncBoardToSession();
+    showFeedback('Play the move shown by the position.', 'neutral');
+    try {
+      await persistProgress();
+    } catch (error) {
+      reportError('Could not save progress', error);
+    }
+    render();
+  }
 }
 
 async function handleSelectLine(index: number): Promise<void> {
   if (!puzzle || !session) return;
-  const nextSession = selectLine(session, index);
+  const nextSession = selectLine(session, index, puzzle);
   if (nextSession === session) return;
   session = nextSession;
-  const afterBlunder = positionAfterBlunder();
-  position = afterBlunder;
-  lastMoveUci = puzzle.start.blunderUci;
-  failedMove = undefined;
-  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
+  syncBoardToSession();
   showFeedback('Play the move shown by the position.', 'neutral');
   await persistAction('tree', true);
   render();
@@ -868,11 +1008,14 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     hintMessage = '';
     hintedSquare = undefined;
     if (result.lineComplete && !result.allLinesComplete) {
-      const afterBlunder = positionAfterBlunder();
-      position = afterBlunder;
-      lastMoveUci = puzzle.start.blunderUci;
-      boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
-      showFeedback('Variation complete. Explore another branch.', 'success');
+      position = nextPosition;
+      lastMoveUci = result.opponentMove ?? moveUci;
+      if (result.opponentMove) {
+        boardGlyph = nextPosition.isCheckmate()
+          ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
+          : undefined;
+      }
+      showFeedback('Line complete. Press Next to continue.', 'success');
     } else if (result.allLinesComplete) {
       position = positionFromFen(puzzle.start.fen);
       lastMoveUci = undefined;

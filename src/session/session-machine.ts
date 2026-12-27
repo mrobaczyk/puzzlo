@@ -7,6 +7,7 @@ export type SessionPhase = 'diagnosis' | 'blunder' | 'tree' | 'prophylaxis' | 'c
 export interface SessionState {
   phase: SessionPhase;
   diagnosisAttempts: number;
+  diagnosisSolved?: boolean;
   mistakes: number;
   solvedLines: boolean[];
   activeLine: number | null;
@@ -30,6 +31,7 @@ export function createSession(puzzle: Puzzle): SessionState {
   return {
     phase: 'diagnosis',
     diagnosisAttempts: 0,
+    diagnosisSolved: false,
     mistakes: 0,
     solvedLines: puzzle.tree.lines.map(() => false),
     activeLine: null,
@@ -64,6 +66,11 @@ export function answerDiagnosis(
   if (answer !== expected) {
     return { ...state, diagnosisAttempts: state.diagnosisAttempts + 1 };
   }
+  return { ...state, diagnosisSolved: true };
+}
+
+export function advanceToBlunder(state: SessionState): SessionState {
+  if (state.phase !== 'diagnosis' || !state.diagnosisSolved) return state;
   return { ...state, phase: 'blunder' };
 }
 
@@ -78,7 +85,31 @@ export function playBlunder(state: SessionState): SessionState {
   };
 }
 
-export function selectLine(state: SessionState, lineIndex: number): SessionState {
+export function branchStartPly(puzzle: Puzzle, lineIndex: number): number {
+  const moves = puzzle.tree.lines[lineIndex]?.moves;
+  if (!moves) return 0;
+  let maxShared = 0;
+  for (const [index, other] of puzzle.tree.lines.entries()) {
+    if (index === lineIndex) continue;
+    let shared = 0;
+    while (
+      shared < moves.length &&
+      shared < other.moves.length &&
+      moves[shared] === other.moves[shared]
+    ) {
+      shared++;
+    }
+    maxShared = Math.max(maxShared, shared);
+  }
+  if (maxShared >= moves.length) return 0;
+  return maxShared % 2 === 1 ? Math.min(maxShared + 1, moves.length) : maxShared;
+}
+
+export function selectLine(
+  state: SessionState,
+  lineIndex: number,
+  puzzle?: Puzzle,
+): SessionState {
   if (
     state.phase !== 'tree' ||
     state.activeLine !== null ||
@@ -86,7 +117,11 @@ export function selectLine(state: SessionState, lineIndex: number): SessionState
   ) {
     return state;
   }
-  return { ...state, activeLine: lineIndex, nextPly: 0 };
+  return {
+    ...state,
+    activeLine: lineIndex,
+    nextPly: puzzle ? branchStartPly(puzzle, lineIndex) : 0,
+  };
 }
 
 export function revealedMoveCount(

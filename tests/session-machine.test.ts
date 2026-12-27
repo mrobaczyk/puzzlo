@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { puzzles } from '../src/data/puzzles';
 import { createHint } from '../src/session/hints';
 import {
+  advanceToBlunder,
   answerDiagnosis,
+  branchStartPly,
   createSession,
   giveUp,
   migrateHintState,
@@ -44,7 +46,10 @@ describe('extended session', () => {
     const puzzle = puzzles[0]!;
     const treeState = { ...createSession(puzzle), phase: 'tree' as const };
 
-    expect(createHint(puzzle, treeState, 'goal').text).toContain('winning continuation');
+    expect(createHint(puzzle, treeState, 'goal').text).toBe('You are winning now.');
+    expect(createHint({ ...puzzle, goal: 'draw' }, treeState, 'goal').text).toBe(
+      'You have a chance to draw now.',
+    );
     expect(createHint(puzzle, treeState, 'themes').text).toContain('king attack');
     expect(createHint(puzzle, treeState, 'treeShape').text).toContain('1 branch');
     expect(createHint(puzzle, treeState, 'moveKind').text).toContain('gives check');
@@ -90,6 +95,10 @@ describe('extended session', () => {
     expect(state.diagnosisAttempts).toBe(1);
 
     state = answerDiagnosis(state, puzzle.diagnosis, puzzle.diagnosis);
+    expect(state.phase).toBe('diagnosis');
+    expect(state.diagnosisSolved).toBe(true);
+    state = advanceToBlunder(state);
+    expect(state.phase).toBe('blunder');
     state = playBlunder(state);
     expect(state.activeLine).toBe(0);
     state = selectLine(state, 0);
@@ -115,7 +124,9 @@ describe('extended session', () => {
         ],
       },
     };
-    let state = playBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis));
+    let state = playBlunder(
+      advanceToBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+    );
     state = selectLine(state, 0);
     expect(selectLine(state, 1)).toBe(state);
     const first = submitTreeMove(state, puzzle, puzzle.tree.lines[0]!.moves[0]!);
@@ -134,7 +145,9 @@ describe('extended session', () => {
 
   it('plays every response in the branched game-based puzzle before prophylaxis', () => {
     const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
-    let state = playBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis));
+    let state = playBlunder(
+      advanceToBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+    );
     for (const [index, line] of puzzle.tree.lines.entries()) {
       if (index > 0) state = selectLine(state, index);
       for (let ply = 0; ply < line.moves.length; ply += 2) {
@@ -151,6 +164,33 @@ describe('extended session', () => {
       );
     }
     expect(submitProphylaxis(state, puzzle, puzzle.prophylaxisUci).state.phase).toBe('complete');
+  });
+
+  it('starts a new branch after the shared solver move and differing reply', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
+    expect(branchStartPly(puzzle, 0)).toBe(2);
+    expect(branchStartPly(puzzle, 1)).toBe(2);
+    expect(branchStartPly(puzzle, 2)).toBe(2);
+
+    const state = { ...createSession(puzzle), phase: 'tree' as const };
+    const selected = selectLine(state, 1, puzzle);
+    expect(selected.activeLine).toBe(1);
+    expect(selected.nextPly).toBe(2);
+  });
+
+  it('starts a branch right at the shared position when the fork is on a solver move', () => {
+    const puzzle = puzzles[0]!;
+    const branching = {
+      ...puzzle,
+      tree: {
+        lines: [
+          { id: 'a', moves: ['d8h4', 'g2g3', 'h4e4'] },
+          { id: 'b', moves: ['d8h4', 'g2g3', 'h4e7'] },
+        ],
+      },
+    };
+    expect(branchStartPly(branching, 0)).toBe(2);
+    expect(branchStartPly(branching, 1)).toBe(2);
   });
 
   it('returns distinct hints without repeating them', () => {

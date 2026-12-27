@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Puzzle } from '../src/domain/puzzle';
 import { moveHistory } from '../src/session/move-history';
 import {
+  advanceToBlunder,
   answerDiagnosis,
   createSession,
   giveUp,
@@ -35,7 +36,7 @@ const puzzle: Puzzle = {
 
 function startTree() {
   const session = createSession(puzzle);
-  return playBlunder(answerDiagnosis(session, 'balanced', puzzle.diagnosis));
+  return playBlunder(advanceToBlunder(answerDiagnosis(session, 'balanced', puzzle.diagnosis)));
 }
 
 describe('move history', () => {
@@ -68,6 +69,15 @@ describe('move history', () => {
     expect(frames.at(-1)?.glyph).toBe('correct');
   });
 
+  it('shows the blunder frame immediately in the blunder phase', () => {
+    const started = advanceToBlunder(
+      answerDiagnosis(createSession(puzzle), 'balanced', puzzle.diagnosis),
+    );
+    const frames = moveHistory(puzzle, started);
+    expect(frames.map((frame) => frame.lastMove)).toEqual([undefined, 'e2e4']);
+    expect(frames[1]?.glyph).toBe('blunder');
+  });
+
   it('does not expose unplayed moves when giving up mid-line', () => {
     const result = submitTreeMove(startTree(), puzzle, 'e7e5');
     const frames = moveHistory(puzzle, giveUp(result.state));
@@ -86,7 +96,7 @@ describe('move history', () => {
       prophylaxisUci: 'e2e3',
     };
     const started = playBlunder(
-      answerDiagnosis(createSession(matePuzzle), 'balanced', matePuzzle.diagnosis),
+      advanceToBlunder(answerDiagnosis(createSession(matePuzzle), 'balanced', matePuzzle.diagnosis)),
     );
     const result = submitTreeMove(started, matePuzzle, 'd8h4');
     expect(result.kind).toBe('correct');

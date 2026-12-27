@@ -12,7 +12,17 @@ export interface MoveFrame {
 
 export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] {
   const frames: MoveFrame[] = [{ fen: puzzle.start.fen }];
-  if (session.phase === 'diagnosis' || session.phase === 'blunder') return frames;
+  if (session.phase === 'diagnosis') return frames;
+  if (session.phase === 'blunder') {
+    const position = positionFromFen(puzzle.start.fen);
+    applyUci(position, puzzle.start.blunderUci);
+    frames.push({
+      fen: makeFen(position.toSetup()),
+      lastMove: puzzle.start.blunderUci,
+      glyph: glyphKindForMove('blunder', position),
+    });
+    return frames;
+  }
 
   const addLine = (moves: string[]) => {
     const position = positionFromFen(puzzle.start.fen);

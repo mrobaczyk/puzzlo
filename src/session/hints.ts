@@ -103,8 +103,8 @@ export function createHint(puzzle: Puzzle, state: SessionState, type: HintType):
       state.phase === 'prophylaxis'
         ? 'Prevent the blunder and keep the position safe.'
         : puzzle.goal === 'draw'
-          ? 'Find a way to save the draw.'
-          : 'Find a winning continuation.';
+          ? 'You have a chance to draw now.'
+          : 'You are winning now.';
     return { text };
   }
   if (type === 'themes') {
