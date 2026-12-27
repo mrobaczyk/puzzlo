@@ -17,7 +17,7 @@ describe('filterPuzzles', () => {
       new Set(),
     );
 
-    expect(result.map((puzzle) => puzzle.id)).toEqual(['demo-scholars-mate']);
+    expect(result.map((puzzle) => puzzle.id)).toEqual(['lichess-tactic-01']);
   });
 
   it('supports OR theme matching and excludes completed IDs', () => {
@@ -31,10 +31,10 @@ describe('filterPuzzles', () => {
         themeMode: 'or',
         excludeCompleted: true,
       },
-      new Set(['demo-scholars-mate']),
+      new Set(['lichess-tactic-01']),
     );
 
-    expect(result.some((puzzle) => puzzle.id === 'demo-scholars-mate')).toBe(false);
+    expect(result.some((puzzle) => puzzle.id === 'lichess-tactic-01')).toBe(false);
     expect(result.length).toBeGreaterThan(0);
   });
 });

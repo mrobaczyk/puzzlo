@@ -29,11 +29,11 @@ describe('extended session', () => {
     expect(giveUp(complete)).toBe(complete);
   });
   it('reveals the tree phase and advances to prophylaxis when giving up the tree', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-03')!;
     const state = { ...createSession(puzzle), phase: 'tree' as const, activeLine: 0 };
     const revealed = giveUpTree(state, puzzle);
     expect(revealed.phase).toBe('prophylaxis');
-    expect(revealed.solvedLines).toEqual([true, true, true]);
+    expect(revealed.solvedLines).toEqual([true]);
     expect(revealed.activeLine).toBeNull();
     expect(giveUpTree(revealed, puzzle)).toBe(revealed);
   });
@@ -64,15 +64,15 @@ describe('extended session', () => {
     expect(createHint(puzzle, treeState, 'themes').text).toContain('king attack');
     expect(createHint(puzzle, treeState, 'treeShape').text).toContain('1 branch');
     expect(createHint(puzzle, treeState, 'moveKind').text).toContain('gives check');
-    expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('h4');
-    expect(createHint(puzzle, treeState, 'piece').text).toContain('queen on d8');
-    expect(createHint(puzzle, treeState, 'piece').text).not.toContain('h4');
-    expect(createHint(puzzle, treeState, 'piece').highlightedSquare).toBe('d8');
+    expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('e6');
+    expect(createHint(puzzle, treeState, 'piece').text).toContain('queen on b3');
+    expect(createHint(puzzle, treeState, 'piece').text).not.toContain('e6');
+    expect(createHint(puzzle, treeState, 'piece').highlightedSquare).toBe('b3');
 
     const defenseState = { ...treeState, phase: 'prophylaxis' as const };
-    expect(createHint(puzzle, defenseState, 'piece').text).toContain('pawn on e2');
+    expect(createHint(puzzle, defenseState, 'piece').text).toContain('king on f7');
     expect(createHint(puzzle, defenseState, 'moveKind').text).toContain('quiet');
-    expect(createHint(puzzle, defenseState, 'piece').text).not.toContain('e3');
+    expect(createHint(puzzle, defenseState, 'piece').text).not.toContain('e8');
   });
 
   it('reveals only moves already played in each variation', () => {
@@ -154,8 +154,8 @@ describe('extended session', () => {
     expect(second.state.phase).toBe('prophylaxis');
   });
 
-  it('plays every response in the branched game-based puzzle before prophylaxis', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
+  it('plays every response in the long game-based puzzle before prophylaxis', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-03')!;
     let state = playBlunder(
       advanceToBlunder(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
     );
@@ -178,13 +178,21 @@ describe('extended session', () => {
   });
 
   it('starts a new branch after the shared solver move and differing reply', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
-    expect(branchStartPly(puzzle, 0)).toBe(2);
-    expect(branchStartPly(puzzle, 1)).toBe(2);
-    expect(branchStartPly(puzzle, 2)).toBe(2);
+    const puzzle = puzzles[0]!;
+    const branching = {
+      ...puzzle,
+      tree: {
+        lines: [
+          { id: 'a', moves: ['d8h4', 'g2g3', 'h4e4'] },
+          { id: 'b', moves: ['d8h4', 'e2e3', 'h4e7'] },
+        ],
+      },
+    };
+    expect(branchStartPly(branching, 0)).toBe(2);
+    expect(branchStartPly(branching, 1)).toBe(2);
 
-    const state = { ...createSession(puzzle), phase: 'tree' as const };
-    const selected = selectLine(state, 1, puzzle);
+    const state = { ...createSession(branching), phase: 'tree' as const };
+    const selected = selectLine(state, 1, branching);
     expect(selected.activeLine).toBe(1);
     expect(selected.nextPly).toBe(2);
   });

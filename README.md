@@ -20,7 +20,7 @@ npm run build
 
 ## Prototype
 
-The app includes handcrafted demo puzzles and puzzles based on Lichess games. Their moves are validated as legal, and the positions and primary moves have been reviewed with Stockfish; ratings are illustrative. You can play all four phases and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **Give up** to reveal the solution line and preventive move. The session panel shows the puzzle number, rating, and a link to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
+The app includes a curated set of test puzzles based on Lichess games. Their moves are validated as legal, and every solver move and preventive move was checked with Stockfish to be the only good move at that position; ratings are illustrative. You can play all four phases and save progress to IndexedDB. Hints cover themes, goal, line shape, move type, or the piece's starting square without naming its destination; use **Give up** to reveal the solution line and preventive move. The session panel shows the puzzle number, rating, and a link to the source game or the post-blunder position on Lichess. Reloading resumes an unfinished session.
 
 The board keeps the solver's perspective throughout a puzzle. The session panel highlights the current phase.
 The board uses the official `@lichess-org/chessground` library with Lichess board and piece assets, coordinates inside the board, legal-move and last-move/check highlights, and right-click or shift-drag arrows and circles.
@@ -43,7 +43,7 @@ $env:PUZZLO_STOCKFISH_DEPTH = '14'
 npm run evaluate:puzzles
 ```
 
-The script reports evaluations before and after the blunder, the engine's preferred move, and the position after the preventive move. Scores are shown from White's perspective; position assessments use a ±1.5-pawn threshold. Results help review the demo data but do not automatically rewrite it.
+The script reports evaluations before and after the blunder, the engine's preferred move, and the position after the preventive move. Scores are shown from White's perspective; position assessments use a ±1.5-pawn threshold. Results help review the test puzzle data but do not automatically rewrite it.
 
 The repository's `puzzle-author` custom agent can create and review additional
 test puzzles, including longer variations and defensive branches.

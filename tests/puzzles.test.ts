@@ -3,6 +3,7 @@ import { lichessLink } from '../src/chess/lichess-link';
 import { applyUci, positionFromFen } from '../src/chess/position';
 import { validatePuzzleSet } from '../src/chess/validate-puzzles';
 import { puzzles } from '../src/data/puzzles';
+import type { Puzzle } from '../src/domain/puzzle';
 
 describe('puzzle set', () => {
   it('contains eight locally bundled tasks with legal moves', () => {
@@ -10,18 +11,13 @@ describe('puzzle set', () => {
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
-  it('includes extended tasks with multiple branches and longer lines', () => {
+  it('includes an extended task with a longer forcing line', () => {
     const extended = puzzles.filter((puzzle) => puzzle.id.startsWith('lichess-extended-'));
-    expect(extended).toHaveLength(5);
+    expect(extended).toHaveLength(1);
+    expect(extended[0]!.id).toBe('lichess-extended-03');
     expect(
-      extended.reduce((count, puzzle) => count + puzzle.tree.lines.length, 0),
-    ).toBeGreaterThanOrEqual(7);
-    for (const puzzle of extended) {
-      expect(
-        Math.max(...puzzle.tree.lines.map((line) => line.moves.length)),
-        puzzle.id,
-      ).toBeGreaterThanOrEqual(5);
-    }
+      Math.max(...extended[0]!.tree.lines.map((line) => line.moves.length)),
+    ).toBeGreaterThanOrEqual(5);
   });
 
   it('ends winning lines in checkmate and drawn lines with insufficient material', () => {
@@ -47,27 +43,33 @@ describe('puzzle set', () => {
   });
 
   it('links to the post-blunder position with the last move in the PGN', () => {
-    const puzzle = puzzles[0]!;
+    const source = puzzles[0]!;
+    const { sourceGameUrl: _sourceGameUrl, ...base } = source;
+    const puzzle: Puzzle = {
+      ...base,
+      source: 'handcrafted-demo',
+      start: {
+        fen: 'rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2',
+        blunderUci: 'g2g4',
+      },
+    };
     const link = lichessLink(puzzle);
     const pgn = decodeURIComponent(new URL(link.href).pathname.split('/').pop() ?? '');
-    const blackPuzzle = puzzles[1]!;
-    const blackPgn = decodeURIComponent(
-      new URL(lichessLink(blackPuzzle).href).pathname.split('/').pop() ?? '',
-    );
 
     expect(link.label).toBe('Analyze position on Lichess');
     expect(pgn).toContain(`[FEN "${puzzle.start.fen}"]`);
     expect(pgn).toContain('2. g4 *');
-    expect(blackPgn).toContain('3... Nf6 *');
   });
 
-  it('links the game position to its source at the blunder', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
-    expect(lichessLink(puzzle).href).toBe('https://lichess.org/2vPFpEkA#51');
-    expect(puzzle.tree.lines.map((line) => line.moves)).toEqual([
-      ['d7d8', 'g8d8', 'e1e8', 'd8e8', 'f7e8', 'c5f8', 'e8f8'],
-      ['d7d8', 'c5g1', 'h1g1', 'g8d8', 'e1e8', 'd8e8', 'f7e8'],
-      ['d7d8', 'g8f8', 'd8f8', 'c5f8', 'f7f8'],
-    ]);
+  it('links each game-based puzzle to its source at the blunder', () => {
+    for (const puzzle of puzzles.filter((item) => item.source === 'lichess-game')) {
+      expect(puzzle.sourceGameUrl, puzzle.id).toBeDefined();
+      expect(lichessLink(puzzle)).toEqual({
+        href: puzzle.sourceGameUrl,
+        label: 'View source game on Lichess',
+      });
+    }
+    const extended = puzzles.find((item) => item.id === 'lichess-extended-03')!;
+    expect(lichessLink(extended).href).toBe('https://lichess.org/oItR6ubz#29');
   });
 });
