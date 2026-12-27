@@ -34,6 +34,7 @@ import {
   submitProphylaxis,
   submitTreeMove,
   useHint,
+  type SessionPhase,
   type SessionState,
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
@@ -62,6 +63,14 @@ let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let awaitingFeedback = false;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
+let previewPhase: SessionPhase | null = null;
+
+const PHASE_STEPS = [
+  { phase: 'diagnosis', label: 'Assessment' },
+  { phase: 'blunder', label: 'Blunder' },
+  { phase: 'tree', label: 'Calculate' },
+  { phase: 'prophylaxis', label: 'Prevent' },
+] as const;
 
 function isSafari(): boolean {
   return /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
@@ -297,6 +306,7 @@ function syncBoardToSession(): void {
 
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   historyIndex = null;
+  previewPhase = null;
   puzzle = selected;
   session = saved
     ? migrateHintState(saved.session)
@@ -528,19 +538,34 @@ function renderSolutionReveal(selectedPuzzle: Puzzle): string {
   return `<p class="solution-reveal">Preventive move: <strong>${escapeHtml(preventiveSan)}</strong></p>`;
 }
 
+function renderNextButton(): string {
+  if (!puzzle || !session || previewPhase) return '';
+  if (session.phase === 'diagnosis' && session.diagnosisSolved) {
+    return '<button class="primary-button" id="next-phase">Next</button>';
+  }
+  if (session.phase === 'blunder') {
+    return '<button class="primary-button" id="next-phase">Next</button>';
+  }
+  if (
+    session.phase === 'tree' &&
+    session.activeLine === null &&
+    session.solvedLines.some((solved) => !solved)
+  ) {
+    return '<button class="primary-button" id="next-phase">Next</button>';
+  }
+  return '';
+}
+
 function renderPhaseActions(): string {
+  if (previewPhase) {
+    return '<div class="session-actions"><button class="secondary-button" id="back-to-current">Back to current phase</button></div>';
+  }
   if (!puzzle || !session || session.phase === 'complete' || session.phase === 'given-up') return '';
   const actions: string[] = [];
-  const nextButton = '<button class="primary-button" id="next-phase">Next</button>';
   const giveUpButton = '<button class="secondary-button" id="give-up">Give up</button>';
   if (session.phase === 'diagnosis') {
-    actions.push(session.diagnosisSolved ? nextButton : giveUpButton);
-  } else if (session.phase === 'blunder') {
-    actions.push(nextButton);
+    if (!session.diagnosisSolved) actions.push(giveUpButton);
   } else if (session.phase === 'tree') {
-    if (session.activeLine === null && session.solvedLines.some((solved) => !solved)) {
-      actions.push(nextButton);
-    }
     actions.push(`<button class="secondary-button" id="use-hint" ${session.hintsUsed.length >= puzzle.hints.length ? 'disabled' : ''}>
       Hint (${session.hintsUsed.length}/${puzzle.hints.length})
     </button>`);
@@ -551,12 +576,11 @@ function renderPhaseActions(): string {
     </button>`);
     actions.push(giveUpButton);
   }
-  return `<div class="session-actions">${actions.join('')}</div>`;
+  return actions.length > 0 ? `<div class="session-actions">${actions.join('')}</div>` : '';
 }
 
-function renderPhase(): string {
+function renderPhase(currentSession: SessionState | undefined = session): string {
   const selectedPuzzle = puzzle;
-  const currentSession = session;
   if (!selectedPuzzle || !currentSession) return '<p>Select a puzzle to begin.</p>';
 
   if (currentSession.phase === 'diagnosis') {
@@ -644,26 +668,41 @@ function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
   `;
 }
 
+function phaseActiveIndex(currentSession: SessionState): number {
+  return currentSession.phase === 'complete'
+    ? PHASE_STEPS.length
+    : PHASE_STEPS.findIndex((step) => step.phase === currentSession.phase);
+}
+
+function previewSessionFor(currentSession: SessionState, phase: SessionPhase): SessionState {
+  if (phase === currentSession.phase) return currentSession;
+  if (phase === 'diagnosis') {
+    return { ...currentSession, phase: 'diagnosis', diagnosisSolved: true };
+  }
+  if (phase === 'blunder') return { ...currentSession, phase: 'blunder' };
+  if (phase === 'tree') return { ...currentSession, phase: 'tree', activeLine: null };
+  if (phase === 'prophylaxis') {
+    return { ...currentSession, phase: 'prophylaxis', activeLine: null };
+  }
+  return currentSession;
+}
+
 function renderPhaseSteps(currentSession: SessionState | undefined): string {
   if (!currentSession || currentSession.phase === 'given-up') return '';
-  const steps = [
-    { phase: 'diagnosis', label: 'Assessment' },
-    { phase: 'blunder', label: 'Blunder' },
-    { phase: 'tree', label: 'Calculate' },
-    { phase: 'prophylaxis', label: 'Prevent' },
-  ] as const;
-  const activeIndex = currentSession.phase === 'complete'
-    ? steps.length
-    : steps.findIndex((step) => step.phase === currentSession.phase);
+  const activeIndex = phaseActiveIndex(currentSession);
   return `
     <ol class="phase-steps" aria-label="Puzzle phases">
-      ${steps.map((step, index) => {
+      ${PHASE_STEPS.map((step, index) => {
         const current = index === activeIndex;
         const done = index < activeIndex;
-        return `<li class="phase-step${current ? ' is-current' : done ? ' is-done' : ''}"${current ? ' aria-current="step"' : ''}>
-          <span class="phase-step-number">${index + 1}</span>
-          <span>${step.label}</span>
-        </li>`;
+        const content = `<span class="phase-step-content"><span class="phase-step-number">${index + 1}</span><span>${step.label}</span></span>`;
+        const classes = `phase-step${current ? ' is-current' : done ? ' is-done is-clickable' : ''}${previewPhase === step.phase ? ' is-preview' : ''}`;
+        if (done) {
+          return `<li class="${classes}"${current ? ' aria-current="step"' : ''}>
+            <button class="phase-step-button" type="button" data-phase="${step.phase}">${content}</button>
+          </li>`;
+        }
+        return `<li class="${classes}"${current ? ' aria-current="step"' : ''}>${content}</li>`;
       }).join('')}
     </ol>
   `;
@@ -674,6 +713,14 @@ function render(): void {
   const completedCount = [...progressMap.values()].filter(
     (record) => record.status === 'completed',
   ).length;
+  if (previewPhase && session) {
+    const previewIndex = PHASE_STEPS.findIndex((step) => step.phase === previewPhase);
+    if (previewIndex < 0 || previewIndex >= phaseActiveIndex(session)) previewPhase = null;
+  }
+  const previewingPhase = previewPhase !== null && session !== undefined;
+  const displaySession = previewingPhase && session
+    ? previewSessionFor(session, previewPhase!)
+    : session;
   const isActive =
     session?.phase === 'prophylaxis' ||
     (session?.phase === 'tree' && session.activeLine !== null);
@@ -693,7 +740,9 @@ function render(): void {
         )
       : undefined
     : boardGlyph;
-  const canMove = Boolean(isActive && position && !awaitingFeedback && !reviewing);
+  const canMove = Boolean(
+    isActive && position && !awaitingFeedback && !reviewing && !previewingPhase,
+  );
   const preserveBoard = Boolean(ground && previousBoard);
   if (ground && !preserveBoard) {
     ground.destroy();
@@ -720,19 +769,22 @@ function render(): void {
             <div class="board-frame">
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
             </div>
-            <nav class="board-navigation" aria-label="Move history">
-              <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
-              <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
-              ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
-            </nav>
+            <div class="board-panel">
+              ${renderPhaseSteps(session)}
+              <nav class="board-navigation" aria-label="Move history">
+                <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
+                <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
+                ${renderNextButton()}
+              </nav>
+            </div>
           </div>
 
           <aside class="session-card" ${awaitingFeedback || reviewing ? 'inert' : ''}>
             ${puzzle ? renderPuzzleMeta(puzzle) : ''}
-            ${renderPhaseSteps(session)}
-            <div id="phase-content" class="phase-content">${renderPhase()}</div>
+            <div id="phase-content" class="phase-content">${renderPhase(displaySession)}</div>
             ${renderPhaseActions()}
-            ${hintMessage ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
+            ${hintMessage && !previewingPhase ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
             <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
           </aside>
         </section>
@@ -807,6 +859,16 @@ function bindEvents(): void {
     });
   }
 
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-phase]')) {
+    button.addEventListener('click', () => {
+      previewPhase = button.dataset.phase as SessionPhase;
+      render();
+    });
+  }
+  document.querySelector<HTMLButtonElement>('#back-to-current')?.addEventListener('click', () => {
+    previewPhase = null;
+    render();
+  });
   document.querySelector<HTMLButtonElement>('#next-phase')?.addEventListener('click', () => {
     void handleNextPhase().catch((error: unknown) =>
       reportError('Could not continue to the next phase', error),
@@ -846,6 +908,7 @@ function diagnosisLabel(diagnosis: Diagnosis): string {
 
 async function handleGiveUp(): Promise<void> {
   if (!puzzle || !session) return;
+  previewPhase = null;
   if (session.phase === 'diagnosis') {
     if (session.diagnosisSolved) return;
     session = { ...session, diagnosisSolved: true };
@@ -893,6 +956,7 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
     session.phase !== 'diagnosis' ||
     session.diagnosisSolved
   ) return;
+  previewPhase = null;
   const previousPhase = session.phase;
   const next = answerDiagnosis(session, answer, puzzle.diagnosis);
   const correct = Boolean(next.diagnosisSolved);
@@ -908,6 +972,7 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
 
 async function handleNextPhase(): Promise<void> {
   if (!puzzle || !session) return;
+  previewPhase = null;
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
     session = advanceToBlunder(session);
     const afterBlunder = positionAfterBlunder();
@@ -959,6 +1024,7 @@ async function handleNextPhase(): Promise<void> {
 
 async function handleSelectLine(index: number): Promise<void> {
   if (!puzzle || !session) return;
+  previewPhase = null;
   const nextSession = selectLine(session, index, puzzle);
   if (nextSession === session) return;
   session = nextSession;
@@ -970,6 +1036,7 @@ async function handleSelectLine(index: number): Promise<void> {
 
 async function handleUseHint(): Promise<void> {
   if (!puzzle || !session) return;
+  previewPhase = null;
   const treePhase = session.phase === 'tree';
   const previousCount = treePhase
     ? session.hintsUsed.length
@@ -1008,7 +1075,7 @@ async function handleLoadPuzzle(): Promise<void> {
 }
 
 async function handleBoardMove(origin: string, destination: string): Promise<void> {
-  if (!puzzle || !session || !position || awaitingFeedback) return;
+  if (!puzzle || !session || !position || awaitingFeedback || previewPhase) return;
   const moveUci = `${origin}${destination}`;
   const beforeMove = position;
   const nextPosition = position.clone();

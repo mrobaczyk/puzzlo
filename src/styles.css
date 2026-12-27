@@ -282,8 +282,8 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: min(100%, 580px);
-  margin: 10px auto 0;
+  width: 100%;
+  margin: 0;
 }
 
 .board-navigation button {
@@ -300,10 +300,21 @@ h2 {
   padding: 22px;
 }
 
+.board-panel {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 580px);
+  margin: 10px auto 0;
+}
+
+.board-panel #next-phase {
+  margin-left: auto;
+}
+
 .phase-steps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -313,12 +324,42 @@ h2 {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--muted);
   font-size: 11px;
+}
+
+.phase-step-content,
+.phase-step-button {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px;
+}
+
+.phase-step-button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.phase-step.is-clickable:hover {
+  border-color: #71894a;
+  background: #202a23;
+  color: #f1ffd7;
+}
+
+.phase-step.is-preview {
+  border-color: #82c98a;
+  background: #24301e;
+  color: #f1ffd7;
 }
 
 .phase-step-number {
@@ -662,5 +703,15 @@ h2 {
 
   .board-frame {
     border-width: 4px;
+  }
+
+  .phase-step {
+    font-size: 10px;
+  }
+
+  .phase-step-content,
+  .phase-step-button {
+    gap: 5px;
+    padding: 6px;
   }
 }
