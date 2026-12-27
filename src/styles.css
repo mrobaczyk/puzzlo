@@ -228,8 +228,19 @@ h2 {
   color: #fff;
   font-size: clamp(8px, 1.7vw, 12px);
   font-weight: 700;
+  opacity: 1;
   pointer-events: none;
-  text-shadow: 0 1px 2px #000;
+  text-shadow: none;
+}
+
+.cg-wrap coords.ranks coord.coord-light,
+.cg-wrap coords.files coord.coord-light {
+  color: #946f51;
+}
+
+.cg-wrap coords.ranks coord.coord-dark,
+.cg-wrap coords.files coord.coord-dark {
+  color: #f0d9b5;
 }
 
 .cg-wrap coords.ranks {

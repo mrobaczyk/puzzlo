@@ -7,6 +7,7 @@ import {
   branchStartPly,
   createSession,
   giveUp,
+  giveUpTree,
   migrateHintState,
   playBlunder,
   revealedMoveCount,
@@ -27,6 +28,16 @@ describe('extended session', () => {
     const complete = { ...state, phase: 'complete' as const };
     expect(giveUp(complete)).toBe(complete);
   });
+  it('reveals the tree phase and advances to prophylaxis when giving up the tree', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-01')!;
+    const state = { ...createSession(puzzle), phase: 'tree' as const, activeLine: 0 };
+    const revealed = giveUpTree(state, puzzle);
+    expect(revealed.phase).toBe('prophylaxis');
+    expect(revealed.solvedLines).toEqual([true, true, true]);
+    expect(revealed.activeLine).toBeNull();
+    expect(giveUpTree(revealed, puzzle)).toBe(revealed);
+  });
+
   it('resets hint indices from older saved sessions after hint types change', () => {
     const puzzle = puzzles[0]!;
     const { hintVersion: _, ...legacyState } = {

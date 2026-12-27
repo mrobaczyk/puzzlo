@@ -26,6 +26,7 @@ import {
   answerDiagnosis,
   createSession,
   giveUp,
+  giveUpTree,
   migrateHintState,
   playBlunder,
   revealedMoveCount,
@@ -531,8 +532,9 @@ function renderPhaseActions(): string {
   if (!puzzle || !session || session.phase === 'complete' || session.phase === 'given-up') return '';
   const actions: string[] = [];
   const nextButton = '<button class="primary-button" id="next-phase">Next</button>';
-  if (session.phase === 'diagnosis' && session.diagnosisSolved) {
-    actions.push(nextButton);
+  const giveUpButton = '<button class="secondary-button" id="give-up">Give up</button>';
+  if (session.phase === 'diagnosis') {
+    actions.push(session.diagnosisSolved ? nextButton : giveUpButton);
   } else if (session.phase === 'blunder') {
     actions.push(nextButton);
   } else if (session.phase === 'tree') {
@@ -542,12 +544,13 @@ function renderPhaseActions(): string {
     actions.push(`<button class="secondary-button" id="use-hint" ${session.hintsUsed.length >= puzzle.hints.length ? 'disabled' : ''}>
       Hint (${session.hintsUsed.length}/${puzzle.hints.length})
     </button>`);
+    actions.push(giveUpButton);
   } else if (session.phase === 'prophylaxis') {
     actions.push(`<button class="secondary-button" id="use-hint" ${session.prophylaxisHintsUsed.length >= puzzle.prophylaxisHints.length ? 'disabled' : ''}>
       Hint (${session.prophylaxisHintsUsed.length}/${puzzle.prophylaxisHints.length})
     </button>`);
+    actions.push(giveUpButton);
   }
-  actions.push('<button class="secondary-button" id="give-up">Give up</button>');
   return `<div class="session-actions">${actions.join('')}</div>`;
 }
 
@@ -835,21 +838,51 @@ function bindEvents(): void {
   });
 }
 
+function diagnosisLabel(diagnosis: Diagnosis): string {
+  if (diagnosis === 'white-advantage') return 'White is better';
+  if (diagnosis === 'black-advantage') return 'Black is better';
+  return 'Equal';
+}
+
 async function handleGiveUp(): Promise<void> {
   if (!puzzle || !session) return;
-  const next = giveUp(session);
-  if (next === session) return;
-  session = next;
-  const afterBlunder = positionAfterBlunder();
-  position = afterBlunder;
-  lastMoveUci = puzzle.start.blunderUci;
-  failedMove = undefined;
-  boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
-  hintMessage = '';
-  hintedSquare = undefined;
-  showFeedback('You gave up this puzzle.', 'neutral');
-  render();
-  await persistProgress();
+  if (session.phase === 'diagnosis') {
+    if (session.diagnosisSolved) return;
+    session = { ...session, diagnosisSolved: true };
+    diagnosisFeedback = undefined;
+    showFeedback(`Correct evaluation: ${diagnosisLabel(puzzle.diagnosis)}. Continue to the blunder.`, 'neutral');
+    await persistProgress();
+    render();
+    return;
+  }
+  if (session.phase === 'tree') {
+    session = giveUpTree(session, puzzle);
+    position = positionFromFen(puzzle.start.fen);
+    lastMoveUci = undefined;
+    failedMove = undefined;
+    boardGlyph = undefined;
+    hintMessage = '';
+    hintedSquare = undefined;
+    showFeedback('Solution revealed. Now find the preventive move.', 'neutral');
+    await persistProgress();
+    render();
+    return;
+  }
+  if (session.phase === 'prophylaxis') {
+    const next = giveUp(session);
+    if (next === session) return;
+    session = next;
+    const afterBlunder = positionAfterBlunder();
+    position = afterBlunder;
+    lastMoveUci = puzzle.start.blunderUci;
+    failedMove = undefined;
+    boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
+    hintMessage = '';
+    hintedSquare = undefined;
+    showFeedback('You gave up this puzzle.', 'neutral');
+    render();
+    await persistProgress();
+  }
 }
 
 async function handleDiagnosis(answer: Diagnosis): Promise<void> {

@@ -47,6 +47,17 @@ export function giveUp(state: SessionState): SessionState {
   return { ...state, phase: 'given-up' };
 }
 
+export function giveUpTree(state: SessionState, puzzle: Puzzle): SessionState {
+  if (state.phase !== 'tree') return state;
+  return {
+    ...state,
+    phase: 'prophylaxis',
+    solvedLines: puzzle.tree.lines.map(() => true),
+    activeLine: null,
+    nextPly: 0,
+  };
+}
+
 export function migrateHintState(state: SessionState): SessionState {
   if (state.hintVersion === 2) return state;
   return {
