@@ -1,9 +1,9 @@
-import { Chessground } from 'chessground';
-import type { Api } from 'chessground/api';
-import type { Dests, Key } from 'chessground/types';
-import 'chessground/assets/chessground.base.css';
-import 'chessground/assets/chessground.brown.css';
-import 'chessground/assets/chessground.cburnett.css';
+import { Chessground } from '@lichess-org/chessground';
+import type { Api } from '@lichess-org/chessground/api';
+import type { Dests, Key } from '@lichess-org/chessground/types';
+import '@lichess-org/chessground/assets/chessground.base.css';
+import '@lichess-org/chessground/assets/chessground.brown.css';
+import '@lichess-org/chessground/assets/chessground.cburnett.css';
 import { makeSan } from 'chessops/san';
 import { makeFen } from 'chessops/fen';
 import { makeSquare, opposite, parseUci } from 'chessops/util';
@@ -54,6 +54,10 @@ let awaitingFeedback = false;
 let solutionVisible = false;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
+
+function isSafari(): boolean {
+  return /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
+}
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
@@ -226,15 +230,23 @@ function setBoard(
     turnColor: nextPosition.turn,
     check: nextPosition.isCheck() ? nextPosition.turn : false,
     lastMove,
+    coordinates: true,
+    coordinatesOnSquares: false,
+    disableContextMenu: true,
+    touchIgnoreRadius: 0,
+    jsHover: isSafari(),
+    highlight: { lastMove: true, check: true },
     movable: {
       free: false,
       color: movable ? nextPosition.turn : 'both',
       dests: movable ? compat.chessgroundDests(nextPosition) : new Map(),
+      showDests: true,
       events: { after: onBoardMove },
     },
     selectable: { enabled: movable },
-    draggable: { enabled: movable },
+    draggable: { enabled: movable, showGhost: true },
     premovable: { enabled: false },
+    drawable: { enabled: true, eraseOnMovablePieceClick: true, defaultSnapToValidMove: true },
   });
   boardConfigKey = nextConfigKey;
 }
@@ -620,22 +632,34 @@ function render(): void {
     ground = Chessground(boardElement, {
       orientation: puzzle ? solvingSide() : 'white',
       coordinates: true,
+      coordinatesOnSquares: false,
+      disableContextMenu: true,
+      touchIgnoreRadius: 0,
+      jsHover: isSafari(),
       animation: { enabled: true, duration: 180 },
+      highlight: { lastMove: true, check: true },
       movable: {
         free: false,
         color: canMove && position ? position.turn : 'both',
         dests: canMove ? destinations : new Map(),
+        showDests: true,
         events: { after: onBoardMove },
       },
       selectable: { enabled: canMove },
-      draggable: { enabled: canMove },
+      draggable: { enabled: canMove, showGhost: true },
       premovable: { enabled: false },
+      drawable: {
+        enabled: true,
+        visible: true,
+        eraseOnMovablePieceClick: true,
+        defaultSnapToValidMove: true,
+      },
     });
   }
 
   if (displayedPosition) setBoard(displayedPosition, canMove, displayedMove);
   ground?.setAutoShapes(
-    hintedSquare && !reviewing ? [{ orig: hintedSquare, brush: 'yellow', modifiers: { hilite: true } }] : [],
+    hintedSquare && !reviewing ? [{ orig: hintedSquare, brush: 'yellow' }] : [],
   );
   bindEvents();
 }

@@ -24,7 +24,7 @@
   },
   "homepage": "https://github.com/mrobaczyk/puzzlo#readme",
   "dependencies": {
-    "chessground": "^9.2.1",
+    "@lichess-org/chessground": "^10.5.0",
     "chessops": "^0.15.2",
     "idb": "^8.0.4"
   },

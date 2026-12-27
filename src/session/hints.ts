@@ -1,4 +1,4 @@
-import type { Key } from 'chessground/types';
+import type { Key } from '@lichess-org/chessground/types';
 import { makeSquare, parseUci } from 'chessops/util';
 import { applyUci, positionFromFen } from '../chess/position';
 import type { HintType, Puzzle } from '../domain/puzzle';

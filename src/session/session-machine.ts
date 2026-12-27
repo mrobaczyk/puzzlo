@@ -1,5 +1,5 @@
 import type { Diagnosis, Puzzle } from '../domain/puzzle';
-import type { Key } from 'chessground/types';
+import type { Key } from '@lichess-org/chessground/types';
 import { createHint } from './hints';
 
 export type SessionPhase = 'diagnosis' | 'blunder' | 'tree' | 'prophylaxis' | 'complete' | 'given-up';
