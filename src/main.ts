@@ -460,7 +460,6 @@ function renderPhase(): string {
         ${answerButton('balanced', 'Equal')}
         ${answerButton('black-advantage', 'Black is better')}
       </div>
-      <p class="muted">This position assessment has been reviewed with Stockfish.</p>
     `;
   }
 
