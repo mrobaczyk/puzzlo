@@ -597,9 +597,9 @@ function renderPhase(currentSession: SessionState | undefined = session): string
       <h2>Position assessment</h2>
       <p>How would you evaluate the position before the blunder?</p>
       <div class="answer-grid">
-        ${answerButton('white-advantage', 'White is better')}
+        ${answerButton('white-advantage', 'White')}
         ${answerButton('balanced', 'Equal')}
-        ${answerButton('black-advantage', 'Black is better')}
+        ${answerButton('black-advantage', 'Black')}
       </div>
     `;
   }
