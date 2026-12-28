@@ -32,7 +32,7 @@ describe('extended session', () => {
     const state = { ...createSession(puzzle), phase: 'tree' as const, activeLine: 0 };
     const revealed = giveUpTree(state, puzzle);
     expect(revealed.phase).toBe('prophylaxis');
-    expect(revealed.solvedLines).toEqual([true]);
+    expect(revealed.solvedLines).toEqual([true, true]);
     expect(revealed.activeLine).toBeNull();
     expect(giveUpTree(revealed, puzzle)).toBe(revealed);
   });
