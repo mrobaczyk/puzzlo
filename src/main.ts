@@ -1125,7 +1125,7 @@ function render(): void {
                   ${renderNextButton()}
                 </div>
               </nav>
-              ${renderBoardAnswers(displaySession)}
+              <div class="answer-slot">${renderBoardAnswers(displaySession)}</div>
               ${hintEntries.length > 0 && !previewingPhase
                 ? `<details class="hint-history"${hintsCollapsed ? '' : ' open'}>
                     <summary>Hints (${hintEntries.length})</summary>
