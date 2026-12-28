@@ -638,6 +638,14 @@ function renderMoveTree(
     `;
   }
 
+  function joinBranchLine(token: string, nested: string): string {
+    const prefix = '<div class="branch-line">';
+    if (nested.startsWith(prefix)) {
+      return `${prefix}${token}${nested.slice(prefix.length)}`;
+    }
+    return `${prefix}${token}</div>${nested}`;
+  }
+
   function renderSubtree(node: VariationTreeNode, depth: number): string {
     if (node.children.length === 0) return '';
     const chainTokens: string[] = [];
@@ -666,7 +674,7 @@ function renderMoveTree(
         }
         const token = edgeToken(child, currentDepth);
         const nested = renderSubtree(child.node, currentDepth + 1);
-        return `<div class="branch-fork"><div class="branch-line">${token}</div>${nested}</div>`;
+        return `<div class="branch-fork">${joinBranchLine(token, nested)}</div>`;
       })
       .join('');
     return `${prefix}<div class="branch-list">${children}</div>`;
