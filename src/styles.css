@@ -771,6 +771,14 @@ h2 {
   line-height: 1.45;
 }
 
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 .feedback {
   min-height: 40px;
   margin: 0;

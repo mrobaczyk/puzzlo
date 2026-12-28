@@ -717,12 +717,17 @@ function renderPhase(
     `;
   }
 
+  const summaryActions = `<div class="summary-actions">
+    <button class="secondary-button" id="restart-puzzle">Restart</button>
+    <button class="primary-button" id="next-puzzle">Next puzzle</button>
+  </div>`;
+
   if (currentSession.phase === 'given-up') {
     return `
       <p class="phase-kicker">PUZZLE ENDED</p>
       <h2>Solution</h2>
       ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
-      <button class="primary-button" id="next-puzzle">Next puzzle</button>
+      ${summaryActions}
     `;
   }
 
@@ -731,7 +736,7 @@ function renderPhase(
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
     ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
-    <button class="primary-button" id="next-puzzle">Next puzzle</button>
+    ${summaryActions}
   `;
 }
 
@@ -1010,6 +1015,11 @@ function bindEvents(): void {
   document.querySelector<HTMLButtonElement>('#next-puzzle')?.addEventListener('click', () => {
     void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
   });
+  document.querySelector<HTMLButtonElement>('#restart-puzzle')?.addEventListener('click', () => {
+    void handleRestartPuzzle().catch((error: unknown) =>
+      reportError('Could not restart the puzzle', error),
+    );
+  });
 }
 
 function diagnosisLabel(diagnosis: Diagnosis): string {
@@ -1158,6 +1168,12 @@ async function handleUseHint(): Promise<void> {
   await recordAttempt(session.phase, true);
   await persistProgress();
   render();
+}
+
+async function handleRestartPuzzle(): Promise<void> {
+  if (!puzzle) return;
+  setPuzzle(puzzle);
+  await persistProgress();
 }
 
 async function handleLoadPuzzle(): Promise<void> {
