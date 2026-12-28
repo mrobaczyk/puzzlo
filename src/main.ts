@@ -402,13 +402,12 @@ function renderPreventiveMoveLine(selectedPuzzle: Puzzle): string {
 
 function renderFailedMove(currentPhase: SessionState['phase']): string {
   if (!failedMove || failedMove.phase !== currentPhase) return '';
-  return `
-    ${currentPhase === 'prophylaxis' ? `<div class="failed-move">
+  return currentPhase === 'prophylaxis'
+    ? `<div class="failed-move">
       <span class="move-token">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}</span>
       ${glyphMarkup(failedMove.kind)}
-    </div>` : ''}
-    <button class="secondary-button" id="retry-move">Retry</button>
-  `;
+    </div>`
+    : '';
 }
 
 function renderMoveTree(
@@ -570,9 +569,9 @@ function renderNextButton(): string {
   return '';
 }
 
-function renderPhaseActions(): string {
+function renderBoardActions(): string {
   if (previewPhase) {
-    return '<div class="session-actions"><button class="secondary-button" id="back-to-current">Back to current phase</button></div>';
+    return '<button class="secondary-button" id="back-to-current">Back to current</button>';
   }
   if (!puzzle || !session || session.phase === 'complete' || session.phase === 'given-up') return '';
   const actions: string[] = [];
@@ -590,7 +589,7 @@ function renderPhaseActions(): string {
     </button>`);
     actions.push(giveUpButton);
   }
-  return actions.length > 0 ? `<div class="session-actions">${actions.join('')}</div>` : '';
+  return actions.join('');
 }
 
 function renderPhase(currentSession: SessionState | undefined = session): string {
@@ -806,14 +805,15 @@ function render(): void {
               <nav class="board-navigation" aria-label="Move history">
                 <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
                 <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                ${failedMove ? '<button class="secondary-button" id="retry-move">Retry</button>' : ''}
                 ${turnIndicator}
                 ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
+                ${renderBoardActions()}
                 ${renderNextButton()}
               </nav>
             </div>
             <section class="interaction-panel" aria-label="Puzzle interaction" ${awaitingFeedback || reviewing ? 'inert' : ''}>
               <div id="phase-content" class="phase-content">${renderPhase(displaySession)}</div>
-              ${renderPhaseActions()}
               ${hintMessage && !previewingPhase ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
               <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
             </section>

@@ -51,7 +51,7 @@ button:disabled {
 
 .topbar {
   display: flex;
-  min-height: 54px;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
@@ -60,30 +60,30 @@ button:disabled {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: #f5f7f4;
   font-family: 'Segoe UI', sans-serif;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: -1.3px;
+  letter-spacing: -1px;
   text-decoration: none;
 }
 
 .brand-mark {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--green);
   color: #17210c;
-  font-size: 17px;
+  font-size: 14px;
 }
 
 .topbar-meta {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 10px;
 }
 
 .demo-badge,
@@ -96,7 +96,7 @@ button:disabled {
 }
 
 .demo-badge {
-  padding: 7px 9px;
+  padding: 4px 6px;
   border: 1px solid #55633b;
   border-radius: 5px;
   color: var(--green);
@@ -105,7 +105,7 @@ button:disabled {
 .completed-count,
 .muted {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .eyebrow,
@@ -283,21 +283,35 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   margin: 0;
+}
+
+.board-navigation .secondary-button,
+.board-navigation .primary-button {
+  min-height: 32px;
+  padding: 5px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.board-navigation #previous-move,
+.board-navigation #next-move {
+  min-width: 36px;
+  padding: 5px 7px;
 }
 
 .turn-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 9px;
+  gap: 5px;
+  padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: #202a23;
   color: #cbd7cc;
-  font-size: 11px;
+  font-size: 10px;
   white-space: nowrap;
 }
 
@@ -322,7 +336,7 @@ h2 {
 }
 
 .board-navigation button {
-  min-width: 44px;
+  min-width: 36px;
 }
 
 .history-notice {
@@ -346,22 +360,22 @@ h2 {
 
 .interaction-panel {
   width: min(100%, 580px);
-  margin: 12px auto 0;
-  padding: 16px 22px;
+  margin: 8px auto 0;
+  padding: 14px 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
 }
 
 .interaction-panel .phase-content {
-  padding: 0 0 16px;
+  padding: 0 0 12px;
 }
 
 .board-panel {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   width: min(100%, 580px);
-  margin: 10px auto 0;
+  margin: 8px auto 0;
 }
 
 .board-panel #next-phase {
@@ -744,13 +758,6 @@ h2 {
   color: var(--red);
 }
 
-.session-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-
 .loading-state,
 .fatal-error {
   max-width: 620px;
@@ -786,7 +793,7 @@ h2 {
   }
 
   .topbar {
-    min-height: 48px;
+    min-height: 40px;
   }
 
   .demo-badge {
