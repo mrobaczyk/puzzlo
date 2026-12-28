@@ -11,6 +11,7 @@ describe('Stockfish WASM info parsing', () => {
     ).toEqual({
       fen: 'fen',
       depth: 14,
+      seldepth: 18,
       multipv: 1,
       scoreType: 'cp',
       scoreValue: 45,
@@ -22,6 +23,9 @@ describe('Stockfish WASM info parsing', () => {
     expect(
       parseStockfishInfo('info depth 8 multipv 2 score cp 10 pv d2d4', 'fen'),
     ).toMatchObject({ multipv: 2, scoreValue: 10, pv: ['d2d4'] });
+    expect(
+      parseStockfishInfo('info depth 8 seldepth 15 multipv 2 score cp 10 pv d2d4', 'fen'),
+    ).toMatchObject({ depth: 8, seldepth: 15, multipv: 2 });
     expect(
       parseStockfishInfo(
         'info depth 8 multipv 1 score cp 10 lowerbound pv d2d4',

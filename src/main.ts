@@ -448,11 +448,16 @@ function renderEvalGauge(): string {
   return `<div id="analysis-eval-gauge" class="eval-gauge${analysisHasGaugeValue() ? '' : ' is-empty'}${reversed}" aria-hidden="true" style="--eval-percent: ${percent}%">${ticks}</div>`;
 }
 
+function formatAnalysisDepth(info: StockfishInfo | undefined): string {
+  if (!info) return '';
+  return info.seldepth === undefined ? `depth ${info.depth}` : `depth ${info.depth}/${info.seldepth}`;
+}
+
 function renderAnalysisPanel(): string {
   const pvs = sortedAnalysisPvs();
   const primary = pvs[0];
   const score = primary ? formatAnalysisScore(primary) : '...';
-  const depth = primary ? `depth ${primary.depth}` : '';
+  const depth = formatAnalysisDepth(primary);
   const addedMovesMarkup = analysisAddedMovesMarkup();
   const currentToken = analysisHistory[analysisIndex]?.token;
   const treeMarkup =
@@ -466,14 +471,16 @@ function renderAnalysisPanel(): string {
         <button class="secondary-button" id="analysis-prev" aria-label="Previous move" ${canGoBack ? '' : 'disabled'}>◀</button>
         <button class="secondary-button" id="analysis-next" aria-label="Next move" ${canGoForward ? '' : 'disabled'}>▶</button>
       </div>
-      <button class="secondary-button analysis-icon-button" id="analysis-deepen" aria-label="Analyze deeper" title="Analyze deeper" ${canDeepen && !analysisSearching ? '' : 'disabled'}>+</button>
-      <button class="secondary-button analysis-icon-button" id="analysis-stop" aria-label="Stop analysis" title="Stop analysis" ${canDeepen && analysisSearching ? '' : 'disabled'}><span class="analysis-stop-square" aria-hidden="true"></span></button>
       <button class="secondary-button" id="analysis-back">Back</button>
       <button class="primary-button" id="next-puzzle">Next puzzle</button>
     </div>
     <div class="analysis-eval-row">
       <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
       <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
+      <div class="analysis-engine-controls">
+        <button class="secondary-button analysis-icon-button" id="analysis-deepen" aria-label="Analyze deeper" title="Analyze deeper" ${canDeepen && !analysisSearching ? '' : 'disabled'}>+</button>
+        <button class="secondary-button analysis-icon-button" id="analysis-stop" aria-label="Stop analysis" title="Stop analysis" ${canDeepen && analysisSearching ? '' : 'disabled'}><span class="analysis-stop-square" aria-hidden="true"></span></button>
+      </div>
     </div>
     <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
     <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
@@ -488,7 +495,7 @@ function updateAnalysisPanelDom(): void {
   const primary = sortedAnalysisPvs()[0];
   scoreElement.textContent = primary ? formatAnalysisScore(primary) : '...';
   const depthElement = document.querySelector<HTMLSpanElement>('#analysis-depth');
-  if (depthElement) depthElement.textContent = primary ? `depth ${primary.depth}` : '';
+  if (depthElement) depthElement.textContent = formatAnalysisDepth(primary);
   const pvsElement = document.querySelector<HTMLDivElement>('#analysis-pvs');
   if (pvsElement) pvsElement.innerHTML = analysisPvsMarkup();
   const gaugeElement = document.querySelector<HTMLDivElement>('#analysis-eval-gauge');

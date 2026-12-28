@@ -959,9 +959,20 @@ h2 {
 
 .analysis-eval-row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px;
+}
+
+.analysis-engine-controls {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.analysis-engine-controls .secondary-button {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
 }
 
 .analysis-score {
@@ -1113,12 +1124,12 @@ h2 {
   padding: 5px 10px;
 }
 
-.analysis-controls .analysis-icon-button {
+.analysis-engine-controls .analysis-icon-button {
   display: inline-flex;
-  min-width: 32px;
+  min-width: 30px;
   align-items: center;
   justify-content: center;
-  padding: 5px 8px;
+  padding: 4px 8px;
   font-size: 15px;
   line-height: 1;
 }
