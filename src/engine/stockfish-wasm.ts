@@ -34,34 +34,46 @@ export function parseStockfishInfo(line: string, fen: string): StockfishInfo | u
   };
 }
 
+interface AnalysisRequest {
+  fen: string;
+  depth: number;
+}
+
 export class StockfishAnalysis {
   private worker: Worker | undefined;
   private searching = false;
-  private pendingFen: string | undefined;
+  private pendingRequest: AnalysisRequest | undefined;
   private currentFen: string | undefined;
-  private depth = 16;
+  private currentDepth = 0;
 
   constructor(private readonly callbacks: StockfishCallbacks) {}
 
-  analyze(fen: string): void {
-    this.pendingFen = fen;
+  analyze(fen: string, depth = 16): void {
+    const request: AnalysisRequest = { fen, depth };
     this.ensureWorker();
     if (this.searching) {
-      if (this.currentFen !== fen) this.worker?.postMessage('stop');
+      if (this.currentFen === fen && depth <= this.currentDepth) {
+        this.pendingRequest = undefined;
+        return;
+      }
+      this.pendingRequest = request;
+      this.worker?.postMessage('stop');
       return;
     }
+    this.pendingRequest = request;
     this.startPending();
   }
 
   stop(): void {
-    this.pendingFen = undefined;
+    this.pendingRequest = undefined;
     if (this.searching) this.worker?.postMessage('stop');
   }
 
   dispose(): void {
-    this.pendingFen = undefined;
+    this.pendingRequest = undefined;
     this.searching = false;
     this.currentFen = undefined;
+    this.currentDepth = 0;
     this.worker?.terminate();
     this.worker = undefined;
   }
@@ -80,14 +92,15 @@ export class StockfishAnalysis {
   }
 
   private startPending(): void {
-    if (!this.pendingFen || !this.worker) return;
-    const fen = this.pendingFen;
-    this.pendingFen = undefined;
-    this.currentFen = fen;
+    if (!this.pendingRequest || !this.worker) return;
+    const request = this.pendingRequest;
+    this.pendingRequest = undefined;
+    this.currentFen = request.fen;
+    this.currentDepth = request.depth;
     this.searching = true;
-    this.callbacks.onStart(fen);
-    this.worker.postMessage(`position fen ${fen}`);
-    this.worker.postMessage(`go depth ${this.depth}`);
+    this.callbacks.onStart(request.fen);
+    this.worker.postMessage(`position fen ${request.fen}`);
+    this.worker.postMessage(`go depth ${request.depth}`);
   }
 
   private handleMessage(line: string): void {
@@ -102,9 +115,10 @@ export class StockfishAnalysis {
     const finishedFen = this.currentFen;
     this.searching = false;
     this.currentFen = undefined;
+    this.currentDepth = 0;
     if (finishedFen) {
       this.callbacks.onDone(finishedFen, best && best !== '(none)' ? best : undefined);
     }
-    if (this.pendingFen !== undefined) this.startPending();
+    if (this.pendingRequest !== undefined) this.startPending();
   }
 }

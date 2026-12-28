@@ -3763,6 +3763,26 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
+    id: 'GxttC',
+    rating: 1975,
+    themes: ['defensive move', 'equality', 'endgame', 'short'],
+    source: 'lichess-game',
+    goal: 'draw',
+    diagnosis: 'white-advantage',
+    sourceGameUrl: 'https://lichess.org/LpCMMgQw#72',
+    start: {
+      fen: '4r1k1/p1q3p1/1p5R/2p1r3/P7/6Q1/6PP/4R1K1 w - - 0 37',
+      blunderUci: 'e1e5',
+      historyUci: ['d2d4', 'g8f6', 'c2c4', 'd7d5', 'c4d5', 'f6d5', 'b1c3', 'd5c3', 'b2c3', 'c8f5', 'g1f3', 'c7c6', 'f3d2', 'h7h6', 'e2e4', 'f5g6', 'f1e2', 'e7e6', 'e2f3', 'f8e7', 'e1h1', 'e8h8', 'd2c4', 'b8d7', 'e4e5', 'd7b6', 'c4e3', 'b6d5', 'c3c4', 'd5e3', 'c1e3', 'e7g5', 'e3g5', 'd8g5', 'd1e2', 'a8d8', 'f1d1', 'g5e7', 'a1b1', 'd8d7', 'b1c1', 'f8d8', 'f3e4', 'g6e4', 'e2e4', 'c6c5', 'd4d5', 'e6d5', 'c4d5', 'f7f6', 'f2f4', 'f6e5', 'f4e5', 'b7b6', 'd5d6', 'e7e6', 'a2a4', 'd8e8', 'd1e1', 'd7d6', 'e4b7', 'd6d7', 'b7f3', 'e6d5', 'f3g3', 'd7e7', 'c1d1', 'd5c6', 'd1d6', 'c6c7', 'd6h6', 'e7e5'],
+    },
+    tree: {
+      lines: [{ id: 'main', moves: ['c7e5', 'g3b3', 'g8f8'] }],
+    },
+    prophylaxisUci: 'e1f1',
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
+  },
+  {
     id: '1YvoK',
     rating: 1980,
     themes: ['defensive move', 'equality', 'middlegame', 'short'],
