@@ -1073,6 +1073,15 @@ h2 {
   opacity: 0.4;
 }
 
+.analysis-tree {
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.analysis-tree .move-tree-heading {
+  display: none;
+}
+
 .analysis-controls {
   display: flex;
   flex-wrap: wrap;

@@ -137,10 +137,19 @@ let hadRetryButton = false;
 let hadNextButton = false;
 let hadPromotionDialog = false;
 let globalShortcutsBound = false;
+interface AnalysisEntry {
+  fen: string;
+  lastMove?: string;
+  notation?: string;
+  token?: MoveTokenRef;
+}
+
 let analysisMode = false;
-let analysisHistory: Array<{ fen: string; lastMove?: string; notation?: string }> = [];
+let analysisPaths: AnalysisEntry[][] = [];
+let analysisHistory: AnalysisEntry[] = [];
 let analysisIndex = 0;
 let analysisPvs: Array<StockfishInfo | undefined> = [];
+let analysisOutcome: 'white' | 'black' | 'draw' | undefined;
 let analysisStatus = '';
 let analysisBestMove: string | undefined;
 let analysisEngine: StockfishAnalysis | undefined;
@@ -401,27 +410,38 @@ function analysisPvsMarkup(): string {
     .join('');
 }
 
-function analysisMovesMarkup(): string {
+function analysisAddedMovesMarkup(): string {
   return analysisHistory
-    .slice(1)
-    .map((entry, offset) => {
-      const stepIndex = offset + 1;
-      const classes = `move-token is-solver${stepIndex === analysisIndex ? ' is-current' : ''}${stepIndex > analysisIndex ? ' is-future' : ''}`;
+    .map((entry, index) => ({ entry, index }))
+    .filter(({ entry, index }) => index > 0 && !entry.token && entry.notation)
+    .map(({ entry, index }) => {
+      const classes = `move-token is-solver${index === analysisIndex ? ' is-current' : ''}${index > analysisIndex ? ' is-future' : ''}`;
       return `<span class="${classes}">${escapeHtml(entry.notation ?? '')}</span>`;
     })
     .join('');
 }
 
-function renderEvalGauge(): string {
+function analysisGaugePercent(): number {
+  if (analysisOutcome === 'white') return 0;
+  if (analysisOutcome === 'black') return 100;
+  if (analysisOutcome === 'draw') return 50;
   const primary = sortedAnalysisPvs()[0];
-  const percent = primary ? 100 - analysisWhitePercent(primary) : 50;
+  return primary ? 100 - analysisWhitePercent(primary) : 50;
+}
+
+function analysisHasGaugeValue(): boolean {
+  return analysisOutcome !== undefined || sortedAnalysisPvs().length > 0;
+}
+
+function renderEvalGauge(): string {
+  const percent = analysisGaugePercent();
   const reversed = solvingSide() === 'black' ? ' reverse' : '';
   const ticks = Array.from(
     { length: 7 },
     (_, index) =>
       `<span class="eval-tick${index === 3 ? ' is-zero' : ''}" style="height:${(index + 1) * 12.5}%"></span>`,
   ).join('');
-  return `<div id="analysis-eval-gauge" class="eval-gauge${primary ? '' : ' is-empty'}${reversed}" aria-hidden="true" style="--eval-percent: ${percent}%">${ticks}</div>`;
+  return `<div id="analysis-eval-gauge" class="eval-gauge${analysisHasGaugeValue() ? '' : ' is-empty'}${reversed}" aria-hidden="true" style="--eval-percent: ${percent}%">${ticks}</div>`;
 }
 
 function renderAnalysisPanel(): string {
@@ -429,7 +449,10 @@ function renderAnalysisPanel(): string {
   const primary = pvs[0];
   const score = primary ? formatAnalysisScore(primary) : '...';
   const depth = primary ? `depth ${primary.depth}` : '';
-  const movesMarkup = analysisMovesMarkup();
+  const addedMovesMarkup = analysisAddedMovesMarkup();
+  const currentToken = analysisHistory[analysisIndex]?.token;
+  const treeMarkup =
+    puzzle && session ? renderMoveTree(puzzle, session, true, currentToken) : '';
   const canGoBack = analysisIndex > 0;
   const canGoForward = analysisIndex < analysisHistory.length - 1;
   return `<section class="analysis-panel" aria-label="Engine analysis">
@@ -447,7 +470,8 @@ function renderAnalysisPanel(): string {
     </div>
     <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
     <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
-    ${movesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${movesMarkup}</div>` : ''}
+    ${addedMovesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${addedMovesMarkup}</div>` : ''}
+    <div class="analysis-tree">${treeMarkup}</div>
   </section>`;
 }
 
@@ -462,11 +486,8 @@ function updateAnalysisPanelDom(): void {
   if (pvsElement) pvsElement.innerHTML = analysisPvsMarkup();
   const gaugeElement = document.querySelector<HTMLDivElement>('#analysis-eval-gauge');
   if (gaugeElement) {
-    gaugeElement.classList.toggle('is-empty', !primary);
-    gaugeElement.style.setProperty(
-      '--eval-percent',
-      `${primary ? 100 - analysisWhitePercent(primary) : 50}%`,
-    );
+    gaugeElement.classList.toggle('is-empty', !analysisHasGaugeValue());
+    gaugeElement.style.setProperty('--eval-percent', `${analysisGaugePercent()}%`);
   }
   const statusElement = document.querySelector<HTMLParagraphElement>('#analysis-status');
   if (statusElement) statusElement.textContent = analysisStatus;
@@ -544,6 +565,11 @@ function requestAnalysis(): void {
   if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) {
     analysisPvs = [];
     analysisBestMove = undefined;
+    analysisOutcome = position.isCheckmate()
+      ? position.turn === 'white'
+        ? 'black'
+        : 'white'
+      : 'draw';
     analysisStatus = position.isCheckmate()
       ? 'Checkmate'
       : position.isStalemate()
@@ -590,6 +616,7 @@ function requestAnalysis(): void {
     });
   }
   analysisPvs = [];
+  analysisOutcome = undefined;
   analysisBestMove = undefined;
   analysisStatus = 'Loading engine…';
   updateAnalysisPanelDom();
@@ -597,38 +624,96 @@ function requestAnalysis(): void {
   analysisEngine.analyze(fen);
 }
 
-function analysisHistoryFromFrames(
-  frames: MoveFrame[],
-): Array<{ fen: string; lastMove?: string; notation?: string }> {
-  return frames.map((frame, index) => {
-    let notation: string | undefined;
-    if (frame.lastMove) {
-      const previousFen = frames[index - 1]?.fen;
-      if (previousFen) {
-        try {
-          notation = moveNotation(positionFromFen(previousFen), frame.lastMove);
-        } catch {
-          notation = frame.lastMove;
-        }
-      } else {
+function analysisEntryFor(frame: MoveFrame, previousFen?: string): AnalysisEntry {
+  let notation: string | undefined;
+  if (frame.lastMove) {
+    if (previousFen) {
+      try {
+        notation = moveNotation(positionFromFen(previousFen), frame.lastMove);
+      } catch {
         notation = frame.lastMove;
       }
+    } else {
+      notation = frame.lastMove;
     }
-    return {
-      fen: frame.fen,
-      ...(frame.lastMove ? { lastMove: frame.lastMove } : {}),
-      ...(notation ? { notation } : {}),
-    };
-  });
+  }
+  return {
+    fen: frame.fen,
+    ...(frame.lastMove ? { lastMove: frame.lastMove } : {}),
+    ...(notation ? { notation } : {}),
+    ...(frame.token ? { token: frame.token } : {}),
+  };
+}
+
+function buildAnalysisPath(historyFrames: MoveFrame[], suffix: MoveFrame[]): AnalysisEntry[] {
+  const sequence = [...historyFrames, ...suffix];
+  return sequence.map((frame, index) => analysisEntryFor(frame, sequence[index - 1]?.fen));
+}
+
+function buildAnalysisPaths(
+  selectedPuzzle: Puzzle,
+  currentSession: SessionState,
+): AnalysisEntry[][] {
+  const frames = moveHistory(selectedPuzzle, currentSession);
+  const historyFrames = frames.filter(
+    (frame, index) => index === 0 || frame.token?.kind === 'history',
+  );
+  const blunderFrame = frames.find((frame) => frame.token?.kind === 'blunder');
+  const preventiveFrame = frames.find((frame) => frame.token?.kind === 'preventive');
+  const paths: AnalysisEntry[][] = [];
+  for (const lineIndex of selectedPuzzle.tree.lines.keys()) {
+    if (!blunderFrame) break;
+    const lineFrames = frames
+      .filter(
+        (frame): frame is MoveFrame & {
+          token: { kind: 'line'; lineIndex: number; index: number };
+        } => frame.token?.kind === 'line' && frame.token.lineIndex === lineIndex,
+      )
+      .sort((left, right) => left.token.index - right.token.index);
+    if (lineFrames.length > 0) {
+      paths.push(buildAnalysisPath(historyFrames, [blunderFrame, ...lineFrames]));
+    }
+  }
+  if (preventiveFrame) {
+    paths.push(buildAnalysisPath(historyFrames, [preventiveFrame]));
+  }
+  return paths;
+}
+
+function jumpAnalysisToToken(token: MoveTokenRef): boolean {
+  if (!analysisMode) return false;
+  const path = analysisPaths.find((candidate) =>
+    candidate.some((entry) => entry.token && sameMoveToken(entry.token, token)),
+  );
+  if (!path) return false;
+  const index = path.findIndex(
+    (entry) => entry.token && sameMoveToken(entry.token, token),
+  );
+  if (index < 0) return false;
+  analysisHistory = path.slice();
+  analysisIndex = index;
+  const entry = analysisHistory[index];
+  if (!entry) return false;
+  position = positionFromFen(entry.fen);
+  lastMoveUci = entry.lastMove;
+  boardGlyph = undefined;
+  pendingPromotion = undefined;
+  keyboardSelected = undefined;
+  render();
+  requestAnalysis();
+  return true;
 }
 
 function enterAnalysis(): void {
   if (!puzzle || !session || (session.phase !== 'complete' && session.phase !== 'given-up')) return;
-  const frames = moveHistory(puzzle, session);
+  const paths = buildAnalysisPaths(puzzle, session);
+  if (paths.length === 0) return;
   analysisMode = true;
-  analysisHistory = analysisHistoryFromFrames(frames);
+  analysisPaths = paths;
+  analysisHistory = paths[0]!.slice();
   analysisIndex = Math.max(0, analysisHistory.length - 1);
   analysisPvs = [];
+  analysisOutcome = undefined;
   analysisBestMove = undefined;
   analysisStatus = 'Loading engine…';
   const current = analysisHistory[analysisIndex];
@@ -655,8 +740,10 @@ function exitAnalysis(): void {
   analysisMode = false;
   analysisEngine?.stop();
   analysisPvs = [];
+  analysisOutcome = undefined;
   analysisBestMove = undefined;
   analysisStatus = '';
+  analysisPaths = [];
   analysisHistory = [];
   analysisIndex = 0;
   pendingPromotion = undefined;
@@ -860,9 +947,11 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   if (analysisMode || analysisEngine) {
     analysisEngine?.stop();
     analysisMode = false;
+    analysisPaths = [];
     analysisHistory = [];
     analysisIndex = 0;
     analysisPvs = [];
+    analysisOutcome = undefined;
     analysisBestMove = undefined;
     analysisStatus = '';
   }
@@ -1884,6 +1973,10 @@ function bindEvents(): void {
       if (!puzzle) return;
       const token = parseMoveToken(tokenElement.dataset.moveToken);
       if (!token) return;
+      if (analysisMode) {
+        jumpAnalysisToToken(token);
+        return;
+      }
       if (treePreview && sameMoveToken(treePreview.token, token)) {
         treePreview = undefined;
         historyIndex = null;
