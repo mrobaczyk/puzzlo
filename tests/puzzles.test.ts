@@ -8,11 +8,11 @@ import type { Puzzle } from '../src/domain/puzzle';
 
 describe('puzzle set', () => {
   it('contains locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(150);
+    expect(puzzles).toHaveLength(146);
     expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id))).toHaveLength(139);
-    expect(puzzles.filter((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toHaveLength(4);
+    expect(puzzles.some((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toBe(false);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'win')).toHaveLength(140);
-    expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(10);
+    expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(6);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
@@ -64,7 +64,7 @@ describe('puzzle set', () => {
       }
     }
     expect(nonMateWins).toBe(30);
-    expect(stalemateDraws).toBe(4);
+    expect(stalemateDraws).toBe(0);
     expect(insufficientDraws).toBe(6);
   });
 
