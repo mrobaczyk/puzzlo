@@ -523,6 +523,12 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   if (saved) {
     showTopbarNotice('Resumed your previous session.');
   }
+  const puzzleNumber = puzzles.findIndex((item) => item.id === selected.id) + 1;
+  if (puzzleNumber > 0) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('puzzle', String(puzzleNumber));
+    window.history.replaceState(null, '', url);
+  }
   showFeedback('', 'neutral');
   render();
 }
@@ -952,7 +958,9 @@ function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
   const sourceLink = lichessLink(selectedPuzzle);
   return `
     <div class="puzzle-meta">
-      <span class="puzzle-number">Puzzle ${puzzleNumber}/${puzzles.length}</span>
+      <label class="puzzle-number" for="puzzle-jump">Puzzle
+        <input id="puzzle-jump" class="puzzle-jump-input" type="number" min="1" max="${puzzles.length}" value="${puzzleNumber}" inputmode="numeric" aria-label="Go to puzzle number" />/${puzzles.length}
+      </label>
       <span id="puzzle-rating" class="rating-pill">${selectedPuzzle.rating}</span>
       <a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>
     </div>
@@ -1569,6 +1577,14 @@ function bindEvents(): void {
   document.querySelector<HTMLButtonElement>('#next-puzzle')?.addEventListener('click', () => {
     void handleLoadPuzzle().catch((error: unknown) => reportError('Could not load a puzzle', error));
   });
+  document.querySelector<HTMLInputElement>('#puzzle-jump')?.addEventListener('change', (event) => {
+    const input = event.currentTarget as HTMLInputElement;
+    const number = Number.parseInt(input.value, 10);
+    if (!Number.isInteger(number)) return;
+    void handleJumpToPuzzle(number).catch((error: unknown) =>
+      reportError('Could not load a puzzle', error),
+    );
+  });
   document.querySelector<HTMLButtonElement>('#restart-puzzle')?.addEventListener('click', () => {
     void handleRestartPuzzle().catch((error: unknown) =>
       reportError('Could not restart the puzzle', error),
@@ -1747,6 +1763,18 @@ async function handleRestartPuzzle(): Promise<void> {
   await persistProgress();
 }
 
+async function handleJumpToPuzzle(number: number): Promise<void> {
+  const selected = puzzles[number - 1];
+  if (!selected) {
+    showFeedback(`Puzzle number must be between 1 and ${puzzles.length}.`, 'error');
+    render();
+    return;
+  }
+  if (selected.id === puzzle?.id) return;
+  setPuzzle(selected, progressMap.get(selected.id));
+  if (!progressMap.has(selected.id)) await persistProgress();
+}
+
 async function handleLoadPuzzle(): Promise<void> {
   const completedIds = await store.listCompletedIds();
   const remaining = puzzles.filter((item) => !completedIds.has(item.id));
@@ -1903,6 +1931,19 @@ async function startApplication(): Promise<void> {
   validatePuzzleSet(puzzles);
   progressMap = await store.getProgressMap();
   root.innerHTML = '<div class="loading-state">Loading Puzzlo…</div>';
+
+  const requested = new URLSearchParams(window.location.search).get('puzzle');
+  if (requested) {
+    const requestedNumber = Number(requested);
+    const selected = Number.isInteger(requestedNumber)
+      ? puzzles[requestedNumber - 1]
+      : puzzles.find((item) => item.id === requested);
+    if (selected) {
+      setPuzzle(selected, progressMap.get(selected.id));
+      if (!progressMap.has(selected.id)) await persistProgress();
+      return;
+    }
+  }
 
   const incomplete = [...progressMap.values()]
     .filter((record) => record.status === 'in-progress' || record.status === 'given-up')

@@ -199,9 +199,28 @@ h2 {
 }
 
 .puzzle-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--muted);
   font-family: Consolas, monospace;
   font-size: 11px;
+}
+
+.puzzle-jump-input {
+  width: 4.2ch;
+  padding: 2px 3px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #131a15;
+  color: #dce5de;
+  font: inherit;
+  text-align: center;
+}
+
+.puzzle-jump-input:focus-visible {
+  border-color: var(--green);
+  outline: 1px solid var(--green);
 }
 
 .puzzle-meta .source-link {
