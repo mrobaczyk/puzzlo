@@ -280,9 +280,16 @@ function glyphForMove(
   kind: BoardGlyphKind,
   positionAfterMove: ReturnType<typeof positionFromFen>,
 ): BoardGlyph {
+  const resolvedKind = glyphKindForMove(kind, positionAfterMove);
+  if (resolvedKind === 'stalemate') {
+    const stalematedKing = positionAfterMove.board.kingOf(positionAfterMove.turn);
+    if (stalematedKing !== undefined) {
+      return { square: makeSquare(stalematedKing), kind: resolvedKind };
+    }
+  }
   const destination = chessgroundLastMove(moveUci)[1];
   if (!destination) throw new Error(`Missing destination for move ${moveUci}`);
-  return { square: destination, kind: glyphKindForMove(kind, positionAfterMove) };
+  return { square: destination, kind: resolvedKind };
 }
 
 function resumedGlyph(
