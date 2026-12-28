@@ -414,12 +414,23 @@ function analysisMovesMarkup(): string {
     .join('');
 }
 
+function renderEvalGauge(): string {
+  const primary = sortedAnalysisPvs()[0];
+  const percent = primary ? 100 - analysisWhitePercent(primary) : 50;
+  const reversed = solvingSide() === 'black' ? ' reverse' : '';
+  const ticks = Array.from(
+    { length: 7 },
+    (_, index) =>
+      `<span class="eval-tick${index === 3 ? ' is-zero' : ''}" style="height:${(index + 1) * 12.5}%"></span>`,
+  ).join('');
+  return `<div id="analysis-eval-gauge" class="eval-gauge${primary ? '' : ' is-empty'}${reversed}" aria-hidden="true" style="--eval-percent: ${percent}%">${ticks}</div>`;
+}
+
 function renderAnalysisPanel(): string {
   const pvs = sortedAnalysisPvs();
   const primary = pvs[0];
   const score = primary ? formatAnalysisScore(primary) : '...';
   const depth = primary ? `depth ${primary.depth}` : '';
-  const whitePercent = primary ? analysisWhitePercent(primary) : 50;
   const movesMarkup = analysisMovesMarkup();
   const canGoBack = analysisIndex > 0;
   const canGoForward = analysisIndex < analysisHistory.length - 1;
@@ -428,7 +439,6 @@ function renderAnalysisPanel(): string {
       <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
       <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
     </div>
-    <div class="analysis-eval-bar" aria-hidden="true"><span id="analysis-eval-fill" class="analysis-eval-fill" style="width:${whitePercent}%"></span></div>
     <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
     <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
     ${movesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${movesMarkup}</div>` : ''}
@@ -452,8 +462,14 @@ function updateAnalysisPanelDom(): void {
   if (depthElement) depthElement.textContent = primary ? `depth ${primary.depth}` : '';
   const pvsElement = document.querySelector<HTMLDivElement>('#analysis-pvs');
   if (pvsElement) pvsElement.innerHTML = analysisPvsMarkup();
-  const fillElement = document.querySelector<HTMLSpanElement>('#analysis-eval-fill');
-  if (fillElement) fillElement.style.width = `${primary ? analysisWhitePercent(primary) : 50}%`;
+  const gaugeElement = document.querySelector<HTMLDivElement>('#analysis-eval-gauge');
+  if (gaugeElement) {
+    gaugeElement.classList.toggle('is-empty', !primary);
+    gaugeElement.style.setProperty(
+      '--eval-percent',
+      `${primary ? 100 - analysisWhitePercent(primary) : 50}%`,
+    );
+  }
   const statusElement = document.querySelector<HTMLParagraphElement>('#analysis-status');
   if (statusElement) statusElement.textContent = analysisStatus;
 }
@@ -1408,6 +1424,7 @@ function render(): void {
         <section class="workbench" aria-label="Puzzle session">
           <div class="board-column">
             <div class="board-frame">
+              ${analysisMode ? renderEvalGauge() : ''}
               <div
                 id="board"
                 class="cg-wrap"
