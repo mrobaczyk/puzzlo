@@ -273,6 +273,10 @@ h2 {
   flex-flow: column;
 }
 
+.cg-wrap coords.ranks coord {
+  transform: none;
+}
+
 .cg-wrap coords.files {
   bottom: 0;
   left: 0;
