@@ -497,6 +497,7 @@ h2 {
 .phase-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 6px;
   margin: 0;
   padding: 0;
@@ -504,53 +505,45 @@ h2 {
 }
 
 .phase-step {
-  display: flex;
-  min-width: 0;
-  min-height: 26px;
-  align-items: center;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.phase-step-content {
-  display: flex;
-  min-width: 0;
-  min-height: 24px;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-  padding: 2px 6px;
-}
-
-.phase-step-number {
   display: grid;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-  place-items: center;
-  border-radius: 50%;
-  background: #28332a;
-  font-size: 9px;
-  font-weight: 700;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
 }
 
-.phase-step.is-current {
-  border-color: var(--green);
-  background: #2a3b20;
+.phase-step-bar {
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: #2a352c;
+}
+
+.phase-step-label {
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phase-step.is-done .phase-step-bar {
+  background: #58723f;
+}
+
+.phase-step.is-done .phase-step-label {
+  color: #a9c49b;
+}
+
+.phase-step.is-current .phase-step-bar {
+  background: var(--green);
+}
+
+.phase-step.is-current .phase-step-label {
   color: #f1ffd7;
   font-weight: 700;
-}
-
-.phase-step.is-current .phase-step-number {
-  background: var(--green);
-  color: #18210e;
-}
-
-.phase-step.is-done {
-  color: #a9c49b;
 }
 
 .phase-content {
@@ -1026,12 +1019,4 @@ h2 {
     padding: 16px;
   }
 
-  .phase-step {
-    font-size: 10px;
-  }
-
-  .phase-step-content {
-    gap: 4px;
-    padding: 2px 5px;
-  }
 }

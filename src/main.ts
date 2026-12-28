@@ -979,9 +979,11 @@ function renderPhaseSteps(currentSession: SessionState | undefined): string {
       ${PHASE_STEPS.map((step, index) => {
         const current = index === activeIndex;
         const done = index < activeIndex;
-        const content = `<span class="phase-step-content"><span class="phase-step-number">${index + 1}</span><span>${step.label}</span></span>`;
         const classes = `phase-step${current ? ' is-current' : done ? ' is-done' : ''}`;
-        return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${step.description}">${content}</li>`;
+        return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${step.description}">
+          <span class="phase-step-bar" aria-hidden="true"></span>
+          <span class="phase-step-label">${step.label}</span>
+        </li>`;
       }).join('')}
     </ol>
   `;
