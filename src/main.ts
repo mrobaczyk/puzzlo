@@ -551,24 +551,36 @@ function renderMoveTree(
 
   function renderSubtree(node: VariationTreeNode, depth: number): string {
     if (node.children.length === 0) return '';
-    if (node.children.length === 1) {
-      const child = node.children[0]!;
+    const chainTokens: string[] = [];
+    let current = node;
+    let currentDepth = depth;
+    while (current.children.length === 1) {
+      const child = current.children[0]!;
       if (child.node.lineIndices.length === 1) {
-        return leafButton(child.node.lineIndices[0]!, depth);
+        const prefix = chainTokens.length
+          ? `<div class="branch-line">${chainTokens.join('')}</div>`
+          : '';
+        return `${prefix}${leafButton(child.node.lineIndices[0]!, currentDepth)}`;
       }
-      return `<div class="branch-line">${edgeToken(child, depth)}</div>${renderSubtree(child.node, depth + 1)}`;
+      chainTokens.push(edgeToken(child, currentDepth));
+      current = child.node;
+      currentDepth += 1;
     }
-    const children = node.children
+    const prefix = chainTokens.length
+      ? `<div class="branch-line">${chainTokens.join('')}</div>`
+      : '';
+    if (current.children.length === 0) return prefix;
+    const children = current.children
       .map((child) => {
         if (child.node.lineIndices.length === 1) {
-          return leafButton(child.node.lineIndices[0]!, depth);
+          return leafButton(child.node.lineIndices[0]!, currentDepth);
         }
-        const token = edgeToken(child, depth);
-        const nested = renderSubtree(child.node, depth + 1);
+        const token = edgeToken(child, currentDepth);
+        const nested = renderSubtree(child.node, currentDepth + 1);
         return `<div class="branch-fork"><div class="branch-line">${token}</div>${nested}</div>`;
       })
       .join('');
-    return `<div class="branch-list">${children}</div>`;
+    return `${prefix}<div class="branch-list">${children}</div>`;
   }
 
   let treeMarkup = '';
