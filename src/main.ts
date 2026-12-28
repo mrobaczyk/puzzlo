@@ -155,6 +155,8 @@ let analysisBestMove: string | undefined;
 let analysisEngine: StockfishAnalysis | undefined;
 const ANALYSIS_BASE_DEPTH = 16;
 let analysisSearching = false;
+let analysisPositionFen = '';
+const analysisLineCache = new WeakMap<StockfishInfo, string>();
 
 const PHASE_STEPS = [
   { phase: 'diagnosis', label: 'Assess', description: 'Assess the position before the blunder' },
@@ -379,17 +381,26 @@ function analysisWhitePercent(info: StockfishInfo): number {
 
 function formatAnalysisLine(info: StockfishInfo): string {
   const pos = positionFromFen(info.fen);
+  let moveNumber = Number(info.fen.split(' ')[5] ?? 1);
   const parts: string[] = [];
   for (const uci of info.pv.slice(0, 8)) {
     const move = parseUci(uci);
     if (!move) break;
-    const moveNumber = Number(makeFen(pos.toSetup()).split(' ')[5] ?? 1);
     const prefix =
       pos.turn === 'white' ? `${moveNumber}. ` : parts.length === 0 ? `${moveNumber}... ` : '';
     parts.push(`${prefix}${makeSan(pos, move)}`);
     applyUci(pos, uci);
+    if (pos.turn === 'white') moveNumber += 1;
   }
   return parts.join(' ');
+}
+
+function formatAnalysisLineCached(info: StockfishInfo): string {
+  const cached = analysisLineCache.get(info);
+  if (cached !== undefined) return cached;
+  const line = formatAnalysisLine(info);
+  analysisLineCache.set(info, line);
+  return line;
 }
 
 function sortedAnalysisPvs(): StockfishInfo[] {
@@ -402,7 +413,7 @@ function analysisPvsMarkup(): string {
   return sortedAnalysisPvs()
     .slice(0, 3)
     .map((info, index) => {
-      const line = formatAnalysisLine(info);
+      const line = formatAnalysisLineCached(info);
       return `<div class="analysis-pv${index === 0 ? ' is-best' : ''}">
           <span class="analysis-pv-score">${escapeHtml(formatAnalysisScore(info))}</span>
           <span class="analysis-pv-line" title="${escapeHtml(line)}">${escapeHtml(line)}</span>
@@ -602,6 +613,7 @@ function stopAnalysis(): void {
 function requestAnalysis(): void {
   if (!analysisMode || !position) return;
   const fen = makeFen(position.toSetup());
+  analysisPositionFen = fen;
   if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) {
     analysisEngine?.stop();
     analysisSearching = false;
@@ -631,7 +643,7 @@ function requestAnalysis(): void {
       },
       onInfo: (info) => {
         if (!analysisMode || !position) return;
-        if (info.fen !== makeFen(position.toSetup())) return;
+        if (info.fen !== analysisPositionFen) return;
         const index = info.multipv - 1;
         if (index < 0 || index >= 3) return;
         const existing = analysisPvs[index];
@@ -645,7 +657,7 @@ function requestAnalysis(): void {
       },
       onDone: (doneFen, bestMove) => {
         if (!analysisMode || !position) return;
-        if (doneFen !== makeFen(position.toSetup())) return;
+        if (doneFen !== analysisPositionFen) return;
         analysisSearching = false;
         if (bestMove) analysisBestMove = bestMove;
         analysisStatus = '';
@@ -1848,7 +1860,8 @@ function bindGlobalShortcuts(): void {
     }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       const id = event.key === 'ArrowLeft' ? 'previous-move' : 'next-move';
-      const button = document.querySelector<HTMLButtonElement>(`#${id}`);
+      const analysisId = event.key === 'ArrowLeft' ? 'analysis-prev' : 'analysis-next';
+      const button = document.querySelector<HTMLButtonElement>(`#${id}, #${analysisId}`);
       if (button && !button.disabled) {
         event.preventDefault();
         button.click();

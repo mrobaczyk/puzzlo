@@ -43,6 +43,7 @@ interface AnalysisRequest {
 
 export class StockfishAnalysis {
   private worker: Worker | undefined;
+  private ready = false;
   private searching = false;
   private stopping = false;
   private pendingRequest: AnalysisRequest | undefined;
@@ -69,7 +70,7 @@ export class StockfishAnalysis {
       return;
     }
     this.pendingRequest = request;
-    this.startPending();
+    if (this.ready) this.startPending();
   }
 
   stop(): void {
@@ -82,6 +83,7 @@ export class StockfishAnalysis {
 
   dispose(): void {
     this.pendingRequest = undefined;
+    this.ready = false;
     this.searching = false;
     this.stopping = false;
     this.currentFen = undefined;
@@ -101,6 +103,7 @@ export class StockfishAnalysis {
     });
     worker.postMessage('uci');
     worker.postMessage('setoption name MultiPV value 3');
+    worker.postMessage('isready');
   }
 
   private startPending(): void {
@@ -119,6 +122,11 @@ export class StockfishAnalysis {
   }
 
   private handleMessage(line: string): void {
+    if (line === 'readyok') {
+      this.ready = true;
+      if (!this.searching && this.pendingRequest) this.startPending();
+      return;
+    }
     if (line.startsWith('info ')) {
       if (!this.currentFen) return;
       const info = parseStockfishInfo(line, this.currentFen);
