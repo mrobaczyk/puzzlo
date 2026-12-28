@@ -470,8 +470,8 @@ function renderAnalysisPanel(): string {
     </div>
     <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
     <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
-    ${addedMovesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${addedMovesMarkup}</div>` : ''}
     <div class="analysis-tree">${treeMarkup}</div>
+    ${addedMovesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${addedMovesMarkup}</div>` : ''}
   </section>`;
 }
 
