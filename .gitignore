@@ -17,6 +17,9 @@ venv/
 # Generated puzzle data
 build-data/
 
+# Downloaded puzzle database
+/data/lichess_db_puzzle.csv.zst
+
 # Local planning documents
 /plans/
 
