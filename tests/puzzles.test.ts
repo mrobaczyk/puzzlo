@@ -103,15 +103,23 @@ describe('puzzle set', () => {
     expect(pgn).toContain('2. g4 *');
   });
 
-  it('links each game-based puzzle to its source at the blunder', () => {
-    for (const puzzle of puzzles.filter((item) => item.source === 'lichess-game')) {
-      expect(puzzle.sourceGameUrl, puzzle.id).toBeDefined();
+  it('links Lichess-derived puzzles to their Lichess puzzle page', () => {
+    const lichessPuzzles = puzzles.filter(
+      (item) => item.source === 'lichess-game' && /^[A-Za-z0-9]{5}$/.test(item.id),
+    );
+    expect(lichessPuzzles.length).toBeGreaterThanOrEqual(139);
+    for (const puzzle of lichessPuzzles) {
       expect(lichessLink(puzzle)).toEqual({
-        href: puzzle.sourceGameUrl,
-        label: 'View source game on Lichess',
+        href: `https://lichess.org/training/${puzzle.id}`,
+        label: 'View puzzle on Lichess',
       });
     }
+    const custom = puzzles.find((item) => item.id === 'lichess-tactic-01')!;
+    expect(lichessLink(custom)).toEqual({
+      href: custom.sourceGameUrl,
+      label: 'View source game on Lichess',
+    });
     const extended = puzzles.find((item) => item.id === '0FAkv')!;
-    expect(lichessLink(extended).href).toBe('https://lichess.org/oItR6ubz#29');
+    expect(lichessLink(extended).href).toBe('https://lichess.org/training/0FAkv');
   });
 });

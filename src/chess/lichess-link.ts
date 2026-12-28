@@ -5,6 +5,12 @@ import type { Puzzle } from '../domain/puzzle';
 import { positionFromFen } from './position';
 
 export function lichessLink(puzzle: Puzzle): { href: string; label: string } {
+  if (puzzle.source === 'lichess-game' && /^[A-Za-z0-9]{5}$/.test(puzzle.id)) {
+    return {
+      href: `https://lichess.org/training/${puzzle.id}`,
+      label: 'View puzzle on Lichess',
+    };
+  }
   if (puzzle.sourceGameUrl) {
     return {
       href: puzzle.sourceGameUrl,
