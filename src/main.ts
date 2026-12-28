@@ -526,7 +526,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   const puzzleNumber = puzzles.findIndex((item) => item.id === selected.id) + 1;
   if (puzzleNumber > 0) {
     const url = new URL(window.location.href);
-    url.searchParams.set('puzzle', String(puzzleNumber));
+    url.searchParams.set('puzzle', selected.id);
     window.history.replaceState(null, '', url);
   }
   showFeedback('', 'neutral');

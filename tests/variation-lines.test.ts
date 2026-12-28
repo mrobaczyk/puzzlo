@@ -4,12 +4,12 @@ import { puzzles } from '../src/data/puzzles';
 
 describe('variation line pruning', () => {
   it('removes variations that repeat a continuation after an opponent interposition', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-04')!;
+    const puzzle = puzzles.find((item) => item.id === 'bFV4j')!;
     expect(puzzle.tree.lines.map((line) => line.id)).toEqual(['queen-mate', 'short-mate']);
   });
 
   it('keeps only the longest variation for the same final mating move', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-10')!;
+    const puzzle = puzzles.find((item) => item.id === 'MgCEe')!;
     expect(puzzle.tree.lines.map((line) => line.id)).toEqual(['line-1']);
   });
 

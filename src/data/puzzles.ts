@@ -147,7 +147,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-03',
+    id: '0FAkv',
     rating: 1242,
     themes: ['checkmate', 'back rank mate', 'very long'],
     source: 'lichess-game',
@@ -176,7 +176,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-04',
+    id: 'bFV4j',
     rating: 1972,
     themes: ['checkmate', 'sacrifice', 'very long'],
     source: 'lichess-game',
@@ -213,7 +213,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-05',
+    id: 'it2y4',
     rating: 1903,
     themes: ['checkmate', 'back rank mate', 'very long'],
     source: 'lichess-game',
@@ -238,7 +238,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-06',
+    id: 'F7ohK',
     rating: 2099,
     themes: ['checkmate', 'deflection', 'very long'],
     source: 'lichess-game',
@@ -262,7 +262,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-07',
+    id: 'dpKdK',
     rating: 1540,
     themes: ['checkmate', 'exposed king', 'very long'],
     source: 'lichess-game',
@@ -286,7 +286,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-08',
+    id: 'RPDix',
     rating: 2099,
     themes: ['checkmate', 'deflection', 'very long'],
     source: 'lichess-game',
@@ -310,7 +310,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-09',
+    id: 'oJWIc',
     rating: 2095,
     themes: ['checkmate', 'endgame', 'very long'],
     source: 'lichess-game',
@@ -334,7 +334,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-10',
+    id: 'MgCEe',
     rating: 1465,
     themes: ['checkmate', 'sacrifice', 'very long'],
     source: 'lichess-game',
@@ -359,7 +359,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-extended-11',
+    id: 'OSfSu',
     rating: 1578,
     themes: ['checkmate', 'endgame', 'very long'],
     source: 'lichess-game',
@@ -383,7 +383,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-01',
+    id: 'tEwU1',
     rating: 1161,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -403,7 +403,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-02',
+    id: 'vtZF3',
     rating: 1198,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -423,7 +423,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-03',
+    id: 'uNb9m',
     rating: 1231,
     themes: ['checkmate', 'attraction', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -443,7 +443,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-04',
+    id: 'Kjdxx',
     rating: 1312,
     themes: ['checkmate', 'discovered attack', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -463,7 +463,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-05',
+    id: '1ha5A',
     rating: 1336,
     themes: ['checkmate', 'deflection', 'exposed king', 'mate in5'],
     source: 'lichess-game',
@@ -483,7 +483,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-06',
+    id: 's8m6y',
     rating: 1349,
     themes: ['checkmate', 'endgame', 'fork', 'mate in5'],
     source: 'lichess-game',
@@ -503,7 +503,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-07',
+    id: 'XdPl9',
     rating: 1394,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -523,7 +523,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-08',
+    id: '3BgMU',
     rating: 1412,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -543,7 +543,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-09',
+    id: 'u0RUa',
     rating: 1425,
     themes: ['checkmate', 'deflection', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -563,7 +563,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-10',
+    id: 'aCu03',
     rating: 1464,
     themes: ['checkmate', 'endgame', 'exposed king', 'mate in5'],
     source: 'lichess-game',
@@ -583,7 +583,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-11',
+    id: 'qJ8gk',
     rating: 1513,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -603,7 +603,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-12',
+    id: 'LI2iZ',
     rating: 1524,
     themes: ['checkmate', 'endgame', 'fork', 'mate in5'],
     source: 'lichess-game',
@@ -623,7 +623,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-13',
+    id: 'K4sdW',
     rating: 1530,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -643,7 +643,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-14',
+    id: 'DuHc4',
     rating: 1540,
     themes: ['checkmate', 'attraction', 'discovered check', 'double check'],
     source: 'lichess-game',
@@ -663,7 +663,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-15',
+    id: '4efpf',
     rating: 1557,
     themes: ['checkmate', 'back rank mate', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -683,7 +683,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-16',
+    id: 'wVjzH',
     rating: 1563,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -703,7 +703,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-17',
+    id: 'yGx8B',
     rating: 1563,
     themes: ['checkmate', 'attraction', 'fork', 'mate in5'],
     source: 'lichess-game',
@@ -723,7 +723,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-18',
+    id: 'aw8x7',
     rating: 1580,
     themes: ['checkmate', 'endgame', 'mate in5', 'sacrifice'],
     source: 'lichess-game',
@@ -743,7 +743,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-19',
+    id: 'Db2gD',
     rating: 1613,
     themes: ['checkmate', 'mate in5', 'middlegame', 'pillsburys mate'],
     source: 'lichess-game',
@@ -763,7 +763,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-20',
+    id: '22npO',
     rating: 1615,
     themes: ['checkmate', 'mate in5', 'middlegame', 'sacrifice'],
     source: 'lichess-game',
@@ -783,7 +783,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-21',
+    id: 'Ho1uM',
     rating: 1615,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -803,7 +803,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-22',
+    id: 'oN5CV',
     rating: 1618,
     themes: ['checkmate', 'deflection', 'master', 'mate in5'],
     source: 'lichess-game',
@@ -823,7 +823,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-23',
+    id: 'abQKv',
     rating: 1631,
     themes: ['checkmate', 'back rank mate', 'endgame', 'fork'],
     source: 'lichess-game',
@@ -843,7 +843,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-24',
+    id: 'gKYFY',
     rating: 1639,
     themes: ['checkmate', 'endgame', 'exposed king', 'fork'],
     source: 'lichess-game',
@@ -863,7 +863,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-25',
+    id: 'JKIOG',
     rating: 1644,
     themes: ['checkmate', 'advanced pawn', 'endgame', 'exposed king'],
     source: 'lichess-game',
@@ -883,7 +883,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-26',
+    id: 'rpQZo',
     rating: 1656,
     themes: ['checkmate', 'mate in5', 'middlegame', 'pillsburys mate'],
     source: 'lichess-game',
@@ -903,7 +903,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-27',
+    id: 'dHBmp',
     rating: 1663,
     themes: ['checkmate', 'exposed king', 'fork', 'mate in5'],
     source: 'lichess-game',
@@ -923,7 +923,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-28',
+    id: '9sBzz',
     rating: 1700,
     themes: ['checkmate', 'mate in5', 'middlegame', 'very long'],
     source: 'lichess-game',
@@ -943,7 +943,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-29',
+    id: 'PAqdY',
     rating: 1720,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -963,7 +963,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-30',
+    id: 'HWMTT',
     rating: 1725,
     themes: ['checkmate', 'mate in5', 'middlegame', 'very long'],
     source: 'lichess-game',
@@ -983,7 +983,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-31',
+    id: 'k7LBS',
     rating: 1740,
     themes: ['checkmate', 'mate in5', 'middlegame', 'very long'],
     source: 'lichess-game',
@@ -1003,7 +1003,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-32',
+    id: 'K0gue',
     rating: 1753,
     themes: ['checkmate', 'attraction', 'deflection', 'kingside attack'],
     source: 'lichess-game',
@@ -1023,7 +1023,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-33',
+    id: 'UIBTL',
     rating: 1753,
     themes: ['checkmate', 'attraction', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -1043,7 +1043,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-34',
+    id: 'jFWKn',
     rating: 1757,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1063,7 +1063,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-35',
+    id: '94ssg',
     rating: 1799,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1083,7 +1083,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-36',
+    id: 'zCqUO',
     rating: 1806,
     themes: ['checkmate', 'exposed king', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1103,7 +1103,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-37',
+    id: 'flhor',
     rating: 1809,
     themes: ['checkmate', 'attraction', 'back rank mate', 'mate in5'],
     source: 'lichess-game',
@@ -1123,7 +1123,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-38',
+    id: 'iOQcu',
     rating: 1817,
     themes: ['checkmate', 'back rank mate', 'deflection', 'fork'],
     source: 'lichess-game',
@@ -1143,7 +1143,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-39',
+    id: 'THMMZ',
     rating: 1845,
     themes: ['checkmate', 'attraction', 'deflection', 'fork'],
     source: 'lichess-game',
@@ -1163,7 +1163,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-40',
+    id: 'XSmor',
     rating: 1860,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1183,7 +1183,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-41',
+    id: '23khH',
     rating: 1885,
     themes: ['checkmate', 'discovered attack', 'discovered check', 'kingside attack'],
     source: 'lichess-game',
@@ -1203,7 +1203,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-42',
+    id: 'RIUfs',
     rating: 1895,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1223,7 +1223,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-43',
+    id: '7kxv8',
     rating: 1898,
     themes: ['checkmate', 'clearance', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1243,7 +1243,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-44',
+    id: 'cNfjx',
     rating: 1899,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1263,7 +1263,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-45',
+    id: 'Mxgvm',
     rating: 1908,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1283,7 +1283,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-46',
+    id: 'mTwpL',
     rating: 1921,
     themes: ['checkmate', 'attraction', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -1303,7 +1303,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-47',
+    id: 'Lf8g4',
     rating: 1926,
     themes: ['checkmate', 'deflection', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1323,7 +1323,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-48',
+    id: 'Xu4nA',
     rating: 1930,
     themes: ['checkmate', 'endgame', 'kill box mate', 'mate in5'],
     source: 'lichess-game',
@@ -1343,7 +1343,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-49',
+    id: '4mgRu',
     rating: 1953,
     themes: ['checkmate', 'advanced pawn', 'endgame', 'exposed king'],
     source: 'lichess-game',
@@ -1363,7 +1363,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-50',
+    id: 'HulLG',
     rating: 1956,
     themes: ['checkmate', 'clearance', 'exposed king', 'mate in5'],
     source: 'lichess-game',
@@ -1383,7 +1383,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-51',
+    id: 'ZznfV',
     rating: 1956,
     themes: ['checkmate', 'deflection', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -1403,7 +1403,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-52',
+    id: 'wqJlo',
     rating: 1960,
     themes: ['checkmate', 'kingside attack', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1423,7 +1423,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-53',
+    id: 'Bozfx',
     rating: 1966,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1443,7 +1443,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-54',
+    id: '9KlQk',
     rating: 1971,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1463,7 +1463,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-55',
+    id: 'H48Dn',
     rating: 1989,
     themes: ['checkmate', 'exposed king', 'interference', 'mate in5'],
     source: 'lichess-game',
@@ -1483,7 +1483,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-56',
+    id: 'IzAUb',
     rating: 2001,
     themes: ['checkmate', 'back rank mate', 'clearance', 'endgame'],
     source: 'lichess-game',
@@ -1503,7 +1503,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-57',
+    id: 'lGCCX',
     rating: 2004,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1523,7 +1523,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-58',
+    id: 'Lpm5v',
     rating: 2011,
     themes: ['checkmate', 'back rank mate', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1543,7 +1543,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-59',
+    id: '8tnNM',
     rating: 2018,
     themes: ['checkmate', 'attraction', 'deflection', 'exposed king'],
     source: 'lichess-game',
@@ -1563,7 +1563,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-60',
+    id: '3edcA',
     rating: 2022,
     themes: ['checkmate', 'endgame', 'mate in5', 'sacrifice'],
     source: 'lichess-game',
@@ -1583,7 +1583,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-61',
+    id: 'ngZ80',
     rating: 2025,
     themes: ['checkmate', 'mate in5', 'middlegame', 'very long'],
     source: 'lichess-game',
@@ -1603,7 +1603,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-62',
+    id: 'DBg5x',
     rating: 2034,
     themes: ['checkmate', 'deflection', 'exposed king', 'mate in5'],
     source: 'lichess-game',
@@ -1623,7 +1623,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-63',
+    id: 'W5ezP',
     rating: 2037,
     themes: ['checkmate', 'mate in5', 'middlegame', 'sacrifice'],
     source: 'lichess-game',
@@ -1643,7 +1643,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-64',
+    id: '0VrUm',
     rating: 2069,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1663,7 +1663,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-65',
+    id: 'OMcqw',
     rating: 2072,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1683,7 +1683,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-66',
+    id: 'E9yob',
     rating: 2074,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1703,7 +1703,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-67',
+    id: '7H1ot',
     rating: 2076,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1723,7 +1723,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-68',
+    id: 'zkGj3',
     rating: 2077,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1743,7 +1743,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-69',
+    id: 'zBqPa',
     rating: 2082,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1763,7 +1763,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-70',
+    id: 'S1cJm',
     rating: 2086,
     themes: ['checkmate', 'back rank mate', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -1783,7 +1783,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-71',
+    id: 'Dg0Tc',
     rating: 2089,
     themes: ['checkmate', 'exposed king', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1803,7 +1803,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-72',
+    id: 'eWX5l',
     rating: 2090,
     themes: ['checkmate', 'mate in5', 'middlegame', 'opera mate'],
     source: 'lichess-game',
@@ -1823,7 +1823,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-73',
+    id: 'qUhfm',
     rating: 2101,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1843,7 +1843,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-74',
+    id: 'E9lsT',
     rating: 2114,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1863,7 +1863,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-75',
+    id: 'v4KMU',
     rating: 2115,
     themes: ['checkmate', 'discovered attack', 'discovered check', 'kingside attack'],
     source: 'lichess-game',
@@ -1883,7 +1883,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-76',
+    id: 'gE1Nz',
     rating: 2121,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1903,7 +1903,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-77',
+    id: 'CaP0f',
     rating: 2123,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -1923,7 +1923,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-78',
+    id: 'dNEpo',
     rating: 2125,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -1943,7 +1943,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-79',
+    id: 'oySV1',
     rating: 2127,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -1963,7 +1963,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-80',
+    id: '2aGEm',
     rating: 2136,
     themes: ['checkmate', 'deflection', 'endgame', 'exposed king'],
     source: 'lichess-game',
@@ -1983,7 +1983,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-81',
+    id: 'MUdn6',
     rating: 2149,
     themes: ['checkmate', 'attraction', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -2003,7 +2003,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-82',
+    id: 'WgPtv',
     rating: 2151,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -2023,7 +2023,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-83',
+    id: 'AV6fS',
     rating: 2160,
     themes: ['checkmate', 'fork', 'mate in5', 'middlegame'],
     source: 'lichess-game',
@@ -2043,7 +2043,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-84',
+    id: 'IV9bj',
     rating: 2170,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -2063,7 +2063,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-85',
+    id: 'zwQAP',
     rating: 2171,
     themes: ['checkmate', 'deflection', 'endgame', 'mate in5'],
     source: 'lichess-game',
@@ -2083,7 +2083,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-86',
+    id: 'kYps5',
     rating: 2174,
     themes: ['checkmate', 'exposed king', 'master', 'mate in5'],
     source: 'lichess-game',
@@ -2103,7 +2103,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-87',
+    id: 'PkyFN',
     rating: 2176,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -2123,7 +2123,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-88',
+    id: 'WGd0o',
     rating: 2181,
     themes: ['checkmate', 'endgame', 'mate in5', 'sacrifice'],
     source: 'lichess-game',
@@ -2143,7 +2143,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-89',
+    id: 'El0tc',
     rating: 2184,
     themes: ['checkmate', 'fork', 'intermezzo', 'mate in5'],
     source: 'lichess-game',
@@ -2163,7 +2163,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-90',
+    id: '11fKP',
     rating: 2187,
     themes: ['checkmate', 'attacking f2 f7', 'epaulette mate', 'mate in5'],
     source: 'lichess-game',
@@ -2183,7 +2183,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-91',
+    id: '3KSKJ',
     rating: 2188,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -2203,7 +2203,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-92',
+    id: 'qWneH',
     rating: 2196,
     themes: ['checkmate', 'endgame', 'mate in5', 'very long'],
     source: 'lichess-game',
@@ -2223,7 +2223,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-93',
+    id: 'TjM9Z',
     rating: 2196,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -2243,7 +2243,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-94',
+    id: '7TnCn',
     rating: 2200,
     themes: ['checkmate', 'attraction', 'discovered attack', 'discovered check'],
     source: 'lichess-game',
@@ -2263,7 +2263,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-95',
+    id: '00Vof',
     rating: 809,
     themes: ['advanced pawn', 'crushing', 'endgame', 'pawn endgame'],
     source: 'lichess-game',
@@ -2283,7 +2283,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-96',
+    id: '00QOa',
     rating: 826,
     themes: ['crushing', 'endgame', 'fork', 'short'],
     source: 'lichess-game',
@@ -2303,7 +2303,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-97',
+    id: '004Lu',
     rating: 1100,
     themes: ['advanced pawn', 'advantage', 'endgame', 'exposed king'],
     source: 'lichess-game',
@@ -2323,7 +2323,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-98',
+    id: '007tv',
     rating: 1128,
     themes: ['advantage', 'attacking f2 f7', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2343,7 +2343,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-99',
+    id: '000lC',
     rating: 1304,
     themes: ['advantage', 'hanging piece', 'middlegame', 'short'],
     source: 'lichess-game',
@@ -2363,7 +2363,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-100',
+    id: '00761',
     rating: 1343,
     themes: ['attraction', 'crushing', 'endgame', 'exposed king'],
     source: 'lichess-game',
@@ -2383,7 +2383,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-101',
+    id: '00BCa',
     rating: 1372,
     themes: ['advanced pawn', 'crushing', 'endgame', 'long'],
     source: 'lichess-game',
@@ -2403,7 +2403,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-102',
+    id: '00GVf',
     rating: 1458,
     themes: ['crushing', 'exposed king', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2423,7 +2423,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-103',
+    id: '00QF0',
     rating: 1458,
     themes: ['crushing', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2443,7 +2443,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-104',
+    id: '00PUc',
     rating: 1460,
     themes: ['advantage', 'attraction', 'exposed king', 'fork'],
     source: 'lichess-game',
@@ -2463,7 +2463,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-105',
+    id: '00DkJ',
     rating: 1480,
     themes: ['crushing', 'deflection', 'exposed king', 'long'],
     source: 'lichess-game',
@@ -2483,7 +2483,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-106',
+    id: '00LUV',
     rating: 1504,
     themes: ['crushing', 'endgame', 'long'],
     source: 'lichess-game',
@@ -2503,7 +2503,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-107',
+    id: '006E1',
     rating: 1509,
     themes: ['crushing', 'deflection', 'endgame', 'very long'],
     source: 'lichess-game',
@@ -2523,7 +2523,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-108',
+    id: '00IUT',
     rating: 1510,
     themes: ['crushing', 'fork', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2543,7 +2543,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-109',
+    id: '00HzX',
     rating: 1607,
     themes: ['crushing', 'endgame', 'fork', 'short'],
     source: 'lichess-game',
@@ -2563,7 +2563,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-110',
+    id: '00VEe',
     rating: 1687,
     themes: ['crushing', 'endgame', 'long', 'master'],
     source: 'lichess-game',
@@ -2583,7 +2583,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-111',
+    id: '00Lt1',
     rating: 1688,
     themes: ['advantage', 'discovered attack', 'endgame', 'long'],
     source: 'lichess-game',
@@ -2603,7 +2603,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-112',
+    id: '00FPo',
     rating: 1766,
     themes: ['crushing', 'endgame', 'rook endgame', 'short'],
     source: 'lichess-game',
@@ -2623,7 +2623,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-113',
+    id: '001XA',
     rating: 1774,
     themes: ['crushing', 'discovered attack', 'long', 'master'],
     source: 'lichess-game',
@@ -2643,7 +2643,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-114',
+    id: '00EgR',
     rating: 1804,
     themes: ['advantage', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2663,7 +2663,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-115',
+    id: '00MQl',
     rating: 1843,
     themes: ['advantage', 'discovered attack', 'fork', 'long'],
     source: 'lichess-game',
@@ -2683,7 +2683,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-116',
+    id: '00Qm5',
     rating: 1877,
     themes: ['crushing', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2703,7 +2703,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-117',
+    id: '008Sk',
     rating: 1878,
     themes: ['crushing', 'endgame', 'long'],
     source: 'lichess-game',
@@ -2723,7 +2723,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-118',
+    id: '00K7b',
     rating: 1909,
     themes: ['advantage', 'exposed king', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2743,7 +2743,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-119',
+    id: '00VNr',
     rating: 1954,
     themes: ['crushing', 'defensive move', 'long', 'middlegame'],
     source: 'lichess-game',
@@ -2763,7 +2763,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-120',
+    id: '000qP',
     rating: 2087,
     themes: ['crushing', 'endgame', 'exposed king', 'long'],
     source: 'lichess-game',
@@ -2783,7 +2783,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-121',
+    id: '0091A',
     rating: 2141,
     themes: ['advanced pawn', 'advantage', 'kingside attack', 'long'],
     source: 'lichess-game',
@@ -2803,7 +2803,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-122',
+    id: '00JtR',
     rating: 2201,
     themes: ['crushing', 'defensive move', 'middlegame', 'very long'],
     source: 'lichess-game',
@@ -2823,7 +2823,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-123',
+    id: '00U2C',
     rating: 2229,
     themes: ['crushing', 'defensive move', 'endgame', 'master'],
     source: 'lichess-game',
@@ -2843,7 +2843,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-124',
+    id: '008LT',
     rating: 2241,
     themes: ['crushing', 'kingside attack', 'middlegame', 'pin'],
     source: 'lichess-game',
@@ -2863,7 +2863,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-125',
+    id: 'qtPCU',
     rating: 991,
     themes: ['endgame', 'equality', 'knight endgame', 'short'],
     source: 'lichess-game',
@@ -2883,7 +2883,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-126',
+    id: 'TX4ty',
     rating: 1607,
     themes: ['endgame', 'equality', 'knight endgame', 'short'],
     source: 'lichess-game',
@@ -2903,7 +2903,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-127',
+    id: 'kbLFl',
     rating: 1919,
     themes: ['endgame', 'equality', 'rook endgame', 'very long'],
     source: 'lichess-game',
@@ -2923,7 +2923,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-128',
+    id: 'rtATX',
     rating: 2048,
     themes: ['endgame', 'equality', 'short'],
     source: 'lichess-game',
@@ -2943,7 +2943,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-129',
+    id: 'lHuFf',
     rating: 2159,
     themes: ['advanced pawn', 'deflection', 'endgame', 'equality'],
     source: 'lichess-game',
@@ -2963,7 +2963,7 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'lichess-db-130',
+    id: '9NOda',
     rating: 2239,
     themes: ['defensive move', 'endgame', 'equality', 'long'],
     source: 'lichess-game',

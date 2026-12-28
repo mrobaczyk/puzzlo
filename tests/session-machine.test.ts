@@ -30,7 +30,7 @@ describe('extended session', () => {
     expect(giveUp(complete)).toBe(complete);
   });
   it('reveals the tree phase and advances to prophylaxis when giving up the tree', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-04')!;
+    const puzzle = puzzles.find((item) => item.id === 'bFV4j')!;
     const state = { ...createSession(puzzle), phase: 'tree' as const, activeLine: 0 };
     const revealed = giveUpTree(state, puzzle);
     expect(revealed.phase).toBe('prophylaxis');
@@ -159,7 +159,7 @@ describe('extended session', () => {
   });
 
   it('plays every response in the long game-based puzzle before prophylaxis', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-03')!;
+    const puzzle = puzzles.find((item) => item.id === '0FAkv')!;
     let state = startTree(
       answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
     );
@@ -260,7 +260,7 @@ describe('extended session', () => {
   });
 
   it('keeps global hints across positions while resetting position hints', () => {
-    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-04')!;
+    const puzzle = puzzles.find((item) => item.id === 'bFV4j')!;
     let state = startTree(
       answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
     );
