@@ -53,6 +53,8 @@ let position: ReturnType<typeof positionFromFen> | undefined;
 let progressMap = new Map<string, PuzzleProgress>();
 let feedback = '';
 let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
+let topbarNotice = '';
+let topbarNoticeTimer: ReturnType<typeof setTimeout> | undefined;
 let hintEntries: Array<{ text: string; highlightedSquare?: Key }> = [];
 let lastMoveUci: string | undefined;
 let failedMove:
@@ -80,6 +82,24 @@ const PHASE_STEPS = [
 
 function isSafari(): boolean {
   return /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
+}
+
+function clearTopbarNotice(): void {
+  if (topbarNoticeTimer !== undefined) {
+    clearTimeout(topbarNoticeTimer);
+    topbarNoticeTimer = undefined;
+  }
+  topbarNotice = '';
+}
+
+function showTopbarNotice(message: string, durationMs = 3500): void {
+  clearTopbarNotice();
+  topbarNotice = message;
+  topbarNoticeTimer = setTimeout(() => {
+    topbarNotice = '';
+    topbarNoticeTimer = undefined;
+    render();
+  }, durationMs);
 }
 
 function escapeHtml(value: string): string {
@@ -302,6 +322,7 @@ function syncBoardToSession(): void {
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   historyIndex = null;
   previewPhase = null;
+  clearTopbarNotice();
   puzzle = selected;
   session = saved
     ? migrateHintState(saved.session)
@@ -316,10 +337,12 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   boardGlyph = resumedGlyph(selected, session, position);
   diagnosisFeedback = undefined;
   hintEntries = [];
-  showFeedback(
-    saved ? 'Resumed your previous session.' : 'Choose an evaluation to begin.',
-    'neutral',
-  );
+  if (saved) {
+    showTopbarNotice('Resumed your previous session.');
+    showFeedback('', 'neutral');
+  } else {
+    showFeedback('Choose an evaluation to begin.', 'neutral');
+  }
   render();
 }
 
@@ -804,6 +827,7 @@ function render(): void {
           <span>puzzlo</span>
         </a>
         <div class="topbar-meta">
+          ${topbarNotice ? `<span class="topbar-notice" role="status">${escapeHtml(topbarNotice)}</span>` : ''}
           <span class="demo-badge">DEMO PUZZLES</span>
           <span class="completed-count">${completedCount} completed</span>
         </div>
