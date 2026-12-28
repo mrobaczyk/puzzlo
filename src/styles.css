@@ -467,7 +467,7 @@ h2 {
   background: var(--surface);
 }
 
-.interaction-panel .move-tree-heading {
+.interaction-panel .game-history:first-child {
   margin-top: 0;
 }
 
@@ -689,14 +689,8 @@ h2 {
   padding: 1px 2px;
 }
 
-.move-tree-heading {
-  margin: 14px 0 0;
-  color: #dce5de;
-  font-size: 13px;
-}
-
 .move-tree-empty {
-  margin: 8px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 12px;
 }

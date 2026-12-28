@@ -810,7 +810,6 @@ function renderMoveTree(
 
   return `
     <section class="move-tree" aria-label="Move tree">
-      <h3 class="move-tree-heading">Move tree</h3>
       ${renderGameHistoryLine(selectedPuzzle, currentToken)}
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
@@ -926,14 +925,10 @@ function renderPhaseInstruction(
   }
 
   if (currentSession.phase === 'given-up') {
-    return `
-      <p class="phase-kicker">PUZZLE ENDED</p>
-      <h2>Solution</h2>
-    `;
+    return '';
   }
 
   return `
-    <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
   `;
 }
@@ -947,7 +942,6 @@ function renderPhaseTree(
   if (currentSession.phase === 'diagnosis') {
     const historyLine = renderGameHistoryLine(selectedPuzzle, currentToken);
     return `<section class="move-tree" aria-label="Move tree">
-      <h3 class="move-tree-heading">Move tree</h3>
       ${historyLine || '<p class="move-tree-empty">Game moves will appear here when available.</p>'}
     </section>`;
   }
@@ -1054,6 +1048,7 @@ function render(): void {
     boardConfigKey = undefined;
   }
   const phaseTreeMarkup = renderPhaseTree(session, currentToken);
+  const phaseInstructionMarkup = renderPhaseInstruction(session, currentToken);
 
   root.innerHTML = `
     <div class="app-shell">
@@ -1102,7 +1097,7 @@ function render(): void {
             </div>
             <section class="board-panel" aria-label="Puzzle controls">
               ${renderPhaseSteps(session)}
-              <div id="phase-content" class="phase-content">${renderPhaseInstruction(session, currentToken)}</div>
+              ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
               <nav class="board-navigation" aria-label="Move history">
                 <div class="board-nav-left">
                   <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
