@@ -222,30 +222,6 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
-    id: 'dpKdK',
-    rating: 1540,
-    themes: ['checkmate', 'exposed king', 'very long'],
-    source: 'lichess-game',
-    sourceGameUrl: 'https://lichess.org/Wismcm3g#80',
-    goal: 'win',
-    diagnosis: 'balanced',
-    start: {
-      fen: '8/k1r1b1Q1/p7/3Pp3/qr6/1P1B4/K1PR4/3R4 w - - 1 41',
-      blunderUci: 'b3a4',
-      historyUci: ['e2e4', 'c7c5', 'g1f3', 'd7d6', 'd2d4', 'c5d4', 'f3d4', 'g8f6', 'b1c3', 'a7a6', 'h1g1', 'e7e5', 'd4b3', 'h7h5', 'h2h3', 'c8e6', 'g2g4', 'h5g4', 'h3g4', 'f8e7', 'g4g5', 'f6d7', 'c1e3', 'b8c6', 'd1d2', 'b7b5', 'e1c1', 'd7b6', 'c3d5', 'e6d5', 'e3b6', 'd8b6', 'd2d5', 'a8c8', 'g5g6', 'h8f8', 'g6f7', 'f8f7', 'd5e6', 'c8c7', 'g1g6', 'b6f2', 'g6g2', 'f2e3', 'c1b1', 'c6d4', 'b3d4', 'e3d4', 'f1d3', 'd4e3', 'g2h2', 'f7f8', 'e6g6', 'e8d7', 'g6g4', 'd7d8', 'h2e2', 'e3d4', 'g4g7', 'd8c8', 'e2d2', 'c8b8', 'a2a3', 'd4e3', 'g7g2', 'e3c5', 'g2g1', 'c5c6', 'g1g2', 'b8a7', 'g2g7', 'f8b8', 'b1a2', 'b5b4', 'a3b4', 'b8b4', 'b2b3', 'd6d5', 'e4d5', 'c6a4'],
-    },
-    tree: {
-      lines: [
-        { id: 'line-1', moves: ['b4a4', 'a2b3', 'a4a3', 'b3b2', 'c7b7', 'd3b5', 'b7b5', 'b2c1', 'a3a1'] },
-        { id: 'line-2', moves: ['b4a4', 'a2b3', 'a4a3', 'b3b2', 'c7b7', 'b2c1', 'a3a1'] },
-        { id: 'line-3', moves: ['b4a4', 'a2b2', 'c7b7', 'd3b5', 'b7b5', 'b2c1', 'a4a1'] },
-      ],
-    },
-    prophylaxisUci: 'a2b1',
-    hints: ['themes', 'moveKind', 'piece', 'goal'],
-    prophylaxisHints: ['piece', 'goal', 'moveKind'],
-  },
-  {
     id: 'RPDix',
     rating: 2099,
     themes: ['checkmate', 'deflection', 'very long'],

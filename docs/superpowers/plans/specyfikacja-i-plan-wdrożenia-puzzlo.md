@@ -5,7 +5,7 @@
 **Puzzlo** to aplikacja webowa (*mobile-first*) do treningu kalkulacji szachowej. Docelowo będzie PWA hostowaną na **GitHub Pages**, a większe paczki danych będą publikowane w **GitHub Releases**.
 
 * **Główny tryb:** `Extended` + pełne drzewko wariantów (nacisk na analitykę i szukanie „jedynego ruchu”, bez trybu *ChessTempo*).
-* **Pierwszy etap/testy (stan obecny):** `177` zadań w lokalnym, wersjonowanym zbiorze (99 wygranych, 78 remisów: 13 wygranych pozycyjnych/materialnych, 73 remisy pozycyjne i 5 remisów przez niewystarczający materiał). Wystarcza to do sprawdzenia przepływu aplikacji, filtrowania i zapisu postępu; pełna baza, shardy i GitHub Releases są nadal osobnym etapem.
+* **Pierwszy etap/testy (stan obecny):** `176` zadań w lokalnym, wersjonowanym zbiorze (98 wygranych, 78 remisów: 13 wygranych pozycyjnych/materialnych, 73 remisy pozycyjne i 5 remisów przez niewystarczający materiał). Wystarcza to do sprawdzenia przepływu aplikacji, filtrowania i zapisu postępu; pełna baza, shardy i GitHub Releases są nadal osobnym etapem.
 * **Docelowe skalowanie:** po sprawdzeniu pionowego wycinka można przygotować większy zbiór (początkowy cel: ok. `10 000` zadań) z bazy Lichess (`lichess_db_puzzle.csv.zst`, CC0-1.0), podzielony na shardy. To osobny etap, nie warunek rozpoczęcia prac.
 * **Świadomie pominięte w MVP:** logowanie, konta, backend, rankingi (gracza i zadań), komentarze, głosowanie na motywy, monetyzacja/płatności.
 * **Pamięć lokalna:** `IndexedDB` (`puzzlo_db`, v1) za interfejsem `ProgressStore` + eksport/import JSON (`merge` / `replace`).
@@ -22,10 +22,10 @@ Zadanie kwalifikuje się tylko wtedy, gdy przed błędem pozycja jest wyrównana
 * **Wygrana pozycyjna lub materialna (`goal: "win"`):** na każdym ruchu rozwiązującego ruch z linii musi być `PV1 >= +3.0`, a `PV2 <= 0.0`; zasada jednego dobrego ruchu obowiązuje też na kolejnych ruchach w gałęzi.
 * **Wykorzystanie błędu prowadzącego do mata (`goal: "win"`):** `PV1` musi być wymuszonym matem dla rozwiązującego, a `PV2 <= 0.0` również w matach — drugi ruch nie może być wygrywający ani matujący.
 * **Ratunek remisu (`goal: "draw"`):** po błędzie i na końcu linii ocena z perspektywy rozwiązującego musi mieścić się w granicach `±0.50` piona, a każdy ruch rozwiązującego musi być `PV1` z zapasem `PV1 - PV2 >= 2.50` piona. Dopuszczalne są też wymuszone remisy przez niewystarczający materiał (obecnie 5 zadań; zadań kończących się patem obecnie nie ma w zbiorze).
-* **Ruch profilaktyczny:** wybrany ruch musi być `PV1` w pozycji przed błędem i spełniać próg diagnozy `±1.5` piona. Drugi ruch musi być jednoznacznie zły: dla diagnozy `balanced` `PV2 <= -2.5` piona, a dla przewagi strony popełniającej błąd `PV2 <= 0.0`. Jeśli najlepszy ruch przed błędem już faworyzuje rozwiązującego, zadanie odpada.
+* **Ruch profilaktyczny:** wybrany ruch musi być `PV1` w pozycji przed błędem i spełniać próg diagnozy `±1.5` piona. Drugi ruch musi być jednoznacznie zły: dla diagnozy `balanced` `PV1 - PV2 >= 2.5` piona, a dla przewagi strony popełniającej błąd `PV2 <= 0.0`. Jeśli najlepszy ruch przed błędem już faworyzuje rozwiązującego, zadanie odpada.
 * Błąd powinien istotnie pogarszać pozycję strony, która go popełniła. Ruch profilaktyczny musi być jedynym ruchem utrzymującym wymagany wynik; ocena w granicach progu jest heurystyką, a nie dowodem teoretycznego remisu.
 * **Jeden poprawny ruch w modelu:** model sesji i drzewka obsługuje jeden poprawny ruch na węźle. Zadania z alternatywnymi wygrywającymi, remisowymi lub matującymi ruchami są odrzucane podczas kuracji (`PV2 > 0` lub brak wymaganego zapasu), a nie prezentowane jako w pełni obsłużone. Obsługa wielu akceptowanych ruchów w jednym węźle pozostaje poza zakresem.
-* **Weryfikacja:** filtr szybki używa głębokości 12–14, a weryfikacja twarda — głębokości 16 z `MultiPV = 2` (do oceny jedyności wystarczą `PV1`/`PV2`); cały zbiór 177 zadań został sprawdzony na każdym ruchu rozwiązującego i profilaktycznym. Przy skalowaniu można podnieść weryfikację do głębokości 18+.
+* **Weryfikacja:** filtr szybki używa głębokości 12–14, a weryfikacja twarda — głębokości 16 z `MultiPV = 2` (do oceny jedyności wystarczą `PV1`/`PV2`); cały zbiór 176 zadań został sprawdzony na każdym ruchu rozwiązującego i profilaktycznym. Przy skalowaniu można podnieść weryfikację do głębokości 18+.
 * Progi są heurystyką selekcji, nie dowodem teoretycznej poprawności. Niepewne wyniki silnika należy odrzucić lub zweryfikować głębiej, zamiast automatycznie uznawać je za rozwiązanie.
 
 ### Limity i reguły przycinania drzewka wariantów
@@ -153,7 +153,7 @@ Stan obecny: `filterPuzzles` oraz `chooseRandomPuzzle` (`src/data/filter-puzzles
 
 ### Krok 1: Mały zestaw testowy i pionowy wycinek
 
-* **Zrealizowane:** lokalny zbiór 177 zadań (99 wygranych, 78 remisów) z historiami partii, drzewkami wariantów i zweryfikowanymi ruchami; przepływ diagnoza → blunder → drzewko → profilaktyka oraz testy reguł i przejść faz.
+* **Zrealizowane:** lokalny zbiór 176 zadań (98 wygranych, 78 remisów) z historiami partii, drzewkami wariantów i zweryfikowanymi ruchami; przepływ diagnoza → blunder → drzewko → profilaktyka oraz testy reguł i przejść faz.
 * **Zrealizowane:** walidacja legalności, Stockfish depth 16 na każdym ruchu rozwiązującego i profilaktycznym, progi jednego dobrego ruchu także dla matów; zadania z alternatywnymi dobrymi ruchami są odrzucane.
 * **Stan:** dane ładowane są lokalnie; nie ma jeszcze generatora shardów, GitHub Releases ani pełnej bazy.
 
@@ -185,7 +185,7 @@ Stan obecny: `filterPuzzles` oraz `chooseRandomPuzzle` (`src/data/filter-puzzles
 
 ### Kryteria pierwszego etapu
 
-* Lokalny zbiór zadań (obecnie 177) ładuje się bez shardów, a filtry i losowanie działają na małym zbiorze.
+* Lokalny zbiór zadań (obecnie 176) ładuje się bez shardów, a filtry i losowanie działają na małym zbiorze.
 * Można przejść wszystkie 4 fazy przynajmniej dla reprezentatywnych zadań, a postęp pozostaje po przeładowaniu strony.
 * Testy sprawdzają legalność ruchów, przejścia faz i zapis/odczyt postępu; testy jednostkowe nie wymagają uruchamiania Stockfish WASM ani pipeline'u pełnej bazy.
 
@@ -204,7 +204,7 @@ Stan obecny: `filterPuzzles` oraz `chooseRandomPuzzle` (`src/data/filter-puzzles
 ## 9. Stan wdrożenia (2026-12-28)
 
 Zrealizowano:
-* Zbiór **177 zadań**: 99 wygranych (86 matowych + 13 pozycyjnych/materialnych) i 78 remisów (73 pozycyjne + 5 przez niewystarczający materiał). Wszystkie ruchy rozwiązującego i profilaktyczne zweryfikowane Stockfishem depth 16 z `MultiPV = 2`; w pozycjach `balanced` drugi ruch profilaktyczny ma `PV2 <= -2.5` piona, a przy przewadze `PV2 <= 0.0`; zadania z drugim dobrym ruchem rozwiązującego są odrzucone. `hintVersion: 4`.
+* Zbiór **176 zadań**: 98 wygranych (85 matowych + 13 pozycyjnych/materialnych) i 78 remisów (73 pozycyjne + 5 przez niewystarczający materiał). Wszystkie ruchy rozwiązującego i profilaktyczne zweryfikowane Stockfishem depth 16 z `MultiPV = 2`; w pozycjach `balanced` drugi ruch profilaktyczny jest co najmniej 2.5 piona gorszy (`PV1 - PV2 >= 2.5`), a przy przewadze `PV2 <= 0.0`; zadania z drugim dobrym ruchem rozwiązującego są odrzucone. `hintVersion: 4`.
 * Plansza na `@lichess-org/chessground` 10.5.0 z glifami SVG Lichess: `??`, `✓`, `✗`, `#` mata, niebieska kłódka pata (glif pata lokowany na polu króla w patie). Współrzędne w planszy, last-move/check/legal-dest, strzałki/kółka, stosowanie glifów jak na Lichessie.
 * Pełny przepływ 3 faz (`Assess` → `Calculate` → `Prevent`), statyczne paski postępu, historia partii i drzewko wariantów, otwieranie zadania przez `?puzzle=<id>` lub `?puzzle=<number>`, linki Lichess do `https://lichess.org/training/<id>` (dla zadań ręcznych do analizy pozycji).
 * Analiza po ukończeniu/oddaniu zadania: Stockfish WASM (`stockfish.js` 10.0.2, GPL-3.0) z 3 liniami PV, eval gauge przy planszy, strzałkami Lichess, nawigacją po historii (w tym ruchach z zadania), `+` uruchamiającym `go infinite` do zatrzymania `Stop`, przyciskami pokazywanymi naprzemiennie i etykietą `depth`.
