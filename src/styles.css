@@ -943,6 +943,74 @@ h2 {
   margin-top: 0;
 }
 
+.analysis-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.analysis-eval-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.analysis-score {
+  color: #f1ffd7;
+  font-family: Consolas, monospace;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.analysis-depth {
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.analysis-eval-bar {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #111713;
+}
+
+.analysis-eval-fill {
+  display: block;
+  height: 100%;
+  background: #e8ece8;
+  transition: width 160ms ease;
+}
+
+.analysis-line {
+  color: #cbd7cc;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.analysis-line:empty {
+  display: none;
+}
+
+.analysis-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.analysis-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.analysis-actions {
+  margin-top: 0;
+}
+
 .error-toast {
   position: fixed;
   right: auto;

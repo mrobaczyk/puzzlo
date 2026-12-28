@@ -1,5 +1,6 @@
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
+import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Dests, Key } from '@lichess-org/chessground/types';
 import '@lichess-org/chessground/assets/chessground.base.css';
 import '@lichess-org/chessground/assets/chessground.brown.css';
@@ -23,6 +24,7 @@ import {
 } from './chess/board-glyph';
 import { applyUci, INITIAL_FEN, positionFromFen, replayMoves } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
+import { StockfishAnalysis, type StockfishInfo } from './engine/stockfish-wasm';
 import {
   answerDiagnosis,
   createSession,
@@ -134,6 +136,15 @@ let hadRetryButton = false;
 let hadNextButton = false;
 let hadPromotionDialog = false;
 let globalShortcutsBound = false;
+let analysisMode = false;
+let analysisBaseFen: string | undefined;
+let analysisBaseLastMove: string | undefined;
+let analysisPast: Array<{ fen: string; lastMove?: string }> = [];
+let analysisMoves: Array<{ uci: string; notation: string }> = [];
+let analysisEval: StockfishInfo | undefined;
+let analysisStatus = '';
+let analysisBestMove: string | undefined;
+let analysisEngine: StockfishAnalysis | undefined;
 
 const PHASE_STEPS = [
   { phase: 'diagnosis', label: 'Assess', description: 'Assess the position before the blunder' },
@@ -333,6 +344,231 @@ function glyphMarkup(kind: BoardGlyphKind): string {
   return `<span class="move-glyph is-${kind}" aria-label="${glyph.label}">${glyph.symbol}</span>`;
 }
 
+function analysisWhiteScore(info: StockfishInfo): { type: 'cp' | 'mate'; value: number } {
+  const sign = info.fen.split(' ')[1] === 'w' ? 1 : -1;
+  return { type: info.scoreType, value: info.scoreValue * sign };
+}
+
+function formatAnalysisScore(info: StockfishInfo): string {
+  const score = analysisWhiteScore(info);
+  if (score.type === 'mate') {
+    return score.value > 0 ? `#${score.value}` : `-#${Math.abs(score.value)}`;
+  }
+  const pawns = score.value / 100;
+  return `${pawns > 0 ? '+' : ''}${pawns.toFixed(2)}`;
+}
+
+function analysisWhitePercent(info: StockfishInfo): number {
+  const score = analysisWhiteScore(info);
+  if (score.type === 'mate') return score.value > 0 ? 100 : 0;
+  return Math.max(4, Math.min(96, 100 / (1 + Math.exp(-score.value / 400))));
+}
+
+function formatAnalysisLine(info: StockfishInfo): string {
+  const pos = positionFromFen(info.fen);
+  const parts: string[] = [];
+  for (const uci of info.pv.slice(0, 8)) {
+    const move = parseUci(uci);
+    if (!move) break;
+    const moveNumber = Number(makeFen(pos.toSetup()).split(' ')[5] ?? 1);
+    const prefix =
+      pos.turn === 'white' ? `${moveNumber}. ` : parts.length === 0 ? `${moveNumber}... ` : '';
+    parts.push(`${prefix}${makeSan(pos, move)}`);
+    applyUci(pos, uci);
+  }
+  return parts.join(' ');
+}
+
+function renderAnalysisPanel(): string {
+  const info = analysisEval;
+  const score = info ? formatAnalysisScore(info) : '...';
+  const depth = info ? `depth ${info.depth}` : '';
+  const line = info ? formatAnalysisLine(info) : '';
+  const whitePercent = info ? analysisWhitePercent(info) : 50;
+  const moves =
+    analysisMoves.length > 0
+      ? `<div class="analysis-moves" aria-label="Analysis moves">${analysisMoves
+          .map((move) => `<span class="move-token is-solver">${escapeHtml(move.notation)}</span>`)
+          .join('')}</div>`
+      : '';
+  return `<section class="analysis-panel" aria-label="Engine analysis">
+    <div class="analysis-eval-row">
+      <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
+      <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
+    </div>
+    <div class="analysis-eval-bar" aria-hidden="true"><span id="analysis-eval-fill" class="analysis-eval-fill" style="width:${whitePercent}%"></span></div>
+    <div id="analysis-line" class="analysis-line">${escapeHtml(line)}</div>
+    <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
+    ${moves}
+  </section>`;
+}
+
+function updateAnalysisPanelDom(): void {
+  const scoreElement = document.querySelector<HTMLSpanElement>('#analysis-score');
+  if (!scoreElement) return;
+  const info = analysisEval;
+  scoreElement.textContent = info ? formatAnalysisScore(info) : '...';
+  const depthElement = document.querySelector<HTMLSpanElement>('#analysis-depth');
+  if (depthElement) depthElement.textContent = info ? `depth ${info.depth}` : '';
+  const lineElement = document.querySelector<HTMLDivElement>('#analysis-line');
+  if (lineElement) lineElement.textContent = info ? formatAnalysisLine(info) : '';
+  const fillElement = document.querySelector<HTMLSpanElement>('#analysis-eval-fill');
+  if (fillElement) fillElement.style.width = `${info ? analysisWhitePercent(info) : 50}%`;
+  const statusElement = document.querySelector<HTMLParagraphElement>('#analysis-status');
+  if (statusElement) statusElement.textContent = analysisStatus;
+}
+
+function analysisArrowShape(): DrawShape | undefined {
+  if (!analysisMode || !analysisBestMove || !position) return undefined;
+  const move = parseUci(analysisBestMove);
+  if (!move || !('from' in move) || !('to' in move)) return undefined;
+  if (!position.isLegal(move)) return undefined;
+  return {
+    orig: makeSquare(move.from),
+    dest: makeSquare(move.to),
+    brush: 'green',
+  };
+}
+
+function refreshAnalysisBoardShapes(): void {
+  if (!ground || !analysisMode) return;
+  const shapes: DrawShape[] = [];
+  const arrow = analysisArrowShape();
+  if (arrow) shapes.push(arrow);
+  if (keyboardCursor && boardCanMove) {
+    shapes.push({
+      orig: keyboardCursor,
+      brush: keyboardSelected === keyboardCursor ? 'green' : 'blue',
+    });
+  }
+  ground.setAutoShapes(shapes);
+}
+
+function requestAnalysis(): void {
+  if (!analysisMode || !position) return;
+  const fen = makeFen(position.toSetup());
+  if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) {
+    analysisEval = undefined;
+    analysisBestMove = undefined;
+    analysisStatus = position.isCheckmate()
+      ? 'Checkmate'
+      : position.isStalemate()
+        ? 'Stalemate'
+        : 'Insufficient material';
+    updateAnalysisPanelDom();
+    refreshAnalysisBoardShapes();
+    return;
+  }
+  if (!analysisEngine) {
+    analysisEngine = new StockfishAnalysis({
+      onStart: () => {
+        if (!analysisMode) return;
+        analysisStatus = 'Analyzing…';
+        updateAnalysisPanelDom();
+      },
+      onInfo: (info) => {
+        if (!analysisMode || !position) return;
+        if (info.fen !== makeFen(position.toSetup())) return;
+        analysisEval = info;
+        analysisBestMove = info.pv[0];
+        updateAnalysisPanelDom();
+        refreshAnalysisBoardShapes();
+      },
+      onDone: (doneFen, bestMove) => {
+        if (!analysisMode || !position) return;
+        if (doneFen !== makeFen(position.toSetup())) return;
+        if (bestMove) analysisBestMove = bestMove;
+        analysisStatus = 'Analysis complete';
+        updateAnalysisPanelDom();
+        refreshAnalysisBoardShapes();
+      },
+      onError: (message) => {
+        if (!analysisMode) return;
+        analysisStatus = `Engine error: ${message}`;
+        updateAnalysisPanelDom();
+      },
+    });
+  }
+  analysisEval = undefined;
+  analysisBestMove = undefined;
+  analysisStatus = 'Loading engine…';
+  updateAnalysisPanelDom();
+  refreshAnalysisBoardShapes();
+  analysisEngine.analyze(fen);
+}
+
+function enterAnalysis(): void {
+  if (!puzzle || !session || (session.phase !== 'complete' && session.phase !== 'given-up')) return;
+  const base = resumedPosition(puzzle, session);
+  analysisMode = true;
+  analysisBaseFen = makeFen(base.toSetup());
+  analysisBaseLastMove = puzzle.prophylaxisUci;
+  analysisPast = [];
+  analysisMoves = [];
+  analysisEval = undefined;
+  analysisBestMove = undefined;
+  analysisStatus = 'Loading engine…';
+  position = base;
+  lastMoveUci = analysisBaseLastMove;
+  boardGlyph = undefined;
+  failedMove = undefined;
+  hintEntries = [];
+  historyIndex = null;
+  treePreview = undefined;
+  pendingPromotion = undefined;
+  keyboardSelected = undefined;
+  keyboardCursor = undefined;
+  render();
+  requestAnalysis();
+}
+
+function exitAnalysis(): void {
+  if (!analysisMode) return;
+  analysisMode = false;
+  analysisEngine?.stop();
+  analysisEval = undefined;
+  analysisBestMove = undefined;
+  analysisStatus = '';
+  analysisPast = [];
+  analysisMoves = [];
+  pendingPromotion = undefined;
+  if (puzzle && session) {
+    position = resumedPosition(puzzle, session);
+    lastMoveUci = lastMoveForSession(puzzle, session);
+    boardGlyph = resumedGlyph(puzzle, session, position);
+  }
+  render();
+}
+
+function undoAnalysis(): void {
+  if (!analysisMode) return;
+  const previous = analysisPast.pop();
+  if (!previous) return;
+  analysisMoves.pop();
+  position = positionFromFen(previous.fen);
+  lastMoveUci = previous.lastMove;
+  boardGlyph = undefined;
+  pendingPromotion = undefined;
+  keyboardSelected = undefined;
+  render();
+  requestAnalysis();
+}
+
+function resetAnalysis(): void {
+  if (!analysisMode || !analysisBaseFen) return;
+  analysisPast = [];
+  analysisMoves = [];
+  analysisEval = undefined;
+  analysisBestMove = undefined;
+  position = positionFromFen(analysisBaseFen);
+  lastMoveUci = analysisBaseLastMove;
+  boardGlyph = undefined;
+  pendingPromotion = undefined;
+  keyboardSelected = undefined;
+  render();
+  requestAnalysis();
+}
+
 async function persistProgress(): Promise<void> {
   if (!puzzle || !session) return;
   const progress: PuzzleProgress = {
@@ -506,6 +742,17 @@ function previewForToken(
 }
 
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
+  if (analysisMode || analysisEngine) {
+    analysisEngine?.stop();
+    analysisMode = false;
+    analysisBaseFen = undefined;
+    analysisBaseLastMove = undefined;
+    analysisPast = [];
+    analysisMoves = [];
+    analysisEval = undefined;
+    analysisBestMove = undefined;
+    analysisStatus = '';
+  }
   historyIndex = null;
   treePreview = undefined;
   clearTopbarNotice();
@@ -959,6 +1206,16 @@ function renderSummaryActions(): string {
   if (!session || (session.phase !== 'complete' && session.phase !== 'given-up')) return '';
   return `<div class="summary-actions">
     <button class="secondary-button" id="restart-puzzle">Restart</button>
+    <button class="secondary-button" id="analyze-position">Analyze</button>
+    <button class="primary-button" id="next-puzzle">Next puzzle</button>
+  </div>`;
+}
+
+function renderAnalysisActions(): string {
+  return `<div class="summary-actions analysis-actions">
+    <button class="secondary-button" id="analysis-undo" ${analysisPast.length === 0 ? 'disabled' : ''}>Undo</button>
+    <button class="secondary-button" id="analysis-reset" ${analysisPast.length === 0 ? 'disabled' : ''}>Reset</button>
+    <button class="secondary-button" id="analysis-back">Back</button>
     <button class="primary-button" id="next-puzzle">Next puzzle</button>
   </div>`;
 }
@@ -1017,11 +1274,13 @@ function render(): void {
   const currentToken = treePreview ? treePreview.token : frames[currentIndex]?.token;
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
   if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
-  const displayedPosition = treePreview
-    ? positionFromFen(treePreview.fen)
-    : displayedFrame
-      ? positionFromFen(displayedFrame.fen)
-      : position;
+  const displayedPosition = analysisMode
+    ? position
+    : treePreview
+      ? positionFromFen(treePreview.fen)
+      : displayedFrame
+        ? positionFromFen(displayedFrame.fen)
+        : position;
   const displayedMove = treePreview
     ? treePreview.lastMove
     : displayedFrame
@@ -1038,14 +1297,16 @@ function render(): void {
           )
         : undefined
       : boardGlyph;
-  const canMove = Boolean(
-    isActive &&
-      position &&
-      !reviewing &&
-      !failedMove &&
-      !treePreview &&
-      !pendingPromotion,
-  );
+  const canMove = analysisMode
+    ? Boolean(position && !pendingPromotion)
+    : Boolean(
+        isActive &&
+          position &&
+          !reviewing &&
+          !failedMove &&
+          !treePreview &&
+          !pendingPromotion,
+      );
   boardCanMove = canMove;
   const preserveBoard = Boolean(ground && previousBoard);
   if (ground && !preserveBoard) {
@@ -1053,8 +1314,12 @@ function render(): void {
     ground = undefined;
     boardConfigKey = undefined;
   }
-  const phaseTreeMarkup = renderPhaseTree(session, currentToken);
-  const phaseInstructionMarkup = renderPhaseInstruction(session, currentToken);
+  const phaseTreeMarkup = analysisMode
+    ? renderAnalysisPanel()
+    : renderPhaseTree(session, currentToken);
+  const phaseInstructionMarkup = analysisMode
+    ? '<p>Free analysis. Play any legal moves to explore the position.</p>'
+    : renderPhaseInstruction(session, currentToken);
 
   root.innerHTML = `
     <div class="app-shell">
@@ -1095,19 +1360,21 @@ function render(): void {
             <section class="board-panel" aria-label="Puzzle controls">
               ${renderPhaseSteps(session)}
               ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
-              <nav class="board-navigation" aria-label="Move history">
-                <div class="board-nav-left">
-                  <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
-                  <button class="secondary-button" id="next-move" aria-label="Next move" ${failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
-                </div>
-                <div class="board-nav-right">
-                  ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
-                  ${failedMove ? '<button class="secondary-button" id="retry-move">Retry</button>' : ''}
-                  ${renderBoardActions()}
-                  ${renderNextButton()}
-                </div>
-              </nav>
-              ${renderSummaryActions()}
+              ${analysisMode
+                ? renderAnalysisActions()
+                : `<nav class="board-navigation" aria-label="Move history">
+                    <div class="board-nav-left">
+                      <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
+                      <button class="secondary-button" id="next-move" aria-label="Next move" ${failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                    </div>
+                    <div class="board-nav-right">
+                      ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
+                      ${failedMove ? '<button class="secondary-button" id="retry-move">Retry</button>' : ''}
+                      ${renderBoardActions()}
+                      ${renderNextButton()}
+                    </div>
+                  </nav>
+                  ${renderSummaryActions()}`}
               <div class="answer-slot">${renderBoardAnswers(session)}</div>
               ${hintEntries.length > 0
                 ? `<details class="hint-history"${hintsCollapsed ? '' : ' open'}>
@@ -1127,7 +1394,7 @@ function render(): void {
             <aside class="session-card meta-card">
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
-            <section class="interaction-panel" aria-label="Move tree" ${reviewing ? 'inert' : ''}>
+            <section class="interaction-panel" aria-label="${analysisMode ? 'Engine analysis' : 'Move tree'}" ${reviewing ? 'inert' : ''}>
               ${phaseTreeMarkup}
             </section>
           </div>
@@ -1186,6 +1453,10 @@ function render(): void {
       orig: keyboardCursor,
       brush: keyboardSelected === keyboardCursor ? 'green' : 'blue',
     });
+  }
+  if (analysisMode) {
+    const engineArrow = analysisArrowShape();
+    if (engineArrow) autoShapes.push(engineArrow);
   }
   ground?.setAutoShapes(autoShapes);
   bindEvents();
@@ -1574,6 +1845,18 @@ function bindEvents(): void {
       reportError('Could not restart the puzzle', error),
     );
   });
+  document.querySelector<HTMLButtonElement>('#analyze-position')?.addEventListener('click', () => {
+    enterAnalysis();
+  });
+  document.querySelector<HTMLButtonElement>('#analysis-back')?.addEventListener('click', () => {
+    exitAnalysis();
+  });
+  document.querySelector<HTMLButtonElement>('#analysis-undo')?.addEventListener('click', () => {
+    undoAnalysis();
+  });
+  document.querySelector<HTMLButtonElement>('#analysis-reset')?.addEventListener('click', () => {
+    resetAnalysis();
+  });
 }
 
 function diagnosisLabel(diagnosis: Diagnosis): string {
@@ -1806,6 +2089,29 @@ async function handleBoardMove(
   }
   const moveUci = `${origin}${destination}${promotion ?? ''}`;
   const nextPosition = position.clone();
+
+  if (analysisMode) {
+    try {
+      applyUci(nextPosition, moveUci);
+    } catch {
+      return;
+    }
+    const before = position;
+    analysisPast.push({
+      fen: makeFen(before.toSetup()),
+      ...(lastMoveUci ? { lastMove: lastMoveUci } : {}),
+    });
+    analysisMoves.push({ uci: moveUci, notation: moveNotation(before, moveUci) });
+    position = nextPosition;
+    lastMoveUci = moveUci;
+    boardGlyph = undefined;
+    failedMove = undefined;
+    pendingPromotion = undefined;
+    keyboardSelected = undefined;
+    render();
+    requestAnalysis();
+    return;
+  }
 
   if (session.phase === 'tree') {
     const result = submitTreeMove(session, puzzle, moveUci);

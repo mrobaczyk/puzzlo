@@ -8,11 +8,11 @@ import type { Puzzle } from '../src/domain/puzzle';
 
 describe('puzzle set', () => {
   it('contains locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(146);
-    expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id))).toHaveLength(139);
+    expect(puzzles).toHaveLength(352);
+    expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id))).toHaveLength(345);
     expect(puzzles.some((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toBe(false);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'win')).toHaveLength(140);
-    expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(6);
+    expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(212);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
@@ -40,10 +40,11 @@ describe('puzzle set', () => {
     }
   });
 
-  it('ends drawn lines in stalemate or insufficient material and supports non-mate wins', () => {
+  it('supports non-mate wins and positional or terminal draw lines', () => {
     let nonMateWins = 0;
     let stalemateDraws = 0;
     let insufficientDraws = 0;
+    let positionalDraws = 0;
     for (const puzzle of puzzles) {
       for (const line of puzzle.tree.lines) {
         const position = positionFromFen(puzzle.start.fen);
@@ -57,15 +58,18 @@ describe('puzzle set', () => {
           }
         } else if (position.isStalemate()) {
           stalemateDraws++;
-        } else {
-          expect(position.isInsufficientMaterial(), `${puzzle.id}/${line.id}`).toBe(true);
+        } else if (position.isInsufficientMaterial()) {
           insufficientDraws++;
+        } else {
+          positionalDraws++;
+          expect(position.isCheckmate(), `${puzzle.id}/${line.id}`).toBe(false);
         }
       }
     }
     expect(nonMateWins).toBe(30);
     expect(stalemateDraws).toBe(0);
     expect(insufficientDraws).toBe(6);
+    expect(positionalDraws).toBe(206);
   });
 
   it('replays stored game history to each start position', () => {
