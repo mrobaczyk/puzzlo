@@ -53,8 +53,7 @@ let position: ReturnType<typeof positionFromFen> | undefined;
 let progressMap = new Map<string, PuzzleProgress>();
 let feedback = '';
 let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
-let hintMessage = '';
-let hintedSquare: Key | undefined;
+let hintEntries: Array<{ text: string; highlightedSquare?: Key }> = [];
 let lastMoveUci: string | undefined;
 let failedMove:
   | {
@@ -297,8 +296,7 @@ function syncBoardToSession(): void {
   lastMoveUci = lastMoveForSession(puzzle, session);
   boardGlyph = resumedGlyph(puzzle, session, nextPosition);
   failedMove = undefined;
-  hintMessage = '';
-  hintedSquare = undefined;
+  hintEntries = [];
 }
 
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
@@ -317,8 +315,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   failedMove = undefined;
   boardGlyph = resumedGlyph(selected, session, position);
   diagnosisFeedback = undefined;
-  hintMessage = '';
-  hintedSquare = undefined;
+  hintEntries = [];
   showFeedback(
     saved ? 'Resumed your previous session.' : 'Choose an evaluation to begin.',
     'neutral',
@@ -429,7 +426,7 @@ function renderGameHistoryLine(selectedPuzzle: Puzzle): string {
       `<span class="move-token${isLast ? ' is-current' : ''}">${escapeHtml(notation)}</span>`,
     );
   }
-  return `<div class="game-history" aria-label="Game moves"><span class="game-history-label">Game:</span><span class="game-history-moves">${tokens.join('')}</span></div>`;
+  return `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${tokens.join('')}</span></div>`;
 }
 
 function renderMoveTree(
@@ -557,7 +554,6 @@ function renderMoveTree(
     <section class="move-tree" aria-label="Move tree">
       <h3 class="move-tree-heading">Move tree</h3>
       ${renderGameHistoryLine(selectedPuzzle)}
-      <p class="move-tree-root">Starting position</p>
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
           <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle)}</div>
@@ -822,15 +818,23 @@ function render(): void {
             <div class="board-panel">
               ${renderPhaseSteps(session)}
               <nav class="board-navigation" aria-label="Move history">
-                <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
-                <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
-                ${failedMove ? '<button class="secondary-button" id="retry-move">Retry</button>' : ''}
-                ${turnIndicator}
-                ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
-                ${renderBoardActions()}
-                ${renderNextButton()}
+                <div class="board-nav-left">${turnIndicator}</div>
+                <div class="board-nav-center">
+                  <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
+                  <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                  ${failedMove ? '<button class="secondary-button" id="retry-move">Retry</button>' : ''}
+                </div>
+                <div class="board-nav-right">
+                  ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
+                  ${renderBoardActions()}
+                  ${renderNextButton()}
+                </div>
               </nav>
-              ${hintMessage && !previewingPhase ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
+              ${hintEntries.length > 0 && !previewingPhase
+                ? `<div class="hint-messages">${hintEntries
+                    .map((entry) => `<p class="hint-message">${escapeHtml(entry.text)}</p>`)
+                    .join('')}</div>`
+                : ''}
             </div>
           </div>
 
@@ -885,12 +889,15 @@ function render(): void {
   }
 
   if (displayedPosition) setBoard(displayedPosition, canMove, displayedMove);
-  ground?.setAutoShapes(
-    boardGlyphShapes(
-      displayedGlyph ? [displayedGlyph] : [],
-      hintedSquare && !reviewing ? hintedSquare : undefined,
-    ),
-  );
+  const autoShapes = boardGlyphShapes(displayedGlyph ? [displayedGlyph] : []);
+  if (!reviewing) {
+    for (const entry of hintEntries) {
+      if (entry.highlightedSquare) {
+        autoShapes.push({ orig: entry.highlightedSquare, brush: 'yellow' });
+      }
+    }
+  }
+  ground?.setAutoShapes(autoShapes);
   bindEvents();
 }
 
@@ -987,8 +994,7 @@ async function handleGiveUp(): Promise<void> {
     lastMoveUci = undefined;
     failedMove = undefined;
     boardGlyph = undefined;
-    hintMessage = '';
-    hintedSquare = undefined;
+    hintEntries = [];
     showFeedback('Solution revealed. Now find the preventive move.', 'neutral');
     await persistProgress();
     render();
@@ -1003,8 +1009,7 @@ async function handleGiveUp(): Promise<void> {
     lastMoveUci = puzzle.start.blunderUci;
     failedMove = undefined;
     boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
-    hintMessage = '';
-    hintedSquare = undefined;
+    hintEntries = [];
     showFeedback('You gave up this puzzle.', 'neutral');
     render();
     await persistProgress();
@@ -1046,12 +1051,8 @@ async function handleNextPhase(): Promise<void> {
     failedMove = undefined;
     boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
     diagnosisFeedback = undefined;
-    hintMessage = '';
-    hintedSquare = undefined;
-    showFeedback(
-      puzzle.goal === 'draw' ? 'Find the drawing line.' : 'Find the best punishment.',
-      'neutral',
-    );
+    hintEntries = [];
+    showFeedback('', 'neutral');
     try {
       await persistProgress();
     } catch (error) {
@@ -1067,7 +1068,7 @@ async function handleNextPhase(): Promise<void> {
     if (nextSession === session) return;
     session = nextSession;
     syncBoardToSession();
-    showFeedback('Play the move shown by the position.', 'neutral');
+    showFeedback('', 'neutral');
     try {
       await persistProgress();
     } catch (error) {
@@ -1084,7 +1085,7 @@ async function handleSelectLine(index: number): Promise<void> {
   if (nextSession === session) return;
   session = nextSession;
   syncBoardToSession();
-  showFeedback('Play the move shown by the position.', 'neutral');
+  showFeedback('', 'neutral');
   await persistAction('tree', true);
   render();
 }
@@ -1105,8 +1106,10 @@ async function handleUseHint(): Promise<void> {
     return;
   }
   session = result.state;
-  hintMessage = result.hint;
-  hintedSquare = result.highlightedSquare;
+  hintEntries.push({
+    text: result.hint,
+    ...(result.highlightedSquare ? { highlightedSquare: result.highlightedSquare } : {}),
+  });
   await recordAttempt(session.phase, true);
   await persistProgress();
   render();
@@ -1177,8 +1180,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     session = result.state;
     failedMove = undefined;
     lastMoveUci = result.opponentMove ?? moveUci;
-    hintMessage = '';
-    hintedSquare = undefined;
+    hintEntries = [];
     if (result.lineComplete && !result.allLinesComplete) {
       position = nextPosition;
       lastMoveUci = result.opponentMove ?? moveUci;
@@ -1239,8 +1241,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     lastMoveUci = moveUci;
     boardGlyph = glyphForMove(moveUci, 'correct', nextPosition);
     failedMove = undefined;
-    hintMessage = '';
-    hintedSquare = undefined;
+    hintEntries = [];
     showFeedback('Puzzle complete. Progress saved locally.', 'success');
     await persistAction('prophylaxis', true, moveUci);
     render();
