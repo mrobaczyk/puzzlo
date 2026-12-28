@@ -855,6 +855,28 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .side-column .feedback {
+    order: 0;
+  }
+
+  .side-column .summary-actions {
+    order: 1;
+  }
+
+  .side-column .interaction-panel {
+    order: 2;
+  }
+
+  .side-column .meta-card {
+    order: 3;
+  }
+
   .session-card {
     min-height: auto;
   }
