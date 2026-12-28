@@ -8,10 +8,10 @@ import type { Puzzle } from '../src/domain/puzzle';
 
 describe('puzzle set', () => {
   it('contains locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(176);
-    expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id))).toHaveLength(171);
+    expect(puzzles).toHaveLength(177);
+    expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id))).toHaveLength(172);
     expect(puzzles.some((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toBe(false);
-    expect(puzzles.filter((puzzle) => puzzle.goal === 'win')).toHaveLength(98);
+    expect(puzzles.filter((puzzle) => puzzle.goal === 'win')).toHaveLength(99);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(78);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
@@ -22,13 +22,14 @@ describe('puzzle set', () => {
       'bFV4j',
       'it2y4',
       'F7ohK',
+      'dpKdK',
       'RPDix',
       'oJWIc',
       'MgCEe',
       'OSfSu',
     ]);
     const extended = puzzles.filter((puzzle) => extendedIds.has(puzzle.id));
-    expect(extended).toHaveLength(8);
+    expect(extended).toHaveLength(9);
     expect(extended.filter((puzzle) => puzzle.tree.lines.length >= 2)).toHaveLength(5);
     expect(extended.some((puzzle) => puzzle.tree.lines.length >= 2)).toBe(true);
     for (const puzzle of extended) {
