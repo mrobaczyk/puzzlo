@@ -115,14 +115,6 @@ export function createHint(puzzle: Puzzle, state: SessionState, type: HintType):
           : 'No theme labels are available for this puzzle.',
     };
   }
-  if (type === 'treeShape') {
-    const branchCount = puzzle.tree.lines.length;
-    const maxPlies = Math.max(...puzzle.tree.lines.map((line) => line.moves.length));
-    const depthUnit = maxPlies === 1 ? 'half-move' : 'half-moves';
-    return {
-      text: `The solution has ${branchCount} ${branchCount === 1 ? 'branch' : 'branches'} and is up to ${maxPlies} ${depthUnit} deep.`,
-    };
-  }
   if (type === 'piece') return pieceHint(puzzle, state);
   return { text: moveKindHint(puzzle, state) };
 }

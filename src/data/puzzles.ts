@@ -23,7 +23,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'mate', moves: ['d8d1'] }],
     },
     prophylaxisUci: 'd1e3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -43,7 +43,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'mate', moves: ['h5h2'] }],
     },
     prophylaxisUci: 'h2h4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -63,7 +63,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'mate', moves: ['a1h1'] }],
     },
     prophylaxisUci: 'e3c1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -83,7 +83,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'mate', moves: ['d5d8'] }],
     },
     prophylaxisUci: 'b7b8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -103,7 +103,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'mate', moves: ['c6g2'] }],
     },
     prophylaxisUci: 'd4d5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -123,7 +123,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'mate', moves: ['c5f2'] }],
     },
     prophylaxisUci: 'd2e4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -152,7 +152,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'b2e5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -189,7 +189,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'e7f8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -214,7 +214,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'f8e8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -238,7 +238,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'h6g7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -262,7 +262,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'a2b1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -286,7 +286,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'f7f8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -310,7 +310,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'g4h3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -335,7 +335,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'b1a1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -359,7 +359,7 @@ const rawPuzzles: Puzzle[] = [
       ],
     },
     prophylaxisUci: 'd4e4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -379,7 +379,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f1f8', 'h8h7', 'c4g8', 'h7h6', 'g8h8', 'h6g5', 'h8h4', 'e4h4', 'g3h4', 'g5h6', 'f8h8'] }],
     },
     prophylaxisUci: 'e5g6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -399,7 +399,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e5g6', 'h7g6', 'e3e8', 'b4f8', 'e8f8', 'h8h7', 'f8g8', 'h7h6', 'g8h8'] }],
     },
     prophylaxisUci: 'g8f8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -419,7 +419,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f8f4', 'g6g5', 'f4f6', 'h6h5', 'g3g4', 'h5h4', 'f6h6', 'g7h5', 'h6h5'] }],
     },
     prophylaxisUci: 'h6g5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -439,7 +439,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h6c6', 'b6c6', 'c2g6', 'f8f6', 'g6f6', 'c6b5', 'g7b7', 'b5a5', 'f6b6'] }],
     },
     prophylaxisUci: 'c7b8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -459,7 +459,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c4c6', 'g1b6', 'c6c8', 'a6a5', 'b2b4', 'a5a4', 'c8a6', 'b6a5', 'a6a5'] }],
     },
     prophylaxisUci: 'a6b7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -479,7 +479,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4g4', 'g1f1', 'g4g2', 'f1e1', 'g2g1', 'e1d2', 'g1f2', 'd2d3', 'f2e2'] }],
     },
     prophylaxisUci: 'h2h3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -499,7 +499,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d7d8', 'g8f7', 'd3d7', 'f7g6', 'd8g8', 'g6f5', 'g3g4', 'h5g4', 'f3g4', 'f5e4', 'd7d4'] }],
     },
     prophylaxisUci: 'g8f8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -519,7 +519,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h6h5', 'g4h3', 'g5g4', 'f3g4', 'h5g4', 'e2g4', 'g6h6', 'g4h5', 'h6h5'] }],
     },
     prophylaxisUci: 'f5e5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -539,7 +539,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4f6', 'f7g6', 'f6f8', 'h6h5', 'g2g4', 'h5h4', 'f8h6', 'g6h5', 'h6h5'] }],
     },
     prophylaxisUci: 'h6g7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -559,7 +559,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4g3', 'h2h3', 'c8h3', 'f1e1', 'h3g2', 'h1g2', 'h4h2', 'g2f1', 'h2f2'] }],
     },
     prophylaxisUci: 'h1g1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -579,7 +579,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f8f2', 'd2d1', 'd4g4', 'd1c1', 'g4f4', 'c1b1', 'f2f1', 'h1f1', 'f4f1'] }],
     },
     prophylaxisUci: 'c1b1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -599,7 +599,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d2f2', 'f5g4', 'e1g1', 'g4h3', 'f2f3', 'h3h4', 'h6g5', 'h4h5', 'f3h3'] }],
     },
     prophylaxisUci: 'e4f3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -619,7 +619,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e7h4', 'g3h4', 'f2h2', 'h4g3', 'a2f2', 'g3f4', 'g7g5', 'h5g6', 'h8g6'] }],
     },
     prophylaxisUci: 'g2g1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -639,7 +639,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h7f7', 'f6g5', 'f3f4', 'g5h6', 'g4g5', 'h6h5', 'f7h7', 'f8h6', 'h7h6'] }],
     },
     prophylaxisUci: 'g7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -659,7 +659,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b8c8', 'c7b7', 'f1f7', 'g8e7', 'f7e7', 'b7a6', 'c8a8', 'a6b5', 'g4d7', 'b5c5', 'a8c8'] }],
     },
     prophylaxisUci: 'd8e7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -679,7 +679,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f3h5', 'h7g8', 'g5g6', 'd7f6', 'f2f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'g8h8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -699,7 +699,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c1g1', 'g2f3', 'g1f2', 'f3g4', 'h7h5', 'g4g5', 'f2g3', 'g5h6', 'd4g7'] }],
     },
     prophylaxisUci: 'e4e1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -719,7 +719,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f6d6', 'c7c8', 'd6c5', 'c8b8', 'c5d6', 'b8a8', 'd6d8', 'e8d8', 'd1d8'] }],
     },
     prophylaxisUci: 'd7c8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -739,7 +739,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h5e5', 'e1d1', 'e5e2', 'd1c1', 'e2d2', 'c1b2', 'd2c2', 'b2a1', 'c2c3', 'b1b2', 'c3b2'] }],
     },
     prophylaxisUci: 'f2g1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -759,7 +759,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e3d5', 'c7d8', 'c5d6', 'h1c1', 'c6c7', 'c1c7', 'd5c7', 'g3g2', 'c7e6'] }],
     },
     prophylaxisUci: 'c8d8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -779,7 +779,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e3g4', 'h2h3', 'd1h1', 'h3g3', 'h5h4', 'g3g4', 'f7f5', 'g4g5', 'e5f6', 'g5g6', 'h8h6'] }],
     },
     prophylaxisUci: 'e2g1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -799,7 +799,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4f7', 'g8h8', 'f7e8', 'h8g7', 'f1f7', 'g7h6', 'e8h8', 'h6g5', 'h2h4'] }],
     },
     prophylaxisUci: 'g8h8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -819,7 +819,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d4b5', 'd5b5', 'e8a8', 'a7a8', 'd2d8', 'a8a7', 'd8c7', 'a7a6', 'c7b7'] }],
     },
     prophylaxisUci: 'h3c8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -839,7 +839,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h8h2', 'g2f3', 'h1f1', 'f3e3', 'f6g4', 'e3d3', 'f1f3', 'g5e3', 'f3e3'] }],
     },
     prophylaxisUci: 'g1f2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -859,7 +859,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h1g1', 'c8g4', 'g1g4', 'g7h8', 'e7f6', 'h7f6', 'd2h6', 'f6h7', 'h6g7'] }],
     },
     prophylaxisUci: 'g8h8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -879,7 +879,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g6g2', 'g1g2', 'f6g6', 'g2h2', 'e3g3', 'h2h1', 'g3h3', 'f2h2', 'h3f1'] }],
     },
     prophylaxisUci: 'f1f2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -899,7 +899,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a7a5', 'b4a5', 'h8a8', 'a5b4', 'a8a4', 'b4c5', 'g3f2', 'e6e3', 'f2e3'] }],
     },
     prophylaxisUci: 'c4d4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -919,7 +919,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4h7', 'h8h7', 'd5h5', 'h7g8', 'g2d5', 'c8e6', 'd5e6', 'f8f7', 'h5f7', 'g8h8', 'f7h5'] }],
     },
     prophylaxisUci: 'c8e6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -939,7 +939,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f7f5', 'g4h4', 'g7g5', 'h4h5', 'e3h3', 'h5g5', 'h3g4', 'g5h6', 'g4g6'] }],
     },
     prophylaxisUci: 'f3g2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -959,7 +959,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c7c1', 'd3b1', 'c1b1', 'a1b1', 'b7e4', 'g3d3', 'e4d3', 'b1a1', 'c8c1'] }],
     },
     prophylaxisUci: 'd3b1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -979,7 +979,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b8b2', 'e2f1', 'c3d3', 'f1g1', 'b2b1', 'a1b1', 'd3b1', 'g4d1', 'b1d1'] }],
     },
     prophylaxisUci: 'e1f1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -999,7 +999,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g4f3', 'f4g3', 'g8g3', 'f2g3', 'f6d4', 'e1e3', 'd4e3', 'g1f1', 'h8h1'] }],
     },
     prophylaxisUci: 'g1f1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1019,7 +1019,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e6e3', 'f3g4', 'f2f3', 'd1f3', 'e3e6', 'g4h5', 'e6e5', 'g6g5', 'e5g5'] }],
     },
     prophylaxisUci: 'g4h5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1039,7 +1039,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c1c7', 'f4g4', 'h7h5', 'g4h4', 'g6g5', 'h4h5', 'c7h7', 'h5g4', 'h7h4'] }],
     },
     prophylaxisUci: 'f4g3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1059,7 +1059,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d8f8', 'f5g5', 'h3h4', 'g5h4', 'f8f4', 'h4h5', 'f4g4', 'h5h6', 'g4h4'] }],
     },
     prophylaxisUci: 'f6f7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1079,7 +1079,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e2h5', 'h7g8', 'h5g6', 'e8g7', 'g6h7', 'g8f7', 'e4g6', 'f7e7', 'h7g7', 'f8f7', 'g7f7'] }],
     },
     prophylaxisUci: 'g7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1099,7 +1099,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e2h2', 'h7g6', 'h2h5', 'g6f6', 'h5f5', 'f6e7', 'b8b7', 'e7d6', 'b7d7'] }],
     },
     prophylaxisUci: 'e3e8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1119,7 +1119,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c5b6', 'd8e7', 'd7d8q', 'e7e6', 'd8d5', 'e6e7', 'b6c5', 'e7e8', 'd5e6', 'g6e7', 'e6e7'] }],
     },
     prophylaxisUci: 'e5d7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1139,7 +1139,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e3b6', 'b7a8', 'a6c7', 'c8c7', 'b6a6', 'c7a7', 'c6c8', 'h8c8', 'a6c8'] }],
     },
     prophylaxisUci: 'b8a8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1159,7 +1159,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4h8', 'e8d7', 'g5d8', 'd7c6', 'd8d6', 'c6b5', 'h8b8', 'b5a5', 'd6b6', 'a5a4', 'b6a6'] }],
     },
     prophylaxisUci: 'e7d7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1179,7 +1179,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f5g3', 'h2g3', 'c8h8', 'g5h3', 'h8h3', 'g2h3', 'g4f3', 'h1h2', 'b6f2'] }],
     },
     prophylaxisUci: 'g1f1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1199,7 +1199,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d1d8', 'h3c8', 'd8c8', 'b8a7', 'c8a8', 'a7a8', 'b3d5', 'c7c6', 'd5c6', 'a8a7', 'c6b7'] }],
     },
     prophylaxisUci: 'b8a7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1219,7 +1219,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e3e4', 'h4g5', 'e4g4', 'g5f6', 'g4g7', 'f6f5', 'e2d3', 'f5e6', 'g7f7', 'e6e5', 'f7f5'] }],
     },
     prophylaxisUci: 'g4h3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1239,7 +1239,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b5d5', 'g8h8', 'd6f7', 'f8f7', 'd5d8', 'f6d8', 'd1d8', 'f7f8', 'd8f8'] }],
     },
     prophylaxisUci: 'f7g6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1259,7 +1259,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c2c6', 'e8f8', 'c6d6', 'f8g8', 'b7b8', 'a8b8', 'd6b8', 'f6d8', 'b8d8'] }],
     },
     prophylaxisUci: 'e8f8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1279,7 +1279,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a7a1', 'e2e1', 'c2f2', 'f1g1', 'a1e1', 'g1h2', 'f2g2', 'h2g2', 'e1g1', 'g2h3', 'g1h1'] }],
     },
     prophylaxisUci: 'b6c5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1299,7 +1299,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d6f4', 'h6h5', 'g8g5', 'h4g5', 'f4h2', 'h5g6', 'h2h7', 'g6f6', 'h7g7'] }],
     },
     prophylaxisUci: 'g6h5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1319,7 +1319,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f3f1', 'e1f1', 'f8f1', 'g1h2', 'c1f4', 'g2g3', 'f4f2', 'b7g2', 'f2g1'] }],
     },
     prophylaxisUci: 'g1h2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1339,7 +1339,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f1f7', 'd6f7', 'g3f5', 'g7g8', 'e7e8', 'g8h7', 'e8f7', 'g6g7', 'f7g7'] }],
     },
     prophylaxisUci: 'd6f7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1359,7 +1359,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d2c4', 'a5a6', 'g4c8', 'a6a7', 'e2e7', 'a7b8', 'e7b7', 'b8c8', 'c4d6', 'c8d8', 'f8e7'] }],
     },
     prophylaxisUci: 'a4a3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1379,7 +1379,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'e2h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1399,7 +1399,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f1f6', 'h6h5', 'e6g7', 'h5g4', 'd7d4', 'g4h3', 'f6h6', 'h3g3', 'g7f5', 'g3f3', 'h6h3', 'f3e2', 'h3e3'] }],
     },
     prophylaxisUci: 'g7g6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1419,7 +1419,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'd1h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1439,7 +1439,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'd1h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1459,7 +1459,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'd1h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1479,7 +1479,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e6e3', 'f2e3', 'e8e3', 'e1f2', 'e3e2', 'f2g1', 'd3e3', 'g1h1', 'e2e1', 'b1e1', 'e3e1'] }],
     },
     prophylaxisUci: 'f1g1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1499,7 +1499,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h5e5', 'e7f7', 'd6f6', 'f7g7', 'e5e7', 'f8f7', 'e7f7', 'g7h8', 'f6h6'] }],
     },
     prophylaxisUci: 'e6f7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1519,7 +1519,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d7c6', 'b7c8', 'a2a8', 'c8c7', 'd1d7', 'c7b6', 'd7b7', 'b6c5', 'a8a5', 'c5d6', 'b7d7'] }],
     },
     prophylaxisUci: 'a7b8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1539,7 +1539,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'd1h5', 'h8g8', 'g5g6', 'd5f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1559,7 +1559,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4g6', 'h7g6', 'h5f6', 'h8g7', 'h1h7', 'g7f6', 'g1f1', 'c8f5', 'f1f5', 'g6f5', 'd5f5'] }],
     },
     prophylaxisUci: 'g6h5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1579,7 +1579,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'e2h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1599,7 +1599,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'd1h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1619,7 +1619,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e5g6', 'f7g6', 'd3f3', 'b3f7', 'f3f7', 'f8f7', 'c3f3', 'd6f4', 'f3f4'] }],
     },
     prophylaxisUci: 'g8h8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1639,7 +1639,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e5d6', 'f8e8', 'g6g8', 'e8d7', 'g8f7', 'd7d6', 'f7e7', 'd6d5', 'e7c5', 'd5e4', 'c5e5'] }],
     },
     prophylaxisUci: 'g8h8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1659,7 +1659,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a6b4', 'd3c3', 'f2c2', 'c3b4', 'c2b2', 'b4a5', 'b2d2', 'b5c3', 'd2c3'] }],
     },
     prophylaxisUci: 'd2d1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1679,7 +1679,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'd1h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1699,7 +1699,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e4h4', 'h6g7', 'h4h7', 'g7f6', 'h7f7', 'f6g5', 'f7f4', 'g5h5', 'f4h4'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1719,7 +1719,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f5e7', 'g8g7', 'g5f6', 'g7h6', 'e7f5', 'g6f5', 'f6g7', 'h6h5', 'f1f5', 'h5h4', 'g7f6', 'h4h3', 'f5h5'] }],
     },
     prophylaxisUci: 'g6f5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1739,7 +1739,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f6f2', 'e1d1', 'g2g1', 'h1g1', 'f2g1', 'd1e2', 'c6d4', 'e2d3', 'g1f1', 'c3e2', 'f1f3'] }],
     },
     prophylaxisUci: 'e1f1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1759,7 +1759,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h4g5', 'h7g8', 'h1h8', 'g8h8', 'd1h5', 'h8g8', 'g5g6', 'd7f6', 'e5f6', 'f8f6', 'h5h7', 'g8f8', 'h7h8'] }],
     },
     prophylaxisUci: 'h7g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1779,7 +1779,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a1h1', 'e2h2', 'h1f3', 'h3h4', 'g6g5', 'h4h5', 'f3f7', 'h5g5', 'f7f6', 'g5h5', 'f6h6'] }],
     },
     prophylaxisUci: 'e2e3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1799,7 +1799,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h5g4', 'h2g1', 'h8h1', 'g1h1', 'd8h4', 'h1g1', 'g4g3', 'd2f3', 'e4f3', 'f1f3', 'h4h2', 'g1f1', 'h2h1'] }],
     },
     prophylaxisUci: 'h2g1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1819,7 +1819,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b6a5', 'f1e2', 'a5a4', 'e2e3', 'a4a3', 'e3d2', 'a3a2'] }],
     },
     prophylaxisUci: 'c4c5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1839,7 +1839,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d5d6', 'c7d6', 'c5d6', 'e7d6', 'e6e7'] }],
     },
     prophylaxisUci: 'b4e4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1859,7 +1859,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d7d6', 'b7b6', 'a7b6'] }],
     },
     prophylaxisUci: 'b5c6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1879,7 +1879,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b3c5', 'd6c5', 'f4b8', 'a2a1q', 'g7g8q'] }],
     },
     prophylaxisUci: 'b8g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1899,7 +1899,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h1h8', 'g7h8', 'e2e7', 'f8g8', 'e7d8'] }],
     },
     prophylaxisUci: 'c8e6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1919,7 +1919,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b1d1', 'd6e7', 'a5e5', 'e7f6', 'd1d8'] }],
     },
     prophylaxisUci: 'c5c4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1939,7 +1939,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d3g6', 'f2g2', 'g4g2', 'd2g2', 'g6g2'] }],
     },
     prophylaxisUci: 'g7f7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1959,7 +1959,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4d5', 'c3b3', 'f2f5', 'd6f5', 'f7e6'] }],
     },
     prophylaxisUci: 'd2d1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1979,7 +1979,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b1b7', 'c7b7', 'e4f6', 'e7f6', 'g2b7'] }],
     },
     prophylaxisUci: 'c8c7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -1999,7 +1999,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c5e3', 'f3h4', 'g4f2', 'h1g1', 'f2d1'] }],
     },
     prophylaxisUci: 'h2h3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2019,7 +2019,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f1f2', 'g7g5', 'h4g3', 'a2f2', 'g3f2'] }],
     },
     prophylaxisUci: 'a2h2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2039,7 +2039,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e5f4', 'b3f3', 'f4f3', 'd4f3', 'd6d1'] }],
     },
     prophylaxisUci: 'b3f3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2059,7 +2059,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a2b4', 'b6b4', 'c4b4', 'd2c2', 'b4a3', 'h6h7', 'a3a2'] }],
     },
     prophylaxisUci: 'd2c2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2079,7 +2079,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c3c4', 'd5c4', 'd4c4'] }],
     },
     prophylaxisUci: 'e6d6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2099,7 +2099,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e3f4', 'h8g6', 'f4g4'] }],
     },
     prophylaxisUci: 'h8g6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2119,7 +2119,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e5f4', 'g2h3', 'f4f5', 'b5b4', 'f5e4', 'b4b3', 'e4d3', 'b3b2', 'd3c2', 'b2b1q', 'c2b1'] }],
     },
     prophylaxisUci: 'f3g4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2139,7 +2139,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f3g3', 'c6c5', 'h2h4', 'g5g4', 'h4h5', 'c5d5', 'h5h6', 'd5e5', 'h6h7', 'f6h7', 'g3g4'] }],
     },
     prophylaxisUci: 'f6h5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2159,7 +2159,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h7h8', 'g6g7', 'h8g8', 'f6e6', 'g8g7'] }],
     },
     prophylaxisUci: 'f6f7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2179,7 +2179,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d2c1', 'a4a3', 'c1b1'] }],
     },
     prophylaxisUci: 'b3b2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2199,7 +2199,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c2c3', 'b4c5', 'b2a3'] }],
     },
     prophylaxisUci: 'a5b4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2219,7 +2219,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g2f3', 'h5h4', 'h2h3'] }],
     },
     prophylaxisUci: 'g4g3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2239,7 +2239,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d6f5', 'g7f6', 'f5e3', 'a1d4', 'g1f2'] }],
     },
     prophylaxisUci: 'e5d6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2259,7 +2259,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c2c1', 'g6g7', 'a3a2', 'g7g8q', 'a2a1q', 'g8g1', 'c1b2'] }],
     },
     prophylaxisUci: 'c1a2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2279,7 +2279,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b2c1', 'b3d3', 'a3a2'] }],
     },
     prophylaxisUci: 'd1b3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2299,7 +2299,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c5d6', 'e5g7', 'c8d7'] }],
     },
     prophylaxisUci: 'e5g7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2319,7 +2319,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c5d4', 'b5d7', 'e8d7', 'd2e2', 'c7c5'] }],
     },
     prophylaxisUci: 'b5d7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2339,7 +2339,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d8e7', 'd4d3', 'e7e6'] }],
     },
     prophylaxisUci: 'd4d3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2359,7 +2359,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b4b3', 'c2b3', 'c4b3', 'd6c5', 'b3b2'] }],
     },
     prophylaxisUci: 'e5c5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2379,7 +2379,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c2c1q', 'b8d6', 'd4c3', 'd6c6', 'c3b2'] }],
     },
     prophylaxisUci: 'e2d2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2399,7 +2399,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c6b6', 'd8f7', 'b6a6', 'f7d6', 'a6b6'] }],
     },
     prophylaxisUci: 'b8c8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2419,7 +2419,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4e3', 'b5c4', 'e3d2', 'c4b3', 'd2c1', 'a5a4', 'c1b1'] }],
     },
     prophylaxisUci: 'a5a4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2439,7 +2439,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c2b3', 'a8e8', 'b3b4'] }],
     },
     prophylaxisUci: 'c8b7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2459,7 +2459,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g6f6', 'g3g4', 'f6g6'] }],
     },
     prophylaxisUci: 'f3g4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2479,7 +2479,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e4d5', 'e5e4', 'd5e4', 'f6e6', 'e4d4'] }],
     },
     prophylaxisUci: 'e6d6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2499,7 +2499,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c3b2', 'b4b3', 'b2b1', 'a4a3', 'b1a1'] }],
     },
     prophylaxisUci: 'a4a3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2519,7 +2519,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g7h7', 'g4g5', 'h7g7', 'g5g6', 'g7g8'] }],
     },
     prophylaxisUci: 'h4g5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2539,7 +2539,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g2f2', 'g5g4', 'f2g2'] }],
     },
     prophylaxisUci: 'f5g4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2559,7 +2559,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e5f5', 'g7h6', 'f5f6', 'h6h7', 'f6f7'] }],
     },
     prophylaxisUci: 'f5f6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2579,7 +2579,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c6c7', 'c8c7', 'b7b5'] }],
     },
     prophylaxisUci: 'c8b8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2599,7 +2599,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e6f7', 'b8f8', 'd5f5'] }],
     },
     prophylaxisUci: 'h8g8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2619,7 +2619,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g7h7', 'b2c2', 'g5g6'] }],
     },
     prophylaxisUci: 'b1a1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2639,7 +2639,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f3g2', 'g4g3', 'g2g1'] }],
     },
     prophylaxisUci: 'h4h3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2659,7 +2659,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b7a7', 'a5b5', 'a7b7', 'b5c5', 'b7c7', 'b4b5', 'c7b7', 'b5b6', 'b7b8'] }],
     },
     prophylaxisUci: 'a5b5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2679,7 +2679,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g3g4'] }],
     },
     prophylaxisUci: 'f6f5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2699,7 +2699,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a2a5', 'b4a5', 'h4g3'] }],
     },
     prophylaxisUci: 'a6e6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2719,7 +2719,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f2g2', 'g4f4', 'g2f2', 'f4e4', 'f2e2', 'f5f4', 'e2f2', 'f4f3', 'f2f1'] }],
     },
     prophylaxisUci: 'g4f4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2739,7 +2739,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f6e6', 'f3f4', 'e6f6'] }],
     },
     prophylaxisUci: 'e3f4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2759,7 +2759,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b3c4', 'a5a4', 'c4c5', 'a6a5', 'c5c4', 'a4a3', 'c4c3', 'a5a4', 'c3c2'] }],
     },
     prophylaxisUci: 'a5b6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2779,7 +2779,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b6c6', 'b3b4', 'c6b6'] }],
     },
     prophylaxisUci: 'c3b4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2799,7 +2799,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b1b2', 'b4c4', 'b2b1'] }],
     },
     prophylaxisUci: 'b3b2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2819,7 +2819,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f1e2', 'h3g4', 'e4g4'] }],
     },
     prophylaxisUci: 'h2h1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2839,7 +2839,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d7e7', 'b6b7', 'e7f8'] }],
     },
     prophylaxisUci: 'g6f6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2859,7 +2859,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g6f6', 'f3f2', 'f6e6'] }],
     },
     prophylaxisUci: 'e4e5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2879,7 +2879,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f7e7', 'e5f5', 'e7f7', 'f5g5', 'f7g7', 'f4f5', 'g7f7', 'f5f6', 'f7f8'] }],
     },
     prophylaxisUci: 'e5f5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2899,7 +2899,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c7e5', 'g3b3', 'g8f8'] }],
     },
     prophylaxisUci: 'e1f1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2919,7 +2919,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d8d7', 'b7d7', 'e7d7'] }],
     },
     prophylaxisUci: 'e1d2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2939,7 +2939,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f5e5', 'g7g6', 'e5d6'] }],
     },
     prophylaxisUci: 'g2e2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2959,7 +2959,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c6c1', 'f7g6', 'h7g6', 'e7e6', 'g6h7'] }],
     },
     prophylaxisUci: 'f3f1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2979,7 +2979,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a2b3', 'b4a3', 'b3a3', 'a5b5', 'a3b3', 'b5c5', 'b3c3'] }],
     },
     prophylaxisUci: 'a5a4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -2999,7 +2999,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e6e8', 'b2f2', 'd5f3'] }],
     },
     prophylaxisUci: 'b2d2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3019,7 +3019,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f1f2', 'h7g6', 'f2e2'] }],
     },
     prophylaxisUci: 'h7g6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3039,7 +3039,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f7e6', 'c6b7', 'g7h8'] }],
     },
     prophylaxisUci: 'b3e6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3059,7 +3059,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c1b1', 'e7a3', 'h5e2', 'a8c8', 'e2b5'] }],
     },
     prophylaxisUci: 'e7b4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3079,7 +3079,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e2f2', 'e5e4', 'f2e2', 'e4e3', 'e2e1'] }],
     },
     prophylaxisUci: 'f4e4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3099,7 +3099,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g2f3', 'd8h4', 'f2g2'] }],
     },
     prophylaxisUci: 'd8h4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3119,7 +3119,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b5b7', 'e3e2', 'g2g3'] }],
     },
     prophylaxisUci: 'g6h5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3139,7 +3139,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e5d6', 'b6b7', 'd6c7', 'b7b8q', 'c7b8'] }],
     },
     prophylaxisUci: 'a6b6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3159,7 +3159,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d4c5', 'g4g8', 'c5c4'] }],
     },
     prophylaxisUci: 'g5a5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3179,7 +3179,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e2e3', 'g6g5', 'e3f3', 'e5f5', 'f3g3'] }],
     },
     prophylaxisUci: 'd4e4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3199,7 +3199,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d8g5', 'd1d2', 'a8a7'] }],
     },
     prophylaxisUci: 'c1b1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3219,7 +3219,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d8d2', 'e5e6', 'f7e6', 'e1e6', 'd2d8'] }],
     },
     prophylaxisUci: 'e5e6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3239,7 +3239,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f4f5', 'h6h5', 'f5f6'] }],
     },
     prophylaxisUci: 'h5g6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3259,7 +3259,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c4c5', 'a6a5', 'c5c6'] }],
     },
     prophylaxisUci: 'a5b6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3279,7 +3279,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b1d2', 'a1e1', 'a3a8'] }],
     },
     prophylaxisUci: 'e8e1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3299,7 +3299,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g1g2', 'e4f4', 'g2g1'] }],
     },
     prophylaxisUci: 'g3g2',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3319,7 +3319,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h5g5', 'a2g2', 'g5f5'] }],
     },
     prophylaxisUci: 'f6f5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3339,7 +3339,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c4b4', 'c7b7', 'b4c5', 'b7a6', 'c5c6', 'a4a5', 'c6c7'] }],
     },
     prophylaxisUci: 'b4b5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3359,7 +3359,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g5g4', 'e2d3', 'e5f5'] }],
     },
     prophylaxisUci: 'f2f3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3379,7 +3379,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['g6h5', 'e6f5', 'h5h4'] }],
     },
     prophylaxisUci: 'b8h8',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3399,7 +3399,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b2a1', 'c5b4', 'c3b2'] }],
     },
     prophylaxisUci: 'c5b4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3419,7 +3419,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['e6d5', 'e4e3', 'b7b8'] }],
     },
     prophylaxisUci: 'e4e3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3439,7 +3439,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c4c3', 'a6a7', 'c3c2', 'b8b7', 'd7c6', 'b7b6', 'c6b6', 'a7a8q', 'c2c1q'] }],
     },
     prophylaxisUci: 'a8a7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3459,7 +3459,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c7c6', 'g6f5', 'c6d5', 'f5e5', 'd5d4'] }],
     },
     prophylaxisUci: 'b4b5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3479,7 +3479,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b8d7', 'd6d7', 'c6d7'] }],
     },
     prophylaxisUci: 'e6d6',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3499,7 +3499,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c4d3', 'b1d1', 'd3c2', 'a4d4', 'c3d4', 'e3d4', 'c2d1', 'f3e4', 'd1g4'] }],
     },
     prophylaxisUci: 'a1d1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3519,7 +3519,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['h6h5', 'd6d5', 'f6f5'] }],
     },
     prophylaxisUci: 'b3d1',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3539,7 +3539,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['c4b5', 'd8c7', 'd2e3'] }],
     },
     prophylaxisUci: 'b2b3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3559,7 +3559,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['d4c3', 'e5c3', 'b8d7'] }],
     },
     prophylaxisUci: 'g5f3',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3579,7 +3579,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['f8f4', 'e4e3', 'd2d3', 'g3f3', 'f4h4'] }],
     },
     prophylaxisUci: 'f3g4',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3599,7 +3599,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['a2b2', 'h5h4', 'b2a2', 'a4b5', 'a2b3', 'a5a4', 'b3b2', 'b5c6', 'b2c2', 'c6d6', 'c2d2'] }],
     },
     prophylaxisUci: 'a4b5',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
   {
@@ -3619,7 +3619,7 @@ const rawPuzzles: Puzzle[] = [
       lines: [{ id: 'main', moves: ['b7b6', 'g7d7', 'f4e2'] }],
     },
     prophylaxisUci: 'g7d7',
-    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    hints: ['themes', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
 ];

@@ -165,7 +165,6 @@ const PHASE_STEPS = [
 const HINT_TYPE_LABELS: Record<HintType, string> = {
   goal: 'GOAL',
   themes: 'THEMES',
-  treeShape: 'SHAPE',
   moveKind: 'TYPE',
   piece: 'PIECE',
 };

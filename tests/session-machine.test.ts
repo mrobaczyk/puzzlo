@@ -48,14 +48,14 @@ describe('extended session', () => {
     };
 
     expect(migrateHintState(legacyState as SessionState)).toMatchObject({
-      hintVersion: 3,
+      hintVersion: 4,
       hintsUsed: [],
       positionHintsUsed: [],
       prophylaxisHintsUsed: [],
     });
   });
 
-  it('gives non-spoiling hints about goal, themes, tree shape, move type, and piece', () => {
+  it('gives non-spoiling hints about goal, themes, move type, and piece', () => {
     const puzzle = puzzles[0]!;
     const treeState = { ...createSession(puzzle), phase: 'tree' as const };
 
@@ -64,7 +64,6 @@ describe('extended session', () => {
       'You have a chance to draw now.',
     );
     expect(createHint(puzzle, treeState, 'themes').text).toContain('back rank mate');
-    expect(createHint(puzzle, treeState, 'treeShape').text).toContain('1 branch');
     expect(createHint(puzzle, treeState, 'moveKind').text).toContain('gives check');
     expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('d8');
     expect(createHint(puzzle, treeState, 'piece').text).toContain('queen on d8');
@@ -270,7 +269,7 @@ describe('extended session', () => {
       state = hint.state;
       hint = useHint(state, puzzle);
     }
-    expect(state.hintsUsed).toHaveLength(3);
+    expect(state.hintsUsed).toHaveLength(2);
     expect(state.positionHintsUsed).toHaveLength(2);
     expect(state.hintsUsed.every((index) => hintScope(puzzle.hints[index]!) === 'global')).toBe(true);
     expect(

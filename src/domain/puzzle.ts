@@ -1,10 +1,10 @@
 export type PuzzleGoal = 'win' | 'draw';
 export type Diagnosis = 'balanced' | 'white-advantage' | 'black-advantage';
-export type HintType = 'goal' | 'themes' | 'treeShape' | 'moveKind' | 'piece';
+export type HintType = 'goal' | 'themes' | 'moveKind' | 'piece';
 export type HintScope = 'global' | 'position';
 
 export function hintScope(type: HintType): HintScope {
-  return type === 'goal' || type === 'themes' || type === 'treeShape' ? 'global' : 'position';
+  return type === 'goal' || type === 'themes' ? 'global' : 'position';
 }
 
 export interface PuzzleLine {

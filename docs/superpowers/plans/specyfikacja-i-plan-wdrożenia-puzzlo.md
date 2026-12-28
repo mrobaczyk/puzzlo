@@ -60,7 +60,6 @@ Wyliczana statycznie w `precompute_shards.py` na obiekcie `chess.Board` przed `b
 
 * **Faza 3 (atak/drzewko):** pula z `hints.enabledTypes`:
   * `themes` — motywy z CSV Lichess,
-  * `treeShape` — głębokość, liczba gałęzi i liści (tylko gdy `branchCount > 1`),
   * `moveKind` — charakter szukanego ruchu (`capture` / `check` / `capture_check` / `quiet`),
   * `piece` — podświetlenie pola startowego bierki z UCI,
   * `goal` — `win` / `draw`.
@@ -128,7 +127,7 @@ W docelowym kontrakcie należy osobno reprezentować wyniki matowe wraz z liczb�
     }
   },
   "hints": {
-    "enabledTypes": ["themes", "treeShape", "moveKind", "piece", "goal"],
+    "enabledTypes": ["themes", "moveKind", "piece", "goal"],
     "phase4EnabledTypes": ["piece", "goal", "moveKind"]
   }
 }
@@ -188,7 +187,7 @@ W docelowym kontrakcie należy osobno reprezentować wyniki matowe wraz z liczb�
 ### Krok 4: Integracja `ExtendedSessionMachine` z UI i hintami
 
 * Rozszerzyć `HintType` o `"moveKind"` w `ExtendedSessionMachine.ts`.
-* Obsłużyć wyświetlanie podpowiedzi (`themes`, `treeShape`, `moveKind`, `piece`, `goal`) z losowaniem bez powtórek.
+* Obsłużyć wyświetlanie podpowiedzi (`themes`, `moveKind`, `piece`, `goal`) z losowaniem bez powtórek.
 * Po każdym ruchu w fazie 3/4 oraz po użyciu podpowiedzi zapisywać aktualny `PuzzleProgress` w `IndexedDbProgressStore`.
 * Dodać widok drzewka/gałęzi (przełączanie otwartych wariantów w fazie 3).
 * Rozszerzyć model drzewka i sesji o wiele poprawnych ruchów w jednym węźle, zanim zadania wymagające alternatywnych matów będą przedstawiane jako w pełni obsłużone.
