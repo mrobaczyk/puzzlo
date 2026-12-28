@@ -447,8 +447,7 @@ function renderEvalGauge(): string {
 }
 
 function formatAnalysisDepth(info: StockfishInfo | undefined): string {
-  if (!info) return '';
-  return info.seldepth === undefined ? `depth ${info.depth}` : `depth ${info.depth}/${info.seldepth}`;
+  return info ? `depth ${info.depth}` : '';
 }
 
 function renderAnalysisPanel(): string {

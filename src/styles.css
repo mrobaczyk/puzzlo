@@ -966,7 +966,6 @@ h2 {
 .analysis-engine-controls {
   display: flex;
   gap: 4px;
-  margin-left: auto;
 }
 
 .analysis-engine-controls .secondary-button {
@@ -983,9 +982,11 @@ h2 {
 }
 
 .analysis-depth {
+  margin-left: auto;
   color: var(--muted);
   font-family: Consolas, monospace;
-  font-size: 10px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .eval-gauge {

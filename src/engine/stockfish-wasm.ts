@@ -1,7 +1,6 @@
 export interface StockfishInfo {
   fen: string;
   depth: number;
-  seldepth?: number;
   multipv: number;
   scoreType: 'cp' | 'mate';
   scoreValue: number;
@@ -18,7 +17,6 @@ export interface StockfishCallbacks {
 export function parseStockfishInfo(line: string, fen: string): StockfishInfo | undefined {
   const depthMatch = /^info\s+depth\s+(\d+)\b/.exec(line);
   if (!depthMatch) return undefined;
-  const seldepthMatch = /\bseldepth\s+(\d+)\b/.exec(line);
   const multipvMatch = /\bmultipv\s+(\d+)\b/.exec(line);
   if (/\b(lowerbound|upperbound)\b/.test(line)) return undefined;
   const scoreMatch = /\bscore\s+(cp|mate)\s+(-?\d+)\b/.exec(line);
@@ -29,7 +27,6 @@ export function parseStockfishInfo(line: string, fen: string): StockfishInfo | u
   return {
     fen,
     depth: Number(depthMatch[1]),
-    ...(seldepthMatch ? { seldepth: Number(seldepthMatch[1]) } : {}),
     multipv: Number(multipvMatch?.[1] ?? 1),
     scoreType: scoreMatch[1] as 'cp' | 'mate',
     scoreValue: Number(scoreMatch[2]),
