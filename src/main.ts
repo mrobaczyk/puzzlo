@@ -583,7 +583,7 @@ function requestAnalysis(): void {
     analysisEngine = new StockfishAnalysis({
       onStart: () => {
         if (!analysisMode) return;
-        analysisStatus = 'Analyzing…';
+        analysisStatus = '';
         updateAnalysisPanelDom();
       },
       onInfo: (info) => {
@@ -604,7 +604,7 @@ function requestAnalysis(): void {
         if (!analysisMode || !position) return;
         if (doneFen !== makeFen(position.toSetup())) return;
         if (bestMove) analysisBestMove = bestMove;
-        analysisStatus = 'Analysis complete';
+        analysisStatus = '';
         updateAnalysisPanelDom();
         refreshAnalysisBoardShapes();
       },

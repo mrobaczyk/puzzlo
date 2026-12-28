@@ -1063,6 +1063,10 @@ h2 {
   font-size: 10px;
 }
 
+.analysis-status:empty {
+  display: none;
+}
+
 .analysis-moves {
   display: flex;
   flex-wrap: wrap;
