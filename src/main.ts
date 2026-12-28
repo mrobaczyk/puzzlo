@@ -166,6 +166,7 @@ function lastMoveForSession(selected: Puzzle, state: SessionState): string | und
     const line = selected.tree.lines[state.activeLine];
     return line?.moves[state.nextPly - 1] ?? selected.start.blunderUci;
   }
+  if (state.phase === 'prophylaxis') return selected.start.historyUci?.at(-1);
   if (state.phase === 'given-up') return selected.start.blunderUci;
   return state.phase === 'complete' ? selected.prophylaxisUci : undefined;
 }
@@ -688,8 +689,10 @@ function renderPhase(currentSession: SessionState | undefined = session): string
   }
 
   if (currentSession.phase === 'prophylaxis') {
+    const opponentColor =
+      positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
     return `
-      <p>Return to the position before the blunder and find the move that avoids it.</p>
+      <p>You now move <strong>${opponentColor}</strong> pieces. Return to the position before the blunder and find the move that avoids it.</p>
       ${renderMoveTree(selectedPuzzle, currentSession, false)}
       ${renderFailedMove(currentSession.phase)}
     `;
@@ -1015,7 +1018,7 @@ async function handleGiveUp(): Promise<void> {
   if (session.phase === 'tree') {
     session = giveUpTree(session, puzzle);
     position = positionFromFen(puzzle.start.fen);
-    lastMoveUci = undefined;
+    lastMoveUci = puzzle.start.historyUci?.at(-1);
     failedMove = undefined;
     boardGlyph = undefined;
     hintEntries = [];
@@ -1216,7 +1219,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
       showFeedback('Line complete. Press Next to continue.', 'success');
     } else if (result.allLinesComplete) {
       position = positionFromFen(puzzle.start.fen);
-      lastMoveUci = undefined;
+      lastMoveUci = puzzle.start.historyUci?.at(-1);
       boardGlyph = undefined;
       showFeedback('All branches are solved. Now find the preventive move.', 'success');
     } else {
