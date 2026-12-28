@@ -29,6 +29,7 @@ import {
   migrateHintState,
   revealedMoveCount,
   selectLine,
+  startProphylaxis,
   startTree,
   submitProphylaxis,
   submitTreeMove,
@@ -743,11 +744,7 @@ function renderNextButton(): string {
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
     return '<button class="primary-button" id="next-phase">Next</button>';
   }
-  if (
-    session.phase === 'tree' &&
-    session.activeLine === null &&
-    session.solvedLines.some((solved) => !solved)
-  ) {
+  if (session.phase === 'tree' && session.activeLine === null) {
     return '<button class="primary-button" id="next-phase">Next</button>';
   }
   return '';
@@ -763,9 +760,12 @@ function renderBoardActions(): string {
   if (session.phase === 'diagnosis') {
     if (!session.diagnosisSolved) actions.push(giveUpButton);
   } else if (session.phase === 'tree') {
-    actions.push(`<button class="secondary-button" id="use-hint" ${session.hintsUsed.length >= puzzle.hints.length ? 'disabled' : ''}>
-      Hint (${session.hintsUsed.length}/${puzzle.hints.length})
-    </button>`);
+    const allSolved = session.solvedLines.every((solved) => solved);
+    if (!allSolved) {
+      actions.push(`<button class="secondary-button" id="use-hint" ${session.hintsUsed.length >= puzzle.hints.length ? 'disabled' : ''}>
+        Hint (${session.hintsUsed.length}/${puzzle.hints.length})
+      </button>`);
+    }
     actions.push(giveUpButton);
   } else if (session.phase === 'prophylaxis') {
     actions.push(`<button class="secondary-button" id="use-hint" ${session.prophylaxisHintsUsed.length >= puzzle.prophylaxisHints.length ? 'disabled' : ''}>
@@ -1293,18 +1293,35 @@ async function handleNextPhase(): Promise<void> {
   }
   if (session.phase === 'tree' && session.activeLine === null) {
     const nextLine = session.solvedLines.findIndex((solved) => !solved);
-    if (nextLine < 0) return;
-    const nextSession = selectLine(session, nextLine, puzzle);
-    if (nextSession === session) return;
-    session = nextSession;
-    syncBoardToSession();
-    showFeedback('', 'neutral');
-    try {
-      await persistProgress();
-    } catch (error) {
-      reportError('Could not save progress', error);
+    if (nextLine >= 0) {
+      const nextSession = selectLine(session, nextLine, puzzle);
+      if (nextSession === session) return;
+      session = nextSession;
+      syncBoardToSession();
+      showFeedback('', 'neutral');
+      try {
+        await persistProgress();
+      } catch (error) {
+        reportError('Could not save progress', error);
+      }
+      render();
+      return;
     }
-    render();
+    if (session.solvedLines.every((solved) => solved)) {
+      session = startProphylaxis(session);
+      position = positionFromFen(puzzle.start.fen);
+      lastMoveUci = puzzle.start.historyUci?.at(-1);
+      failedMove = undefined;
+      boardGlyph = undefined;
+      hintEntries = [];
+      showFeedback('', 'neutral');
+      try {
+        await persistProgress();
+      } catch (error) {
+        reportError('Could not save progress', error);
+      }
+      render();
+    }
   }
 }
 
@@ -1430,10 +1447,14 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
       }
       showFeedback('Line complete. Press Next to continue.', 'success');
     } else if (result.allLinesComplete) {
-      position = positionFromFen(puzzle.start.fen);
-      lastMoveUci = puzzle.start.historyUci?.at(-1);
-      boardGlyph = undefined;
-      showFeedback('All branches are solved. Now find the preventive move.', 'success');
+      position = nextPosition;
+      lastMoveUci = result.opponentMove ?? moveUci;
+      if (result.opponentMove) {
+        boardGlyph = nextPosition.isCheckmate()
+          ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
+          : undefined;
+      }
+      showFeedback('All branches are solved. Press Next to continue.', 'success');
     } else {
       position = nextPosition;
       if (result.opponentMove) {

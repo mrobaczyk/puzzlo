@@ -177,7 +177,7 @@ export function submitTreeMove(
 
   const nextState: SessionState = {
     ...state,
-    phase: allLinesComplete ? 'prophylaxis' : 'tree',
+    phase: 'tree',
     solvedLines,
     activeLine: lineComplete ? null : state.activeLine,
     nextPly,
@@ -190,6 +190,11 @@ export function submitTreeMove(
     lineComplete,
     allLinesComplete,
   };
+}
+
+export function startProphylaxis(state: SessionState): SessionState {
+  if (state.phase !== 'tree' || state.solvedLines.some((solved) => !solved)) return state;
+  return { ...state, phase: 'prophylaxis', activeLine: null, nextPly: 0 };
 }
 
 export function submitProphylaxis(
@@ -211,6 +216,13 @@ export function useHint(
   puzzle: Puzzle,
 ): { state: SessionState; hint?: string; highlightedSquare?: Key } {
   const treePhase = state.phase === 'tree';
+  if (
+    treePhase &&
+    state.activeLine === null &&
+    state.solvedLines.every((solved) => solved)
+  ) {
+    return { state };
+  }
   const hints =
     treePhase ? puzzle.hints : state.phase === 'prophylaxis' ? puzzle.prophylaxisHints : [];
   const hintsUsed = treePhase ? state.hintsUsed : state.prophylaxisHintsUsed;

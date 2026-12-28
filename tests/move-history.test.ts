@@ -6,6 +6,7 @@ import {
   createSession,
   giveUp,
   selectLine,
+  startProphylaxis,
   startTree,
   submitProphylaxis,
   submitTreeMove,
@@ -75,7 +76,7 @@ describe('move history', () => {
 
     const secondStart = submitTreeMove(second, puzzle, 'e7e5');
     const allSolved = submitTreeMove(secondStart.state, puzzle, 'g8f6');
-    const finished = submitProphylaxis(allSolved.state, puzzle, 'd2d4');
+    const finished = submitProphylaxis(startProphylaxis(allSolved.state), puzzle, 'd2d4');
     const frames = moveHistory(puzzle, finished.state);
     expect(frames.slice(-3).map((frame) => frame.lastMove))
       .toEqual(['g8f6', undefined, 'd2d4']);

@@ -10,6 +10,7 @@ import {
   migrateHintState,
   revealedMoveCount,
   selectLine,
+  startProphylaxis,
   startTree,
   submitProphylaxis,
   submitTreeMove,
@@ -116,6 +117,8 @@ describe('extended session', () => {
     if (treeResult.kind !== 'correct') return;
 
     state = treeResult.state;
+    expect(state.phase).toBe('tree');
+    state = startProphylaxis(state);
     expect(state.phase).toBe('prophylaxis');
     const defense = submitProphylaxis(state, puzzle, puzzle.prophylaxisUci);
     expect(defense.correct).toBe(true);
@@ -149,7 +152,8 @@ describe('extended session', () => {
     expect(second.kind).toBe('correct');
     if (second.kind !== 'correct') return;
     expect(second.allLinesComplete).toBe(true);
-    expect(second.state.phase).toBe('prophylaxis');
+    expect(second.state.phase).toBe('tree');
+    expect(startProphylaxis(second.state).phase).toBe('prophylaxis');
   });
 
   it('plays every response in the long game-based puzzle before prophylaxis', () => {
@@ -168,10 +172,10 @@ describe('extended session', () => {
         }
         state = move.state;
       }
-      expect(state.phase).toBe(
-        index === puzzle.tree.lines.length - 1 ? 'prophylaxis' : 'tree',
-      );
+      expect(state.phase).toBe('tree');
     }
+    state = startProphylaxis(state);
+    expect(state.phase).toBe('prophylaxis');
     expect(submitProphylaxis(state, puzzle, puzzle.prophylaxisUci).state.phase).toBe('complete');
   });
 

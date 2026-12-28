@@ -71,8 +71,6 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
     const line = puzzle.tree.lines[session.activeLine];
     if (!line) throw new Error('Saved variation was not found');
     addLine(line.moves.slice(0, session.nextPly), session.activeLine);
-  } else if (session.phase === 'tree' || session.phase === 'given-up') {
-    addLine([]);
   }
 
   if (session.phase === 'prophylaxis' || session.phase === 'complete') {
