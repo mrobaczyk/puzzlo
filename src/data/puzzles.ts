@@ -432,7 +432,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c5', 'g1f3', 'd7d6', 'd2d4', 'c5d4', 'f3d4', 'g8f6', 'b1c3', 'b8c6', 'c1e3', 'e7e6', 'f1d3', 'f8e7', 'e1h1', 'e8h8', 'd1f3', 'e6e5', 'd4f5', 'c8d7', 'c3d5', 'f6d5', 'e4d5', 'c6b4', 'd3e4', 'd7f5', 'f3f5', 'g7g6', 'f5h3', 'e7f6', 'c2c3', 'b4a6', 'e3h6', 'f6g7', 'h6g7', 'g8g7', 'f1e1', 'a6c5', 'b2b4', 'c5e4', 'e1e4', 'f7f5', 'e4e3', 'a8c8', 'a1c1', 'a7a5', 'a2a3', 'a5b4', 'a3b4', 'd8c7', 'h3h4', 'f5f4', 'e3h3', 'g7g8', 'h3d3', 'c7c4', 'd3d1', 'f8f5', 'h4e7', 'c8c7', 'e7e6', 'g8g7', 'e6d6', 'f5g5', 'd6d8', 'g7h6', 'd5d6', 'c7c8', 'd8e7', 'f4f3', 'd6d7', 'g5g2', 'g1h1', 'g2h2', 'h1h2', 'c4f4'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f4g4', 'g1f1', 'g4g2', 'f1e1', 'g2g1', 'e1d2', 'g1f2', 'd2d3', 'f2e2'] }],
+      lines: [
+        { id: 'main', moves: ['f4g4', 'g1f1', 'g4g2', 'f1e1', 'g2g1', 'e1d2', 'g1f2', 'd2d3', 'f2e2'] },
+        { id: 'branch-2', moves: ['f4g4', 'g1h2', 'g4g2'] },
+      ],
     },
     prophylaxisUci: 'h2h3',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -552,7 +555,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'f7f5', 'e4f5', 'g8f6', 'f1e2', 'd7d5', 'e2h5', 'e8d7', 'b1c3', 'c7c5', 'd2d4', 'c5d4', 'd1d4', 'f6h5', 'c3d5', 'd7e8', 'c1g5', 'h5f6', 'g5f6', 'g7f6', 'e1a1', 'b8c6', 'd4h4', 'd8a5', 'h4h5', 'e8d8', 'd5f6', 'd8c7', 'f6d5', 'c7b8', 'c1b1', 'f8g7', 'h5f3', 'a7a6', 'g1e2', 'c6b4', 'f3f4', 'b8a7', 'f4b4', 'a5b4', 'd5b4', 'b7b5', 'b4c6', 'a7b6', 'c6e7', 'c8b7', 'e2f4', 'a8e8', 'e7d5', 'b7d5', 'f4d5', 'b6c5', 'f5f6', 'g7h6', 'd5c3', 'b5b4', 'c3a4', 'c5b5', 'b2b3', 'e8e2', 'c2c4', 'b5c6', 'h1e1', 'e2f2', 'e1e6', 'c6c7', 'a4c5', 'h8g8', 'd1d7', 'c7c8', 'd7a7', 'f2f1', 'b1c2', 'g8g2', 'c2d3', 'g2d2', 'd3e4', 'f1e1'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['d2f2', 'f5g4', 'e1g1', 'g4h3', 'f2f3', 'h3h4', 'h6g5', 'h4h5', 'f3h3'] }],
+      lines: [
+        { id: 'main', moves: ['d2f2', 'f5g4', 'e1g1', 'g4h3', 'f2f3', 'h3h4', 'h6g5', 'h4h5', 'f3h3'] },
+        { id: 'branch-2', moves: ['d2f2', 'f5g4', 'e1g1', 'g4h5', 'f2h2'] },
+      ],
     },
     prophylaxisUci: 'e4f3',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -572,7 +578,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'd7d5', 'e4e5', 'c8f5', 'g1f3', 'e7e6', 'g2g3', 'h7h6', 'f1g2', 'c7c6', 'd2d3', 'g8e7', 'e1h1', 'f5g4', 'b1d2', 'e7g6', 'f1e1', 'b8d7', 'd3d4', 'c6c5', 'c2c3', 'c5d4', 'c3d4', 'd8b6', 'd2b3', 'a8c8', 'c1e3', 'f8e7', 'h2h3', 'g4f3', 'g2f3', 'e8h8', 'h3h4', 'c8c7', 'h4h5', 'g6h8', 'g1g2', 'f8c8', 'g3g4', 'c7c2', 'b3c5', 'b6b2', 'c5d7', 'c8c3', 'a1b1', 'b2a2', 'b1b7', 'c3e3', 'b7b8', 'g8h7', 'e1e3', 'c2f2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['e7h4', 'g3h4', 'f2h2', 'h4g3', 'a2f2', 'g3f4', 'g7g5', 'h5g6', 'h8g6'] }],
+      lines: [
+        { id: 'main', moves: ['e7h4', 'g3h4', 'f2h2', 'h4g3', 'a2f2', 'g3f4', 'g7g5', 'h5g6', 'h8g6'] },
+        { id: 'branch-2', moves: ['e7h4', 'g3h3', 'f2h2'] },
+      ],
     },
     prophylaxisUci: 'g2g1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -652,7 +661,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['g1f3', 'c7c5', 'c2c4', 'b8c6', 'd2d4', 'c5d4', 'f3d4', 'g7g6', 'e2e4', 'f8g7', 'd4c2', 'g8f6', 'b1c3', 'e8h8', 'f1e2', 'd7d6', 'e1h1', 'c8e6', 'c1e3', 'a8c8', 'f2f3', 'd8a5', 'd1d2', 'a7a6', 'f1c1', 'f8e8', 'a1b1', 'c6e5', 'b2b3', 'f6d7', 'c2d4', 'd7c5', 'b3b4', 'a5c7', 'b4c5', 'd6c5', 'd4c2', 'e6c4', 'c3d5', 'c4d5', 'e4d5', 'e8d8', 'f3f4', 'e5d7', 'a2a4', 'd7f6', 'e2c4', 'f6g4', 'h2h3', 'g4e3', 'd2e3', 'g7h6', 'g2g3', 'c7d7', 'g1g2', 'd7a4', 'c2e1', 'h6g7', 'b1b7', 'c8b8', 'b7e7', 'b8b2', 'g2h1', 'g7d4', 'e3e4', 'a4a5', 'd5d6', 'a5d2', 'c1c2', 'b2c2', 'e1c2', 'd2c1'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c1g1', 'g2f3', 'g1f2', 'f3g4', 'h7h5', 'g4g5', 'f2g3', 'g5h6', 'd4g7'] }],
+      lines: [
+        { id: 'main', moves: ['c1g1', 'g2f3', 'g1f2', 'f3g4', 'h7h5', 'g4g5', 'f2g3', 'g5h6', 'd4g7'] },
+        { id: 'branch-2', moves: ['c1g1', 'g2f3', 'g1f2', 'f3g4', 'h7h5', 'g4h4', 'd4f6'] },
+      ],
     },
     prophylaxisUci: 'e4e1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -692,7 +704,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'd7d6', 'e1h1', 'c8d7', 'd2d4', 'e5d4', 'f3d4', 'c6d4', 'b5d7', 'd8d7', 'd1d4', 'b7b6', 'b1c3', 'e8a8', 'd4d5', 'c7c6', 'd5d3', 'd8e8', 'd3a6', 'c8b8', 'b2b4', 'g7g6', 'a1b1', 'f8g7', 'c1b2', 'g8h6', 'a2a4', 'e8e7', 'b4b5', 'c6c5', 'c3d5', 'e7e4', 'b2g7', 'h8e8', 'd5f6', 'd7e6', 'f6e8', 'e6e8', 'g7h6', 'e4h4', 'h6d2', 'e8e5', 'g2g3', 'h4h3', 'a4a5', 'e5h5', 'f2f3', 'h3h2', 'a5b6', 'h2h1', 'g1f2', 'h1h2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['h5e5', 'e1d1', 'e5e2', 'd1c1', 'e2d2', 'c1b2', 'd2c2', 'b2a1', 'c2c3', 'b1b2', 'c3b2'] }],
+      lines: [
+        { id: 'main', moves: ['h5e5', 'e1d1', 'e5e2', 'd1c1', 'e2d2', 'c1b2', 'd2c2', 'b2a1', 'c2c3', 'b1b2', 'c3b2'] },
+        { id: 'branch-2', moves: ['h5e5', 'e1d1', 'e5e2', 'd1c1', 'e2d2', 'c1b2', 'd2c2', 'b2a3', 'c2a2'] },
+      ],
     },
     prophylaxisUci: 'f2g1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -932,7 +947,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'g8f6', 'f3g5', 'd7d5', 'e4d5', 'c6a5', 'c4b5', 'c7c6', 'd5c6', 'b7c6', 'd1f3', 'c8d7', 'b5d3', 'h7h6', 'g5e4', 'f6e4', 'd3e4', 'f8c5', 'c2c3', 'c5d6', 'b2b4', 'a5b7', 'e4c6', 'd8c7', 'c6b7', 'a8b8', 'b7e4', 'e8h8', 'd2d3', 'f7f5', 'e4d5', 'g8h8', 'f3h3', 'd6b4', 'c1h6', 'f5f4', 'h3h5', 'd7g4', 'h5g4', 'b4c3', 'b1c3', 'c7c3'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['b8b2', 'e2f1', 'c3d3', 'f1g1', 'b2b1', 'a1b1', 'd3b1', 'g4d1', 'b1d1'] }],
+      lines: [
+        { id: 'main', moves: ['b8b2', 'e2f1', 'c3d3', 'f1g1', 'b2b1', 'a1b1', 'd3b1', 'g4d1', 'b1d1'] },
+        { id: 'branch-2', moves: ['b8b2', 'e2f3', 'c3d3'] },
+      ],
     },
     prophylaxisUci: 'e1f1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -972,7 +990,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'g8f6', 'c2c4', 'g7g6', 'b1c3', 'd7d5', 'g1f3', 'f8g7', 'g2g3', 'e8h8', 'f1g2', 'd5c4', 'e1h1', 'c7c6', 'a2a4', 'b8d7', 'a4a5', 'f6d5', 'f3d2', 'd5c3', 'b2c3', 'e7e5', 'a5a6', 'e5d4', 'a6b7', 'c8b7', 'd2c4', 'd4c3', 'a1b1', 'b7a6', 'c4d6', 'a8b8', 'c1f4', 'b8b1', 'd1b1', 'd7f6', 'f1d1', 'a6e2', 'd1e1', 'e2a6', 'h2h4', 'f6d5', 'g2d5', 'c6d5', 'b1a2', 'a6c8', 'a2a7', 'c8e6', 'd6b7', 'd8a8', 'a7b6', 'a8a2', 'b7c5', 'd5d4', 'c5e6', 'f7e6', 'e1e6', 'd4d3', 'e6d6', 'd3d2', 'd6d8', 'a2a1', 'g1h2', 'd2d1q', 'd8f8', 'g7f8', 'b6e6', 'g8g7', 'f4e5', 'g7h6', 'e5f4', 'h6h5', 'e6e5', 'h5g4', 'e5e6'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['e6e3', 'f3g4', 'f2f3', 'd1f3', 'e3e6', 'g4h5', 'e6e5', 'g6g5', 'e5g5'] }],
+      lines: [
+        { id: 'main', moves: ['e6e3', 'f3g4', 'f2f3', 'd1f3', 'e3e6', 'g4h5', 'e6e5', 'g6g5', 'e5g5'] },
+        { id: 'branch-2', moves: ['e6e3', 'f3g4', 'f2f3', 'g4f5', 'e3e5'] },
+      ],
     },
     prophylaxisUci: 'g4h5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1012,7 +1033,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c6', 'g1f3', 'd7d5', 'e4d5', 'c6d5', 'd2d4', 'g8f6', 'b1c3', 'c8g4', 'f1e2', 'e7e6', 'e1h1', 'f8e7', 'h2h3', 'g4h5', 'c1f4', 'b8d7', 'f4e5', 'e8h8', 'e5f6', 'd7f6', 'f3e5', 'h5g6', 'e5g6', 'h7g6', 'f1e1', 'd8b6', 'b2b3', 'b6c6', 'd1d3', 'e7b4', 'c3a4', 'b4e1', 'a1e1', 'f8c8', 'a4c5', 'b7b6', 'c5a4', 'c6c2', 'd3b5', 'c2d2', 'e1d1', 'd2a2', 'g1h2', 'f6e4', 'f2f3', 'e4c3', 'a4c3', 'c8c3', 'e2f1', 'a2c2', 'd1d3', 'a8c8', 'd3c3', 'c8c3', 'b5e8', 'g8h7', 'h2g3', 'c2c1', 'f1b5', 'c1g5', 'g3h2', 'c3c2', 'b5f1', 'g5d2', 'e8f7', 'd2f2', 'f7f4', 'f2f1', 'f4h4', 'h7g8', 'h4d8', 'g8f7', 'd8d7', 'f7f6', 'd7d8'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['d8f8', 'f5g5', 'h3h4', 'g5h4', 'f8f4', 'h4h5', 'f4g4', 'h5h6', 'g4h4'] }],
+      lines: [
+        { id: 'main', moves: ['d8f8', 'f5g5', 'h3h4', 'g5h4', 'f8f4', 'h4h5', 'f4g4', 'h5h6', 'g4h4'] },
+        { id: 'branch-2', moves: ['d8f8', 'f5g5', 'h3h4', 'g5h5', 'f8h8'] },
+      ],
     },
     prophylaxisUci: 'f6f7',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1072,7 +1096,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'f2f4', 'e5f4', 'g1f3', 'd7d5', 'e4d5', 'd8d5', 'b1c3', 'd5e6', 'd1e2', 'e6e2', 'f1e2', 'c8g4', 'e1h1', 'f8d6', 'd2d4', 'b8c6', 'f1e1', 'e8a8', 'c3b5', 'd8e8', 'b5d6', 'c7d6', 'c2c3', 'f7f6', 'c1f4', 'c8d7', 'h2h3', 'g4f3', 'e2f3', 'g8e7', 'e1e2', 'e7g6', 'f4h2', 'e8e2', 'f3e2', 'h8e8', 'a1e1', 'd7d8', 'h2d6', 'e8e6', 'd6h2', 'a7a5', 'e2g4', 'e6e1', 'g1f2', 'e1b1', 'g4f5', 'b1b2', 'f2f3', 'b2a2', 'd4d5', 'c6e5', 'f3e4', 'a2a3', 'f5e6', 'a3c3', 'h2g1', 'c3g3', 'g1b6', 'd8e7', 'b6c5', 'e7e8', 'd5d6', 'g3g2', 'd6d7'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c5b6', 'd8e7', 'd7d8q', 'e7e6', 'd8d5', 'e6e7', 'b6c5', 'e7e8', 'd5e6', 'g6e7', 'e6e7'] }],
+      lines: [
+        { id: 'main', moves: ['c5b6', 'd8e7', 'd7d8q', 'e7e6', 'd8d5', 'e6e7', 'b6c5', 'e7e8', 'd5e6', 'g6e7', 'e6e7'] },
+        { id: 'branch-2', moves: ['c5b6', 'd8e7', 'd7d8q', 'e7e6', 'd8d5', 'e6e7', 'b6c5', 'e7e8', 'd5e6', 'e8d8', 'c5b6'] },
+      ],
     },
     prophylaxisUci: 'e5d7',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1172,7 +1199,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'g8f6', 'c2c4', 'e7e6', 'b1c3', 'f8b4', 'e2e3', 'c7c5', 'g1f3', 'e8h8', 'f1d3', 'b7b6', 'e1h1', 'c8b7', 'a2a3', 'b4c3', 'b2c3', 'd7d6', 'f1e1', 'b8d7', 'h2h3', 'f8e8', 'e3e4', 'e6e5', 'd4d5', 'd7f8', 'c1g5', 'h7h6', 'g5h4', 'g7g5', 'h4g3', 'f8g6', 'a3a4', 'a7a5', 'a1b1', 'f6d7', 'd1b3', 'd8f6', 'd3e2', 'g8h7', 'b3b5', 'e8e7', 'h3h4', 'g5g4', 'f3h2', 'h6h5', 'f2f3', 'b7a6', 'b5b2', 'g6h4', 'f3g4', 'a8g8', 'e1f1', 'f6g5', 'g3h4', 'g5h4', 'g4h5', 'g8g3', 'f1f2', 'h4g5', 'b1f1', 'g5e3', 'h2g4', 'e3g5', 'f2f7', 'e7f7', 'f1f7', 'h7g8', 'f7d7', 'g3g4', 'e2g4', 'g5g4', 'd7d6', 'g4d1', 'g1f2', 'a6c4', 'b2b6', 'd1f1', 'f2g3', 'f1f4', 'g3h3', 'f4e3', 'g2g3', 'c4f1', 'h3g4', 'f1e2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['e3e4', 'h4g5', 'e4g4', 'g5f6', 'g4g7', 'f6f5', 'e2d3', 'f5e6', 'g7f7', 'e6e5', 'f7f5'] }],
+      lines: [
+        { id: 'main', moves: ['e3e4', 'h4g5', 'e4g4', 'g5f6', 'g4g7', 'f6f5', 'e2d3', 'f5e6', 'g7f7', 'e6e5', 'f7f5'] },
+        { id: 'branch-2', moves: ['e3e4', 'h4g5', 'e4g4', 'g5f6', 'g4g7', 'f6e6', 'e2g4'] },
+      ],
     },
     prophylaxisUci: 'g4h3',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1252,7 +1282,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5', 'c2c3', 'g8f6', 'd2d3', 'h7h6', 'b1d2', 'e8h8', 'd2f1', 'd7d5', 'e4d5', 'f6d5', 'f1e3', 'd5e3', 'c1e3', 'c5e3', 'f2e3', 'c8g4', 'e1h1', 'g8h8', 'h2h3', 'g4h5', 'd1e1', 'e5e4', 'd3e4', 'h5f3', 'f1f3', 'c6e5', 'c4e2', 'e5f3', 'e2f3', 'd8g5', 'a1d1', 'a8d8', 'd1d4', 'd8d4', 'e3d4', 'c7c5', 'e1e2', 'c5d4', 'c3d4', 'f8d8', 'd4d5', 'g5e5', 'g1f2', 'f7f5', 'e4f5', 'e5f5', 'e2e7', 'f5d7', 'e7e3', 'a7a6', 'g2g4', 'd8f8', 'f2g3', 'd7d6', 'g3g2', 'd6b4', 'b2b3', 'b4a3', 'e3d2', 'a3d6', 'f3e4', 'f8f4', 'e4f5', 'f4b4', 'd2e3', 'd6d8', 'e3e1', 'd8d5', 'g2g1', 'd5c5', 'g1g2', 'c5d5', 'g2g3', 'd5d6', 'g3g2', 'd6c6', 'g2g3', 'b4d4', 'e1e3', 'c6d6', 'g3h4', 'd6f6', 'h4h5', 'd4d8', 'e3f4', 'f6d6', 'f4f3', 'd6d1', 'f3b7', 'd1d6', 'b7f7', 'd6g3', 'h3h4', 'g3d6', 'a2a4', 'd8f8', 'f7e6', 'g7g6', 'h5g6', 'f8g8'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['d6f4', 'h6h5', 'g8g5', 'h4g5', 'f4h2', 'h5g6', 'h2h7', 'g6f6', 'h7g7'] }],
+      lines: [
+        { id: 'main', moves: ['d6f4', 'h6h5', 'g8g5', 'h4g5', 'f4h2', 'h5g6', 'h2h7', 'g6f6', 'h7g7'] },
+        { id: 'branch-2', moves: ['d6f4', 'g4g5', 'f4h4'] },
+      ],
     },
     prophylaxisUci: 'g6h5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1652,7 +1685,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e6', 'g1f3', 'd7d5', 'e4d5', 'e6d5', 'd2d4', 'g8f6', 'h2h3', 'f8d6', 'f1d3', 'h7h6', 'e1h1', 'e8h8', 'c2c4', 'd5c4', 'd3c4', 'c7c6', 'b1c3', 'b8d7', 'f1e1', 'd7b6', 'c4b3', 'f8e8', 'c1e3', 'c8e6', 'b3c2', 'b6c4', 'e3c1', 'd8b6', 'b2b3', 'c4a5', 'd1d3', 'g7g6', 'c1h6', 'g8h7', 'h6e3', 'b6c7', 'f3g5', 'h7g7', 'a1c1', 'e6f5', 'd3d2', 'f5c2', 'd2c2', 'b7b6', 'c3b5', 'c7b8', 'b5c3', 'b8d8', 'c3e2', 'a8c8', 'c2d3', 'd6b4', 'e1d1', 'f6d5', 'g5f3', 'd5e3', 'f2e3', 'd8e7', 'g1f2', 'e8d8', 'e2g3', 'd8d5', 'e3e4', 'd5d8', 'd4d5', 'c6d5', 'e4d5', 'c8c1', 'd1c1', 'b4c5', 'f2f1', 'a5b7', 'h3h4', 'e7d6', 'g3e2', 'd6d5', 'd3c3', 'g7g8', 'b3b4', 'c5e7', 'a2a3', 'b7d6', 'c3c6', 'd5d3', 'c6c3', 'd3d5', 'c3c6', 'd5a2', 'c6c2', 'a2e6', 'c1d1', 'd6f5', 'e2d4', 'f5e3', 'f1g1', 'e6f6', 'c2e2', 'e3d1', 'e2d1', 'g8g7', 'd1d3', 'f6f4', 'h4h5', 'f4c1', 'g1f2', 'e7f6', 'd3e4', 'c1b2', 'f2g3', 'f6d4', 'h5h6', 'g7h7', 'f3g5'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['e4h4', 'h6g7', 'h4h7', 'g7f6', 'h7f7', 'f6g5', 'f7f4', 'g5h5', 'f4h4'] }],
+      lines: [
+        { id: 'main', moves: ['e4h4', 'h6g7', 'h4h7', 'g7f6', 'h7f7', 'f6g5', 'f7f4', 'g5h5', 'f4h4'] },
+        { id: 'branch-2', moves: ['e4h4', 'h6g7', 'h4h7', 'g7f6', 'h7f7', 'f6e5', 'f7e6'] },
+      ],
     },
     prophylaxisUci: 'h7g8',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1672,7 +1708,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'g8f6', 'b1c3', 'd7d5', 'e2e4', 'd5e4', 'f2f3', 'e4f3', 'd1f3', 'e7e6', 'c1e3', 'b8c6', 'e1a1', 'f8b4', 'g1e2', 'e8h8', 'a2a3', 'b4a5', 'd4d5', 'c6e5', 'f3h3', 'e6d5', 'e2d4', 'c8h3', 'g2h3', 'a5c3', 'b2c3', 'f6e4', 'f1d3', 'e4c3', 'd1f1', 'e5d3', 'c2d3', 'c7c5', 'd4f5', 'd5d4', 'h1g1', 'g7g6', 'f5h6', 'g8g7', 'e3g5', 'd8a5', 'h6f5'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f5e7', 'g8g7', 'g5f6', 'g7h6', 'e7f5', 'g6f5', 'f6g7', 'h6h5', 'f1f5', 'h5h4', 'g7f6', 'h4h3', 'f5h5'] }],
+      lines: [
+        { id: 'main', moves: ['f5e7', 'g8g7', 'g5f6', 'g7h6', 'e7f5', 'g6f5', 'f6g7', 'h6h5', 'f1f5', 'h5h4', 'g7f6', 'h4h3', 'f5h5'] },
+        { id: 'branch-2', moves: ['f5e7', 'g8h8', 'g5f6'] },
+      ],
     },
     prophylaxisUci: 'g6f5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1692,7 +1731,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'b1c3', 'b8c6', 'f1c4', 'f8c5', 'd1g4', 'g8h6', 'g4g7', 'h8g8', 'g7h6', 'g8g2', 'h6h7', 'd8f6', 'g1h3', 'c5f2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f6f2', 'e1d1', 'g2g1', 'h1g1', 'f2g1', 'd1e2', 'c6d4', 'e2d3', 'g1f1', 'c3e2', 'f1f3'] }],
+      lines: [
+        { id: 'main', moves: ['f6f2', 'e1d1', 'g2g1', 'h1g1', 'f2g1', 'd1e2', 'c6d4', 'e2d3', 'g1f1', 'c3e2', 'f1f3'] },
+        { id: 'branch-2', moves: ['f6f2', 'e1d1', 'g2g1', 'h1g1', 'f2g1', 'c4f1', 'g1f1'] },
+      ],
     },
     prophylaxisUci: 'e1f1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1852,7 +1894,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'g8f6', 'c2c4', 'd7d6', 'b1c3', 'g7g6', 'c1g5', 'h7h6', 'g5f6', 'e7f6', 'e2e4', 'f8g7', 'f2f4', 'f6f5', 'e4e5', 'e8h8', 'g1f3', 'f8e8', 'h2h4', 'd6e5', 'f4e5', 'b7b6', 'd1d2', 'c7c5', 'd4d5', 'g7e5', 'f3e5', 'e8e5', 'f1e2', 'a7a6', 'd2h6', 'd8f8', 'h6f4', 'a8a7', 'h4h5', 'a7e7', 'h5g6', 'f7g6', 'd5d6', 'e7e6', 'e1a1', 'e5e2', 'c3e2', 'e6e2', 'd6d7', 'b8d7', 'f4f3', 'e2e4', 'f3h3', 'e4c4', 'c1b1', 'f8g7', 'h3b3', 'b6b5', 'a2a4', 'g8f8', 'a4b5', 'c4b4', 'b3c2', 'b4b5', 'd1e1', 'd7b6', 'c2e2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['h1h8', 'g7h8', 'e2e7', 'f8g8', 'e7d8'] }],
+      lines: [
+        { id: 'main', moves: ['h1h8', 'g7h8', 'e2e7', 'f8g8', 'e7d8'] },
+        { id: 'branch-2', moves: ['h1h8', 'f8f7', 'e2e7'] },
+      ],
     },
     prophylaxisUci: 'c8e6',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1892,7 +1937,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c5', 'g1f3', 'd7d6', 'f1b5', 'c8d7', 'b5d7', 'd8d7', 'e1h1', 'g8f6', 'f1e1', 'b8c6', 'c2c3', 'e7e6', 'd2d4', 'c5d4', 'c3d4', 'd6d5', 'e4e5', 'f6e4', 'a2a3', 'a8c8', 'd1d3', 'f8e7', 'b1d2', 'e4d2', 'c1d2', 'e8h8', 'e1e3', 'a7a6', 'f3e1', 'f7f6', 'e5f6', 'f8f6', 'e1f3', 'e7d6', 'a1e1', 'c8f8', 'f3e5', 'd6e5', 'd4e5', 'f6f2', 'd2c3', 'd7f7', 'e3h3', 'h7h6', 'h3g3', 'd5d4', 'c3b4', 'c6b4', 'a3b4', 'b7b5', 'h2h3', 'f2b2', 'e1e4', 'f7f2', 'g1h2', 'b2d2', 'g3g7', 'g8g7', 'e4g4'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['d3g6', 'f2g2', 'g4g2', 'd2g2', 'g6g2'] }],
+      lines: [
+        { id: 'main', moves: ['d3g6', 'f2g2', 'g4g2', 'd2g2', 'g6g2'] },
+        { id: 'branch-2', moves: ['d3g6', 'f2f4', 'g4f4'] },
+      ],
     },
     prophylaxisUci: 'g7f7',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -1912,7 +1960,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'd2d3', 'g8f6', 'f2f4', 'e5f4', 'c1f4', 'd8e7', 'g1f3', 'd7d6', 'f1e2', 'f6h5', 'f4e3', 'h5f6', 'e1h1', 'c8g4', 'b1c3', 'c7c6', 'e3g5', 'h7h6', 'g5h4', 'g7g5', 'h4g3', 'f8g7', 'e4e5', 'd6e5', 'f1e1', 'f6h5', 'g3e5', 'g7e5', 'f3e5', 'g4e2', 'd1e2', 'h5f6', 'e2f3', 'e8h8', 'e5g6', 'e7d8', 'g6f8', 'g8f8', 'f3f5', 'f6d5', 'f5h7', 'd8f6', 'c3e4', 'f6g7', 'h7f5', 'b8a6', 'e4d6', 'a6c5', 'b2b4', 'c5e6', 'e1e6', 'g7a1', 'g1f2', 'a1d4', 'f2e2', 'd5f4', 'e2d2', 'd4f2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f4d5', 'c3b3', 'f2f5', 'd6f5', 'f7e6'] }],
+      lines: [
+        { id: 'main', moves: ['f4d5', 'c3b3', 'f2f5', 'd6f5', 'f7e6'] },
+        { id: 'branch-2', moves: ['f4d5', 'c3b3', 'f2f5', 'e6e8', 'a8e8'] },
+      ],
     },
     prophylaxisUci: 'd2d1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2012,7 +2063,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'g8f6', 'g1f3', 'e7e6', 'c1g5', 'f8e7', 'e2e3', 'd7d5', 'f1d3', 'e8h8', 'b1d2', 'c7c5', 'c2c3', 'b7b6', 'f3e5', 'c8b7', 'd1f3', 'b8d7', 'h2h4', 'd7e5', 'd4e5', 'f6d7', 'f3g3', 'f7f6', 'e5f6', 'e7f6', 'd2f3', 'd5d4', 'e1a1', 'd4c3', 'b2c3', 'd8e8', 'd3b5', 'a8d8', 'g5f6', 'f8f6', 'f3e5', 'b7c8', 'e5c6', 'a7a6', 'b5e2', 'b6b5', 'g3c7', 'f6f8', 'c7d8', 'e8d8', 'c6d8', 'f8d8', 'e2g4', 'd8e8', 'f2f4', 'd7f6', 'g4f3', 'e6e5', 'h1e1', 'e5e4', 'f3e2', 'g8f7', 'd1d6', 'h7h5', 'e1d1', 'c8g4', 'e2g4', 'f6g4', 'd1e1', 'e8e6', 'd6e6', 'f7e6', 'c1d2', 'e6d5', 'd2e2', 'd5c4', 'e1c1', 'g4f6', 'e2d2', 'f6d5', 'c1c2', 'a6a5', 'c2b2', 'a5a4', 'b2b1', 'g7g6', 'g2g4', 'h5g4', 'b1g1', 'd5c3', 'g1g4', 'c3a2', 'g4g6', 'b5b4', 'h4h5', 'b4b3', 'h5h6', 'b3b2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['a2b4', 'b6b4', 'c4b4', 'd2c2', 'b4a3', 'h6h7', 'a3a2'] }],
+      lines: [
+        { id: 'main', moves: ['a2b4', 'b6b4', 'c4b4', 'd2c2', 'b4a3', 'h6h7', 'a3a2'] },
+        { id: 'branch-2', moves: ['a2b4', 'b6b4', 'c4b4', 'h6h7', 'b2b1q'] },
+      ],
     },
     prophylaxisUci: 'd2c2',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2032,7 +2086,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['g1f3', 'b8c6', 'd2d4', 'd7d5', 'g2g3', 'c8g4', 'h2h3', 'g4f3', 'e2f3', 'e7e6', 'f3f4', 'f8d6', 'f1g2', 'g8f6', 'b1c3', 'f6d7', 'e1h1', 'd8f6', 'c1e3', 'a7a6', 'a2a3', 'h7h5', 'h3h4', 'f6e7', 'b2b4', 'f7f6', 'b4b5', 'c6b8', 'a3a4', 'h8g8', 'a1b1', 'g7g5', 'h4g5', 'f6g5', 'f4g5', 'a6a5', 'd1h5', 'e7f7', 'g2f3', 'd7f8', 'h5h3', 'b8d7', 'c3e2', 'f7g7', 'e2f4', 'd6f4', 'e3f4', 'g7d4', 'f1e1', 'e6e5', 'h3h5', 'f8g6', 'b1d1', 'd4b4', 'f3d5', 'g8g7', 'd5b7', 'a8d8', 'b7c6', 'e8e7', 'h5h6', 'e7f7', 'c6d5', 'f7f8', 'd5e4', 'e5f4', 'e4g6', 'f4g3', 'h6h8', 'g7g8', 'h8h6', 'g8g7', 'f2f3', 'b4c5', 'g1g2', 'c5f2', 'g2h3', 'f2h2', 'h3g4', 'h2h6', 'g5h6', 'g7g6', 'g4h3', 'g6h6', 'h3g3', 'h6d6', 'd1d6', 'c7d6', 'e1e6', 'd7b6', 'e6f6', 'f8e7', 'f6f4', 'd6d5', 'f4d4', 'e7e6', 'g3f4', 'd8f8', 'f4e3', 'b6c4', 'e3e2', 'e6e5', 'd4d3', 'c4b2', 'd3b3', 'b2c4', 'b5b6', 'f8b8', 'b6b7', 'e5d6', 'b3b5', 'd6c6', 'e2d3', 'b8b7', 'b5b7', 'c6b7', 'd3d4', 'b7c6', 'c2c3', 'c4b2', 'f3f4', 'b2a4', 'f4f5', 'a4b6', 'f5f6', 'b6d7', 'f6f7', 'a5a4', 'd4d3', 'a4a3', 'd3c2', 'c6b5', 'c2b3', 'd7f8', 'b3a3', 'b5c5', 'a3b3', 'f8e6', 'b3c2', 'c5c4', 'c2d2', 'e6f8', 'd2c2', 'c4c5', 'c2d2', 'c5d6', 'd2c2', 'd6e6', 'c2d2', 'e6f7', 'd2d3', 'f7e6', 'd3d4'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c3c4', 'd5c4', 'd4c4'] }],
+      lines: [
+        { id: 'main', moves: ['c3c4', 'd5c4', 'd4c4'] },
+        { id: 'branch-2', moves: ['c3c4', 'd7b6', 'c4d5'] },
+      ],
     },
     prophylaxisUci: 'e6d6',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2092,7 +2149,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c5', 'g1f3', 'b8c6', 'd2d4', 'c5d4', 'f3d4', 'g8f6', 'b1c3', 'e7e6', 'c1e3', 'f8b4', 'f1d3', 'e8h8', 'e1h1', 'b4c3', 'b2c3', 'e6e5', 'd4f5', 'g7g6', 'e3h6', 'f8e8', 'd1f3', 'd7d5', 'e4d5', 'c8f5', 'd3f5', 'd8d5', 'f3g3', 'f6h5', 'g3g5', 'h5f4', 'f2f3', 'd5d6', 'a1d1', 'd6e7', 'g5g4', 'a8d8', 'f5e4', 'd8d1', 'f1d1', 'f4e2', 'g1f2', 'e2c3', 'd1d2', 'c3e4', 'g4e4', 'e8d8', 'e4e3', 'd8d2', 'e3d2', 'e7h4', 'f2g1', 'h4d4', 'h6e3', 'd4d2', 'e3d2', 'c6d4', 'c2c3', 'd4b5', 'g1f2', 'g8g7', 'f2e3', 'f7f5', 'e3d3', 'b5d6', 'c3c4', 'e5e4', 'f3e4', 'd6e4', 'd2e3', 'a7a6', 'd3d4', 'g7f6', 'd4d5', 'e4c3', 'd5d6', 'c3a2', 'd6c5', 'f6e6', 'c5b6', 'a2b4', 'b6b7', 'e6d6', 'c4c5', 'd6d7', 'e3d2', 'b4c6', 'b7a6', 'd7c8', 'a6b6', 'c6d4', 'd2e3', 'd4e2', 'b6c6', 'f5f4', 'e3f2', 'g6g5', 'c6d6', 'e2c3', 'd6e5', 'h7h6', 'e5f6', 'c3e4', 'f6g6', 'e4f2', 'g6h6', 'f2e4', 'h6h5', 'c8c7', 'h5g4', 'c7c6', 'g4f3', 'e4f6', 'g2g3'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f3g3', 'c6c5', 'h2h4', 'g5g4', 'h4h5', 'c5d5', 'h5h6', 'd5e5', 'h6h7', 'f6h7', 'g3g4'] }],
+      lines: [
+        { id: 'main', moves: ['f3g3', 'c6c5', 'h2h4', 'g5g4', 'h4h5', 'c5d5', 'h5h6', 'd5e5', 'h6h7', 'f6h7', 'g3g4'] },
+        { id: 'branch-2', moves: ['f3g3', 'c6c5', 'h2h4', 'g5g4', 'h4h5', 'c5d5', 'h5h6', 'd5e4', 'h6h7'] },
+      ],
     },
     prophylaxisUci: 'f6h5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2152,7 +2212,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'g8f6', 'b1c3', 'b8c6', 'd2d4', 'e5d4', 'f3d4', 'f8b4', 'd4c6', 'd7c6', 'd1d8', 'e8d8', 'c1g5', 'b4c3', 'b2c3', 'h8e8', 'e1a1', 'd8e7', 'f1d3', 'h7h6', 'g5f6', 'e7f6', 'd1e1', 'c8e6', 'c1b2', 'a8d8', 'e4e5', 'f6e7', 'f2f4', 'f7f6', 'e5f6', 'e7f6', 'e1e2', 'e6d5', 'e2e8', 'd8e8', 'h1g1', 'b7b5', 'g2g3', 'a7a6', 'h2h4', 'c6c5', 'g3g4', 'c5c4', 'g4g5', 'h6g5', 'f4g5', 'f6f7', 'g1f1', 'f7g8', 'd3g6', 'e8e7', 'h4h5', 'd5f7', 'g6f7', 'e7f7', 'f1f7', 'g8f7', 'h5h6', 'g7h6', 'g5h6', 'f7g6', 'b2a3', 'a6a5', 'a3b2', 'g6h6', 'a2a4', 'c7c6', 'b2a3', 'h6g6', 'a4b5', 'c6b5', 'a3b2', 'g6f5', 'b2a3', 'f5e5', 'a3b2', 'e5d5', 'b2a3', 'd5c5', 'a3b2', 'b5b4', 'c3b4'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c2c3', 'b4c5', 'b2a3'] }],
+      lines: [
+        { id: 'main', moves: ['c2c3', 'b4c5', 'b2a3'] },
+        { id: 'branch-2', moves: ['c2c3', 'b4a4', 'b2a2'] },
+      ],
     },
     prophylaxisUci: 'a5b4',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2292,7 +2355,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'g8f6', 'f3e5', 'd7d6', 'e5f3', 'f6e4', 'd1e2', 'd8e7', 'd2d3', 'e4c5', 'b1c3', 'c8g4', 'c1g5', 'g4f3', 'g5e7', 'f3e2', 'e7f8', 'e2f1', 'f8g7', 'f1g2', 'h1g1', 'h8g8', 'g1g2', 'c5e6', 'c3d5', 'g8g7', 'g2g7', 'e6g7', 'd5c7', 'e8d7', 'c7a8', 'b8c6', 'e1a1', 'b7b5', 'd1g1', 'g7f5', 'g1g5', 'f5d4', 'g5g7', 'c6e5', 'g7h7', 'd7c8', 'h7h8', 'c8b7', 'c1d2', 'd4f3', 'd2e3', 'f3g5', 'h2h4', 'g5e6', 'f2f4', 'e5g6', 'h8e8', 'g6h4', 'e8h8', 'h4f5', 'e3e4', 'f5e7', 'f4f5', 'e6c5', 'e4f4', 'f7f6', 'h8e8', 'e7d5', 'f4g4', 'c5d7', 'c2c4', 'd7e5', 'g4h5', 'd5f4', 'h5h4', 'f4d3', 'c4b5', 'd3c5', 'b2b4', 'c5d7', 'a2a4', 'd7b8', 'a4a5', 'b7a8', 'a5a6', 'e5c4', 'e8e6', 'b8d7', 'e6e7', 'd7b8', 'e7e6', 'b8d7', 'e6e8', 'd7b8', 'h4h5', 'd6d5', 'h5g6', 'd5d4', 'g6f6', 'c4d6', 'e8d8', 'd6b5', 'f6e6', 'b5c7', 'e6e5', 'c7a6', 'f5f6', 'a8b7', 'f6f7', 'b8c6', 'e5e6', 'a6c7', 'e6d7', 'c6d8', 'd7d8'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['d8e7', 'd4d3', 'e7e6'] }],
+      lines: [
+        { id: 'main', moves: ['d8e7', 'd4d3', 'e7e6'] },
+        { id: 'branch-2', moves: ['d8e7', 'e6f8', 'e7f8'] },
+      ],
     },
     prophylaxisUci: 'd4d3',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2312,7 +2378,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'g8f6', 'b1c3', 'd7d5', 'e4d5', 'f6d5', 'g1f3', 'd5c3', 'd2c3', 'd8d1', 'e1d1', 'c8g4', 'f1e2', 'b8c6', 'c1f4', 'e8a8', 'd1c1', 'f7f6', 'h2h3', 'g4h5', 'g2g4', 'h5g6', 'b2b4', 'e7e5', 'f4g3', 'e5e4', 'f3h4', 'g6f7', 'h1d1', 'f8d6', 'g3d6', 'd8d6', 'd1d6', 'c7d6', 'h4f5', 'd6d5', 'b4b5', 'c6e5', 'f5g7', 'f7g6', 'g7e6', 'h7h5', 'e6f4', 'h5g4', 'f4g6', 'e5g6', 'e2g4', 'c8c7', 'c1d2', 'g6f4', 'd2e3', 'f4g6', 'e3d4', 'c7d6', 'c3c4', 'd5c4', 'd4c4', 'g6e5', 'c4d4', 'e5g4', 'h3g4', 'h8h2', 'a1f1', 'h2g2', 'd4e4', 'g2g4', 'e4f5', 'g4b4', 'f5f6', 'b4b5', 'f1d1', 'd6c6', 'a2a4', 'b5b2', 'd1d2', 'b2a2', 'f2f4', 'a2a4', 'f6e5', 'a4a5', 'e5e6', 'a5a1', 'd2d6', 'c6c5', 'd6d5', 'c5c4', 'f4f5', 'a1e1', 'd5e5', 'e1f1', 'f5f6', 'b7b5', 'f6f7', 'f1f7', 'e6f7', 'a7a5', 'e5e3', 'b5b4', 'f7e6', 'a5a4', 'e3e5', 'a4a3', 'e6d6', 'a3a2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['b4b3', 'c2b3', 'c4b3', 'd6c5', 'b3b2'] }],
+      lines: [
+        { id: 'main', moves: ['b4b3', 'c2b3', 'c4b3', 'd6c5', 'b3b2'] },
+        { id: 'branch-2', moves: ['b4b3', 'a5a4', 'c4c3'] },
+      ],
     },
     prophylaxisUci: 'e5c5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2332,7 +2401,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c5', 'g1f3', 'd7d5', 'e4d5', 'd8d5', 'b1c3', 'd5d6', 'd2d4', 'c8d7', 'd4d5', 'g8f6', 'c1g5', 'e7e6', 'g5f6', 'g7f6', 'd5e6', 'f7e6', 'd1d6', 'f8d6', 'c3e4', 'd6e7', 'e1a1', 'b7b6', 'e4d6', 'e8f8', 'd6e4', 'd7c6', 'e4g3', 'c6f3', 'g2f3', 'b8c6', 'f1g2', 'a8d8', 'f3f4', 'c6b4', 'c1b1', 'f8f7', 'f4f5', 'e6e5', 'a2a3', 'b4a6', 'g2d5', 'f7f8', 'd5e6', 'a6c7', 'd1d8', 'e7d8', 'h1d1', 'c7e6', 'f5e6', 'f8e7', 'd1d7', 'e7e6', 'd7a7', 'e6d5', 'g3f5', 'h7h5', 'a7g7', 'd5e4', 'f5d6', 'e4d5', 'd6f7', 'h8f8', 'f7d8', 'f8d8', 'g7h7', 'd5e4', 'h7h5', 'd8d2', 'h5h6', 'e4f5', 'h2h4', 'd2f2', 'h4h5', 'f2h2', 'h6h8', 'e5e4', 'b2b4', 'c5b4', 'a3b4', 'f5g5', 'h5h6', 'h2h6', 'h8h6', 'g5h6', 'b1c1', 'h6g5', 'c1d2', 'g5f4', 'd2e2', 'f4e5', 'e2e3', 'f6f5', 'c2c4', 'f5f4', 'e3e2', 'e5d4', 'c4c5', 'b6c5', 'b4b5', 'c5c4', 'b5b6', 'c4c3', 'b6b7', 'c3c2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c2c1q', 'b8d6', 'd4c3', 'd6c6', 'c3b2'] }],
+      lines: [
+        { id: 'main', moves: ['c2c1q', 'b8d6', 'd4c3', 'd6c6', 'c3b2'] },
+        { id: 'branch-2', moves: ['c2c1q', 'b8h8', 'd4d5'] },
+      ],
     },
     prophylaxisUci: 'e2d2',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2352,7 +2424,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e3', 'e7e5', 'f2f4', 'e5f4', 'e3f4', 'd8e7', 'd1e2', 'g8f6', 'b1c3', 'b8c6', 'g1f3', 'd7d5', 'a2a3', 'd5d4', 'e2e7', 'f8e7', 'c3d5', 'f6d5', 'g2g3', 'c8g4', 'e1f2', 'e7c5', 'b2b4', 'c5b6', 'f1d3', 'e8a8', 'c1b2', 'f7f5', 'f3g5', 'd8e8', 'h2h3', 'g4h5', 'd3f5', 'c8b8', 'f5d3', 'h7h6', 'g5f3', 'h5f3', 'f2f3', 'h8f8', 'd3c4', 'c6e5', 'f3e4', 'e5c4', 'e4d5', 'c4b2', 'a1b1', 'e8d8', 'd5e6', 'f8e8', 'e6f5', 'd8d5', 'f5g4', 'h6h5', 'g4f3', 'b2c4', 'h1d1', 'd4d3', 'c2c3', 'g7g5', 'a3a4', 'g5f4', 'a4a5', 'c4e5', 'f3g2', 'f4f3', 'g2f1', 'b6f2', 'f1f2', 'e5c4', 'd1e1', 'e8e1', 'b1e1', 'a7a6', 'e1d1', 'd5f5', 'g3g4', 'h5g4', 'h3g4', 'f5f4', 'f2g3', 'f4f8', 'g4g5', 'f3f2', 'd1f1', 'c4d2', 'g3g2', 'f8f5', 'f1f2', 'f5f2', 'g2f2', 'd2e4', 'f2e3', 'e4g5', 'e3d3', 'g5e6', 'd3c4', 'b7b5', 'c4d5', 'e6f4', 'd5e4', 'f4e6', 'e4e5', 'e6d8', 'e5d5', 'c7c6', 'd5d6', 'd8b7', 'd6c6'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c6b6', 'd8f7', 'b6a6', 'f7d6', 'a6b6'] }],
+      lines: [
+        { id: 'main', moves: ['c6b6', 'd8f7', 'b6a6', 'f7d6', 'a6b6'] },
+        { id: 'branch-2', moves: ['c6b6', 'd8b7', 'b6a6'] },
+      ],
     },
     prophylaxisUci: 'b8c8',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2372,7 +2447,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c5', 'b1c3', 'g8f6', 'g2g3', 'd7d6', 'h2h3', 'b8c6', 'f1g2', 'g7g6', 'g1e2', 'f8g7', 'e1h1', 'e8h8', 'd2d3', 'c8d7', 'c1g5', 'a8b8', 'd1d2', 'b7b5', 'g5h6', 'd8c8', 'g1h2', 'f8d8', 'h6g7', 'g8g7', 'a1c1', 'b5b4', 'c3d5', 'd7e6', 'c2c3', 'c8b7', 'b2b3', 'e6d5', 'e4d5', 'b4c3', 'e2c3', 'c6b4', 'd2g5', 'h7h6', 'g5e3', 'b4d5', 'c3d5', 'f6d5', 'e3e4', 'e7e6', 'd3d4', 'b7b6', 'd4c5', 'd6c5', 'f1e1', 'b8c8', 'e4e5', 'g7g8', 'e1e4', 'b6d6', 'e5d6', 'd8d6', 'e4c4', 'd6c6', 'h3h4', 'c6c7', 'g2f3', 'd5b6', 'c4c2', 'c5c4', 'b3c4', 'c7c4', 'c2c4', 'c8c4', 'c1c4', 'b6c4', 'f3e2', 'c4d2', 'h2g2', 'a7a5', 'a2a4', 'g8g7', 'f2f4', 'g7f6', 'g2f2', 'd2b1', 'e2b5', 'e6e5', 'f2e3', 'g6g5', 'f4e5', 'f6e5', 'h4g5', 'h6g5', 'e3f3', 'b1c3', 'b5e8', 'f7f5', 'e8c6', 'c3b1', 'f3e3', 'b1a3', 'e3f3', 'a3c4', 'c6b5', 'c4d2', 'f3e3', 'd2e4', 'e3f3', 'e4f6', 'b5c6', 'e5d4', 'c6b5', 'd4c5', 'f3e3', 'f6d5', 'e3d3', 'f5f4', 'g3f4', 'g5f4', 'd3e4', 'd5c3', 'e4f4', 'c3b5', 'a4b5'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f4e3', 'b5c4', 'e3d2', 'c4b3', 'd2c1', 'a5a4', 'c1b1'] }],
+      lines: [
+        { id: 'main', moves: ['f4e3', 'b5c4', 'e3d2', 'c4b3', 'd2c1', 'a5a4', 'c1b1'] },
+        { id: 'branch-2', moves: ['f4e3', 'b5b4', 'e3d2'] },
+      ],
     },
     prophylaxisUci: 'a5a4',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2432,7 +2510,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['g1f3', 'd7d5', 'c2c4', 'e7e6', 'c4d5', 'e6d5', 'g2g3', 'c7c5', 'f1g2', 'g8f6', 'e1h1', 'b8c6', 'd2d4', 'f8e7', 'd4c5', 'e8h8', 'a2a3', 'e7c5', 'b2b4', 'c5b6', 'c1b2', 'c8g4', 'b1d2', 'f8e8', 'e2e3', 'c6e5', 'd1b3', 'e5f3', 'd2f3', 'f6e4', 'a1d1', 'g4e6', 'f3d2', 'd8g5', 'd2e4', 'd5e4', 'b3c3', 'a8c8', 'c3e1', 'e6c4', 'f2f4', 'e4f3', 'f1f3', 'e8e3', 'f3e3', 'g5e3', 'e1e3', 'b6e3', 'g1h1', 'g8f8', 'g2b7', 'c8b8', 'd1e1', 'e3d2', 'e1d1', 'd2b4', 'b7d5', 'c4d5', 'd1d5', 'b4e7', 'b2d4', 'e7a3', 'd4a7', 'b8e8', 'a7c5', 'a3c5', 'd5c5', 'e8e2', 'c5c8', 'f8e7', 'c8c7', 'e7f6', 'c7c6', 'e2e6', 'c6e6', 'f7e6', 'h1g2', 'f6f5', 'g2f3', 'e6e5', 'g3g4', 'f5e6', 'f3e4', 'h7h6', 'h2h3', 'g7g6', 'h3h4', 'g6g5', 'h4h5'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['e4d5', 'e5e4', 'd5e4', 'f6e6', 'e4d4'] }],
+      lines: [
+        { id: 'main', moves: ['e4d5', 'e5e4', 'd5e4', 'f6e6', 'e4d4'] },
+        { id: 'branch-2', moves: ['e4d5', 'f6f7', 'd5e5'] },
+      ],
     },
     prophylaxisUci: 'e6d6',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2452,7 +2533,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'a7a6', 'g1f3', 'e7e6', 'b1c3', 'b8c6', 'e2e4', 'h7h6', 'e4e5', 'f8b4', 'c1d2', 'g8e7', 'a2a3', 'b4a5', 'b2b4', 'a5b6', 'c3a4', 'b6d4', 'f3d4', 'c6d4', 'd2h6', 'd4c2', 'd1c2', 'g7h6', 'f1d3', 'e7d5', 'e1h1', 'b7b5', 'a4c3', 'd5c3', 'c2c3', 'c8b7', 'd3c2', 'h8g8', 'g2g3', 'b7c6', 'c3e3', 'd8g5', 'e3e2', 'g5g4', 'e2e3', 'g4f3', 'e3f3', 'c6f3', 'a1c1', 'c7c6', 'f1e1', 'e8e7', 'e1e3', 'f3d5', 'f2f4', 'h6h5', 'c2h7', 'g8g7', 'h7d3', 'a6a5', 'g1f2', 'a5b4', 'a3b4', 'a8a2', 'f2g1', 'h5h4', 'd3b1', 'a2g2', 'g1f1', 'h4g3', 'h2g3', 'g2g3', 'e3g3', 'g7g3', 'c1c2', 'd5e4', 'c2b2', 'e4b1', 'b2b1', 'g3f3', 'f1g2', 'f3f4', 'b1b3', 'f4f5', 'b3e3', 'f7f6', 'e5f6', 'e7f6', 'e3d3', 'f6e7', 'd3d4', 'f5g5', 'g2f3', 'e6e5', 'd4e4', 'e7e6', 'f3e2', 'd7d5', 'e4h4', 'g5g2', 'e2f3', 'g2b2', 'f3e3', 'd5d4', 'e3e4', 'b2b4', 'h4h6', 'e6d7', 'e4e5', 'd4d3', 'h6d6', 'd7c7', 'd6d3', 'c7b6', 'd3c3', 'b4c4', 'c3d3', 'c4c5', 'e5d6', 'c5d5', 'd3d5', 'c6d5', 'd6d5', 'b6a5', 'd5d4', 'a5a4', 'd4c3'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c3b2', 'b4b3', 'b2b1', 'a4a3', 'b1a1'] }],
+      lines: [
+        { id: 'main', moves: ['c3b2', 'b4b3', 'b2b1', 'a4a3', 'b1a1'] },
+        { id: 'branch-2', moves: ['c3b2', 'b4b3', 'b2b1', 'a4b4', 'b1b2'] },
+      ],
     },
     prophylaxisUci: 'a4a3',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2472,7 +2556,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'd2d4', 'd7d5', 'd4e5', 'd5d4', 'g1f3', 'b8c6', 'f1b5', 'c8g4', 'b5c6', 'b7c6', 'e1h1', 'f8c5', 'c1g5', 'd8d7', 'd1d3', 'g8e7', 'c2c3', 'e8h8', 'c3d4', 'c5b6', 'b1c3', 'g4f3', 'd3f3', 'e7g6', 'a1d1', 'b6d4', 'f3d3', 'c6c5', 'c3e2', 'g6e5', 'd3g3', 'f8e8', 'e2d4', 'c5d4', 'g5f6', 'e5g6', 'd1d4', 'd7b5', 'f6g5', 'b5b2', 'g3c7', 'b2a2', 'd4d7', 'a8c8', 'c7a7', 'a2a7', 'd7a7', 'e8e4', 'g2g3', 'h7h6', 'g5e3', 'g6e5', 'a7e7', 'e5f3', 'g1g2', 'f3h4', 'g3h4', 'e4e7', 'f1d1', 'e7e4', 'g2f3', 'c8e8', 'f3g3', 'f7f6', 'd1d7', 'h6h5', 'h2h3', 'f6f5', 'd7d6', 'e8f8', 'e3f4', 'g7g6', 'd6g6', 'g8h7', 'g6h6', 'h7g7', 'h6h5', 'e4f4', 'g3f4', 'g7g6', 'h5g5', 'g6h6', 'g5f5', 'f8g8', 'f2f3', 'g8g2', 'f5g5', 'g2h2', 'f4g3', 'h2h1', 'g3g2', 'h1a1', 'f3f4', 'a1a2', 'g2g3', 'a2a3', 'g3g4', 'a3a2', 'g5h5', 'h6g6', 'h5g5', 'g6f6', 'h4h5', 'a2g2', 'g4h4', 'g2f2', 'h4g3', 'f2f1', 'h5h6', 'f1g1', 'g3h4', 'g1f1', 'h6h7', 'f1f4', 'g5g4', 'f4g4', 'h3g4', 'f6g7'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['g7h7', 'g4g5', 'h7g7', 'g5g6', 'g7g8'] }],
+      lines: [
+        { id: 'main', moves: ['g7h7', 'g4g5', 'h7g7', 'g5g6', 'g7g8'] },
+        { id: 'branch-2', moves: ['g7h7', 'h5g5', 'h7g7'] },
+      ],
     },
     prophylaxisUci: 'h4g5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2612,7 +2699,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'd2d4', 'e5d4', 'f1c4', 'f8b4', 'c2c3', 'd4c3', 'e1h1', 'g8e7', 'd1b3', 'e8h8', 'b1c3', 'b4c3', 'b3c3', 'd7d6', 'c1g5', 'c8g4', 'f3h4', 'h7h6', 'g5e3', 'g7g5', 'f2f3', 'g4d7', 'g2g3', 'g8h7', 'h4g2', 'f7f5', 'f3f4', 'f5e4', 'c3c2', 'd6d5', 'c4e2', 'd7h3', 'e2h5', 'e7f5', 'e3c5', 'f8f6', 'g3g4', 'f5g7', 'f4g5', 'f6f1', 'a1f1', 'd8g5', 'c5e3', 'g5e7', 'f1f7', 'e7e5', 'g2f4', 'a8g8', 'h5g6', 'h7h8', 'f4h3', 'c6d4', 'e3d4', 'e5d4', 'c2f2', 'd4f2', 'f7f2', 'g7e6', 'g6f5', 'e6d4', 'f2d2', 'd4f3', 'g1f2', 'f3d2', 'f5e6', 'g8d8', 'h3f4', 'd5d4', 'f2e2', 'e4e3', 'e6f5', 'c7c6', 'b2b3', 'a7a5', 'f4g6', 'h8g7', 'g6e5', 'c6c5', 'e5d3', 'b7b5', 'd3c5', 'd8c8', 'f5c8', 'g7f6', 'c8d7', 'b5b4', 'c5b7', 'd2e4', 'b7a5', 'e4c3', 'e2d3', 'c3a2', 'a5c6', 'f6g5', 'c6d4', 'h6h5', 'h2h3', 'h5g4', 'h3g4', 'g5f4', 'd4e2', 'f4f3', 'g4g5', 'a2c3', 'e2c3', 'b4c3', 'd3c3', 'e3e2', 'd7g4', 'f3g4', 'c3d2', 'e2e1q', 'd2e1', 'g4g5', 'e1d2', 'g5f6', 'd2c3', 'f6e7', 'c3c4', 'e7d6', 'c4b4', 'd6c6', 'b4a5', 'c6b7'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['b7a7', 'a5b5', 'a7b7', 'b5c5', 'b7c7', 'b4b5', 'c7b7', 'b5b6', 'b7b8'] }],
+      lines: [
+        { id: 'main', moves: ['b7a7', 'a5b5', 'a7b7', 'b5c5', 'b7c7', 'b4b5', 'c7b7', 'b5b6', 'b7b8'] },
+        { id: 'branch-2', moves: ['b7a7', 'a5b5', 'a7b7', 'b5c5', 'b7c7', 'c5b5', 'c7b7'] },
+      ],
     },
     prophylaxisUci: 'a5b5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2672,7 +2762,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c6', 'd2d3', 'd7d5', 'e4d5', 'c6d5', 'c2c3', 'g8f6', 'f1e2', 'b8c6', 'g1f3', 'e7e5', 'h2h3', 'h7h6', 'e1h1', 'f8d6', 'c1e3', 'e8h8', 'b1a3', 'a7a6', 'd1d2', 'b7b5', 'e3h6', 'g7h6', 'd2h6', 'f6h7', 'd3d4', 'e5e4', 'f3h2', 'd8f6', 'h6f6', 'h7f6', 'a3c2', 'c6e7', 'f2f3', 'e7f5', 'f3e4', 'f6e4', 'e2g4', 'f5e7', 'g4f3', 'c8f5', 'c2e3', 'f5g6', 'a1e1', 'e4d2', 'f1f2', 'd2f3', 'h2f3', 'd6g3', 'f2e2', 'g3e1', 'e2e1', 'f8e8', 'e1f1', 'a8d8', 'e3g4', 'g8g7', 'g4e5', 'd8d6', 'f3g5', 'd6f6', 'g5f3', 'g6e4', 'e5d7', 'f6f5', 'd7e5', 'e4f3', 'e5f3', 'e7g6', 'g2g4', 'f5f4', 'g1g2', 'e8e3', 'g2g3', 'g7f6', 'h3h4', 'f4e4', 'g4g5', 'f6g7', 'h4h5', 'g6f4', 'h5h6', 'g7g6', 'g3f2', 'f4h3', 'f2g2', 'h3g5', 'f3e5', 'g6h6', 'f1f6', 'h6g7', 'f6f5', 'e3e2', 'g2g3', 'e4e3', 'g3f4', 'g5h3', 'f4g4', 'e2g2', 'g4h4', 'f7f6', 'e5g4', 'g2g4', 'h4g4', 'h3g5', 'f5d5', 'e3e2', 'd5d6', 'a6a5', 'g4f5', 'e2f2', 'f5g4', 'f2b2', 'd6d7', 'g7g6', 'a2a4', 'b5a4', 'd7a7', 'b2c2', 'a7a5', 'c2c3', 'a5a4', 'c3d3', 'g4f4', 'g5e6', 'f4e4', 'd3d4', 'a4d4', 'e6d4', 'e4d4', 'g6f5', 'd4e3', 'f5g4', 'e3f2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f2g2', 'g4f4', 'g2f2', 'f4e4', 'f2e2', 'f5f4', 'e2f2', 'f4f3', 'f2f1'] }],
+      lines: [
+        { id: 'main', moves: ['f2g2', 'g4f4', 'g2f2', 'f4e4', 'f2e2', 'f5f4', 'e2f2', 'f4f3', 'f2f1'] },
+        { id: 'branch-2', moves: ['f2g2', 'g4f4', 'g2f2', 'f4e4', 'f2e2', 'e4f4', 'e2f2'] },
+      ],
     },
     prophylaxisUci: 'g4f4',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2712,7 +2805,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'd2d4', 'e5d4', 'f1c4', 'h7h6', 'c1f4', 'd7d6', 'e1h1', 'c8e6', 'c4b5', 'a7a6', 'b5c6', 'b7c6', 'f3d4', 'd8d7', 'b1c3', 'g8f6', 'f1e1', 'f8e7', 'e4e5', 'f6d5', 'c3d5', 'e6d5', 'e5d6', 'c7d6', 'd1e2', 'd5e6', 'd4e6', 'f7e6', 'e2e6', 'd7e6', 'e1e6', 'e8d7', 'a1e1', 'a8e8', 'c2c3', 'h8f8', 'f4g3', 'f8f6', 'e6f6', 'g7f6', 'e1d1', 'e8b8', 'b2b3', 'b8b5', 'c3c4', 'b5f5', 'g1f1', 'h6h5', 'h2h3', 'd6d5', 'f2f3', 'e7d6', 'g3d6', 'd7d6', 'f1f2', 'd6c5', 'g2g3', 'd5c4', 'b3c4', 'c5c4', 'd1c1', 'c4b5', 'a2a4', 'b5b6', 'c1b1', 'b6a5', 'b1c1', 'a5b6', 'f3f4', 'f5a5', 'c1c4', 'f6f5', 'f2e3', 'a5d5', 'g3g4', 'f5g4', 'h3g4', 'h5g4', 'f4f5', 'd5f5', 'c4g4', 'f5d5', 'g4d4', 'b6c5', 'd4f4', 'd5d6', 'f4f5', 'c5b4', 'f5f4', 'b4a5', 'f4c4', 'a5b6', 'e3e4', 'd6h6', 'e4d4', 'h6h4', 'd4c3', 'h4c4', 'c3c4', 'b6a5', 'c4b3'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['b3c4', 'a5a4', 'c4c5', 'a6a5', 'c5c4', 'a4a3', 'c4c3', 'a5a4', 'c3c2'] }],
+      lines: [
+        { id: 'main', moves: ['b3c4', 'a5a4', 'c4c5', 'a6a5', 'c5c4', 'a4a3', 'c4c3', 'a5a4', 'c3c2'] },
+        { id: 'branch-2', moves: ['b3c4', 'a5a4', 'c4c5', 'a4a5', 'c5c4'] },
+      ],
     },
     prophylaxisUci: 'a5b6',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2772,7 +2868,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5', 'c2c3', 'a7a6', 'd2d4', 'e5d4', 'c3d4', 'c5a7', 'd4d5', 'c6e7', 'b1c3', 'c7c6', 'd5d6', 'e7g6', 'e1h1', 'h7h6', 'f1e1', 'g8f6', 'e4e5', 'f6h5', 'f3d4', 'e8h8', 'd1h5', 'a7d4', 'c3e4', 'g6e5', 'c1h6', 'e5c4', 'h5g4', 'g7g6', 'e4g3', 'd4g7', 'h6g7', 'g8g7', 'g4c4', 'b7b5', 'c4c3', 'd8f6', 'c3d3', 'c8b7', 'g3e4', 'f6b2', 'd3h3', 'f8h8', 'h3d7', 'a8b8', 'e4g5', 'b2f6', 'e1e7', 'f6g5', 'e7f7', 'g7h6', 'a1e1', 'c6c5', 'g2g3', 'g5d5', 'd7h3', 'd5h5', 'h3f1', 'b7d5', 'f7e7', 'd5a2', 'd6d7', 'a2c4', 'f1g2', 'g6g5', 'e1e6', 'c4e6', 'e7e6', 'h6g7', 'e6e7', 'g7f6', 'g2e4', 'h5h2', 'g1f1'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f1e2', 'h3g4', 'e4g4'] }],
+      lines: [
+        { id: 'main', moves: ['f1e2', 'h3g4', 'e4g4'] },
+        { id: 'branch-2', moves: ['f1e2', 'h3f5', 'e7f7'] },
+      ],
     },
     prophylaxisUci: 'h2h1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2832,7 +2931,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e6', 'd2d4', 'd7d5', 'e4e5', 'c7c5', 'c2c3', 'b8c6', 'g1f3', 'd8b6', 'a2a3', 'f7f6', 'f1d3', 'g7g6', 'd4c5', 'f8c5', 'e1h1', 'f6e5', 'b2b4', 'c5d6', 'c3c4', 'e5e4', 'c4c5', 'd6c5', 'b4c5', 'b6c5', 'c1b2', 'e4f3', 'b2h8', 'f3g2', 'g1g2', 'c8d7', 'b1c3', 'e8a8', 'c3b5', 'a7a6', 'a1c1', 'c5e7', 'b5a7', 'c8b8', 'a7c6', 'd7c6', 'h8e5', 'b8a8', 'd3a6', 'e7g5', 'e5g3', 'd5d4', 'c1c6', 'g5d5', 'd1f3', 'b7c6', 'f1b1', 'a8a7', 'a6b7', 'd5f3', 'g2f3', 'g8e7', 'f3e4', 'd8d7', 'g3e5', 'd7b7', 'b1b7', 'a7b7', 'e5d4', 'e7f5', 'd4c5', 'b7a6', 'e4e5', 'a6b5', 'c5f8', 'c6c5', 'a3a4', 'b5a4', 'f8c5', 'a4b5', 'c5f8', 'b5c4', 'e5e6', 'c4d3', 'e6f6', 'd3e2', 'f8c5', 'f5h6', 'f6g5', 'h6f5', 'h2h4', 'e2f3', 'h4h5', 'f3e4', 'h5g6', 'h7g6', 'g5g6', 'f5h4', 'g6g5', 'h4f3', 'g5g4', 'f3e5', 'g4g3', 'e5f3', 'c5d6', 'f3d4', 'g3g4', 'd4f3', 'd6f4', 'f3d4', 'f4c1', 'd4f3', 'c1b2', 'f3d2', 'b2c3', 'd2f3', 'c3f6', 'f3h2', 'g4h3', 'h2f3', 'h3g3', 'f3e1', 'g3g4', 'e1d3', 'f2f3', 'e4e3', 'f6g5', 'e3d4', 'g4g3', 'd4e5', 'g5d8', 'e5f5', 'd8c7', 'd3b4', 'c7d6', 'b4d5', 'd6b8', 'd5c3', 'b8a7', 'c3d5', 'a7d4', 'd5b4', 'd4c3', 'b4d5', 'c3d2', 'd5f6', 'd2h6', 'f6d5', 'h6g7', 'd5f6', 'g7f6', 'f5f6', 'g3f4', 'f6g6', 'f4e5', 'g6f7'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f7e7', 'e5f5', 'e7f7', 'f5g5', 'f7g7', 'f4f5', 'g7f7', 'f5f6', 'f7f8'] }],
+      lines: [
+        { id: 'main', moves: ['f7e7', 'e5f5', 'e7f7', 'f5g5', 'f7g7', 'f4f5', 'g7f7', 'f5f6', 'f7f8'] },
+        { id: 'branch-2', moves: ['f7e7', 'e5f5', 'e7f7', 'f5g5', 'f7g7', 'g5f5', 'g7f7'] },
+      ],
     },
     prophylaxisUci: 'e5f5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -2912,7 +3014,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c5', 'c2c3', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'g8f6', 'e1h1', 'd7d6', 'd2d3', 'h7h6', 'a2a3', 'c8g4', 'h2h3', 'g4h5', 'b2b4', 'f8e7', 'b1d2', 'c5b4', 'a3b4', 'd6d5', 'e4d5', 'f6d5', 'd1b3', 'd5f4', 'd2e4', 'e8h8', 'c1f4', 'h5f3', 'f4g3', 'f3e4', 'd3e4', 'e7h4', 'f1d1', 'd8g5', 'd1d3', 'a8d8', 'a1d1', 'd8d3', 'd1d3', 'a7a6', 'd3f3', 'h4g3', 'c4f7', 'g8h7', 'f2g3', 'f8d8', 'f7d5', 'c6e7', 'c3c4', 'b7b5', 'b3e3', 'g5g6', 'd5f7', 'g6c6', 'f7d5', 'c6g6', 'e3c5', 'g6e8', 'c4b5', 'a6b5', 'd5f7', 'e8c6', 'c5e7', 'd8d1'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c6c1', 'f7g6', 'h7g6', 'e7e6', 'g6h7'] }],
+      lines: [
+        { id: 'main', moves: ['c6c1', 'f7g6', 'h7g6', 'e7e6', 'g6h7'] },
+        { id: 'branch-2', moves: ['c6c1', 'g3g4', 'd1h1'] },
+      ],
     },
     prophylaxisUci: 'f3f1',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -3032,7 +3137,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'd7d5', 'c2c4', 'd5c4', 'g1f3', 'a7a6', 'e2e3', 'b7b5', 'a2a4', 'c8b7', 'a4b5', 'a6b5', 'a1a8', 'b7a8', 'b2b3', 'a8d5', 'b3c4', 'b5c4', 'f1c4', 'd5c4', 'd1a4', 'b8d7', 'a4c4', 'e7e6', 'e1h1', 'd7b6', 'c4b3', 'g8f6', 'f3e5', 'f8d6', 'b3b5', 'f6d7', 'c1a3', 'e8h8', 'f1c1', 'd7e5', 'd4e5', 'd6a3', 'b1a3', 'b6d5', 'a3c4', 'd8b8', 'b5b8', 'f8b8', 'g1f1', 'h7h5', 'f1e2', 'b8b3', 'c1c2', 'g7g5', 'c4a5', 'b3b1', 'e2f3', 'b1a1', 'a5c6', 'g8g7', 'c6d4', 'a1a3', 'd4b5', 'a3b3', 'b5c7', 'd5c7', 'c2c7', 'g7g6', 'h2h3', 'b3b4', 'g2g4', 'h5g4', 'h3g4', 'f7f5', 'g4f5', 'g6f5', 'c7c5', 'b4h4', 'f3g3', 'h4e4', 'f2f3', 'e4e3', 'g3f2', 'e3e5', 'c5e5', 'f5e5', 'f2e3', 'e5f5', 'e3f2', 'f5f4', 'f2g2', 'g5g4', 'f3g4', 'f4g4', 'g2f2', 'g4f4', 'f2e2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['e2f2', 'e5e4', 'f2e2', 'e4e3', 'e2e1'] }],
+      lines: [
+        { id: 'main', moves: ['e2f2', 'e5e4', 'f2e2', 'e4e3', 'e2e1'] },
+        { id: 'branch-2', moves: ['e2f2', 'f4e4', 'f2e2'] },
+      ],
     },
     prophylaxisUci: 'f4e4',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -3192,7 +3300,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['d2d4', 'g8f6', 'c2c4', 'g7g6', 'g1f3', 'f8g7', 'g2g3', 'e8h8', 'f1g2', 'c7c6', 'e1h1', 'd7d5', 'c4d5', 'c6d5', 'e2e3', 'b8c6', 'b1c3', 'c8g4', 'd1b3', 'd8d7', 'f1e1', 'a8c8', 'c1d2', 'c6a5', 'b3c2', 'f6e4', 'f3e5', 'g7e5', 'd4e5', 'e4d2', 'c2d2', 'g4e6', 'c3d5', 'e6d5', 'g2d5', 'e7e6', 'd2a5', 'd7d5', 'a5a7', 'c8c2', 'a7b6', 'd5f3', 'e1f1', 'f8c8', 'b6b3', 'c2e2', 'b3b4', 'c8c2', 'b4f4', 'f3d5', 'a1d1', 'e2d2', 'd1d2', 'c2d2', 'f1c1', 'd5d7', 'f4b4', 'd2d5', 'b4c3', 'h7h5', 'e3e4', 'd5d3', 'c3c8', 'g8g7', 'c8d7', 'd3d7', 'c1c2', 'd7d4', 'c2e2', 'd4d1', 'g1g2', 'f7f6', 'e5f6', 'g7f6', 'f2f4', 'd1d4', 'h2h3', 'b7b5', 'a2a3', 'e6e5', 'f4e5', 'f6e5', 'g2f3', 'g6g5', 'e2e3', 'd4c4', 'b2b3', 'c4d4', 'h3h4', 'g5g4', 'f3f2', 'd4e4', 'f2e2', 'e5d5', 'e3e4', 'd5e4', 'e2d2', 'e4f3', 'a3a4', 'b5a4', 'b3a4', 'f3g3', 'a4a5', 'g3f2', 'a5a6', 'g4g3', 'a6a7', 'g3g2', 'a7a8q', 'g2g1q', 'a8f8', 'f2g3', 'f8g7', 'g3h2', 'g7g1', 'h2g1', 'd2e3', 'g1g2', 'e3f4', 'g2f2', 'f4g5', 'f2f3', 'g5h5', 'f3f4'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['f4f5', 'h6h5', 'f5f6'] }],
+      lines: [
+        { id: 'main', moves: ['f4f5', 'h6h5', 'f5f6'] },
+        { id: 'branch-2', moves: ['f4f5', 'h6g7', 'f5g4'] },
+      ],
     },
     prophylaxisUci: 'h5g6',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -3292,7 +3403,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'c7c5', 'g1f3', 'b8c6', 'd2d4', 'c5d4', 'f3d4', 'e7e6', 'b1c3', 'g8f6', 'd4b5', 'a7a6', 'b5d6', 'f8d6', 'd1d6', 'd8e7', 'c1f4', 'e8h8', 'e1a1', 'f6h5', 'd6e7', 'c6e7', 'f4d6', 'f8e8', 'g2g3', 'e7c6', 'e4e5', 'f7f6', 'f1e2', 'g7g6', 'e2h5', 'g6h5', 'e5f6', 'g8f7', 'c3e4', 'e6e5', 'h2h4', 'c6d4', 'h1e1', 'h7h6', 'd6e7', 'd4f5', 'd1d5', 'f5e7', 'e4d6', 'f7f8', 'f6e7', 'e8e7', 'd6f5', 'e7e6', 'e1e5', 'e6e5', 'd5e5', 'd7d6', 'f5d6', 'c8g4', 'f2f3', 'g4f3', 'e5f5', 'f8e7', 'f5f3', 'e7d6', 'f3f6', 'd6e5', 'f6h6', 'a8g8', 'h6h5', 'e5f6', 'h5g5', 'g8g5', 'h4g5', 'f6g5', 'c1d2', 'g5g4', 'd2d3', 'g4g3', 'd3d4', 'g3f4', 'c2c4', 'f4f5', 'd4d5', 'f5f6', 'd5d6', 'f6f5', 'b2b4', 'f5e4', 'c4c5', 'e4d4', 'a2a4', 'd4c4'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c4b4', 'c7b7', 'b4c5', 'b7a6', 'c5c6', 'a4a5', 'c6c7'] }],
+      lines: [
+        { id: 'main', moves: ['c4b4', 'c7b7', 'b4c5', 'b7a6', 'c5c6', 'a4a5', 'c6c7'] },
+        { id: 'branch-2', moves: ['c4b4', 'c5c6', 'b7c6'] },
+      ],
     },
     prophylaxisUci: 'b4b5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -3332,7 +3446,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'f1c4', 'b8c6', 'g1f3', 'f8c5', 'c2c3', 'g8f6', 'b2b4', 'c5b6', 'd2d3', 'd7d6', 'h2h3', 'h7h6', 'a2a4', 'a7a5', 'b4b5', 'c6e7', 'c1e3', 'c8e6', 'c4e6', 'f7e6', 'e3b6', 'c7b6', 'd1b3', 'd8d7', 'b1d2', 'e7g6', 'd2c4', 'd7c7', 'a1d1', 'e8h8', 'e1h1', 'a8e8', 'f1e1', 'g6f4', 'e1e3', 'f6d7', 'd3d4', 'f8f6', 'd4e5', 'd6e5', 'd1d7', 'c7d7', 'f3e5', 'd7c7', 'e5g4', 'f6g6', 'c4e5', 'g6g5', 'h3h4', 'g5e5', 'g4e5', 'c7e5', 'g2g3', 'f4g6', 'b3c4', 'e8f8', 'f2f4', 'g6f4', 'g3f4', 'f8f4', 'c4d4', 'e5d4', 'c3d4', 'f4h4', 'g1g2', 'g8f7', 'g2g3', 'g7g5', 'e3c3', 'h4e4', 'c3c7', 'f7f6', 'c7b7', 'e4d4', 'b7b6', 'd4a4', 'b6b8', 'a4b4', 'b5b6', 'f6f7', 'b6b7', 'a5a4', 'b8h8', 'b4b3', 'g3f2', 'b3b2', 'f2e3', 'b2b3', 'e3e4', 'b3b4', 'e4d3', 'b4b3', 'd3c4', 'f7g7', 'b7b8q', 'b3b8', 'h8b8', 'h6h5', 'c4d4', 'h5h4', 'd4e5', 'g7g6', 'e5e6', 'h4h3'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['g6h5', 'e6f5', 'h5h4'] }],
+      lines: [
+        { id: 'main', moves: ['g6h5', 'e6f5', 'h5h4'] },
+        { id: 'branch-2', moves: ['g6h5', 'g8h8', 'h5g4'] },
+      ],
     },
     prophylaxisUci: 'b8h8',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -3412,7 +3529,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['f2f4', 'f7f5', 'g1f3', 'b7b6', 'e2e3', 'c8b7', 'b2b3', 'e7e6', 'c1b2', 'g8f6', 'b1c3', 'f8b4', 'f1e2', 'e8h8', 'e1h1', 'f6g4', 'a2a3', 'b4c5', 'd1e1', 'd8f6', 'c3a4', 'f6h6', 'a4c5', 'b7f3', 'h2h3', 'f3e2', 'e1e2', 'b6c5', 'h3g4', 'f5g4', 'e2g4', 'f8f5', 'f1f3', 'f5h5', 'f3h3', 'h5h3', 'g2h3', 'b8c6', 'g1h2', 'a8f8', 'a1g1', 'f8f7', 'g4g5', 'h6g5', 'g1g5', 'h7h6', 'g5g2', 'g8h7', 'h3h4', 'd7d6', 'd2d3', 'e6e5', 'f4e5', 'c6e5', 'b2e5', 'd6e5', 'h2g1', 'f7f5', 'e3e4', 'f5f4', 'g2h2', 'h7g6', 'g1g2', 'g6h5', 'h2h3', 'f4h4', 'h3h4', 'h5h4', 'b3b4', 'c5b4', 'a3b4', 'h4g4', 'c2c3', 'h6h5', 'd3d4', 'e5d4', 'c3d4', 'g4f4', 'e4e5', 'f4f5', 'g2g3', 'g7g6', 'g3f3', 'f5e6', 'f3e4', 'e6e7', 'e4f4', 'e7e6', 'f4g5', 'e6f7', 'd4d5', 'f7g7', 'e5e6', 'h5h4', 'g5h4', 'g7f8', 'h4g5', 'f8e7'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c7c6', 'g6f5', 'c6d5', 'f5e5', 'd5d4'] }],
+      lines: [
+        { id: 'main', moves: ['c7c6', 'g6f5', 'c6d5', 'f5e5', 'd5d4'] },
+        { id: 'branch-2', moves: ['c7c6', 'd5c6', 'e7e6'] },
+      ],
     },
     prophylaxisUci: 'b4b5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -3492,7 +3612,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'f8c5', 'b5c6', 'd7c6', 'h2h3', 'g8f6', 'e1h1', 'e8h8', 'd2d3', 'd8d6', 'b1d2', 'f6h5', 'd2c4', 'd6e7', 'c4e5', 'f7f6', 'e5c4', 'g7g5', 'f3g5', 'h5g3', 'g5h7', 'g3f1', 'h7f8', 'g8f8', 'c1h6', 'f8e8', 'd1h5', 'e8d8', 'g1f1', 'b7b5', 'c4e3', 'c8e6', 'd3d4', 'c5b6', 'd4d5', 'c6d5', 'e4d5', 'e6f7', 'd5d6', 'e7e3', 'h6e3', 'f7h5', 'd6c7', 'd8c7', 'e3f4', 'c7d7', 'f2f3', 'h5g6', 'a1d1', 'd7e6', 'd1d6', 'e6e7', 'c2c3', 'a8d8', 'd6d8', 'b6d8', 'f4e3', 'a7a5', 'f1e2', 'e7e6', 'g2g4', 'e6d5', 'f3f4', 'g6b1', 'a2a3', 'd5c4', 'e2d2', 'c4b3', 'd2c1', 'b1h7', 'g4g5', 'f6f5', 'e3d4', 'h7g6', 'c1d2', 'b3b2', 'c3c4'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['c4b5', 'd8c7', 'd2e3'] }],
+      lines: [
+        { id: 'main', moves: ['c4b5', 'd8c7', 'd2e3'] },
+        { id: 'branch-2', moves: ['c4b5', 'a3b4', 'b5b6'] },
+      ],
     },
     prophylaxisUci: 'b2b3',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
@@ -3552,7 +3675,10 @@ const rawPuzzles: Puzzle[] = [
       historyUci: ['e2e4', 'e7e5', 'g1f3', 'f8b4', 'b1c3', 'd7d6', 'a2a3', 'b4a5', 'b2b4', 'a5b6', 'd2d4', 'c8g4', 'd4e5', 'b8c6', 'e5d6', 'c7d6', 'h2h3', 'g4h5', 'c3d5', 'g8f6', 'f1d3', 'f6d5', 'e4d5', 'c6d4', 'd3e2', 'e8h8', 'e1h1', 'd8f6', 'f3d4', 'b6d4', 'a1b1', 'h5g6', 'e2d3', 'a8c8', 'd3g6', 'f7g6', 'c1e3', 'd4e5', 'f2f4', 'e5c3', 'b1b3', 'c8c4', 'd1d3', 'f8c8', 'f4f5', 'c3d4', 'e3d4', 'c4d4', 'd3e3', 'd4d5', 'e3e6', 'f6e6', 'f5e6', 'd5e5', 'c2c4', 'c8c4', 'f1f7', 'e5e1', 'g1f2', 'e1e6', 'f7b7', 'e6f6', 'f2g3', 'f6f7', 'b7b8', 'f7f8', 'b8f8', 'g8f8', 'b3d3', 'f8e7', 'd3e3', 'e7d7', 'b4b5', 'd6d5', 'e3d3', 'd7d6', 'g3f3', 'd5d4', 'f3e4', 'd6c5', 'd3b3', 'c4c3', 'b3c3', 'd4c3', 'e4d3', 'c5b5', 'd3c3', 'b5a4', 'c3b2', 'a7a5', 'g2g4', 'g6g5', 'b2a2', 'g7g6', 'a2b2', 'h7h6', 'b2a2'],
     },
     tree: {
-      lines: [{ id: 'main', moves: ['a2b2', 'h5h4', 'b2a2', 'a4b5', 'a2b3', 'a5a4', 'b3b2', 'b5c6', 'b2c2', 'c6d6', 'c2d2'] }],
+      lines: [
+        { id: 'main', moves: ['a2b2', 'h5h4', 'b2a2', 'a4b5', 'a2b3', 'a5a4', 'b3b2', 'b5c6', 'b2c2', 'c6d6', 'c2d2'] },
+        { id: 'branch-2', moves: ['a2b2', 'h5h4', 'b2a2', 'a4b5', 'a2b3', 'a5a4', 'b3b2', 'b5b6', 'b2b1'] },
+      ],
     },
     prophylaxisUci: 'a4b5',
     hints: ['themes', 'moveKind', 'piece', 'goal'],
