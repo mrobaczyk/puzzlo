@@ -1134,6 +1134,10 @@ h2 {
   line-height: 1;
 }
 
+.analysis-engine-controls .analysis-icon-button[hidden] {
+  display: none;
+}
+
 .analysis-stop-square {
   width: 9px;
   height: 9px;

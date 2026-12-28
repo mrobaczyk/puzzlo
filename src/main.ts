@@ -154,8 +154,6 @@ let analysisStatus = '';
 let analysisBestMove: string | undefined;
 let analysisEngine: StockfishAnalysis | undefined;
 const ANALYSIS_BASE_DEPTH = 16;
-const ANALYSIS_DEPTH_STEP = 1;
-let analysisDepthTarget = ANALYSIS_BASE_DEPTH;
 let analysisSearching = false;
 
 const PHASE_STEPS = [
@@ -478,8 +476,8 @@ function renderAnalysisPanel(): string {
       <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
       <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
       <div class="analysis-engine-controls">
-        <button class="secondary-button analysis-icon-button" id="analysis-deepen" aria-label="Analyze deeper" title="Analyze deeper" ${canDeepen && !analysisSearching ? '' : 'disabled'}>+</button>
-        <button class="secondary-button analysis-icon-button" id="analysis-stop" aria-label="Stop analysis" title="Stop analysis" ${canDeepen && analysisSearching ? '' : 'disabled'}><span class="analysis-stop-square" aria-hidden="true"></span></button>
+        <button class="secondary-button analysis-icon-button" id="analysis-deepen" aria-label="Analyze deeper" title="Analyze deeper until stopped" ${canDeepen && !analysisSearching ? '' : 'hidden'}>+</button>
+        <button class="secondary-button analysis-icon-button" id="analysis-stop" aria-label="Stop analysis" title="Stop analysis" ${canDeepen && analysisSearching ? '' : 'hidden'}><span class="analysis-stop-square" aria-hidden="true"></span></button>
       </div>
     </div>
     <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
@@ -507,9 +505,9 @@ function updateAnalysisPanelDom(): void {
   if (statusElement) statusElement.textContent = analysisStatus;
   const canDeepen = analysisCanDeepen();
   const deepenButton = document.querySelector<HTMLButtonElement>('#analysis-deepen');
-  if (deepenButton) deepenButton.disabled = !canDeepen || analysisSearching;
+  if (deepenButton) deepenButton.hidden = !canDeepen || analysisSearching;
   const stopButton = document.querySelector<HTMLButtonElement>('#analysis-stop');
-  if (stopButton) stopButton.disabled = !canDeepen || !analysisSearching;
+  if (stopButton) stopButton.hidden = !canDeepen || !analysisSearching;
 }
 
 function moveArrowShapes(
@@ -589,10 +587,11 @@ function analysisCanDeepen(): boolean {
 }
 
 function deepenAnalysis(): void {
-  if (!analysisCanDeepen() || analysisSearching || !position) return;
+  if (!analysisCanDeepen() || analysisSearching || !position || !analysisEngine) return;
   const fen = makeFen(position.toSetup());
-  analysisDepthTarget += ANALYSIS_DEPTH_STEP;
-  analysisEngine?.analyze(fen, analysisDepthTarget);
+  analysisSearching = true;
+  updateAnalysisPanelDom();
+  analysisEngine.analyze(fen, 'infinite');
 }
 
 function stopAnalysis(): void {
@@ -604,7 +603,6 @@ function stopAnalysis(): void {
 
 function requestAnalysis(): void {
   if (!analysisMode || !position) return;
-  analysisDepthTarget = ANALYSIS_BASE_DEPTH;
   const fen = makeFen(position.toSetup());
   if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) {
     analysisEngine?.stop();
@@ -671,7 +669,7 @@ function requestAnalysis(): void {
   analysisSearching = true;
   updateAnalysisPanelDom();
   refreshAnalysisBoardShapes();
-  analysisEngine.analyze(fen, analysisDepthTarget);
+  analysisEngine.analyze(fen, ANALYSIS_BASE_DEPTH);
 }
 
 function analysisEntryFor(frame: MoveFrame, previousFen?: string): AnalysisEntry {
@@ -767,7 +765,6 @@ function enterAnalysis(): void {
   analysisBestMove = undefined;
   analysisStatus = 'Loading engine…';
   analysisSearching = false;
-  analysisDepthTarget = ANALYSIS_BASE_DEPTH;
   const current = analysisHistory[analysisIndex];
   if (!current) {
     analysisMode = false;
@@ -792,7 +789,6 @@ function exitAnalysis(): void {
   analysisMode = false;
   analysisEngine?.stop();
   analysisSearching = false;
-  analysisDepthTarget = ANALYSIS_BASE_DEPTH;
   analysisPvs = [];
   analysisOutcome = undefined;
   analysisBestMove = undefined;
@@ -1002,7 +998,6 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
     analysisEngine?.stop();
     analysisMode = false;
     analysisSearching = false;
-    analysisDepthTarget = ANALYSIS_BASE_DEPTH;
     analysisPaths = [];
     analysisHistory = [];
     analysisIndex = 0;
