@@ -63,18 +63,18 @@ describe('extended session', () => {
     expect(createHint({ ...puzzle, goal: 'draw' }, treeState, 'goal').text).toBe(
       'You have a chance to draw now.',
     );
-    expect(createHint(puzzle, treeState, 'themes').text).toContain('king attack');
+    expect(createHint(puzzle, treeState, 'themes').text).toContain('back rank mate');
     expect(createHint(puzzle, treeState, 'treeShape').text).toContain('1 branch');
     expect(createHint(puzzle, treeState, 'moveKind').text).toContain('gives check');
-    expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('e6');
-    expect(createHint(puzzle, treeState, 'piece').text).toContain('queen on b3');
-    expect(createHint(puzzle, treeState, 'piece').text).not.toContain('e6');
-    expect(createHint(puzzle, treeState, 'piece').highlightedSquare).toBe('b3');
+    expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('d8');
+    expect(createHint(puzzle, treeState, 'piece').text).toContain('queen on d8');
+    expect(createHint(puzzle, treeState, 'piece').text).not.toContain('d1');
+    expect(createHint(puzzle, treeState, 'piece').highlightedSquare).toBe('d8');
 
     const defenseState = { ...treeState, phase: 'prophylaxis' as const };
-    expect(createHint(puzzle, defenseState, 'piece').text).toContain('king on f7');
+    expect(createHint(puzzle, defenseState, 'piece').text).toContain('knight on d1');
     expect(createHint(puzzle, defenseState, 'moveKind').text).toContain('quiet');
-    expect(createHint(puzzle, defenseState, 'piece').text).not.toContain('e8');
+    expect(createHint(puzzle, defenseState, 'piece').text).not.toContain('e3');
   });
 
   it('reveals only moves already played in each variation', () => {
