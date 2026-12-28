@@ -612,9 +612,10 @@ function renderPhase(currentSession: SessionState | undefined = session): string
       const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
       return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
     };
+    const playerColor = solvingSide() === 'white' ? 'White' : 'Black';
     return `
       <h2>Position assessment</h2>
-      <p>How would you evaluate the position before the blunder?</p>
+      <p>You play <strong>${playerColor}</strong>. How would you evaluate the position before the blunder?</p>
       <div class="answer-grid">
         ${answerButton('white-advantage', 'White')}
         ${answerButton('balanced', 'Equal')}
