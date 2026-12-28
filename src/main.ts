@@ -73,6 +73,9 @@ let awaitingFeedback = false;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
 let previewPhase: SessionPhase | null = null;
+let treePreview:
+  | { fen: string; lastMove?: string; glyph?: BoardGlyph; token: MoveTokenRef }
+  | undefined;
 
 const PHASE_STEPS = [
   { phase: 'diagnosis', label: 'Assess' },
@@ -320,9 +323,91 @@ function syncBoardToSession(): void {
   hintEntries = [];
 }
 
+function parseMoveToken(value: string | undefined): MoveTokenRef | undefined {
+  if (!value) return undefined;
+  const [kind, first, second] = value.split(':');
+  if (kind === 'history') {
+    const index = Number(first);
+    return Number.isInteger(index) ? { kind: 'history', index } : undefined;
+  }
+  if (kind === 'blunder') return { kind: 'blunder' };
+  if (kind === 'preventive') return { kind: 'preventive' };
+  if (kind === 'line') {
+    const lineIndex = Number(first);
+    const index = Number(second);
+    return Number.isInteger(lineIndex) && Number.isInteger(index)
+      ? { kind: 'line', lineIndex, index }
+      : undefined;
+  }
+  return undefined;
+}
+
+function sameMoveToken(left: MoveTokenRef, right: MoveTokenRef): boolean {
+  if (left.kind !== right.kind) return false;
+  if (left.kind === 'history' && right.kind === 'history') return left.index === right.index;
+  if (left.kind === 'line' && right.kind === 'line') {
+    return left.lineIndex === right.lineIndex && left.index === right.index;
+  }
+  return true;
+}
+
+function previewForToken(
+  selectedPuzzle: Puzzle,
+  token: MoveTokenRef,
+): { fen: string; lastMove?: string; glyph?: BoardGlyph } | undefined {
+  const history = selectedPuzzle.start.historyUci ?? [];
+  if (token.kind === 'history') {
+    const move = history[token.index];
+    if (!move) return undefined;
+    const pos = positionFromFen(INITIAL_FEN);
+    for (let index = 0; index <= token.index; index++) {
+      applyUci(pos, history[index]!);
+    }
+    return { fen: makeFen(pos.toSetup()), lastMove: move };
+  }
+  if (token.kind === 'blunder') {
+    const pos = positionFromFen(selectedPuzzle.start.fen);
+    applyUci(pos, selectedPuzzle.start.blunderUci);
+    return {
+      fen: makeFen(pos.toSetup()),
+      lastMove: selectedPuzzle.start.blunderUci,
+      glyph: glyphForMove(selectedPuzzle.start.blunderUci, 'blunder', pos),
+    };
+  }
+  if (token.kind === 'preventive') {
+    const pos = positionFromFen(selectedPuzzle.start.fen);
+    applyUci(pos, selectedPuzzle.prophylaxisUci);
+    return {
+      fen: makeFen(pos.toSetup()),
+      lastMove: selectedPuzzle.prophylaxisUci,
+      glyph: glyphForMove(selectedPuzzle.prophylaxisUci, 'correct', pos),
+    };
+  }
+  const line = selectedPuzzle.tree.lines[token.lineIndex];
+  const lastMove = line?.moves[token.index];
+  if (!line || !lastMove) return undefined;
+  const pos = positionFromFen(selectedPuzzle.start.fen);
+  applyUci(pos, selectedPuzzle.start.blunderUci);
+  for (let index = 0; index <= token.index; index++) {
+    applyUci(pos, line.moves[index]!);
+  }
+  const glyph =
+    token.index % 2 === 0
+      ? glyphForMove(lastMove, 'correct', pos)
+      : pos.isCheckmate()
+        ? glyphForMove(lastMove, 'checkmate', pos)
+        : undefined;
+  return {
+    fen: makeFen(pos.toSetup()),
+    lastMove,
+    ...(glyph ? { glyph } : {}),
+  };
+}
+
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   historyIndex = null;
   previewPhase = null;
+  treePreview = undefined;
   clearTopbarNotice();
   puzzle = selected;
   session = saved
@@ -398,7 +483,7 @@ function renderLineMoves(
     const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
     const isCurrent = highlightIndex === index;
     tokens.push(
-      `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(displayNotation)}${glyph}</span>`,
+      `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="line:${lineIndex}:${index}">${escapeHtml(displayNotation)}${glyph}</span>`,
     );
   }
   return tokens.join('');
@@ -410,7 +495,7 @@ function renderBlunderMove(selectedPuzzle: Puzzle, currentToken?: MoveTokenRef):
   applyUci(start, selectedPuzzle.start.blunderUci);
   const kind = glyphKindForMove('blunder', start);
   const isCurrent = currentToken?.kind === 'blunder';
-  return `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notationForGlyph(notation, kind))}</span>${glyphMarkup(kind)}`;
+  return `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="blunder">${escapeHtml(notationForGlyph(notation, kind))}</span>${glyphMarkup(kind)}`;
 }
 
 function renderPreventiveMoveLine(
@@ -426,7 +511,7 @@ function renderPreventiveMoveLine(
         ? { symbol: '∓', label: 'Black is better', kind: 'black-better' }
         : { symbol: '=', label: 'Equal position', kind: 'equal' };
   const isCurrent = currentToken?.kind === 'preventive';
-  return `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notation)}</span>
+  return `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="preventive">${escapeHtml(notation)}</span>
     <span class="move-glyph is-good" aria-label="Good move">!</span>
     <span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span>`;
 }
@@ -459,7 +544,7 @@ function renderGameHistoryLine(
     applyUci(cursor, moveUci);
     const isCurrent = currentToken?.kind === 'history' && currentToken.index === index;
     tokens.push(
-      `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notation)}</span>`,
+      `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="history:${index}">${escapeHtml(notation)}</span>`,
     );
   }
   return `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${tokens.join('')}</span></div>`;
@@ -537,15 +622,18 @@ function renderMoveTree(
         : '';
     const body = `${suffixMoves}${failed}` ||
       '<span class="move-token move-slot" aria-label="Unplayed variation"></span>';
+    const selectable = interactive && !solved && !active && !locked;
     return `
-      <button
+      <div
         class="branch-button${active ? ' is-active' : ''}${solved ? ' is-solved' : ''}"
+        role="button"
+        tabindex="${selectable ? 0 : -1}"
         data-line="${lineIndex}"
         aria-label="Variation ${lineIndex + 1}"
-        ${!interactive || solved || active || locked ? 'disabled' : ''}
+        ${selectable ? '' : 'aria-disabled="true"'}
       >
         <span class="branch-moves">${body}</span>
-      </button>
+      </div>
     `;
   }
 
@@ -729,17 +817,11 @@ function renderPhase(
     `;
   }
 
-  const summaryActions = `<div class="summary-actions">
-    <button class="secondary-button" id="restart-puzzle">Restart</button>
-    <button class="primary-button" id="next-puzzle">Next puzzle</button>
-  </div>`;
-
   if (currentSession.phase === 'given-up') {
     return `
       <p class="phase-kicker">PUZZLE ENDED</p>
       <h2>Solution</h2>
       ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
-      ${summaryActions}
     `;
   }
 
@@ -748,8 +830,15 @@ function renderPhase(
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
     ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
-    ${summaryActions}
   `;
+}
+
+function renderSummaryActions(): string {
+  if (!session || (session.phase !== 'complete' && session.phase !== 'given-up')) return '';
+  return `<div class="summary-actions">
+    <button class="secondary-button" id="restart-puzzle">Restart</button>
+    <button class="primary-button" id="next-puzzle">Next puzzle</button>
+  </div>`;
 }
 
 function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
@@ -821,23 +910,39 @@ function render(): void {
     (session?.phase === 'tree' && session.activeLine !== null);
   const frames = puzzle && session ? moveHistory(puzzle, session) : [];
   const currentIndex = historyIndex ?? frames.length - 1;
-  const currentToken = frames[currentIndex]?.token;
   const reviewing = historyIndex !== null;
+  const currentToken = treePreview ? treePreview.token : frames[currentIndex]?.token;
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
   if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
-  const displayedPosition = displayedFrame ? positionFromFen(displayedFrame.fen) : position;
-  const displayedMove = displayedFrame ? displayedFrame.lastMove : lastMoveUci;
-  const displayedGlyph = displayedFrame
-    ? displayedFrame.glyph && displayedFrame.lastMove
-      ? glyphForMove(
-          displayedFrame.lastMove,
-          displayedFrame.glyph,
-          positionFromFen(displayedFrame.fen),
-        )
-      : undefined
-    : boardGlyph;
+  const displayedPosition = treePreview
+    ? positionFromFen(treePreview.fen)
+    : displayedFrame
+      ? positionFromFen(displayedFrame.fen)
+      : position;
+  const displayedMove = treePreview
+    ? treePreview.lastMove
+    : displayedFrame
+      ? displayedFrame.lastMove
+      : lastMoveUci;
+  const displayedGlyph = treePreview
+    ? treePreview.glyph
+    : displayedFrame
+      ? displayedFrame.glyph && displayedFrame.lastMove
+        ? glyphForMove(
+            displayedFrame.lastMove,
+            displayedFrame.glyph,
+            positionFromFen(displayedFrame.fen),
+          )
+        : undefined
+      : boardGlyph;
   const canMove = Boolean(
-    isActive && position && !awaitingFeedback && !reviewing && !previewingPhase && !failedMove,
+    isActive &&
+      position &&
+      !awaitingFeedback &&
+      !reviewing &&
+      !previewingPhase &&
+      !failedMove &&
+      !treePreview,
   );
   const turnIndicator = (() => {
     if (!displayedPosition) return '';
@@ -904,9 +1009,10 @@ function render(): void {
             <aside class="session-card meta-card">
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
+            <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
+            ${renderSummaryActions()}
             <section class="interaction-panel" aria-label="Puzzle interaction" ${awaitingFeedback || reviewing ? 'inert' : ''}>
               <div id="phase-content" class="phase-content">${renderPhase(displaySession, currentToken)}</div>
-              <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
             </section>
           </div>
         </section>
@@ -967,6 +1073,7 @@ function bindEvents(): void {
   for (const [id, delta] of [['previous-move', -1], ['next-move', 1]] as const) {
     document.querySelector<HTMLButtonElement>(`#${id}`)?.addEventListener('click', () => {
       if (!puzzle || !session || awaitingFeedback) return;
+      treePreview = undefined;
       const frames = moveHistory(puzzle, session);
       const index = Math.max(0, Math.min(frames.length - 1, (historyIndex ?? frames.length - 1) + delta));
       historyIndex = index === frames.length - 1 ? null : index;
@@ -1000,11 +1107,58 @@ function bindEvents(): void {
     );
   });
 
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-line]')) {
-    button.addEventListener('click', () => {
+  for (const button of document.querySelectorAll<HTMLElement>('[data-line]')) {
+    const select = () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
       void handleSelectLine(Number(button.dataset.line)).catch((error: unknown) =>
         reportError('Could not open the variation', error),
       );
+    };
+    button.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('[data-move-token]')) return;
+      select();
+    });
+    button.addEventListener('keydown', (event) => {
+      const key = (event as KeyboardEvent).key;
+      if (key === 'Enter' || key === ' ') {
+        event.preventDefault();
+        select();
+      }
+    });
+  }
+  for (const tokenElement of document.querySelectorAll<HTMLElement>('[data-move-token]')) {
+    const activate = (event: Event) => {
+      event.stopPropagation();
+      if (!puzzle) return;
+      const token = parseMoveToken(tokenElement.dataset.moveToken);
+      if (!token) return;
+      if (treePreview && sameMoveToken(treePreview.token, token)) {
+        treePreview = undefined;
+        historyIndex = null;
+        render();
+        return;
+      }
+      const preview = previewForToken(puzzle, token);
+      if (!preview) return;
+      treePreview =
+        preview.lastMove !== undefined
+          ? {
+              fen: preview.fen,
+              lastMove: preview.lastMove,
+              token,
+              ...(preview.glyph ? { glyph: preview.glyph } : {}),
+            }
+          : { fen: preview.fen, token, ...(preview.glyph ? { glyph: preview.glyph } : {}) };
+      historyIndex = null;
+      render();
+    };
+    tokenElement.addEventListener('click', activate);
+    tokenElement.addEventListener('keydown', (event) => {
+      const key = (event as KeyboardEvent).key;
+      if (key === 'Enter' || key === ' ') {
+        event.preventDefault();
+        activate(event);
+      }
     });
   }
 
@@ -1012,6 +1166,7 @@ function bindEvents(): void {
     if (!failedMove) return;
     const retry = failedMove;
     failedMove = undefined;
+    treePreview = undefined;
     position = positionFromFen(retry.retryFen);
     lastMoveUci = retry.retryLastMove;
     boardGlyph = retry.retryGlyph;
@@ -1046,6 +1201,7 @@ function diagnosisLabel(diagnosis: Diagnosis): string {
 async function handleGiveUp(): Promise<void> {
   if (!puzzle || !session) return;
   previewPhase = null;
+  treePreview = undefined;
   if (session.phase === 'diagnosis') {
     if (session.diagnosisSolved) return;
     session = { ...session, diagnosisSolved: true };
@@ -1092,6 +1248,7 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
     session.diagnosisSolved
   ) return;
   previewPhase = null;
+  treePreview = undefined;
   const previousPhase = session.phase;
   const next = answerDiagnosis(session, answer, puzzle.diagnosis);
   const correct = Boolean(next.diagnosisSolved);
@@ -1110,6 +1267,7 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
 async function handleNextPhase(): Promise<void> {
   if (!puzzle || !session) return;
   previewPhase = null;
+  treePreview = undefined;
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
     session = startTree(session);
     const afterBlunder = positionAfterBlunder();
@@ -1148,6 +1306,7 @@ async function handleNextPhase(): Promise<void> {
 async function handleSelectLine(index: number): Promise<void> {
   if (!puzzle || !session) return;
   previewPhase = null;
+  treePreview = undefined;
   const nextSession = selectLine(session, index, puzzle);
   if (nextSession === session) return;
   session = nextSession;
@@ -1160,6 +1319,7 @@ async function handleSelectLine(index: number): Promise<void> {
 async function handleUseHint(): Promise<void> {
   if (!puzzle || !session) return;
   previewPhase = null;
+  treePreview = undefined;
   const treePhase = session.phase === 'tree';
   const previousCount = treePhase
     ? session.hintsUsed.length
@@ -1206,7 +1366,8 @@ async function handleLoadPuzzle(): Promise<void> {
 }
 
 async function handleBoardMove(origin: string, destination: string): Promise<void> {
-  if (!puzzle || !session || !position || awaitingFeedback || previewPhase || failedMove) return;
+  if (!puzzle || !session || !position || awaitingFeedback || previewPhase || failedMove || treePreview) return;
+  treePreview = undefined;
   const moveUci = `${origin}${destination}`;
   const beforeMove = position;
   const nextPosition = position.clone();
