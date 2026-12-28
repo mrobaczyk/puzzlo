@@ -580,6 +580,10 @@ h2 {
   min-height: 32px;
 }
 
+.answer-slot:empty {
+  display: none;
+}
+
 .answer-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
