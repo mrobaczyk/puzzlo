@@ -832,15 +832,17 @@ function render(): void {
               </nav>
               ${hintMessage && !previewingPhase ? `<p class="hint-message">${escapeHtml(hintMessage)}</p>` : ''}
             </div>
+          </div>
+
+          <div class="side-column">
+            <aside class="session-card meta-card">
+              ${puzzle ? renderPuzzleMeta(puzzle) : ''}
+            </aside>
             <section class="interaction-panel" aria-label="Puzzle interaction" ${awaitingFeedback || reviewing ? 'inert' : ''}>
               <div id="phase-content" class="phase-content">${renderPhase(displaySession)}</div>
               <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
             </section>
           </div>
-
-          <aside class="session-card meta-card">
-            ${puzzle ? renderPuzzleMeta(puzzle) : ''}
-          </aside>
         </section>
       </main>
     </div>
