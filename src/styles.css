@@ -291,50 +291,57 @@ h2 {
   outline-offset: 2px;
 }
 
-.promotion-dialog {
+.promotion-choice.cg-wrap {
   position: absolute;
   inset: 0;
   z-index: 18;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  background: rgba(27, 25, 23, 0.7);
+}
+
+.promotion-choice .promotion-square {
+  position: absolute;
   display: flex;
-  flex-direction: column;
+  width: 12.5%;
+  height: 12.5%;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border-radius: 4px;
-  background: rgba(10, 14, 11, 0.6);
-}
-
-.promotion-title {
-  color: #e4eedb;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-}
-
-.promotion-options {
-  display: flex;
-  gap: 6px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #1c261e;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-
-.promotion-options .secondary-button {
-  width: 46px;
-  height: 46px;
   padding: 0;
-  font-size: 28px;
-  line-height: 1;
+  border: 0;
+  border-radius: 50%;
+  background-color: #b0b0b0;
+  box-shadow: inset 0 0 25px 3px #808080;
+  cursor: pointer;
+  transition: border-radius 150ms ease, box-shadow 150ms ease;
+  pointer-events: all;
 }
 
-.promotion-dialog > #cancel-promotion {
-  min-height: 30px;
-  padding: 4px 12px;
-  font-size: 11px;
+.promotion-choice .promotion-square:hover,
+.promotion-choice .promotion-square:focus-visible {
+  border-radius: 0;
+  box-shadow: inset 0 0 48px 8px hsl(22 100% 42%);
+  outline: none;
+}
+
+.promotion-choice.cg-wrap piece {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  opacity: 1;
+  transform: scale(0.8);
+  transition: transform 150ms ease;
+  pointer-events: none;
+  will-change: auto;
+}
+
+.promotion-choice .promotion-square:hover piece,
+.promotion-choice .promotion-square:focus-visible piece {
+  transform: none;
 }
 
 .cg-wrap coords {

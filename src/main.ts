@@ -126,7 +126,7 @@ let historyIndex: number | null = null;
 let treePreview:
   | { fen: string; lastMove?: string; glyph?: BoardGlyph; token: MoveTokenRef }
   | undefined;
-let pendingPromotion: { origin: Key; destination: Key } | undefined;
+let pendingPromotion: { origin: Key; destination: Key; color: 'white' | 'black' } | undefined;
 let keyboardCursor: Key | undefined;
 let keyboardSelected: Key | undefined;
 let boardCanMove = false;
@@ -148,6 +148,13 @@ const HINT_TYPE_LABELS: Record<HintType, string> = {
   moveKind: 'TYPE',
   piece: 'PIECE',
 };
+
+const PROMOTION_OPTIONS = [
+  { code: 'q', role: 'queen', label: 'Queen' },
+  { code: 'n', role: 'knight', label: 'Knight' },
+  { code: 'r', role: 'rook', label: 'Rook' },
+  { code: 'b', role: 'bishop', label: 'Bishop' },
+] as const;
 
 function isSafari(): boolean {
   return /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
@@ -1083,16 +1090,7 @@ function render(): void {
                 title="Drag to resize chessboard"
               ></button>
               ${pendingPromotion
-                ? `<div class="promotion-dialog" role="dialog" aria-modal="true" aria-label="Choose promotion piece">
-                    <span class="promotion-title">Promote to</span>
-                    <div class="promotion-options">
-                      <button class="secondary-button" type="button" data-promotion="q" aria-label="Promote to queen" title="Queen">♕</button>
-                      <button class="secondary-button" type="button" data-promotion="r" aria-label="Promote to rook" title="Rook">♖</button>
-                      <button class="secondary-button" type="button" data-promotion="b" aria-label="Promote to bishop" title="Bishop">♗</button>
-                      <button class="secondary-button" type="button" data-promotion="n" aria-label="Promote to knight" title="Knight">♘</button>
-                    </div>
-                    <button class="secondary-button" type="button" id="cancel-promotion">Cancel</button>
-                  </div>`
+                ? renderPromotionChoice(pendingPromotion, solvingSide())
                 : ''}
             </div>
             <section class="board-panel" aria-label="Puzzle controls">
@@ -1217,6 +1215,21 @@ function renderKeepingBoardFocus(): void {
 
 function coordsFromSquare(square: Key): { file: number; rank: number } {
   return { file: square.charCodeAt(0) - 97, rank: Number(square[1]) - 1 };
+}
+
+function renderPromotionChoice(
+  pending: { origin: Key; destination: Key; color: 'white' | 'black' },
+  orientation: 'white' | 'black',
+): string {
+  const { file } = coordsFromSquare(pending.destination);
+  const left = orientation === 'white' ? file * 12.5 : (7 - file) * 12.5;
+  const fromTop = pending.color === orientation;
+  return `<div class="promotion-choice cg-wrap" role="dialog" aria-label="Choose promotion piece">
+    ${PROMOTION_OPTIONS.map((option, index) => {
+      const top = (fromTop ? index : 7 - index) * 12.5;
+      return `<button type="button" class="promotion-square" data-promotion="${option.code}" aria-label="Promote to ${option.label.toLowerCase()}" title="${option.label}" style="top:${top}%;left:${left}%;"><piece class="${option.role} ${pending.color}"></piece></button>`;
+    }).join('')}
+  </div>`;
 }
 
 function squareFromCoords(file: number, rank: number): Key {
@@ -1440,7 +1453,13 @@ function bindEvents(): void {
         }
       });
   };
-  const promotionDialog = document.querySelector<HTMLElement>('.promotion-dialog');
+  const cancelPromotion = () => {
+    pendingPromotion = undefined;
+    keyboardSelected = undefined;
+    render();
+    document.querySelector<HTMLDivElement>('#board')?.focus({ preventScroll: true });
+  };
+  const promotionDialog = document.querySelector<HTMLElement>('.promotion-choice');
   promotionDialog?.addEventListener('keydown', (event) => {
     const key = (event as KeyboardEvent).key.toLowerCase();
     if (key === 'q' || key === 'r' || key === 'b' || key === 'n') {
@@ -1448,17 +1467,20 @@ function bindEvents(): void {
       choosePromotion(key);
     }
   });
+  promotionDialog?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('[data-promotion]')) return;
+    cancelPromotion();
+  });
+  promotionDialog?.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+    cancelPromotion();
+  });
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-promotion]')) {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
       choosePromotion(button.dataset.promotion as 'q' | 'r' | 'b' | 'n');
     });
   }
-  document.querySelector<HTMLButtonElement>('#cancel-promotion')?.addEventListener('click', () => {
-    pendingPromotion = undefined;
-    keyboardSelected = undefined;
-    render();
-    document.querySelector<HTMLDivElement>('#board')?.focus({ preventScroll: true });
-  });
   document.querySelector<HTMLButtonElement>('#next-phase')?.addEventListener('click', () => {
     void handleNextPhase().catch((error: unknown) =>
       reportError('Could not continue to the next phase', error),
@@ -1772,7 +1794,12 @@ async function handleBoardMove(
   const isPromotion =
     movingPiece?.role === 'pawn' && ((baseMove.to >> 3) === 0 || (baseMove.to >> 3) === 7);
   if (isPromotion && !promotion) {
-    pendingPromotion = { origin: origin as Key, destination: destination as Key };
+    if (!movingPiece) return;
+    pendingPromotion = {
+      origin: origin as Key,
+      destination: destination as Key,
+      color: movingPiece.color,
+    };
     setBoard(beforeMove, true, lastMoveUci, true);
     render();
     return;
