@@ -1006,6 +1006,10 @@ h2 {
 }
 
 @media (max-width: 850px) {
+  .app-shell {
+    width: calc(100% - 16px);
+  }
+
   .workbench {
     grid-template-columns: 1fr;
   }
@@ -1039,7 +1043,7 @@ h2 {
 
 @media (max-width: 560px) {
   .app-shell {
-    width: min(100% - 24px, 480px);
+    width: min(100% - 8px, 480px);
   }
 
   .topbar {
