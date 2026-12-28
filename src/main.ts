@@ -6,13 +6,14 @@ import '@lichess-org/chessground/assets/chessground.brown.css';
 import '@lichess-org/chessground/assets/chessground.cburnett.css';
 import { makeSan } from 'chessops/san';
 import { makeFen } from 'chessops/fen';
-import { makeSquare, opposite, parseUci } from 'chessops/util';
+import { makeSquare, opposite, parseSquare, parseUci } from 'chessops/util';
 import { compat } from 'chessops';
 import { puzzles } from './data/puzzles';
 import { chooseRandomPuzzle } from './data/filter-puzzles';
-import type { Diagnosis, Puzzle } from './domain/puzzle';
+import type { Diagnosis, HintType, Puzzle } from './domain/puzzle';
 import { lichessLink } from './chess/lichess-link';
 import {
+  boardGlyphPosition,
   boardGlyphShapes,
   glyphKindForMove,
   notationForGlyph,
@@ -103,9 +104,11 @@ let position: ReturnType<typeof positionFromFen> | undefined;
 let progressMap = new Map<string, PuzzleProgress>();
 let feedback = '';
 let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
+let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
 let topbarNotice = '';
 let topbarNoticeTimer: ReturnType<typeof setTimeout> | undefined;
-let hintEntries: Array<{ text: string; highlightedSquare?: Key }> = [];
+let hintsCollapsed = false;
+let hintEntries: Array<{ text: string; highlightedSquare?: Key; type?: HintType }> = [];
 let lastMoveUci: string | undefined;
 let failedMove:
   | {
@@ -126,12 +129,28 @@ let previewPhase: SessionPhase | null = null;
 let treePreview:
   | { fen: string; lastMove?: string; glyph?: BoardGlyph; token: MoveTokenRef }
   | undefined;
+let pendingPromotion: { origin: Key; destination: Key } | undefined;
+let keyboardCursor: Key | undefined;
+let keyboardSelected: Key | undefined;
+let boardCanMove = false;
+let hadRetryButton = false;
+let hadNextButton = false;
+let hadPromotionDialog = false;
+let globalShortcutsBound = false;
 
 const PHASE_STEPS = [
-  { phase: 'diagnosis', label: 'Assess' },
-  { phase: 'tree', label: 'Calculate' },
-  { phase: 'prophylaxis', label: 'Prevent' },
+  { phase: 'diagnosis', label: 'Assess', description: 'Assess the position before the blunder' },
+  { phase: 'tree', label: 'Calculate', description: 'Solve every variation' },
+  { phase: 'prophylaxis', label: 'Prevent', description: 'Find the only preventive move' },
 ] as const;
+
+const HINT_TYPE_LABELS: Record<HintType, string> = {
+  goal: 'GOAL',
+  themes: 'THEMES',
+  treeShape: 'SHAPE',
+  moveKind: 'TYPE',
+  piece: 'PIECE',
+};
 
 function isSafari(): boolean {
   return /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent);
@@ -169,12 +188,29 @@ function escapeHtml(value: string): string {
 }
 
 function showFeedback(message: string, tone: typeof feedbackTone = 'neutral'): void {
+  if (feedbackTimer !== undefined) {
+    clearTimeout(feedbackTimer);
+    feedbackTimer = undefined;
+  }
   feedback = message;
   feedbackTone = tone;
   const element = document.querySelector<HTMLParagraphElement>('#feedback');
   if (element) {
     element.textContent = message;
     element.dataset.tone = tone;
+  }
+  if (message && tone === 'success') {
+    feedbackTimer = setTimeout(() => {
+      feedbackTimer = undefined;
+      if (feedback !== message) return;
+      feedback = '';
+      feedbackTone = 'neutral';
+      const current = document.querySelector<HTMLParagraphElement>('#feedback');
+      if (current) {
+        current.textContent = '';
+        current.dataset.tone = 'neutral';
+      }
+    }, 1800);
   }
 }
 
@@ -473,6 +509,10 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   boardGlyph = resumedGlyph(selected, session, position);
   diagnosisFeedback = undefined;
   hintEntries = [];
+  hintsCollapsed = false;
+  pendingPromotion = undefined;
+  keyboardCursor = undefined;
+  keyboardSelected = undefined;
   if (saved) {
     showTopbarNotice('Resumed your previous session.');
     showFeedback('', 'neutral');
@@ -607,9 +647,7 @@ function renderMoveTree(
   currentToken?: MoveTokenRef,
 ): string {
   const interactive = currentSession.phase === 'tree';
-  const showShape =
-    revealAll ||
-    currentSession.hintsUsed.some((hintIndex) => selectedPuzzle.hints[hintIndex] === 'treeShape');
+  const showShape = revealAll;
   const lines = selectedPuzzle.tree.lines;
   const tree = buildVariationTree(lines);
 
@@ -799,10 +837,11 @@ function renderBoardAnswers(currentSession: SessionState | undefined): string {
 function renderNextButton(): string {
   if (!puzzle || !session || previewPhase) return '';
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
-    return '<button class="primary-button" id="next-phase">Next</button>';
+    return '<button class="primary-button" id="next-phase">Continue to Calculate</button>';
   }
   if (session.phase === 'tree' && session.activeLine === null) {
-    return '<button class="primary-button" id="next-phase">Next</button>';
+    const allSolved = session.solvedLines.every((solved) => solved);
+    return `<button class="primary-button" id="next-phase">${allSolved ? 'Continue to Prevent' : 'Next line'}</button>`;
   }
   return '';
 }
@@ -944,16 +983,17 @@ function renderPhaseSteps(currentSession: SessionState | undefined): string {
         const classes = `phase-step${current ? ' is-current' : done ? ' is-done is-clickable' : ''}${previewPhase === step.phase ? ' is-preview' : ''}`;
         if (done) {
           return `<li class="${classes}"${current ? ' aria-current="step"' : ''}>
-            <button class="phase-step-button" type="button" data-phase="${step.phase}">${content}</button>
+            <button class="phase-step-button" type="button" data-phase="${step.phase}" title="${step.description} — click to review">${content}</button>
           </li>`;
         }
-        return `<li class="${classes}"${current ? ' aria-current="step"' : ''}>${content}</li>`;
+        return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${step.description}">${content}</li>`;
       }).join('')}
     </ol>
   `;
 }
 
 function render(): void {
+  if (hintEntries.length === 0) hintsCollapsed = false;
   const previousBoard = document.querySelector<HTMLDivElement>('#board');
   const completedCount = [...progressMap.values()].filter(
     (record) => record.status === 'completed',
@@ -1003,8 +1043,10 @@ function render(): void {
       !reviewing &&
       !previewingPhase &&
       !failedMove &&
-      !treePreview,
+      !treePreview &&
+      !pendingPromotion,
   );
+  boardCanMove = canMove;
   const turnIndicator = (() => {
     if (!displayedPosition) return '';
     if (displayedPosition.isCheckmate()) {
@@ -1041,7 +1083,13 @@ function render(): void {
         <section class="workbench" aria-label="Puzzle session">
           <div class="board-column">
             <div class="board-frame">
-              <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
+              <div
+                id="board"
+                class="cg-wrap"
+                role="application"
+                tabindex="0"
+                aria-label="Interactive chessboard. Use arrow keys to move the cursor and Enter to select."
+              ></div>
               <button
                 class="board-resize-handle"
                 id="board-resize-handle"
@@ -1049,6 +1097,18 @@ function render(): void {
                 aria-label="Resize chessboard"
                 title="Drag to resize chessboard"
               ></button>
+              ${pendingPromotion
+                ? `<div class="promotion-dialog" role="dialog" aria-modal="true" aria-label="Choose promotion piece">
+                    <span class="promotion-title">Promote to</span>
+                    <div class="promotion-options">
+                      <button class="secondary-button" type="button" data-promotion="q" aria-label="Promote to queen" title="Queen">♕</button>
+                      <button class="secondary-button" type="button" data-promotion="r" aria-label="Promote to rook" title="Rook">♖</button>
+                      <button class="secondary-button" type="button" data-promotion="b" aria-label="Promote to bishop" title="Bishop">♗</button>
+                      <button class="secondary-button" type="button" data-promotion="n" aria-label="Promote to knight" title="Knight">♘</button>
+                    </div>
+                    <button class="secondary-button" type="button" id="cancel-promotion">Cancel</button>
+                  </div>`
+                : ''}
             </div>
             <div class="board-panel">
               ${renderPhaseSteps(session)}
@@ -1067,9 +1127,15 @@ function render(): void {
               </nav>
               ${renderBoardAnswers(displaySession)}
               ${hintEntries.length > 0 && !previewingPhase
-                ? `<div class="hint-messages">${hintEntries
-                    .map((entry) => `<p class="hint-message">${escapeHtml(entry.text)}</p>`)
-                    .join('')}</div>`
+                ? `<details class="hint-history"${hintsCollapsed ? '' : ' open'}>
+                    <summary>Hints (${hintEntries.length})</summary>
+                    <div class="hint-messages">${hintEntries
+                      .map(
+                        (entry) =>
+                          `<p class="hint-message">${entry.type ? `<span class="hint-type">${HINT_TYPE_LABELS[entry.type]}</span>` : ''}${escapeHtml(entry.text)}</p>`,
+                      )
+                      .join('')}</div>
+                  </details>`
                 : ''}
             </div>
           </div>
@@ -1134,8 +1200,187 @@ function render(): void {
       }
     }
   }
+  if (keyboardCursor && canMove) {
+    autoShapes.push({
+      orig: keyboardCursor,
+      brush: keyboardSelected === keyboardCursor ? 'green' : 'blue',
+    });
+  }
   ground?.setAutoShapes(autoShapes);
   bindEvents();
+  const retryButton = document.querySelector<HTMLButtonElement>('#retry-move');
+  const nextButton = document.querySelector<HTMLButtonElement>('#next-phase');
+  if (retryButton && !hadRetryButton) retryButton.focus({ preventScroll: true });
+  if (nextButton && !hadNextButton) nextButton.focus({ preventScroll: true });
+  hadRetryButton = Boolean(retryButton);
+  hadNextButton = Boolean(nextButton);
+  if (pendingPromotion && !hadPromotionDialog) {
+    document.querySelector<HTMLButtonElement>('[data-promotion="q"]')?.focus({ preventScroll: true });
+  }
+  hadPromotionDialog = Boolean(pendingPromotion);
+
+  const boardElement = document.querySelector<HTMLDivElement>('#board');
+  if (boardElement && boardElement.dataset.keyboardBound !== 'true') {
+    boardElement.dataset.keyboardBound = 'true';
+    boardElement.addEventListener('keydown', handleBoardKeydown);
+  }
+}
+
+function renderKeepingBoardFocus(): void {
+  render();
+  document.querySelector<HTMLDivElement>('#board')?.focus({ preventScroll: true });
+}
+
+function coordsFromSquare(square: Key): { file: number; rank: number } {
+  return { file: square.charCodeAt(0) - 97, rank: Number(square[1]) - 1 };
+}
+
+function squareFromCoords(file: number, rank: number): Key {
+  return `${'abcdefgh'[file] ?? 'a'}${rank + 1}` as Key;
+}
+
+function defaultKeyboardCursor(): Key {
+  return solvingSide() === 'white' ? 'e2' : 'e7';
+}
+
+function handleBoardKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    keyboardSelected = undefined;
+    if (treePreview || historyIndex !== null) {
+      treePreview = undefined;
+      historyIndex = null;
+    }
+    renderKeepingBoardFocus();
+    return;
+  }
+  if (!boardCanMove || !position || !puzzle || !session) return;
+  if (pendingPromotion) return;
+  const arrows = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+  if (arrows.includes(event.key)) {
+    event.preventDefault();
+    const cursor = keyboardCursor ?? defaultKeyboardCursor();
+    const { file, rank } = coordsFromSquare(cursor);
+    const flipped = solvingSide() === 'black';
+    let nextFile = file;
+    let nextRank = rank;
+    if (event.key === 'ArrowLeft') nextFile += flipped ? 1 : -1;
+    else if (event.key === 'ArrowRight') nextFile += flipped ? -1 : 1;
+    else if (event.key === 'ArrowUp') nextRank += flipped ? -1 : 1;
+    else nextRank += flipped ? 1 : -1;
+    nextFile = Math.max(0, Math.min(7, nextFile));
+    nextRank = Math.max(0, Math.min(7, nextRank));
+    keyboardCursor = squareFromCoords(nextFile, nextRank);
+    renderKeepingBoardFocus();
+    return;
+  }
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  const cursor = keyboardCursor ?? defaultKeyboardCursor();
+  keyboardCursor = cursor;
+  const square = parseSquare(cursor);
+  const piece = square !== undefined ? position.board.get(square) : undefined;
+  if (!keyboardSelected) {
+    if (piece && piece.color === position.turn) {
+      keyboardSelected = cursor;
+    }
+    renderKeepingBoardFocus();
+    return;
+  }
+  if (keyboardSelected === cursor) {
+    keyboardSelected = undefined;
+    renderKeepingBoardFocus();
+    return;
+  }
+  const dests = compat.chessgroundDests(position) as Map<string, readonly string[]>;
+  const allowed = dests.get(keyboardSelected);
+  if (allowed?.includes(cursor)) {
+    const origin = keyboardSelected;
+    keyboardSelected = undefined;
+    void handleBoardMove(origin, cursor).catch((error: unknown) =>
+      reportError('Could not handle the move', error),
+    );
+    return;
+  }
+  if (piece && piece.color === position.turn) {
+    keyboardSelected = cursor;
+  } else {
+    keyboardSelected = undefined;
+  }
+  renderKeepingBoardFocus();
+}
+
+function bindGlobalShortcuts(): void {
+  if (globalShortcutsBound) return;
+  globalShortcutsBound = true;
+  document.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target instanceof HTMLElement ? event.target : null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    const inBoard = Boolean(target?.closest('#board'));
+    const key = event.key.toLowerCase();
+    if (pendingPromotion) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        pendingPromotion = undefined;
+        keyboardSelected = undefined;
+        render();
+        return;
+      }
+      if (['q', 'r', 'b', 'n'].includes(key)) {
+        event.preventDefault();
+        const pending = pendingPromotion;
+        pendingPromotion = undefined;
+        void handleBoardMove(pending.origin, pending.destination, key as 'q' | 'r' | 'b' | 'n').catch(
+          (error: unknown) => reportError('Could not handle the move', error),
+        );
+      }
+      return;
+    }
+    if (inBoard && (event.key.startsWith('Arrow') || event.key === 'Enter' || event.key === ' ' || event.key === 'Escape')) {
+      return;
+    }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      const id = event.key === 'ArrowLeft' ? 'previous-move' : 'next-move';
+      const button = document.querySelector<HTMLButtonElement>(`#${id}`);
+      if (button && !button.disabled) {
+        event.preventDefault();
+        button.click();
+      }
+      return;
+    }
+    if (key === 'n') {
+      const next = document.querySelector<HTMLButtonElement>('#next-phase');
+      if (next) {
+        event.preventDefault();
+        next.click();
+      }
+    } else if (key === 'r') {
+      const restart = document.querySelector<HTMLButtonElement>('#restart-puzzle');
+      if (restart) {
+        event.preventDefault();
+        restart.click();
+      } else if (puzzle) {
+        event.preventDefault();
+        void handleRestartPuzzle().catch((error: unknown) =>
+          reportError('Could not restart the puzzle', error),
+        );
+      }
+    } else if (key === 'h') {
+      const hint = document.querySelector<HTMLButtonElement>('#use-hint');
+      if (hint && !hint.disabled) {
+        event.preventDefault();
+        hint.click();
+      }
+    } else if (event.key === 'Escape') {
+      if (treePreview || historyIndex !== null) {
+        event.preventDefault();
+        treePreview = undefined;
+        historyIndex = null;
+        render();
+      }
+    }
+  });
 }
 
 function bindEvents(): void {
@@ -1202,6 +1447,42 @@ function bindEvents(): void {
   document.querySelector<HTMLButtonElement>('#back-to-current')?.addEventListener('click', () => {
     previewPhase = null;
     render();
+  });
+  const hintHistory = document.querySelector<HTMLDetailsElement>('.hint-history');
+  hintHistory?.addEventListener('toggle', () => {
+    hintsCollapsed = !hintHistory.open;
+  });
+  const choosePromotion = (choice: 'q' | 'r' | 'b' | 'n') => {
+    const pending = pendingPromotion;
+    pendingPromotion = undefined;
+    if (!pending) return;
+    void handleBoardMove(pending.origin, pending.destination, choice)
+      .catch((error: unknown) => reportError('Could not handle the move', error))
+      .finally(() => {
+        const active = document.activeElement;
+        if (!active || active === document.body) {
+          document.querySelector<HTMLDivElement>('#board')?.focus({ preventScroll: true });
+        }
+      });
+  };
+  const promotionDialog = document.querySelector<HTMLElement>('.promotion-dialog');
+  promotionDialog?.addEventListener('keydown', (event) => {
+    const key = (event as KeyboardEvent).key.toLowerCase();
+    if (key === 'q' || key === 'r' || key === 'b' || key === 'n') {
+      event.preventDefault();
+      choosePromotion(key);
+    }
+  });
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-promotion]')) {
+    button.addEventListener('click', () => {
+      choosePromotion(button.dataset.promotion as 'q' | 'r' | 'b' | 'n');
+    });
+  }
+  document.querySelector<HTMLButtonElement>('#cancel-promotion')?.addEventListener('click', () => {
+    pendingPromotion = undefined;
+    keyboardSelected = undefined;
+    render();
+    document.querySelector<HTMLDivElement>('#board')?.focus({ preventScroll: true });
   });
   document.querySelector<HTMLButtonElement>('#next-phase')?.addEventListener('click', () => {
     void handleNextPhase().catch((error: unknown) =>
@@ -1452,9 +1733,15 @@ async function handleUseHint(): Promise<void> {
     return;
   }
   session = result.state;
+  const usedHints = treePhase ? session.hintsUsed : session.prophylaxisHintsUsed;
+  const usedHintIndex = usedHints.at(-1);
+  const usedHintType = usedHintIndex !== undefined
+    ? (treePhase ? puzzle.hints[usedHintIndex] : puzzle.prophylaxisHints[usedHintIndex])
+    : undefined;
   hintEntries.push({
     text: result.hint,
     ...(result.highlightedSquare ? { highlightedSquare: result.highlightedSquare } : {}),
+    ...(usedHintType ? { type: usedHintType } : {}),
   });
   await recordAttempt(session.phase, true);
   await persistProgress();
@@ -1484,11 +1771,36 @@ async function handleLoadPuzzle(): Promise<void> {
   render();
 }
 
-async function handleBoardMove(origin: string, destination: string): Promise<void> {
-  if (!puzzle || !session || !position || awaitingFeedback || previewPhase || failedMove || treePreview) return;
+async function handleBoardMove(
+  origin: string,
+  destination: string,
+  promotion?: 'q' | 'r' | 'b' | 'n',
+): Promise<void> {
+  if (
+    !puzzle ||
+    !session ||
+    !position ||
+    awaitingFeedback ||
+    previewPhase ||
+    failedMove ||
+    treePreview ||
+    pendingPromotion
+  ) return;
   treePreview = undefined;
-  const moveUci = `${origin}${destination}`;
+  keyboardSelected = undefined;
   const beforeMove = position;
+  const baseMove = parseUci(`${origin}${destination}`);
+  if (!baseMove || !('from' in baseMove) || !('to' in baseMove)) return;
+  const movingPiece = beforeMove.board.get(baseMove.from);
+  const isPromotion =
+    movingPiece?.role === 'pawn' && ((baseMove.to >> 3) === 0 || (baseMove.to >> 3) === 7);
+  if (isPromotion && !promotion) {
+    pendingPromotion = { origin: origin as Key, destination: destination as Key };
+    setBoard(beforeMove, true, lastMoveUci, true);
+    render();
+    return;
+  }
+  const moveUci = `${origin}${destination}${promotion ?? ''}`;
   const nextPosition = position.clone();
 
   if (session.phase === 'tree') {
@@ -1542,7 +1854,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
           ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
           : undefined;
       }
-      showFeedback('Line complete. Press Next to continue.', 'success');
+      showFeedback('Line complete. Press Next to continue.', 'neutral');
     } else if (result.allLinesComplete) {
       position = nextPosition;
       lastMoveUci = result.opponentMove ?? moveUci;
@@ -1551,7 +1863,7 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
           ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
           : undefined;
       }
-      showFeedback('All branches are solved. Press Next to continue.', 'success');
+      showFeedback('All branches are solved. Press Next to continue.', 'neutral');
     } else {
       position = nextPosition;
       if (result.opponentMove) {
@@ -1653,6 +1965,7 @@ async function startApplication(): Promise<void> {
 }
 
 async function initialize(): Promise<void> {
+  bindGlobalShortcuts();
   try {
     await startApplication();
   } catch (error) {
