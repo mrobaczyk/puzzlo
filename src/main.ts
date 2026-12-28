@@ -673,13 +673,12 @@ function renderPhase(
       return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
     };
     const playerSide = solvingSide();
-    const playerColor = playerSide === 'white' ? 'White' : 'Black';
     const sideToMove =
       positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
     const winningAnswer: Diagnosis = playerSide === 'white' ? 'white-advantage' : 'black-advantage';
     const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
     return `
-      <p>You play <strong>${playerColor}</strong>. <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
+      <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
       ${renderGameHistoryLine(selectedPuzzle, currentToken)}
       <div class="answer-grid">
         ${answerButton(winningAnswer, "I'm winning")}
@@ -695,12 +694,13 @@ function renderPhase(
     const blunderSan = blunderMove
       ? makeSan(before, blunderMove)
       : selectedPuzzle.start.blunderUci;
+    const playerColor = solvingSide() === 'white' ? 'White' : 'Black';
     const treeInstruction =
       selectedPuzzle.goal === 'draw'
         ? 'Play the drawing line and explore every branch.'
         : 'Play the winning line and explore every branch.';
     return `
-      <p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
+      <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
       <p>${treeInstruction}</p>
       ${renderMoveTree(selectedPuzzle, currentSession, false, currentToken)}
       ${renderFailedMove(currentSession.phase)}
