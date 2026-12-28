@@ -729,8 +729,8 @@ h2 {
 }
 
 .hint-message {
-  margin: 11px 0 0;
-  padding: 10px;
+  margin: 0;
+  padding: 8px 10px;
   border-left: 2px solid var(--green);
   background: #20291d;
   color: #d6e4c8 !important;
