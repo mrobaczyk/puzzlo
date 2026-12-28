@@ -11,16 +11,17 @@ describe('Stockfish WASM info parsing', () => {
     ).toEqual({
       fen: 'fen',
       depth: 14,
+      multipv: 1,
       scoreType: 'cp',
       scoreValue: 45,
       pv: ['e2e4', 'e7e5', 'g1f3'],
     });
   });
 
-  it('ignores extra multipv lines and bound scores', () => {
+  it('parses additional multipv lines and ignores bound scores', () => {
     expect(
       parseStockfishInfo('info depth 8 multipv 2 score cp 10 pv d2d4', 'fen'),
-    ).toBeUndefined();
+    ).toMatchObject({ multipv: 2, scoreValue: 10, pv: ['d2d4'] });
     expect(
       parseStockfishInfo(
         'info depth 8 multipv 1 score cp 10 lowerbound pv d2d4',

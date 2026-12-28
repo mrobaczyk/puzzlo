@@ -1,6 +1,7 @@
 export interface StockfishInfo {
   fen: string;
   depth: number;
+  multipv: number;
   scoreType: 'cp' | 'mate';
   scoreValue: number;
   pv: string[];
@@ -17,7 +18,6 @@ export function parseStockfishInfo(line: string, fen: string): StockfishInfo | u
   const depthMatch = /^info\s+depth\s+(\d+)\b/.exec(line);
   if (!depthMatch) return undefined;
   const multipvMatch = /\bmultipv\s+(\d+)\b/.exec(line);
-  if (multipvMatch && Number(multipvMatch[1]) !== 1) return undefined;
   if (/\b(lowerbound|upperbound)\b/.test(line)) return undefined;
   const scoreMatch = /\bscore\s+(cp|mate)\s+(-?\d+)\b/.exec(line);
   const pvMatch = /\bpv\s+(.+)$/.exec(line);
@@ -27,6 +27,7 @@ export function parseStockfishInfo(line: string, fen: string): StockfishInfo | u
   return {
     fen,
     depth: Number(depthMatch[1]),
+    multipv: Number(multipvMatch?.[1] ?? 1),
     scoreType: scoreMatch[1] as 'cp' | 'mate',
     scoreValue: Number(scoreMatch[2]),
     pv,
@@ -75,7 +76,7 @@ export class StockfishAnalysis {
       this.callbacks.onError(event.message || 'Could not load Stockfish');
     });
     worker.postMessage('uci');
-    worker.postMessage(`setoption name MultiPV value 1`);
+    worker.postMessage('setoption name MultiPV value 3');
   }
 
   private startPending(): void {

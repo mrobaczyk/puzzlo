@@ -983,16 +983,39 @@ h2 {
   transition: width 160ms ease;
 }
 
-.analysis-line {
+.analysis-pvs {
+  display: grid;
+  gap: 6px;
+}
+
+.analysis-pvs:empty {
+  display: none;
+}
+
+.analysis-pv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
   color: #cbd7cc;
   font-family: Consolas, monospace;
   font-size: 12px;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
-.analysis-line:empty {
-  display: none;
+.analysis-pv-score {
+  min-width: 3.7em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.analysis-pv.is-best .analysis-pv-score {
+  color: #f1ffd7;
+}
+
+.analysis-pv-line {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .analysis-status {
@@ -1007,8 +1030,34 @@ h2 {
   gap: 4px;
 }
 
-.analysis-actions {
-  margin-top: 0;
+.analysis-moves .is-future {
+  opacity: 0.4;
+}
+
+.analysis-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.analysis-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.analysis-controls .secondary-button,
+.analysis-controls .primary-button {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.analysis-controls #analysis-prev,
+.analysis-controls #analysis-next {
+  min-width: 44px;
+  padding: 5px 10px;
 }
 
 .error-toast {

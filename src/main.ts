@@ -25,6 +25,7 @@ import {
 import { applyUci, INITIAL_FEN, positionFromFen, replayMoves } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
 import { StockfishAnalysis, type StockfishInfo } from './engine/stockfish-wasm';
+import { povChances, povDiff, type EvalScore } from './engine/winning-chances';
 import {
   answerDiagnosis,
   createSession,
@@ -139,9 +140,9 @@ let globalShortcutsBound = false;
 let analysisMode = false;
 let analysisBaseFen: string | undefined;
 let analysisBaseLastMove: string | undefined;
-let analysisPast: Array<{ fen: string; lastMove?: string }> = [];
-let analysisMoves: Array<{ uci: string; notation: string }> = [];
-let analysisEval: StockfishInfo | undefined;
+let analysisHistory: Array<{ fen: string; lastMove?: string; notation?: string }> = [];
+let analysisIndex = 0;
+let analysisPvs: Array<StockfishInfo | undefined> = [];
 let analysisStatus = '';
 let analysisBestMove: string | undefined;
 let analysisEngine: StockfishAnalysis | undefined;
@@ -349,6 +350,11 @@ function analysisWhiteScore(info: StockfishInfo): { type: 'cp' | 'mate'; value: 
   return { type: info.scoreType, value: info.scoreValue * sign };
 }
 
+function analysisEvalScore(info: StockfishInfo): EvalScore {
+  const score = analysisWhiteScore(info);
+  return score.type === 'cp' ? { cp: score.value } : { mate: score.value };
+}
+
 function formatAnalysisScore(info: StockfishInfo): string {
   const score = analysisWhiteScore(info);
   if (score.type === 'mate') {
@@ -359,9 +365,8 @@ function formatAnalysisScore(info: StockfishInfo): string {
 }
 
 function analysisWhitePercent(info: StockfishInfo): number {
-  const score = analysisWhiteScore(info);
-  if (score.type === 'mate') return score.value > 0 ? 100 : 0;
-  return Math.max(4, Math.min(96, 100 / (1 + Math.exp(-score.value / 400))));
+  const chances = povChances('white', analysisEvalScore(info));
+  return Math.max(2, Math.min(98, (chances + 1) * 50));
 }
 
 function formatAnalysisLine(info: StockfishInfo): string {
@@ -379,62 +384,137 @@ function formatAnalysisLine(info: StockfishInfo): string {
   return parts.join(' ');
 }
 
+function sortedAnalysisPvs(): StockfishInfo[] {
+  return analysisPvs
+    .filter((info): info is StockfishInfo => info !== undefined)
+    .sort((left, right) => left.multipv - right.multipv);
+}
+
+function analysisPvsMarkup(): string {
+  return sortedAnalysisPvs()
+    .slice(0, 3)
+    .map(
+      (info, index) =>
+        `<div class="analysis-pv${index === 0 ? ' is-best' : ''}">
+          <span class="analysis-pv-score">${escapeHtml(formatAnalysisScore(info))}</span>
+          <span class="analysis-pv-line">${escapeHtml(formatAnalysisLine(info))}</span>
+        </div>`,
+    )
+    .join('');
+}
+
+function analysisMovesMarkup(): string {
+  return analysisHistory
+    .slice(1)
+    .map((entry, offset) => {
+      const stepIndex = offset + 1;
+      const classes = `move-token is-solver${stepIndex === analysisIndex ? ' is-current' : ''}${stepIndex > analysisIndex ? ' is-future' : ''}`;
+      return `<span class="${classes}">${escapeHtml(entry.notation ?? '')}</span>`;
+    })
+    .join('');
+}
+
 function renderAnalysisPanel(): string {
-  const info = analysisEval;
-  const score = info ? formatAnalysisScore(info) : '...';
-  const depth = info ? `depth ${info.depth}` : '';
-  const line = info ? formatAnalysisLine(info) : '';
-  const whitePercent = info ? analysisWhitePercent(info) : 50;
-  const moves =
-    analysisMoves.length > 0
-      ? `<div class="analysis-moves" aria-label="Analysis moves">${analysisMoves
-          .map((move) => `<span class="move-token is-solver">${escapeHtml(move.notation)}</span>`)
-          .join('')}</div>`
-      : '';
+  const pvs = sortedAnalysisPvs();
+  const primary = pvs[0];
+  const score = primary ? formatAnalysisScore(primary) : '...';
+  const depth = primary ? `depth ${primary.depth}` : '';
+  const whitePercent = primary ? analysisWhitePercent(primary) : 50;
+  const movesMarkup = analysisMovesMarkup();
+  const canGoBack = analysisIndex > 0;
+  const canGoForward = analysisIndex < analysisHistory.length - 1;
   return `<section class="analysis-panel" aria-label="Engine analysis">
     <div class="analysis-eval-row">
       <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
       <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
     </div>
     <div class="analysis-eval-bar" aria-hidden="true"><span id="analysis-eval-fill" class="analysis-eval-fill" style="width:${whitePercent}%"></span></div>
-    <div id="analysis-line" class="analysis-line">${escapeHtml(line)}</div>
+    <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
     <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
-    ${moves}
+    ${movesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${movesMarkup}</div>` : ''}
+    <div class="analysis-controls">
+      <div class="analysis-nav">
+        <button class="secondary-button" id="analysis-prev" aria-label="Previous move" ${canGoBack ? '' : 'disabled'}>◀</button>
+        <button class="secondary-button" id="analysis-next" aria-label="Next move" ${canGoForward ? '' : 'disabled'}>▶</button>
+      </div>
+      <button class="secondary-button" id="analysis-back">Back</button>
+      <button class="primary-button" id="next-puzzle">Next puzzle</button>
+    </div>
   </section>`;
 }
 
 function updateAnalysisPanelDom(): void {
   const scoreElement = document.querySelector<HTMLSpanElement>('#analysis-score');
   if (!scoreElement) return;
-  const info = analysisEval;
-  scoreElement.textContent = info ? formatAnalysisScore(info) : '...';
+  const primary = sortedAnalysisPvs()[0];
+  scoreElement.textContent = primary ? formatAnalysisScore(primary) : '...';
   const depthElement = document.querySelector<HTMLSpanElement>('#analysis-depth');
-  if (depthElement) depthElement.textContent = info ? `depth ${info.depth}` : '';
-  const lineElement = document.querySelector<HTMLDivElement>('#analysis-line');
-  if (lineElement) lineElement.textContent = info ? formatAnalysisLine(info) : '';
+  if (depthElement) depthElement.textContent = primary ? `depth ${primary.depth}` : '';
+  const pvsElement = document.querySelector<HTMLDivElement>('#analysis-pvs');
+  if (pvsElement) pvsElement.innerHTML = analysisPvsMarkup();
   const fillElement = document.querySelector<HTMLSpanElement>('#analysis-eval-fill');
-  if (fillElement) fillElement.style.width = `${info ? analysisWhitePercent(info) : 50}%`;
+  if (fillElement) fillElement.style.width = `${primary ? analysisWhitePercent(primary) : 50}%`;
   const statusElement = document.querySelector<HTMLParagraphElement>('#analysis-status');
   if (statusElement) statusElement.textContent = analysisStatus;
 }
 
-function analysisArrowShape(): DrawShape | undefined {
-  if (!analysisMode || !analysisBestMove || !position) return undefined;
-  const move = parseUci(analysisBestMove);
-  if (!move || !('from' in move) || !('to' in move)) return undefined;
-  if (!position.isLegal(move)) return undefined;
-  return {
-    orig: makeSquare(move.from),
-    dest: makeSquare(move.to),
-    brush: 'green',
-  };
+function moveArrowShapes(
+  moverColor: 'white' | 'black',
+  brush: string,
+  uci: string | undefined,
+  modifiers?: { lineWidth?: number },
+): DrawShape[] {
+  if (!uci || !position) return [];
+  const move = parseUci(uci);
+  if (!move || !('from' in move) || !('to' in move)) return [];
+  if (!position.isLegal(move)) return [];
+  const orig = makeSquare(move.from);
+  const dest = makeSquare(move.to);
+  const shapes: DrawShape[] = [
+    {
+      orig,
+      dest,
+      brush,
+      ...(modifiers ? { modifiers } : {}),
+    },
+  ];
+  if ('promotion' in move && move.promotion) {
+    shapes.push({
+      orig: dest,
+      piece: { color: moverColor, role: move.promotion, scale: 0.8 },
+      brush: 'green',
+    });
+  }
+  return shapes;
+}
+
+function analysisEngineShapes(): DrawShape[] {
+  if (!analysisMode || !position) return [];
+  const pvs = sortedAnalysisPvs();
+  const primary = pvs[0];
+  const bestMove = primary?.pv[0] ?? analysisBestMove;
+  if (!primary || !bestMove) return [];
+  const mover = position.turn;
+  const shapes = moveArrowShapes(mover, 'paleBlue', bestMove);
+  const primaryEval = analysisEvalScore(primary);
+  for (const pv of pvs.slice(1)) {
+    const first = pv.pv[0];
+    if (!first || first === bestMove) continue;
+    const shift = povDiff(mover, primaryEval, analysisEvalScore(pv));
+    if (shift >= 0 && shift < 0.2) {
+      shapes.push(
+        ...moveArrowShapes(mover, 'paleGrey', first, {
+          lineWidth: Math.round(12 - shift * 50),
+        }),
+      );
+    }
+  }
+  return shapes;
 }
 
 function refreshAnalysisBoardShapes(): void {
   if (!ground || !analysisMode) return;
-  const shapes: DrawShape[] = [];
-  const arrow = analysisArrowShape();
-  if (arrow) shapes.push(arrow);
+  const shapes = analysisEngineShapes();
   if (keyboardCursor && boardCanMove) {
     shapes.push({
       orig: keyboardCursor,
@@ -448,7 +528,7 @@ function requestAnalysis(): void {
   if (!analysisMode || !position) return;
   const fen = makeFen(position.toSetup());
   if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) {
-    analysisEval = undefined;
+    analysisPvs = [];
     analysisBestMove = undefined;
     analysisStatus = position.isCheckmate()
       ? 'Checkmate'
@@ -469,8 +549,14 @@ function requestAnalysis(): void {
       onInfo: (info) => {
         if (!analysisMode || !position) return;
         if (info.fen !== makeFen(position.toSetup())) return;
-        analysisEval = info;
-        analysisBestMove = info.pv[0];
+        const index = info.multipv - 1;
+        if (index < 0 || index >= 3) return;
+        const existing = analysisPvs[index];
+        if (existing && existing.depth > info.depth) return;
+        const next = [...analysisPvs];
+        next[index] = info;
+        analysisPvs = next;
+        analysisBestMove = sortedAnalysisPvs()[0]?.pv[0];
         updateAnalysisPanelDom();
         refreshAnalysisBoardShapes();
       },
@@ -489,7 +575,7 @@ function requestAnalysis(): void {
       },
     });
   }
-  analysisEval = undefined;
+  analysisPvs = [];
   analysisBestMove = undefined;
   analysisStatus = 'Loading engine…';
   updateAnalysisPanelDom();
@@ -503,9 +589,14 @@ function enterAnalysis(): void {
   analysisMode = true;
   analysisBaseFen = makeFen(base.toSetup());
   analysisBaseLastMove = puzzle.prophylaxisUci;
-  analysisPast = [];
-  analysisMoves = [];
-  analysisEval = undefined;
+  analysisHistory = [
+    {
+      fen: analysisBaseFen,
+      ...(analysisBaseLastMove ? { lastMove: analysisBaseLastMove } : {}),
+    },
+  ];
+  analysisIndex = 0;
+  analysisPvs = [];
   analysisBestMove = undefined;
   analysisStatus = 'Loading engine…';
   position = base;
@@ -526,11 +617,11 @@ function exitAnalysis(): void {
   if (!analysisMode) return;
   analysisMode = false;
   analysisEngine?.stop();
-  analysisEval = undefined;
+  analysisPvs = [];
   analysisBestMove = undefined;
   analysisStatus = '';
-  analysisPast = [];
-  analysisMoves = [];
+  analysisHistory = [];
+  analysisIndex = 0;
   pendingPromotion = undefined;
   if (puzzle && session) {
     position = resumedPosition(puzzle, session);
@@ -540,28 +631,15 @@ function exitAnalysis(): void {
   render();
 }
 
-function undoAnalysis(): void {
+function stepAnalysis(delta: number): void {
   if (!analysisMode) return;
-  const previous = analysisPast.pop();
-  if (!previous) return;
-  analysisMoves.pop();
-  position = positionFromFen(previous.fen);
-  lastMoveUci = previous.lastMove;
-  boardGlyph = undefined;
-  pendingPromotion = undefined;
-  keyboardSelected = undefined;
-  render();
-  requestAnalysis();
-}
-
-function resetAnalysis(): void {
-  if (!analysisMode || !analysisBaseFen) return;
-  analysisPast = [];
-  analysisMoves = [];
-  analysisEval = undefined;
-  analysisBestMove = undefined;
-  position = positionFromFen(analysisBaseFen);
-  lastMoveUci = analysisBaseLastMove;
+  const nextIndex = analysisIndex + delta;
+  if (nextIndex < 0 || nextIndex >= analysisHistory.length) return;
+  analysisIndex = nextIndex;
+  const entry = analysisHistory[analysisIndex];
+  if (!entry) return;
+  position = positionFromFen(entry.fen);
+  lastMoveUci = entry.lastMove;
   boardGlyph = undefined;
   pendingPromotion = undefined;
   keyboardSelected = undefined;
@@ -747,9 +825,9 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
     analysisMode = false;
     analysisBaseFen = undefined;
     analysisBaseLastMove = undefined;
-    analysisPast = [];
-    analysisMoves = [];
-    analysisEval = undefined;
+    analysisHistory = [];
+    analysisIndex = 0;
+    analysisPvs = [];
     analysisBestMove = undefined;
     analysisStatus = '';
   }
@@ -1211,15 +1289,6 @@ function renderSummaryActions(): string {
   </div>`;
 }
 
-function renderAnalysisActions(): string {
-  return `<div class="summary-actions analysis-actions">
-    <button class="secondary-button" id="analysis-undo" ${analysisPast.length === 0 ? 'disabled' : ''}>Undo</button>
-    <button class="secondary-button" id="analysis-reset" ${analysisPast.length === 0 ? 'disabled' : ''}>Reset</button>
-    <button class="secondary-button" id="analysis-back">Back</button>
-    <button class="primary-button" id="next-puzzle">Next puzzle</button>
-  </div>`;
-}
-
 function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
   const puzzleNumber = puzzles.findIndex((item) => item.id === selectedPuzzle.id) + 1;
   const sourceLink = lichessLink(selectedPuzzle);
@@ -1357,12 +1426,12 @@ function render(): void {
                 ? renderPromotionChoice(pendingPromotion, solvingSide())
                 : ''}
             </div>
-            <section class="board-panel" aria-label="Puzzle controls">
-              ${renderPhaseSteps(session)}
-              ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
-              ${analysisMode
-                ? renderAnalysisActions()
-                : `<nav class="board-navigation" aria-label="Move history">
+            ${analysisMode
+              ? ''
+              : `<section class="board-panel" aria-label="Puzzle controls">
+                  ${renderPhaseSteps(session)}
+                  ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
+                  <nav class="board-navigation" aria-label="Move history">
                     <div class="board-nav-left">
                       <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
                       <button class="secondary-button" id="next-move" aria-label="Next move" ${failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
@@ -1374,20 +1443,20 @@ function render(): void {
                       ${renderNextButton()}
                     </div>
                   </nav>
-                  ${renderSummaryActions()}`}
-              <div class="answer-slot">${renderBoardAnswers(session)}</div>
-              ${hintEntries.length > 0
-                ? `<details class="hint-history"${hintsCollapsed ? '' : ' open'}>
-                    <summary>Hints (${hintEntries.length})</summary>
-                    <div class="hint-messages">${hintEntries
-                      .map(
-                        (entry) =>
-                          `<p class="hint-message">${entry.type ? `<span class="hint-type">${HINT_TYPE_LABELS[entry.type]}</span>` : ''}${escapeHtml(entry.text)}</p>`,
-                      )
-                      .join('')}</div>
-                  </details>`
-                : ''}
-            </section>
+                  ${renderSummaryActions()}
+                  <div class="answer-slot">${renderBoardAnswers(session)}</div>
+                  ${hintEntries.length > 0
+                    ? `<details class="hint-history"${hintsCollapsed ? '' : ' open'}>
+                        <summary>Hints (${hintEntries.length})</summary>
+                        <div class="hint-messages">${hintEntries
+                          .map(
+                            (entry) =>
+                              `<p class="hint-message">${entry.type ? `<span class="hint-type">${HINT_TYPE_LABELS[entry.type]}</span>` : ''}${escapeHtml(entry.text)}</p>`,
+                          )
+                          .join('')}</div>
+                      </details>`
+                    : ''}
+                </section>`}
           </div>
 
           <div class="side-column">
@@ -1454,10 +1523,7 @@ function render(): void {
       brush: keyboardSelected === keyboardCursor ? 'green' : 'blue',
     });
   }
-  if (analysisMode) {
-    const engineArrow = analysisArrowShape();
-    if (engineArrow) autoShapes.push(engineArrow);
-  }
+  if (analysisMode) autoShapes.push(...analysisEngineShapes());
   ground?.setAutoShapes(autoShapes);
   bindEvents();
   const retryButton = document.querySelector<HTMLButtonElement>('#retry-move');
@@ -1851,11 +1917,11 @@ function bindEvents(): void {
   document.querySelector<HTMLButtonElement>('#analysis-back')?.addEventListener('click', () => {
     exitAnalysis();
   });
-  document.querySelector<HTMLButtonElement>('#analysis-undo')?.addEventListener('click', () => {
-    undoAnalysis();
+  document.querySelector<HTMLButtonElement>('#analysis-prev')?.addEventListener('click', () => {
+    stepAnalysis(-1);
   });
-  document.querySelector<HTMLButtonElement>('#analysis-reset')?.addEventListener('click', () => {
-    resetAnalysis();
+  document.querySelector<HTMLButtonElement>('#analysis-next')?.addEventListener('click', () => {
+    stepAnalysis(1);
   });
 }
 
@@ -2097,11 +2163,14 @@ async function handleBoardMove(
       return;
     }
     const before = position;
-    analysisPast.push({
-      fen: makeFen(before.toSetup()),
-      ...(lastMoveUci ? { lastMove: lastMoveUci } : {}),
+    const notation = moveNotation(before, moveUci);
+    analysisHistory = analysisHistory.slice(0, analysisIndex + 1);
+    analysisHistory.push({
+      fen: makeFen(nextPosition.toSetup()),
+      lastMove: moveUci,
+      notation,
     });
-    analysisMoves.push({ uci: moveUci, notation: moveNotation(before, moveUci) });
+    analysisIndex = analysisHistory.length - 1;
     position = nextPosition;
     lastMoveUci = moveUci;
     boardGlyph = undefined;
