@@ -1113,6 +1113,23 @@ h2 {
   padding: 5px 10px;
 }
 
+.analysis-controls .analysis-icon-button {
+  display: inline-flex;
+  min-width: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.analysis-stop-square {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
 .error-toast {
   position: fixed;
   right: auto;
