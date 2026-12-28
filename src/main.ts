@@ -702,10 +702,9 @@ function buildAnalysisPaths(
   currentSession: SessionState,
 ): AnalysisEntry[][] {
   const frames = moveHistory(selectedPuzzle, currentSession);
-  const historyFrames = frames.filter(
-    (frame, index) => index === 0 || frame.token?.kind === 'history',
-  );
-  const blunderFrame = frames.find((frame) => frame.token?.kind === 'blunder');
+  const blunderIndex = frames.findIndex((frame) => frame.token?.kind === 'blunder');
+  const blunderFrame = blunderIndex >= 0 ? frames[blunderIndex] : undefined;
+  const historyFrames = blunderIndex >= 0 ? frames.slice(0, blunderIndex) : [];
   const preventiveFrame = frames.find((frame) => frame.token?.kind === 'preventive');
   const paths: AnalysisEntry[][] = [];
   for (const lineIndex of selectedPuzzle.tree.lines.keys()) {
