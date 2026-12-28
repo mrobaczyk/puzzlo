@@ -37,7 +37,7 @@ import {
   type SessionState,
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
-import { moveHistory } from './session/move-history';
+import { moveHistory, type MoveTokenRef } from './session/move-history';
 import { buildVariationTree, type VariationTreeChild, type VariationTreeNode } from './session/variation-tree';
 import './styles.css';
 
@@ -356,6 +356,7 @@ function renderLineMoves(
   showShape: boolean,
   fromIndex = 0,
   toIndex = line.moves.length,
+  highlightIndex?: number,
 ): string {
   const cursor = positionFromFen(selectedPuzzle.start.fen);
   applyUci(cursor, selectedPuzzle.start.blunderUci);
@@ -395,20 +396,27 @@ function renderLineMoves(
     }
     const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
     const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
-    tokens.push(`<span class="move-token">${escapeHtml(displayNotation)}${glyph}</span>`);
+    const isCurrent = highlightIndex === index;
+    tokens.push(
+      `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(displayNotation)}${glyph}</span>`,
+    );
   }
   return tokens.join('');
 }
 
-function renderBlunderMove(selectedPuzzle: Puzzle): string {
+function renderBlunderMove(selectedPuzzle: Puzzle, currentToken?: MoveTokenRef): string {
   const start = positionFromFen(selectedPuzzle.start.fen);
   const notation = moveNotation(start, selectedPuzzle.start.blunderUci);
   applyUci(start, selectedPuzzle.start.blunderUci);
   const kind = glyphKindForMove('blunder', start);
-  return `<span class="move-token">${escapeHtml(notationForGlyph(notation, kind))}</span>${glyphMarkup(kind)}`;
+  const isCurrent = currentToken?.kind === 'blunder';
+  return `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notationForGlyph(notation, kind))}</span>${glyphMarkup(kind)}`;
 }
 
-function renderPreventiveMoveLine(selectedPuzzle: Puzzle): string {
+function renderPreventiveMoveLine(
+  selectedPuzzle: Puzzle,
+  currentToken?: MoveTokenRef,
+): string {
   const start = positionFromFen(selectedPuzzle.start.fen);
   const notation = moveNotation(start, selectedPuzzle.prophylaxisUci);
   const evaluation =
@@ -417,7 +425,8 @@ function renderPreventiveMoveLine(selectedPuzzle: Puzzle): string {
       : selectedPuzzle.diagnosis === 'black-advantage'
         ? { symbol: '∓', label: 'Black is better', kind: 'black-better' }
         : { symbol: '=', label: 'Equal position', kind: 'equal' };
-  return `<span class="move-token">${escapeHtml(notation)}</span>
+  const isCurrent = currentToken?.kind === 'preventive';
+  return `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notation)}</span>
     <span class="move-glyph is-good" aria-label="Good move">!</span>
     <span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span>`;
 }
@@ -432,7 +441,10 @@ function renderFailedMove(currentPhase: SessionState['phase']): string {
     : '';
 }
 
-function renderGameHistoryLine(selectedPuzzle: Puzzle): string {
+function renderGameHistoryLine(
+  selectedPuzzle: Puzzle,
+  currentToken?: MoveTokenRef,
+): string {
   const history = selectedPuzzle.start.historyUci ?? [];
   if (history.length === 0) return '';
   const cursor = positionFromFen(INITIAL_FEN);
@@ -445,9 +457,9 @@ function renderGameHistoryLine(selectedPuzzle: Puzzle): string {
       cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
     const notation = `${prefix}${makeSan(cursor, move)}`;
     applyUci(cursor, moveUci);
-    const isLast = index === history.length - 1;
+    const isCurrent = currentToken?.kind === 'history' && currentToken.index === index;
     tokens.push(
-      `<span class="move-token${isLast ? ' is-current' : ''}">${escapeHtml(notation)}</span>`,
+      `<span class="move-token${isCurrent ? ' is-current' : ''}">${escapeHtml(notation)}</span>`,
     );
   }
   return `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${tokens.join('')}</span></div>`;
@@ -457,6 +469,7 @@ function renderMoveTree(
   selectedPuzzle: Puzzle,
   currentSession: SessionState,
   revealAll: boolean,
+  currentToken?: MoveTokenRef,
 ): string {
   const interactive = currentSession.phase === 'tree';
   const showShape =
@@ -479,6 +492,10 @@ function renderMoveTree(
     const lineIndex = representativeIndex(child.node.lineIndices);
     const line = lines[lineIndex];
     if (!line) return '';
+    const highlightIndex =
+      currentToken?.kind === 'line' && child.node.lineIndices.includes(currentToken.lineIndex)
+        ? currentToken.index
+        : undefined;
     const token = renderLineMoves(
       selectedPuzzle,
       line,
@@ -488,6 +505,7 @@ function renderMoveTree(
       showShape,
       depth,
       depth + 1,
+      highlightIndex,
     );
     return token || '<span class="move-token move-slot" aria-label="Unplayed move"></span>';
   }
@@ -498,6 +516,10 @@ function renderMoveTree(
     const solved = currentSession.solvedLines[lineIndex];
     const active = currentSession.activeLine === lineIndex;
     const locked = currentSession.activeLine !== null && !active;
+    const highlightIndex =
+      currentToken?.kind === 'line' && currentToken.lineIndex === lineIndex
+        ? currentToken.index
+        : undefined;
     const suffixMoves = renderLineMoves(
       selectedPuzzle,
       line,
@@ -506,6 +528,8 @@ function renderMoveTree(
       revealAll,
       showShape,
       depth,
+      line.moves.length,
+      highlightIndex,
     );
     const failed =
       active && failedMove?.phase === 'tree'
@@ -568,7 +592,7 @@ function renderMoveTree(
   }
 
   const preventiveLine = revealAll
-    ? `<div class="branch-fork"><div class="branch-line preventive-line">${renderPreventiveMoveLine(selectedPuzzle)}</div></div>`
+    ? `<div class="branch-fork"><div class="branch-line preventive-line">${renderPreventiveMoveLine(selectedPuzzle, currentToken)}</div></div>`
     : '';
   const blunderTree = treeMarkup.startsWith('<button')
     ? `<div class="branch-list">${treeMarkup}</div>`
@@ -577,24 +601,16 @@ function renderMoveTree(
   return `
     <section class="move-tree" aria-label="Move tree">
       <h3 class="move-tree-heading">Move tree</h3>
-      ${renderGameHistoryLine(selectedPuzzle)}
+      ${renderGameHistoryLine(selectedPuzzle, currentToken)}
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
-          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle)}</div>
+          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle, currentToken)}</div>
           ${blunderTree}
         </div>
         ${preventiveLine}
       </div>
     </section>
   `;
-}
-
-function renderSolutionReveal(selectedPuzzle: Puzzle): string {
-  const positionBeforeBlunder = positionFromFen(selectedPuzzle.start.fen);
-  const preventiveMove = parseUci(selectedPuzzle.prophylaxisUci);
-  if (!preventiveMove) throw new Error(`Invalid preventive move in puzzle ${selectedPuzzle.id}`);
-  const preventiveSan = makeSan(positionBeforeBlunder, preventiveMove);
-  return `<p class="solution-reveal">Preventive move: <strong>${escapeHtml(preventiveSan)}</strong></p>`;
 }
 
 function renderNextButton(): string {
@@ -635,7 +651,10 @@ function renderBoardActions(): string {
   return actions.join('');
 }
 
-function renderPhase(currentSession: SessionState | undefined = session): string {
+function renderPhase(
+  currentSession: SessionState | undefined = session,
+  currentToken?: MoveTokenRef,
+): string {
   const selectedPuzzle = puzzle;
   if (!selectedPuzzle || !currentSession) return '<p>Select a puzzle to begin.</p>';
 
@@ -661,7 +680,7 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
     return `
       <p>You play <strong>${playerColor}</strong>. <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
-      ${renderGameHistoryLine(selectedPuzzle)}
+      ${renderGameHistoryLine(selectedPuzzle, currentToken)}
       <div class="answer-grid">
         ${answerButton(winningAnswer, "I'm winning")}
         ${answerButton('balanced', "It's equal")}
@@ -683,7 +702,7 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     return `
       <p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
       <p>${treeInstruction}</p>
-      ${renderMoveTree(selectedPuzzle, currentSession, false)}
+      ${renderMoveTree(selectedPuzzle, currentSession, false, currentToken)}
       ${renderFailedMove(currentSession.phase)}
     `;
   }
@@ -693,7 +712,7 @@ function renderPhase(currentSession: SessionState | undefined = session): string
       positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
     return `
       <p>You now move <strong>${opponentColor}</strong> pieces. Return to the position before the blunder and find the move that avoids it.</p>
-      ${renderMoveTree(selectedPuzzle, currentSession, false)}
+      ${renderMoveTree(selectedPuzzle, currentSession, false, currentToken)}
       ${renderFailedMove(currentSession.phase)}
     `;
   }
@@ -702,8 +721,7 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     return `
       <p class="phase-kicker">PUZZLE ENDED</p>
       <h2>Solution</h2>
-      ${renderMoveTree(selectedPuzzle, currentSession, true)}
-      ${renderSolutionReveal(selectedPuzzle)}
+      ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
       <button class="primary-button" id="next-puzzle">Next puzzle</button>
     `;
   }
@@ -712,8 +730,7 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     <p class="phase-kicker">PUZZLE COMPLETE</p>
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
-    ${renderMoveTree(selectedPuzzle, currentSession, true)}
-    ${renderSolutionReveal(selectedPuzzle)}
+    ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
     <button class="primary-button" id="next-puzzle">Next puzzle</button>
   `;
 }
@@ -787,6 +804,7 @@ function render(): void {
     (session?.phase === 'tree' && session.activeLine !== null);
   const frames = puzzle && session ? moveHistory(puzzle, session) : [];
   const currentIndex = historyIndex ?? frames.length - 1;
+  const currentToken = frames[currentIndex]?.token;
   const reviewing = historyIndex !== null;
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
   if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
@@ -870,7 +888,7 @@ function render(): void {
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
             <section class="interaction-panel" aria-label="Puzzle interaction" ${awaitingFeedback || reviewing ? 'inert' : ''}>
-              <div id="phase-content" class="phase-content">${renderPhase(displaySession)}</div>
+              <div id="phase-content" class="phase-content">${renderPhase(displaySession, currentToken)}</div>
               <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
             </section>
           </div>

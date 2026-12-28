@@ -563,8 +563,8 @@ h2 {
   margin: 4px 0 0 4px;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .branch-list {
@@ -612,8 +612,8 @@ h2 {
   background: #131a15;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .game-history-moves {
@@ -630,7 +630,7 @@ h2 {
 .move-tree-heading {
   margin: 14px 0 0;
   color: #dce5de;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .branch-button {
@@ -659,8 +659,8 @@ h2 {
   min-height: 18px;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .branch-fork > .branch-list {
@@ -673,8 +673,8 @@ h2 {
   gap: 4px;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .blunder-move,
@@ -738,14 +738,6 @@ h2 {
   min-height: 1.65em;
   border: 1px dashed #647253;
   background: #19211c;
-}
-
-.solution-reveal {
-  margin: 8px 0;
-  padding: 9px 11px;
-  border-left: 2px solid var(--green);
-  background: #20291d;
-  color: #d6e4c8 !important;
 }
 
 .move-token.is-current {
