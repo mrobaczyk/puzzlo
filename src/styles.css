@@ -695,6 +695,12 @@ h2 {
   font-size: 13px;
 }
 
+.move-tree-empty {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .branch-button {
   position: relative;
   display: grid;

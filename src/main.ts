@@ -897,7 +897,6 @@ function renderPhaseInstruction(
       positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
     return `
       <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
-      ${renderGameHistoryLine(selectedPuzzle, currentToken)}
     `;
   }
 
@@ -944,7 +943,14 @@ function renderPhaseTree(
   currentToken?: MoveTokenRef,
 ): string {
   const selectedPuzzle = puzzle;
-  if (!selectedPuzzle || !currentSession || currentSession.phase === 'diagnosis') return '';
+  if (!selectedPuzzle || !currentSession) return '';
+  if (currentSession.phase === 'diagnosis') {
+    const historyLine = renderGameHistoryLine(selectedPuzzle, currentToken);
+    return `<section class="move-tree" aria-label="Move tree">
+      <h3 class="move-tree-heading">Move tree</h3>
+      ${historyLine || '<p class="move-tree-empty">Game moves will appear here when available.</p>'}
+    </section>`;
+  }
   const revealAll = currentSession.phase === 'complete' || currentSession.phase === 'given-up';
   return `${renderMoveTree(selectedPuzzle, currentSession, revealAll, currentToken)}${renderFailedMove(currentSession.phase)}`;
 }
@@ -1129,11 +1135,9 @@ function render(): void {
             <aside class="session-card meta-card">
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
-            ${phaseTreeMarkup
-              ? `<section class="interaction-panel" aria-label="Move tree" ${reviewing ? 'inert' : ''}>
-                  ${phaseTreeMarkup}
-                </section>`
-              : ''}
+            <section class="interaction-panel" aria-label="Move tree" ${reviewing ? 'inert' : ''}>
+              ${phaseTreeMarkup}
+            </section>
           </div>
         </section>
       </main>
