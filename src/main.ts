@@ -614,11 +614,13 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     };
     const playerSide = solvingSide();
     const playerColor = playerSide === 'white' ? 'White' : 'Black';
+    const sideToMove =
+      positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
     const winningAnswer: Diagnosis = playerSide === 'white' ? 'white-advantage' : 'black-advantage';
     const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
     return `
       <h2>Position assessment</h2>
-      <p>You play <strong>${playerColor}</strong>. How would you evaluate the position before the blunder?</p>
+      <p>You play <strong>${playerColor}</strong>. <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
       <div class="answer-grid">
         ${answerButton(winningAnswer, "I'm winning")}
         ${answerButton('balanced', "It's equal")}
@@ -763,6 +765,17 @@ function render(): void {
   const canMove = Boolean(
     isActive && position && !awaitingFeedback && !reviewing && !previewingPhase,
   );
+  const turnIndicator = (() => {
+    if (!displayedPosition) return '';
+    if (displayedPosition.isCheckmate()) {
+      return '<span class="turn-indicator is-over" role="status"><span class="turn-dot is-over"></span>Checkmate</span>';
+    }
+    if (displayedPosition.isStalemate()) {
+      return '<span class="turn-indicator is-over" role="status"><span class="turn-dot is-over"></span>Stalemate</span>';
+    }
+    const color = displayedPosition.turn;
+    return `<span class="turn-indicator" role="status"><span class="turn-dot is-${color}"></span>${color === 'white' ? 'White' : 'Black'} to move</span>`;
+  })();
   const preserveBoard = Boolean(ground && previousBoard);
   if (ground && !preserveBoard) {
     ground.destroy();
@@ -794,6 +807,7 @@ function render(): void {
               <nav class="board-navigation" aria-label="Move history">
                 <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
                 <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                ${turnIndicator}
                 ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
                 ${renderNextButton()}
               </nav>
