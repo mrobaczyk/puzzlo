@@ -5,7 +5,7 @@
 **Puzzlo** to aplikacja webowa (*mobile-first*) do treningu kalkulacji szachowej. Docelowo będzie PWA hostowaną na **GitHub Pages**, a większe paczki danych będą publikowane w **GitHub Releases**.
 
 * **Główny tryb:** `Extended` + pełne drzewko wariantów (nacisk na analitykę i szukanie „jedynego ruchu”, bez trybu *ChessTempo*).
-* **Pierwszy etap/testy:** `5–10` zadań w małym, wersjonowanym zbiorze testowym. Wystarczy to do sprawdzenia przepływu aplikacji, filtrowania i zapisu postępu; na tym etapie nie potrzeba pełnej bazy, shardów ani GitHub Releases.
+* **Pierwszy etap/testy (stan obecny):** `178` zadań w lokalnym, wersjonowanym zbiorze (100 wygranych, 78 remisów: 13 wygranych pozycyjnych/materialnych, 73 remisy pozycyjne i 5 remisów przez niewystarczający materiał). Wystarcza to do sprawdzenia przepływu aplikacji, filtrowania i zapisu postępu; pełna baza, shardy i GitHub Releases są nadal osobnym etapem.
 * **Docelowe skalowanie:** po sprawdzeniu pionowego wycinka można przygotować większy zbiór (początkowy cel: ok. `10 000` zadań) z bazy Lichess (`lichess_db_puzzle.csv.zst`, CC0-1.0), podzielony na shardy. To osobny etap, nie warunek rozpoczęcia prac.
 * **Świadomie pominięte w MVP:** logowanie, konta, backend, rankingi (gracza i zadań), komentarze, głosowanie na motywy, monetyzacja/płatności.
 * **Pamięć lokalna:** `IndexedDB` (`puzzlo_db`, v1) za interfejsem `ProgressStore` + eksport/import JSON (`merge` / `replace`).
@@ -19,14 +19,13 @@ Oceny są w centypionach i znormalizowane do perspektywy strony, która ma wykon
 
 Zadanie kwalifikuje się tylko wtedy, gdy przed błędem pozycja jest wyrównana albo przewagę ma strona, która popełnia błąd. Odrzucamy zadania, w których już przed błędem istotną przewagę ma rozwiązujący — nawet jeśli błąd prowadzi do wymuszonego mata. Ocena kandydata i ruchu profilaktycznego musi być zgodna z przyjętym progiem diagnozy `±1.5` piona; wynik bliski progu lub niepewny należy sprawdzić głębiej.
 
-* **Wygrana pozycyjna lub materialna (`goal: "win"`):** `PV1 >= +3.0` **oraz** `PV2 <= 0.0`; zasada jednego dobrego ruchu dotyczy tej kategorii.
-* **Ratunek remisu (`goal: "draw"`):** `PV1 >= -0.1` (lub wymuszony remis/korzystniejszy wynik) **oraz** `PV2 <= -3.0`.
-* **Wykorzystanie błędu prowadzącego do mata (`goal: "win"`):** po błędzie silnik wskazuje wymuszony mat dla rozwiązującego, a pozycja przed błędem spełnia powyższy warunek. Nie wymagamy `PV2 <= 0.0`: także drugi ruch może wygrywać, a nawet prowadzić do mata.
-* Błąd powinien istotnie pogarszać pozycję strony, która go popełniła. Ruch profilaktyczny musi być od niego lepszy i według oceny silnika zachować co najmniej równowagę z perspektywy broniącego się, zgodnie z progiem diagnozy. Samo uniknięcie szybkiego mata przy zachowaniu istotnej przewagi rozwiązującego nie wystarcza. Ocena w granicach progu jest heurystyką, a nie dowodem teoretycznego remisu.
-* W zadaniach matowych należy uwzględnić alternatywne ruchy prowadzące do mata, zamiast uznawać je automatycznie za błędne. Generator i model sesji wymagają rozbudowy do akceptowania wielu poprawnych ruchów w tej samej pozycji; obecny prototyp sprawdza jedną wskazaną kontynuację aktywnej linii i nie realizuje jeszcze tego wymagania. Weryfikacja obejmuje legalne odpowiedzi obronne i dostępne ruchy rozwiązującego, z podaniem głębokości i ograniczeń analizy; sama główna linia silnika nie dowodzi kompletności.
-* **Weryfikacja dwuetapowa w precompute:**
-  1. Szybki filtr (np. głębokość 12–14, lekki bufor `±0.3` / `±0.5` cp-equivalent).
-  2. Weryfikacja twarda (głębokość 18+, `MultiPV >= 2`) na progach właściwych dla danej kategorii; maty ocenia się osobno od progów centypionowych.
+* **Wygrana pozycyjna lub materialna (`goal: "win"`):** na każdym ruchu rozwiązującego ruch z linii musi być `PV1 >= +3.0`, a `PV2 <= 0.0`; zasada jednego dobrego ruchu obowiązuje też na kolejnych ruchach w gałęzi.
+* **Wykorzystanie błędu prowadzącego do mata (`goal: "win"`):** `PV1` musi być wymuszonym matem dla rozwiązującego, a `PV2 <= 0.0` również w matach — drugi ruch nie może być wygrywający ani matujący.
+* **Ratunek remisu (`goal: "draw"`):** po błędzie i na końcu linii ocena z perspektywy rozwiązującego musi mieścić się w granicach `±0.50` piona, a każdy ruch rozwiązującego musi być `PV1` z zapasem `PV1 - PV2 >= 2.50` piona. Dopuszczalne są też wymuszone remisy przez niewystarczający materiał (obecnie 5 zadań; zadań kończących się patem obecnie nie ma w zbiorze).
+* **Ruch profilaktyczny:** wybrany ruch musi być `PV1` w pozycji przed błędem i spełniać próg diagnozy `±1.5` piona. Drugi ruch musi być jednoznacznie zły: dla diagnozy `balanced` `PV2 <= -1.5` piona, a dla przewagi strony popełniającej błąd `PV2 <= 0.0`. Jeśli najlepszy ruch przed błędem już faworyzuje rozwiązującego, zadanie odpada.
+* Błąd powinien istotnie pogarszać pozycję strony, która go popełniła. Ruch profilaktyczny musi być jedynym ruchem utrzymującym wymagany wynik; ocena w granicach progu jest heurystyką, a nie dowodem teoretycznego remisu.
+* **Jeden poprawny ruch w modelu:** model sesji i drzewka obsługuje jeden poprawny ruch na węźle. Zadania z alternatywnymi wygrywającymi, remisowymi lub matującymi ruchami są odrzucane podczas kuracji (`PV2 > 0` lub brak wymaganego zapasu), a nie prezentowane jako w pełni obsłużone. Obsługa wielu akceptowanych ruchów w jednym węźle pozostaje poza zakresem.
+* **Weryfikacja:** filtr szybki używa głębokości 12–14, a weryfikacja twarda — głębokości 16 z `MultiPV = 3`; cały zbiór 178 zadań został sprawdzony na każdym ruchu rozwiązującego i profilaktycznym. Przy skalowaniu można podnieść weryfikację do głębokości 18+.
 * Progi są heurystyką selekcji, nie dowodem teoretycznej poprawności. Niepewne wyniki silnika należy odrzucić lub zweryfikować głębiej, zamiast automatycznie uznawać je za rozwiązanie.
 
 ### Limity i reguły przycinania drzewka wariantów
@@ -34,9 +33,9 @@ Zadanie kwalifikuje się tylko wtedy, gdy przed błędem pozycja jest wyrównana
 * Maksymalna głębokość gałęzi: `<= 15` półruchów (preferowane `12–15`).
 * Maksymalna liczba odpowiedzi obronnych przeciwnika na węzeł: `2–3` (sortowane od najtwardszej obrony wg silnika, bez śmieciowych gałęzi).
 * Ograniczenia drzewka dotyczą prezentowanych wariantów, nie zwalniają z weryfikacji innych legalnych obron przy ocenie, czy mat jest wymuszony. Nie należy nazywać ograniczonego drzewka pełnym; gałąź ucięta przed matem wymaga wskazania ograniczenia, a nie udawania zakończonej sekwencji matowej.
-* **Warunek rozwijania węzła gracza:** dla kategorii z zasadą jednego dobrego ruchu rozwijamy wyłącznie węzły spełniające progi `PV1/PV2`. W zadaniach matowych nie stosujemy tego ograniczenia: należy reprezentować i akceptować zweryfikowane alternatywne ruchy matujące. Dopóki prototyp nie obsługuje alternatyw w jednym węźle, nie przedstawiamy jego listy wariantów jako kompletnej ani nie twierdzimy, że odrzucane legalne wygrane ruchy są obiektywnie błędne.
+* **Warunek rozwijania węzła gracza:** reguła jednego dobrego ruchu (`PV1` z linii, `PV2 <= 0.0`) obowiązuje wszystkie kategorie, w tym maty. Nie rozwijamy węzłów z alternatywnymi wygrywającymi, remisowymi lub matującymi ruchami — takie zadania są odrzucane na etapie weryfikacji.
 * **Gałęzie z tym samym ruchem:** nie odrzucamy odpowiedzi przeciwnika tylko dlatego, że wymuszają ten sam pierwszy ruch gracza. Różne odpowiedzi mogą prowadzić do innych pozycji i dalszych wariantów, więc ich pominięcie zaniżałoby drzewko. Deduplikować wolno wyłącznie równoważne pozycje/warianty według jawnie zdefiniowanego klucza, nigdy na podstawie samego `moveUci`.
-* **Faza 4 (profilaktyka):** osobna weryfikacja ruchu obronnego przeciwnika przed błędem (`bestMoveUci`, `secondBestEvalCp`), w tym zachowania co najmniej równowagi.
+* **Faza 4 (profilaktyka):** osobna weryfikacja ruchu obronnego strony popełniającej błąd przed błędem (`bestMoveUci`, `secondBestEvalCp`), w tym jedyności ruchu według progów z sekcji wyżej.
 
 ### Klasyfikacja typu ruchu (`moveKind`)
 
@@ -58,24 +57,24 @@ Wyliczana statycznie w `precompute_shards.py` na obiekcie `chess.Board` przed `b
 
 ### System podpowiedzi (losowanie bez powtórek)
 
-* **Faza 3 (atak/drzewko):** pula z `hints.enabledTypes`:
+* **Faza 3 (atak/drzewko):** pula z `hints` (typy: `themes`, `moveKind`, `piece`, `goal`; podpowiedź o kształcie drzewa `treeShape` została usunięta):
   * `themes` — motywy z CSV Lichess,
   * `moveKind` — charakter szukanego ruchu (`capture` / `check` / `capture_check` / `quiet`),
   * `piece` — podświetlenie pola startowego bierki z UCI,
   * `goal` — `win` / `draw`.
-* **Faza 4 (obrona):** pula z `hints.phase4EnabledTypes` (`piece`, `goal`, opcjonalnie `moveKind`).
-* Nigdy nie zwracaj pustej podpowiedzi; każde kolejne kliknięcie losuje z niewykorzystanej reszty.
+* **Faza 4 (obrona):** pula z `prophylaxisHints` (`piece`, `goal`, `moveKind`).
+* Nigdy nie zwracaj pustej podpowiedzi; każde kolejne kliknięcie losuje z niewykorzystanej reszty. Stan wykorzystania jest zapisywany w `SessionState` (`hintsUsed`, `positionHintsUsed`, `prophylaxisHintsUsed`, `hintVersion: 4`).
 
 ---
 
 ## 4. Architektura i stack techniczny
 
-* **Frontend:** Vite + TypeScript + PWA (`manifest.webmanifest` + Service Worker z wersjonowaniem cache).
-* **Szachownica:** `chessground` (GPL-3.0).
-* **Logika szachowa:** `chessops` (GPL-3.0) — walidacja ruchów, odtwarzanie FEN w locie, SAN/UCI.
+* **Frontend:** Vite + TypeScript; workflow GitHub Pages publikuje build dla `/puzzlo/`. PWA (`manifest.webmanifest` + Service Worker) pozostaje do dodania.
+* **Szachownica:** `@lichess-org/chessground` 10.5.0 z assetami i glifami Lichess (GPL-3.0): współrzędne, podświetlenia, strzałki/kółka, glify SVG.
+* **Logika szachowa:** `chessops` 0.15.2 (GPL-3.0) — walidacja ruchów, FEN, SAN/UCI, detekcja mata/patu/niewystarczającego materiału.
 * **Grafiki bierek:** SVG z ekosystemu Lichess (z zachowaniem atrybucji właściwej dla zestawu).
-* **Silnik w przeglądarce:** **jednowątkowy Stockfish WASM** w Web Workerze (kompatybilny z GitHub Pages bez nagłówków COOP/COEP), uruchamiany na żądanie użytkownika.
-* **Pipeline precompute:** Python 3.10+ (`python-chess`, `zstandard`) + lokalny Stockfish UCI (`MultiPV`) + walidator `validate_manifest.py`.
+* **Silnik w przeglądarce (zaimplementowany):** portable `stockfish.js` 10.0.2 WASM w Web Workerze, kompatybilny z GitHub Pages bez COOP/COEP, `MultiPV = 3`: start od `depth 16`, ciągłe pogłębianie `go infinite` przyciskiem `+` do zatrzymania `Stop`, ocena, 3 linie PV, eval gauge i strzałki Lichess.
+* **Pipeline precompute (planowany):** Python 3.10+ (`python-chess`, `zstandard`) + lokalny Stockfish UCI (`MultiPV`) + walidator `validate_manifest.py`. Obecnie dostępny jest jedynie skrypt `scripts/evaluate-puzzles.ts` do lokalnej oceny zbioru.
 
 ---
 
@@ -83,55 +82,36 @@ Wyliczana statycznie w `precompute_shards.py` na obiekcie `chess.Board` przed `b
 
 ### 5.1. Rekord zadania (JSON; na początku lokalny plik testowy, docelowo shardy)
 
-Kontrakt pozycji: `start.fen` to pozycja **przed** błędem, a `start.blunderUci` jest ruchem strony na posunięciu. Po tym ruchu na posunięciu jest strona rozwiązująca zadanie; od jej perspektywy określone jest `goal`. `defensePhase.fen` wskazuje pozycję przed błędem, w której strona popełniająca błąd ma znaleźć ruch profilaktyczny. Drzewko kary zaczyna się po wykonaniu błędu. `evalBeforeCp` i `evalAfterBlunderCp` są ocenami odpowiednich pozycji z perspektywy strony na posunięciu w każdej z nich. `bestEvalCp` i `secondBestEvalCp` są ocenami kandydatów na ruch z perspektywy strony wybierającej ruch. Generator musi stosować te konwencje konsekwentnie.
+Aktualny kontrakt (`src/domain/puzzle.ts`):
 
-W docelowym kontrakcie należy osobno reprezentować wyniki matowe wraz z liczbą ruchów i stroną matującą, zamiast kodować mata jako zwykłą wartość centypionową. Drzewko musi obsługiwać wiele akceptowanych ruchów w jednym węźle. Poniższy przykład pokazuje tylko dotychczasowy wariant kontraktu i wymaga dostosowania przed wdrożeniem tych rozszerzeń.
+Kontrakt pozycji: `start.fen` to pozycja **przed** błędem, a `start.blunderUci` jest ruchem strony na posunięciu. Po tym ruchu na posunięciu jest strona rozwiązująca zadanie; od jej perspektywy określone jest `goal`. Drzewko kary zaczyna się po wykonaniu błędu. Ruch profilaktyczny jest wskazywany przez `prophylaxisUci` w pozycji `start.fen`.
 
 ```json
 {
   "id": "string",
-  "source": "lichess_puzzle_db",
   "rating": 1840,
   "themes": ["fork"],
+  "source": "lichess-game",
+  "sourceGameUrl": "https://lichess.org/game/...",
   "goal": "win",
+  "diagnosis": "balanced",
   "start": {
     "fen": "string",
-    "turn": "w",
     "blunderUci": "string",
-    "blunderSan": "string",
-    "evalBeforeCp": 0,
-    "evalAfterBlunderCp": 0
-  },
-  "defensePhase": {
-    "fen": "string",
-    "expectedGoal": "draw",
-    "bestMoveUci": "string",
-    "bestMoveSan": "string",
-    "moveKind": "quiet",
-    "bestEvalCp": 0,
-    "secondBestEvalCp": 0,
-    "hintAllowedTypes": ["piece", "goal", "moveKind"]
+    "historyUci": ["e2e4", "e7e5"]
   },
   "tree": {
-    "maxPly": 5,
-    "nodeCount": 4,
-    "branchCount": 1,
-    "leafCount": 2,
-    "root": {
-      "moveUci": "string",
-      "moveSan": "string",
-      "moveKind": "capture_check",
-      "evalCp": 0,
-      "isSolution": true,
-      "replies": []
-    }
+    "lines": [
+      { "id": "main", "moves": ["e2e4", "e7e5"] }
+    ]
   },
-  "hints": {
-    "enabledTypes": ["themes", "moveKind", "piece", "goal"],
-    "phase4EnabledTypes": ["piece", "goal", "moveKind"]
-  }
+  "prophylaxisUci": "string",
+  "hints": ["themes", "moveKind", "piece", "goal"],
+  "prophylaxisHints": ["piece", "goal", "moveKind"]
 }
 ```
+
+Pola `sourceGameUrl` i `start.historyUci` są opcjonalne. Obecny rekord nie zawiera pól `defensePhase` ani `eval*` — weryfikacja silnika odbywa się offline, a typ ruchu do podpowiedzi jest wyliczany w runtime (`src/session/hints.ts`). Docelowy kontrakt shardów z manifestem (§5.2) pozostaje do wdrożenia w etapie skalowania.
 
 ### 5.2. `manifest.json` (dopiero po przejściu z małego zbioru na shardy)
 
@@ -145,6 +125,10 @@ W docelowym kontrakcie należy osobno reprezentować wyniki matowe wraz z liczb�
 
 ### 5.3. `IndexedDB` (`puzzlo_db`, v1) + `ProgressStore`
 
+Obecnie `IndexedDbProgressStore` (`src/storage/progress-store.ts`) obsługuje tabele `puzzle_progress` i `attempts` oraz metody `getProgress`, `getProgressMap`, `upsertProgress`, `listCompletedIds`, `recordAttempt`, `listRecentAttempts`.
+
+Docelowy zakres (do uzupełnienia):
+
 * `puzzle_progress` (`keyPath: "puzzleId"`, indeksy: `by_status`, `by_updated_at`, `by_rating`)
 * `attempts` (`keyPath: "attemptId"`, indeksy: `by_puzzle_id`, `by_timestamp`)
 * `filter_presets` (`keyPath: "id"`, indeksy: `by_updated_at`)
@@ -154,6 +138,8 @@ W docelowym kontrakcie należy osobno reprezentować wyniki matowe wraz z liczb�
 ---
 
 ## 6. Filtrowanie i losowanie po stronie klienta
+
+Stan obecny: `filterPuzzles` oraz `chooseRandomPuzzle` (`src/data/filter-puzzles.ts`) są zaimplementowane i testowane; pełny interfejs filtrów, presety oraz shardy z manifestem pozostają do podłączenia.
 
 1. **Etap testowy:** wczytanie małego lokalnego zbioru zadań; bez manifestu, shardów i pobierania z Releases.
 2. **Etap skalowania:** zawężenie listy shardów z `manifest.json` po `ratingMin`/`ratingMax` oraz `goalCounts`.
@@ -167,36 +153,31 @@ W docelowym kontrakcie należy osobno reprezentować wyniki matowe wraz z liczb�
 
 ### Krok 1: Mały zestaw testowy i pionowy wycinek
 
-* Przygotować `5–10` poprawnych, małych zadań testowych o różnorodnych cechach (co najmniej różne cele, motywy i typy ruchów); najpierw mogą być wpisane ręcznie, bez przetwarzania pełnego CSV ani pracy silnika.
-* Zbudować i przetestować przepływ jednego zadania od diagnozy przez błąd i drzewko do profilaktyki; dodać wąskie testy reguł szachowych i przejść faz.
-* Sprawdzać diagnozę przed błędem i ocenę po ruchu profilaktycznym. Odrzucać zadania, w których rozwiązujący już przed błędem ma istotną przewagę albo profilaktyka jej nie zapobiega, w tym zadania kończące się matem.
-* Na tym etapie ładować dane lokalnie. Nie wymagać generatora shardów, GitHub Releases, GitHub Actions ani deployu.
+* **Zrealizowane:** lokalny zbiór 178 zadań (100 wygranych, 78 remisów) z historiami partii, drzewkami wariantów i zweryfikowanymi ruchami; przepływ diagnoza → blunder → drzewko → profilaktyka oraz testy reguł i przejść faz.
+* **Zrealizowane:** walidacja legalności, Stockfish depth 16 na każdym ruchu rozwiązującego i profilaktycznym, progi jednego dobrego ruchu także dla matów; zadania z alternatywnymi dobrymi ruchami są odrzucane.
+* **Stan:** dane ładowane są lokalnie; nie ma jeszcze generatora shardów, GitHub Releases ani pełnej bazy.
 
 ### Krok 2: Warstwa danych i postęp lokalny
 
-* Ujednolicić nazewnictwo pod **Puzzlo** (`DB_NAME = "puzzlo_db"`, `datasetId = "puzzlo-extended-tree"`).
-* Dodać selektor małego zbioru obsługujący filtry `ratingMin/Max`, `goal`, `themes` (`AND`/`OR`) oraz `excludeCompleted`.
-* Zaimplementować `IndexedDbProgressStore` i eksport/import JSON (`merge` / `replace`); cache manifestu i shardów odłożyć do etapu skalowania.
+* **Zrealizowane częściowo:** nazewnictwo `puzzlo_db`/`puzzlo-extended-tree`, `filterPuzzles` (`ratingMin/Max`, `goal`, `themes` AND/OR, `excludeCompleted`) i podstawowy `IndexedDbProgressStore` (`puzzle_progress`, `attempts`).
+* **Do uzupełnienia:** podłączenie filtrów do UI, presety, eksport/import JSON (`merge` / `replace`), cache manifestu i shardów.
 
 ### Krok 3: Szachownica i silnik w przeglądarce
 
-* W `BoardController.ts` użyć `makeFen(this.pos.toSetup())` z `chessops/fen` do serializacji pozycji.
-* Zapewnić poprawne odtwarzanie pozycji wzdłuż `activePath` w fazie `tree` (z wyłączeniem ostatniego ruchu gracza do wykonania).
-* Silnik WASM podłączyć tylko wtedy, gdy funkcja analizy w aplikacji jest wymagana; pipeline generowania zadań korzysta z lokalnego Stockfisha niezależnie od silnika przeglądarkowego.
+* **Zrealizowane:** plansza i logika znajdują się w `src/main.ts`, `src/chess/position.ts` (`makeFen`, `applyUci`, `replayMoves`) oraz `src/chess/board-glyph.ts`; działają `@lichess-org/chessground`, koordynaty, podświetlenia, strzałki/kółka i glify Lichess.
+* **Zrealizowane:** silnik WASM (`src/engine/stockfish-wasm.ts`) uruchamiany jest na żądanie w analizie po ukończeniu/oddaniu zadania: 3 linie PV, eval gauge, strzałki Lichess, `+` (`go infinite`) i Stop; pipeline generowania zadań pozostaje poza aplikacją.
 
-### Krok 4: Integracja `ExtendedSessionMachine` z UI i hintami
+### Krok 4: Integracja `session-machine` z UI i hintami
 
-* Rozszerzyć `HintType` o `"moveKind"` w `ExtendedSessionMachine.ts`.
-* Obsłużyć wyświetlanie podpowiedzi (`themes`, `moveKind`, `piece`, `goal`) z losowaniem bez powtórek.
-* Po każdym ruchu w fazie 3/4 oraz po użyciu podpowiedzi zapisywać aktualny `PuzzleProgress` w `IndexedDbProgressStore`.
-* Dodać widok drzewka/gałęzi (przełączanie otwartych wariantów w fazie 3).
-* Rozszerzyć model drzewka i sesji o wiele poprawnych ruchów w jednym węźle, zanim zadania wymagające alternatywnych matów będą przedstawiane jako w pełni obsłużone.
+* **Zrealizowane:** `HintType` obejmuje `goal`, `themes`, `moveKind`, `piece` (podpowiedź `treeShape` usunięta); logika w `src/session/hints.ts`, stan sesji w `src/session/session-machine.ts`, `hintVersion: 4`.
+* **Zrealizowane:** losowanie podpowiedzi bez powtórek, zapis `PuzzleProgress` w `IndexedDbProgressStore`, widok drzewka wariantów i historia ruchów.
+* **Decyzja:** model pozostaje przy jednym poprawnym ruchu na węźle; zadania z alternatywnymi wygrywającymi/remisowymi/matującymi ruchami są odrzucane w kuracji, zamiast być przedstawiane jako obsługiwane.
 
 ### Krok 5: Pipeline, skalowanie i publikacja
 
 * Dodać `precompute_shards.py`, walidator manifestu oraz testy (w tym `classify_move_kind` i przycinanie drzewka); reguły przycinania nie mogą usuwać odrębnych gałęzi tylko ze względu na identyczny pierwszy ruch.
 * Wygenerować i zweryfikować niewielką próbkę przed przetworzeniem większego zbioru. Następnie zwiększać liczbę zadań etapami, aż do docelowych ok. `10 000`.
-* Dopiero przy większym zbiorze dodać manifest, shardy, GitHub Actions i publikowanie w Releases. Przed publicznym wdrożeniem dodać PWA (manifest, ikony, Service Worker), potwierdzić licencje i skonfigurować GitHub Pages.
+* Dopiero przy większym zbiorze dodać manifest, shardy i publikowanie w Releases; workflow GitHub Pages już istnieje. Przed publicznym wdrożeniem dodać PWA (manifest, ikony, Service Worker) i potwierdzić licencje.
 
 ---
 
@@ -204,37 +185,33 @@ W docelowym kontrakcie należy osobno reprezentować wyniki matowe wraz z liczb�
 
 ### Kryteria pierwszego etapu
 
-* Mały zbiór `5–10` zadań ładuje się lokalnie, a filtry i losowanie nie wymagają shardów.
+* Lokalny zbiór zadań (obecnie 178) ładuje się bez shardów, a filtry i losowanie działają na małym zbiorze.
 * Można przejść wszystkie 4 fazy przynajmniej dla reprezentatywnych zadań, a postęp pozostaje po przeładowaniu strony.
-* Testy sprawdzają legalność ruchów, przejścia faz i zapis/odczyt postępu; nie ma wymagania uruchamiania Stockfish WASM ani pipeline'u pełnej bazy.
+* Testy sprawdzają legalność ruchów, przejścia faz i zapis/odczyt postępu; testy jednostkowe nie wymagają uruchamiania Stockfish WASM ani pipeline'u pełnej bazy.
 
 ### Kryteria etapu skalowania
 
 * `validate_manifest.py --strict-warnings` przechodzi z kodem `0` (brak błędów `sha256`, `byteSize`, `count`, `goalCounts`, zakresów ratingu i duplikatów ID).
-* Dla kategorii wymagających jednego dobrego ruchu drzewko spełnia progi unikalności. Zadania matowe mogą mieć wiele poprawnych ruchów, które należy reprezentować i akceptować; odrębnych gałęzi nie odrzuca się tylko ze względu na ten sam `moveUci`.
-* Zbiór nie zawiera zadań, w których rozwiązujący miał istotną przewagę przed błędem. Ruch profilaktyczny zachowuje co najmniej równowagę według przyjętej heurystyki, także w zadaniach kończących się matem.
-* Każdy ruch rozwiązania i `defensePhase` ma poprawne pole `moveKind`.
+* Dla wszystkich kategorii, w tym matów, każdy ruch rozwiązującego spełnia zasadę jednego dobrego ruchu (`PV1` z linii, `PV2 <= 0.0`); zadania matowe z alternatywnymi ruchami matującymi są odrzucane. Odrębnych gałęzi nie odrzuca się tylko ze względu na ten sam `moveUci`.
+* Zbiór nie zawiera zadań, w których rozwiązujący miał istotną przewagę przed błędem. Ruch profilaktyczny jest jedynym ruchem utrzymującym wymagany wynik według przyjętej heurystyki, także w zadaniach kończących się matem.
+* Typ ruchu (`moveKind`) do podpowiedzi jest wyliczany poprawnie dla każdego ruchu rozwiązania i fazy profilaktyki.
 * Filtrowanie `rating` + `goal` + `themes` (`AND`/`OR`) nie zawiesza UI i nie pobiera shardów poza zakresem.
-* Jeżeli silnik WASM jest częścią wydania, analizuje pozycję na żądanie na urządzeniu mobilnym bez błędów COOP/COEP.
+* Silnik WASM analizuje pozycję na żądanie na urządzeniu mobilnym bez błędów COOP/COEP.
 * Eksport i ponowny import snapshotu JSON (`merge`) zachowuje postępy i presety.
 
 ---
 
-## 9. Weryfikacja po wdrożeniu boarda i glifów (2026-12-27)
+## 9. Stan wdrożenia (2026-12-28)
 
 Zrealizowano:
-* Plansza działa na oficjalnym `@lichess-org/chessground` 10.5.0 (te same assety i zachowanie co Lichess): współrzędne wewnątrz planszy, podświetlenia last-move/check/legal-dest, przeciąganie i klikanie, strzałki/kółka (`drawable`).
-* Glify planszowe są SVG z modułu `glyph` Lichessa: `??`, `✓`, `✗`, czerwony `#` mata; wiele glifów na polu układa się jak na Lichessie (do 4, od prawej do lewej).
-* Wykrywanie mata jest wspólne (`position.isCheckmate()`) dla planszy, historii i notacji.
-* Usunięto zbędne teksty UI: nagłówek karty sesji (`YOUR SESSION`, `Calculate`/`Summary`, `01 / 04`), `CURRENT PUZZLE` i tytuł `Puzzle`, notę pod planszą oraz stopkę.
+* Zbiór **178 zadań**: 100 wygranych (87 matowych + 13 pozycyjnych/materialnych) i 78 remisów (73 pozycyjne + 5 przez niewystarczający materiał). Wszystkie ruchy rozwiązującego i profilaktyczne zweryfikowane Stockfishem depth 16 z `MultiPV = 3`; zadania z drugim dobrym ruchem są odrzucone. `hintVersion: 4`.
+* Plansza na `@lichess-org/chessground` 10.5.0 z glifami SVG Lichess: `??`, `✓`, `✗`, `#` mata, niebieska kłódka pata (glif pata lokowany na polu króla w patie). Współrzędne w planszy, last-move/check/legal-dest, strzałki/kółka, stosowanie glifów jak na Lichessie.
+* Pełny przepływ 3 faz (`Assess` → `Calculate` → `Prevent`), statyczne paski postępu, historia partii i drzewko wariantów, otwieranie zadania przez `?puzzle=<id>` lub `?puzzle=<number>`, linki Lichess do `https://lichess.org/training/<id>` (dla zadań ręcznych do analizy pozycji).
+* Analiza po ukończeniu/oddaniu zadania: Stockfish WASM (`stockfish.js` 10.0.2, GPL-3.0) z 3 liniami PV, eval gauge przy planszy, strzałkami Lichess, nawigacją po historii (w tym ruchach z zadania), `+` uruchamiającym `go infinite` do zatrzymania `Stop`, przyciskami pokazywanymi naprzemiennie i etykietą `depth`.
+* Podpowiedzi: `themes`, `moveKind`, `piece`, `goal` (bez `treeShape`), bez powtórek; sesje i postęp w IndexedDB; workflow GitHub Pages.
 
-Do zaktualizowania w tym planie przed dalszym wdrożeniem:
-* §5.1 — przykład kontraktu danych nie odpowiada obecnemu `src/domain/puzzle.ts` (faktycznie: `tree.lines: { id, moves[] }[]`, `hints: HintType[]`, `prophylaxisHints`, brak `defensePhase`/`eval*`). Trzeba wybrać: dopasować dokument do obecnego kontraktu albo traktować przykład jako docelowy i rozpisać migrację.
-* §7 — nazwy plików `BoardController.ts` i `ExtendedSessionMachine.ts` nie istnieją; obecnie są `src/main.ts`, `src/chess/position.ts`, `src/chess/board-glyph.ts`, `src/session/session-machine.ts`. Etapy z `precompute_shards.py`, `validate_manifest.py` i WASM Stockfish są nadal przed nami.
-* §3/5 — `hints.enabledTypes` / `phase4EnabledTypes` w planie vs tablice `hints` i `prophylaxisHints` w kodzie; ujednolicić nazwy i kontrakt.
-
-Kolejne kroki, które można podjąć:
-1. Podłączyć istniejące filtrowanie (`filterPuzzles`) do UI (rating, goal, motywy AND/OR, `excludeCompleted`) oraz presety i eksport/import JSON z `ProgressStore`.
-2. Rozwinąć model drzewa wariantów z płaskich `tree.lines` na prawdziwe węzły z rozgałęzieniami odpowiedzi przeciwnika i wieloma akceptowanymi ruchami matowymi (zgodnie z §2 i §5).
-3. Dodać zadania z `goal: 'draw'` (obecnie wszystkie demo są `win`) i objąć je testami.
-4. Dokończyć pipeline danych (manifest, shardy, walidator) oraz PWA/Service Worker/WASM Stockfish z §4/§7.
+Pozostało do wdrożenia:
+1. Pełny interfejs filtrów (`filterPuzzles`: rating, goal, motywy AND/OR, `excludeCompleted`), presety oraz eksport/import JSON (`merge` / `replace`) z `ProgressStore`.
+2. Pipeline danych: `precompute_shards.py`, `validate_manifest.py`, manifest i shardy; docelowe skalowanie do ok. 10 000 zadań.
+3. PWA (`manifest.webmanifest`, ikony, Service Worker), pełne pliki licencji i atrybucji, ewentualne podniesienie weryfikacji silnika do depth 18+ przy większym zbiorze.
+4. Ewentualne zadania kończące się patem (obecnie 0 po zaostrzeniu kuracji) — wymagają osobnego, bezpiecznego źródła/kuracji.
