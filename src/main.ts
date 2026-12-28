@@ -43,7 +43,7 @@ import {
   type SessionState,
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
-import { moveHistory, type MoveTokenRef } from './session/move-history';
+import { moveHistory, type MoveFrame, type MoveTokenRef } from './session/move-history';
 import { buildVariationTree, type VariationTreeChild, type VariationTreeNode } from './session/variation-tree';
 import './styles.css';
 
@@ -138,8 +138,6 @@ let hadNextButton = false;
 let hadPromotionDialog = false;
 let globalShortcutsBound = false;
 let analysisMode = false;
-let analysisBaseFen: string | undefined;
-let analysisBaseLastMove: string | undefined;
 let analysisHistory: Array<{ fen: string; lastMove?: string; notation?: string }> = [];
 let analysisIndex = 0;
 let analysisPvs: Array<StockfishInfo | undefined> = [];
@@ -599,24 +597,47 @@ function requestAnalysis(): void {
   analysisEngine.analyze(fen);
 }
 
+function analysisHistoryFromFrames(
+  frames: MoveFrame[],
+): Array<{ fen: string; lastMove?: string; notation?: string }> {
+  return frames.map((frame, index) => {
+    let notation: string | undefined;
+    if (frame.lastMove) {
+      const previousFen = frames[index - 1]?.fen;
+      if (previousFen) {
+        try {
+          notation = moveNotation(positionFromFen(previousFen), frame.lastMove);
+        } catch {
+          notation = frame.lastMove;
+        }
+      } else {
+        notation = frame.lastMove;
+      }
+    }
+    return {
+      fen: frame.fen,
+      ...(frame.lastMove ? { lastMove: frame.lastMove } : {}),
+      ...(notation ? { notation } : {}),
+    };
+  });
+}
+
 function enterAnalysis(): void {
   if (!puzzle || !session || (session.phase !== 'complete' && session.phase !== 'given-up')) return;
-  const base = resumedPosition(puzzle, session);
+  const frames = moveHistory(puzzle, session);
   analysisMode = true;
-  analysisBaseFen = makeFen(base.toSetup());
-  analysisBaseLastMove = puzzle.prophylaxisUci;
-  analysisHistory = [
-    {
-      fen: analysisBaseFen,
-      ...(analysisBaseLastMove ? { lastMove: analysisBaseLastMove } : {}),
-    },
-  ];
-  analysisIndex = 0;
+  analysisHistory = analysisHistoryFromFrames(frames);
+  analysisIndex = Math.max(0, analysisHistory.length - 1);
   analysisPvs = [];
   analysisBestMove = undefined;
   analysisStatus = 'Loading engine…';
-  position = base;
-  lastMoveUci = analysisBaseLastMove;
+  const current = analysisHistory[analysisIndex];
+  if (!current) {
+    analysisMode = false;
+    return;
+  }
+  position = positionFromFen(current.fen);
+  lastMoveUci = current.lastMove;
   boardGlyph = undefined;
   failedMove = undefined;
   hintEntries = [];
@@ -839,8 +860,6 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   if (analysisMode || analysisEngine) {
     analysisEngine?.stop();
     analysisMode = false;
-    analysisBaseFen = undefined;
-    analysisBaseLastMove = undefined;
     analysisHistory = [];
     analysisIndex = 0;
     analysisPvs = [];
