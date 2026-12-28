@@ -37,7 +37,6 @@ import {
   submitTreeMove,
   useHint,
   usedHintCount,
-  type SessionPhase,
   type SessionState,
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
@@ -124,7 +123,6 @@ let boardGlyph: BoardGlyph | undefined;
 let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
-let previewPhase: SessionPhase | null = null;
 let treePreview:
   | { fen: string; lastMove?: string; glyph?: BoardGlyph; token: MoveTokenRef }
   | undefined;
@@ -496,7 +494,6 @@ function previewForToken(
 
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   historyIndex = null;
-  previewPhase = null;
   treePreview = undefined;
   clearTopbarNotice();
   puzzle = selected;
@@ -845,7 +842,7 @@ function renderBoardAnswers(currentSession: SessionState | undefined): string {
 }
 
 function renderNextButton(): string {
-  if (!puzzle || !session || previewPhase) return '';
+  if (!puzzle || !session) return '';
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
     return '<button class="primary-button" id="next-phase">Continue to Calculate</button>';
   }
@@ -857,9 +854,6 @@ function renderNextButton(): string {
 }
 
 function renderBoardActions(): string {
-  if (previewPhase) {
-    return '<button class="secondary-button" id="back-to-current">Back to current</button>';
-  }
   if (!puzzle || !session || session.phase === 'complete' || session.phase === 'given-up') return '';
   const actions: string[] = [];
   const giveUpButton = '<button class="secondary-button" id="give-up">Give up</button>';
@@ -977,18 +971,6 @@ function phaseActiveIndex(currentSession: SessionState): number {
     : PHASE_STEPS.findIndex((step) => step.phase === currentSession.phase);
 }
 
-function previewSessionFor(currentSession: SessionState, phase: SessionPhase): SessionState {
-  if (phase === currentSession.phase) return currentSession;
-  if (phase === 'diagnosis') {
-    return { ...currentSession, phase: 'diagnosis', diagnosisSolved: true };
-  }
-  if (phase === 'tree') return { ...currentSession, phase: 'tree', activeLine: null };
-  if (phase === 'prophylaxis') {
-    return { ...currentSession, phase: 'prophylaxis', activeLine: null };
-  }
-  return currentSession;
-}
-
 function renderPhaseSteps(currentSession: SessionState | undefined): string {
   if (!currentSession || currentSession.phase === 'given-up') return '';
   const activeIndex = phaseActiveIndex(currentSession);
@@ -998,12 +980,7 @@ function renderPhaseSteps(currentSession: SessionState | undefined): string {
         const current = index === activeIndex;
         const done = index < activeIndex;
         const content = `<span class="phase-step-content"><span class="phase-step-number">${index + 1}</span><span>${step.label}</span></span>`;
-        const classes = `phase-step${current ? ' is-current' : done ? ' is-done is-clickable' : ''}${previewPhase === step.phase ? ' is-preview' : ''}`;
-        if (done) {
-          return `<li class="${classes}"${current ? ' aria-current="step"' : ''}>
-            <button class="phase-step-button" type="button" data-phase="${step.phase}" title="${step.description} — click to review">${content}</button>
-          </li>`;
-        }
+        const classes = `phase-step${current ? ' is-current' : done ? ' is-done' : ''}`;
         return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${step.description}">${content}</li>`;
       }).join('')}
     </ol>
@@ -1016,14 +993,6 @@ function render(): void {
   const completedCount = [...progressMap.values()].filter(
     (record) => record.status === 'completed',
   ).length;
-  if (previewPhase && session) {
-    const previewIndex = PHASE_STEPS.findIndex((step) => step.phase === previewPhase);
-    if (previewIndex < 0 || previewIndex >= phaseActiveIndex(session)) previewPhase = null;
-  }
-  const previewingPhase = previewPhase !== null && session !== undefined;
-  const displaySession = previewingPhase && session
-    ? previewSessionFor(session, previewPhase!)
-    : session;
   const isActive =
     session?.phase === 'prophylaxis' ||
     (session?.phase === 'tree' && session.activeLine !== null);
@@ -1058,7 +1027,6 @@ function render(): void {
     isActive &&
       position &&
       !reviewing &&
-      !previewingPhase &&
       !failedMove &&
       !treePreview &&
       !pendingPromotion,
@@ -1081,7 +1049,7 @@ function render(): void {
     ground = undefined;
     boardConfigKey = undefined;
   }
-  const phaseTreeMarkup = renderPhaseTree(displaySession, currentToken);
+  const phaseTreeMarkup = renderPhaseTree(session, currentToken);
 
   root.innerHTML = `
     <div class="app-shell">
@@ -1129,7 +1097,7 @@ function render(): void {
                 : ''}
             </div>
             <section class="board-panel" aria-label="Puzzle controls">
-              <div id="phase-content" class="phase-content">${renderPhaseInstruction(displaySession, currentToken)}</div>
+              <div id="phase-content" class="phase-content">${renderPhaseInstruction(session, currentToken)}</div>
               ${renderPhaseSteps(session)}
               <nav class="board-navigation" aria-label="Move history">
                 <div class="board-nav-left">${turnIndicator}</div>
@@ -1145,8 +1113,8 @@ function render(): void {
                 </div>
               </nav>
               ${renderSummaryActions()}
-              <div class="answer-slot">${renderBoardAnswers(displaySession)}</div>
-              ${hintEntries.length > 0 && !previewingPhase
+              <div class="answer-slot">${renderBoardAnswers(session)}</div>
+              ${hintEntries.length > 0
                 ? `<details class="hint-history"${hintsCollapsed ? '' : ' open'}>
                     <summary>Hints (${hintEntries.length})</summary>
                     <div class="hint-messages">${hintEntries
@@ -1458,16 +1426,7 @@ function bindEvents(): void {
     });
   }
 
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-phase]')) {
-    button.addEventListener('click', () => {
-      previewPhase = button.dataset.phase as SessionPhase;
-      render();
-    });
-  }
-  document.querySelector<HTMLButtonElement>('#back-to-current')?.addEventListener('click', () => {
-    previewPhase = null;
-    render();
-  });
+
   const hintHistory = document.querySelector<HTMLDetailsElement>('.hint-history');
   hintHistory?.addEventListener('toggle', () => {
     hintsCollapsed = !hintHistory.open;
@@ -1611,7 +1570,6 @@ function diagnosisLabel(diagnosis: Diagnosis): string {
 
 async function handleGiveUp(): Promise<void> {
   if (!puzzle || !session) return;
-  previewPhase = null;
   treePreview = undefined;
   if (session.phase === 'diagnosis') {
     if (session.diagnosisSolved) return;
@@ -1657,7 +1615,6 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
     session.phase !== 'diagnosis' ||
     session.diagnosisSolved
   ) return;
-  previewPhase = null;
   treePreview = undefined;
   const previousPhase = session.phase;
   const next = answerDiagnosis(session, answer, puzzle.diagnosis);
@@ -1676,7 +1633,6 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
 
 async function handleNextPhase(): Promise<void> {
   if (!puzzle || !session) return;
-  previewPhase = null;
   treePreview = undefined;
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
     session = startTree(session);
@@ -1732,7 +1688,6 @@ async function handleNextPhase(): Promise<void> {
 
 async function handleSelectLine(index: number): Promise<void> {
   if (!puzzle || !session) return;
-  previewPhase = null;
   treePreview = undefined;
   const nextSession = selectLine(session, index, puzzle);
   if (nextSession === session) return;
@@ -1745,7 +1700,6 @@ async function handleSelectLine(index: number): Promise<void> {
 
 async function handleUseHint(): Promise<void> {
   if (!puzzle || !session) return;
-  previewPhase = null;
   treePreview = undefined;
   const previousCount = usedHintCount(session, puzzle);
   const result = useHint(session, puzzle);
@@ -1809,7 +1763,6 @@ async function handleBoardMove(
     !puzzle ||
     !session ||
     !position ||
-    previewPhase ||
     failedMove ||
     treePreview ||
     pendingPromotion
