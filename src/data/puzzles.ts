@@ -1,5 +1,9 @@
 import type { Puzzle } from '../domain/puzzle';
-import { pruneInterpositionDuplicates } from '../chess/variation-lines';
+import {
+  finalMoveSan,
+  pruneInterpositionDuplicates,
+  pruneRepeatedFinalMoves,
+} from '../chess/variation-lines';
 
 const rawPuzzles: Puzzle[] = [
   {
@@ -2260,9 +2264,14 @@ const rawPuzzles: Puzzle[] = [
   },
 ];
 
-export const puzzles: Puzzle[] = rawPuzzles.map((puzzle) => ({
-  ...puzzle,
-  tree: {
-    lines: pruneInterpositionDuplicates(puzzle.tree.lines),
-  },
-}));
+export const puzzles: Puzzle[] = rawPuzzles.map((puzzle) => {
+  const uniqueLines = pruneInterpositionDuplicates(puzzle.tree.lines);
+  return {
+    ...puzzle,
+    tree: {
+      lines: pruneRepeatedFinalMoves(uniqueLines, (line) =>
+        finalMoveSan(puzzle, line.moves),
+      ),
+    },
+  };
+});

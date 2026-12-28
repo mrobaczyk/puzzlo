@@ -528,10 +528,8 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   keyboardSelected = undefined;
   if (saved) {
     showTopbarNotice('Resumed your previous session.');
-    showFeedback('', 'neutral');
-  } else {
-    showFeedback('Choose an evaluation to begin.', 'neutral');
   }
+  showFeedback('', 'neutral');
   render();
 }
 

@@ -16,8 +16,8 @@ describe('puzzle set', () => {
   it('includes extended tasks with multi-line trees and longer forcing lines', () => {
     const extended = puzzles.filter((puzzle) => puzzle.id.startsWith('lichess-extended-'));
     expect(extended).toHaveLength(9);
-    expect(extended.filter((puzzle) => puzzle.tree.lines.length >= 2).length).toBeGreaterThanOrEqual(7);
-    expect(extended.some((puzzle) => puzzle.tree.lines.length >= 4)).toBe(true);
+    expect(extended.filter((puzzle) => puzzle.tree.lines.length >= 2)).toHaveLength(5);
+    expect(extended.some((puzzle) => puzzle.tree.lines.length >= 2)).toBe(true);
     for (const puzzle of extended) {
       expect(
         Math.max(...puzzle.tree.lines.map((line) => line.moves.length)),

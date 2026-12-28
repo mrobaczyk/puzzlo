@@ -1,3 +1,8 @@
+import { makeSan } from 'chessops/san';
+import { parseUci } from 'chessops/util';
+import type { Puzzle } from '../domain/puzzle';
+import { applyUci, positionFromFen } from './position';
+
 export interface VariationLineLike {
   id: string;
   moves: readonly string[];
@@ -47,5 +52,39 @@ export function pruneInterpositionDuplicates<T extends VariationLineLike>(
       const identical = isCoveredBy(line.moves, other.moves);
       return !identical || otherIndex < index;
     });
+  });
+}
+
+export function finalMoveSan(puzzle: Puzzle, moves: readonly string[]): string | undefined {
+  const lastMove = moves.at(-1);
+  if (!lastMove) return undefined;
+  const move = parseUci(lastMove);
+  if (!move) return undefined;
+  const position = positionFromFen(puzzle.start.fen);
+  applyUci(position, puzzle.start.blunderUci);
+  for (const priorMove of moves.slice(0, -1)) applyUci(position, priorMove);
+  return makeSan(position, move);
+}
+
+export function pruneRepeatedFinalMoves<T extends VariationLineLike>(
+  lines: readonly T[],
+  finalKey: (line: T) => string | undefined,
+): T[] {
+  const longestByKey = new Map<string, number>();
+  for (const [index, line] of lines.entries()) {
+    const key = finalKey(line);
+    if (key === undefined) continue;
+    const existingIndex = longestByKey.get(key);
+    if (
+      existingIndex === undefined ||
+      line.moves.length > (lines[existingIndex]?.moves.length ?? 0)
+    ) {
+      longestByKey.set(key, index);
+    }
+  }
+  const keep = new Set(longestByKey.values());
+  return lines.filter((line, index) => {
+    const key = finalKey(line);
+    return key === undefined || keep.has(index);
   });
 }
