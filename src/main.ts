@@ -10,7 +10,7 @@ import { makeSquare, opposite, parseSquare, parseUci } from 'chessops/util';
 import { compat } from 'chessops';
 import { puzzles } from './data/puzzles';
 import { chooseRandomPuzzle } from './data/filter-puzzles';
-import type { Diagnosis, HintType, Puzzle } from './domain/puzzle';
+import { hintScope, type Diagnosis, type HintType, type Puzzle } from './domain/puzzle';
 import { lichessLink } from './chess/lichess-link';
 import {
   boardGlyphPosition,
@@ -35,6 +35,7 @@ import {
   submitProphylaxis,
   submitTreeMove,
   useHint,
+  usedHintCount,
   type SessionPhase,
   type SessionState,
 } from './session/session-machine';
@@ -214,6 +215,12 @@ function showFeedback(message: string, tone: typeof feedbackTone = 'neutral'): v
   }
 }
 
+function clearLocalHintEntries(): void {
+  hintEntries = hintEntries.filter(
+    (entry) => entry.type !== undefined && hintScope(entry.type) === 'global',
+  );
+}
+
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
@@ -331,7 +338,10 @@ async function persistProgress(): Promise<void> {
     status: session.phase === 'complete' ? 'completed' : session.phase === 'given-up' ? 'given-up' : 'in-progress',
     phase: session.phase,
     attempts: session.mistakes + session.diagnosisAttempts,
-    hintsUsed: session.hintsUsed.length + session.prophylaxisHintsUsed.length,
+    hintsUsed:
+      session.hintsUsed.length +
+      session.positionHintsUsed.length +
+      session.prophylaxisHintsUsed.length,
     updatedAt: Date.now(),
     session,
   };
@@ -406,7 +416,7 @@ function syncBoardToSession(): void {
   lastMoveUci = lastMoveForSession(puzzle, session);
   boardGlyph = resumedGlyph(puzzle, session, nextPosition);
   failedMove = undefined;
-  hintEntries = [];
+  clearLocalHintEntries();
 }
 
 function parseMoveToken(value: string | undefined): MoveTokenRef | undefined {
@@ -858,14 +868,16 @@ function renderBoardActions(): string {
   } else if (session.phase === 'tree') {
     const allSolved = session.solvedLines.every((solved) => solved);
     if (!allSolved) {
-      actions.push(`<button class="secondary-button" id="use-hint" ${session.hintsUsed.length >= puzzle.hints.length ? 'disabled' : ''}>
-        Hint (${session.hintsUsed.length}/${puzzle.hints.length})
+      const usedHints = usedHintCount(session, puzzle);
+      actions.push(`<button class="secondary-button" id="use-hint" ${usedHints >= puzzle.hints.length ? 'disabled' : ''}>
+        Hint (${usedHints}/${puzzle.hints.length})
       </button>`);
     }
     actions.push(giveUpButton);
   } else if (session.phase === 'prophylaxis') {
-    actions.push(`<button class="secondary-button" id="use-hint" ${session.prophylaxisHintsUsed.length >= puzzle.prophylaxisHints.length ? 'disabled' : ''}>
-      Hint (${session.prophylaxisHintsUsed.length}/${puzzle.prophylaxisHints.length})
+    const usedHints = usedHintCount(session, puzzle);
+    actions.push(`<button class="secondary-button" id="use-hint" ${usedHints >= puzzle.prophylaxisHints.length ? 'disabled' : ''}>
+      Hint (${usedHints}/${puzzle.prophylaxisHints.length})
     </button>`);
     actions.push(giveUpButton);
   }
@@ -1720,28 +1732,18 @@ async function handleUseHint(): Promise<void> {
   if (!puzzle || !session) return;
   previewPhase = null;
   treePreview = undefined;
-  const treePhase = session.phase === 'tree';
-  const previousCount = treePhase
-    ? session.hintsUsed.length
-    : session.prophylaxisHintsUsed.length;
+  const previousCount = usedHintCount(session, puzzle);
   const result = useHint(session, puzzle);
-  const nextCount = treePhase
-    ? result.state.hintsUsed.length
-    : result.state.prophylaxisHintsUsed.length;
-  if (nextCount === previousCount || !result.hint) {
+  const nextCount = usedHintCount(result.state, puzzle);
+  if (nextCount === previousCount || !result.hint || !result.hintType) {
     showFeedback('You have used all available hints.', 'neutral');
     return;
   }
   session = result.state;
-  const usedHints = treePhase ? session.hintsUsed : session.prophylaxisHintsUsed;
-  const usedHintIndex = usedHints.at(-1);
-  const usedHintType = usedHintIndex !== undefined
-    ? (treePhase ? puzzle.hints[usedHintIndex] : puzzle.prophylaxisHints[usedHintIndex])
-    : undefined;
   hintEntries.push({
     text: result.hint,
+    type: result.hintType,
     ...(result.highlightedSquare ? { highlightedSquare: result.highlightedSquare } : {}),
-    ...(usedHintType ? { type: usedHintType } : {}),
   });
   await recordAttempt(session.phase, true);
   await persistProgress();
@@ -1845,7 +1847,7 @@ async function handleBoardMove(
     session = result.state;
     failedMove = undefined;
     lastMoveUci = result.opponentMove ?? moveUci;
-    hintEntries = [];
+    clearLocalHintEntries();
     if (result.lineComplete && !result.allLinesComplete) {
       position = nextPosition;
       lastMoveUci = result.opponentMove ?? moveUci;

@@ -1,4 +1,4 @@
-import type { Diagnosis, Puzzle } from '../domain/puzzle';
+import { hintScope, type Diagnosis, type HintType, type Puzzle } from '../domain/puzzle';
 import type { Key } from '@lichess-org/chessground/types';
 import { createHint } from './hints';
 
@@ -13,8 +13,9 @@ export interface SessionState {
   activeLine: number | null;
   nextPly: number;
   hintsUsed: number[];
+  positionHintsUsed: number[];
   prophylaxisHintsUsed: number[];
-  hintVersion?: 2;
+  hintVersion?: 3;
 }
 
 export type TreeMoveResult =
@@ -37,8 +38,9 @@ export function createSession(puzzle: Puzzle): SessionState {
     activeLine: null,
     nextPly: 0,
     hintsUsed: [],
+    positionHintsUsed: [],
     prophylaxisHintsUsed: [],
-    hintVersion: 2,
+    hintVersion: 3,
   };
 }
 
@@ -55,12 +57,14 @@ export function giveUpTree(state: SessionState, puzzle: Puzzle): SessionState {
     solvedLines: puzzle.tree.lines.map(() => true),
     activeLine: null,
     nextPly: 0,
+    positionHintsUsed: [],
+    prophylaxisHintsUsed: [],
   };
 }
 
 export function migrateHintState(state: SessionState): SessionState {
   const legacyBlunder = (state.phase as string) === 'blunder';
-  if (state.hintVersion === 2 && !legacyBlunder) return state;
+  if (state.hintVersion === 3 && !legacyBlunder) return state;
   if (legacyBlunder) {
     const nextLine = state.activeLine ?? state.solvedLines.findIndex((solved) => !solved);
     return {
@@ -69,15 +73,17 @@ export function migrateHintState(state: SessionState): SessionState {
       activeLine: nextLine >= 0 ? nextLine : null,
       nextPly: 0,
       hintsUsed: [],
+      positionHintsUsed: [],
       prophylaxisHintsUsed: [],
-      hintVersion: 2,
+      hintVersion: 3,
     };
   }
   return {
     ...state,
     hintsUsed: [],
+    positionHintsUsed: [],
     prophylaxisHintsUsed: [],
-    hintVersion: 2,
+    hintVersion: 3,
   };
 }
 
@@ -101,6 +107,7 @@ export function startTree(state: SessionState): SessionState {
     phase: 'tree',
     activeLine: firstUnsolvedLine >= 0 ? firstUnsolvedLine : null,
     nextPly: 0,
+    positionHintsUsed: [],
   };
 }
 
@@ -140,6 +147,7 @@ export function selectLine(
     ...state,
     activeLine: lineIndex,
     nextPly: puzzle ? branchStartPly(puzzle, lineIndex) : 0,
+    positionHintsUsed: [],
   };
 }
 
@@ -181,6 +189,7 @@ export function submitTreeMove(
     solvedLines,
     activeLine: lineComplete ? null : state.activeLine,
     nextPly,
+    positionHintsUsed: [],
   };
 
   return {
@@ -194,7 +203,14 @@ export function submitTreeMove(
 
 export function startProphylaxis(state: SessionState): SessionState {
   if (state.phase !== 'tree' || state.solvedLines.some((solved) => !solved)) return state;
-  return { ...state, phase: 'prophylaxis', activeLine: null, nextPly: 0 };
+  return {
+    ...state,
+    phase: 'prophylaxis',
+    activeLine: null,
+    nextPly: 0,
+    positionHintsUsed: [],
+    prophylaxisHintsUsed: [],
+  };
 }
 
 export function submitProphylaxis(
@@ -211,10 +227,27 @@ export function submitProphylaxis(
   return { state: { ...state, phase: 'complete' }, correct: true };
 }
 
+export function usedHintCount(state: SessionState, puzzle: Puzzle): number {
+  const hints =
+    state.phase === 'tree'
+      ? puzzle.hints
+      : state.phase === 'prophylaxis'
+        ? puzzle.prophylaxisHints
+        : [];
+  const globalUsed = state.phase === 'tree' ? state.hintsUsed : state.prophylaxisHintsUsed;
+  return hints.reduce((count, type, index) => {
+    const used =
+      hintScope(type) === 'global'
+        ? globalUsed.includes(index)
+        : state.positionHintsUsed.includes(index);
+    return used ? count + 1 : count;
+  }, 0);
+}
+
 export function useHint(
   state: SessionState,
   puzzle: Puzzle,
-): { state: SessionState; hint?: string; highlightedSquare?: Key } {
+): { state: SessionState; hint?: string; highlightedSquare?: Key; hintType?: HintType } {
   const treePhase = state.phase === 'tree';
   if (
     treePhase &&
@@ -225,10 +258,16 @@ export function useHint(
   }
   const hints =
     treePhase ? puzzle.hints : state.phase === 'prophylaxis' ? puzzle.prophylaxisHints : [];
-  const hintsUsed = treePhase ? state.hintsUsed : state.prophylaxisHintsUsed;
+  const globalUsed = treePhase ? state.hintsUsed : state.prophylaxisHintsUsed;
   const availableIndices = hints
     .map((_, index) => index)
-    .filter((index) => !hintsUsed.includes(index));
+    .filter((index) => {
+      const type = hints[index];
+      if (!type) return false;
+      return hintScope(type) === 'global'
+        ? !globalUsed.includes(index)
+        : !state.positionHintsUsed.includes(index);
+    });
   if (availableIndices.length === 0) return { state };
 
   const nonPieceIndices = availableIndices.filter((index) => hints[index] !== 'piece');
@@ -239,11 +278,16 @@ export function useHint(
   const hintType = hints[hintIndex];
   if (!hintType) return { state };
   const generated = createHint(puzzle, state, hintType);
+  const nextState: SessionState =
+    hintScope(hintType) === 'global'
+      ? treePhase
+        ? { ...state, hintsUsed: [...state.hintsUsed, hintIndex] }
+        : { ...state, prophylaxisHintsUsed: [...state.prophylaxisHintsUsed, hintIndex] }
+      : { ...state, positionHintsUsed: [...state.positionHintsUsed, hintIndex] };
   return {
-    state: treePhase
-      ? { ...state, hintsUsed: [...state.hintsUsed, hintIndex] }
-      : { ...state, prophylaxisHintsUsed: [...state.prophylaxisHintsUsed, hintIndex] },
+    state: nextState,
     hint: generated.text,
+    hintType,
     ...(generated.highlightedSquare ? { highlightedSquare: generated.highlightedSquare } : {}),
   };
 }

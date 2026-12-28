@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { puzzles } from '../src/data/puzzles';
+import { hintScope } from '../src/domain/puzzle';
 import { createHint } from '../src/session/hints';
 import {
   answerDiagnosis,
@@ -40,15 +41,16 @@ describe('extended session', () => {
 
   it('resets hint indices from older saved sessions after hint types change', () => {
     const puzzle = puzzles[0]!;
-    const { hintVersion: _, ...legacyState } = {
+    const { hintVersion: _, positionHintsUsed: __, ...legacyState } = {
       ...createSession(puzzle),
       hintsUsed: [0, 1],
       prophylaxisHintsUsed: [0],
     };
 
-    expect(migrateHintState(legacyState)).toMatchObject({
-      hintVersion: 2,
+    expect(migrateHintState(legacyState as SessionState)).toMatchObject({
+      hintVersion: 3,
       hintsUsed: [],
+      positionHintsUsed: [],
       prophylaxisHintsUsed: [],
     });
   });
@@ -220,8 +222,8 @@ describe('extended session', () => {
     for (let index = 0; index < puzzle.hints.length; index++) {
       const result = useHint(state, puzzle);
       expect(result.hint).toBeDefined();
-      const hintIndex = result.state.hintsUsed.at(-1);
-      const isPiece = hintIndex !== undefined && puzzle.hints[hintIndex] === 'piece';
+      expect(result.hintType).toBeDefined();
+      const isPiece = result.hintType === 'piece';
       if (index < puzzle.hints.length - 1) expect(isPiece).toBe(false);
       else expect(isPiece).toBe(true);
       state = result.state;
@@ -243,9 +245,60 @@ describe('extended session', () => {
     expect(seen.size).toBe(puzzle.hints.length);
     expect(useHint(state, puzzle).hint).toBeUndefined();
 
-    state = { ...state, phase: 'prophylaxis' };
+    state = {
+      ...state,
+      phase: 'prophylaxis',
+      positionHintsUsed: [],
+      prophylaxisHintsUsed: [],
+    };
     const prophylaxisHint = useHint(state, puzzle);
     expect(prophylaxisHint.hint).toBeDefined();
-    expect(prophylaxisHint.state.prophylaxisHintsUsed).toHaveLength(1);
+    expect(
+      prophylaxisHint.state.prophylaxisHintsUsed.length +
+        prophylaxisHint.state.positionHintsUsed.length,
+    ).toBe(1);
+  });
+
+  it('keeps global hints across positions while resetting position hints', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-03')!;
+    let state = startTree(
+      answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
+    );
+    state = selectLine(state, 0, puzzle);
+    let hint = useHint(state, puzzle);
+    while (hint.hint) {
+      state = hint.state;
+      hint = useHint(state, puzzle);
+    }
+    expect(state.hintsUsed).toHaveLength(3);
+    expect(state.positionHintsUsed).toHaveLength(2);
+    expect(state.hintsUsed.every((index) => hintScope(puzzle.hints[index]!) === 'global')).toBe(true);
+    expect(
+      state.positionHintsUsed.every((index) => hintScope(puzzle.hints[index]!) === 'position'),
+    ).toBe(true);
+
+    const result = submitTreeMove(state, puzzle, puzzle.tree.lines[0]!.moves[0]!);
+    expect(result.kind).toBe('correct');
+    if (result.kind !== 'correct') return;
+    expect(result.state.hintsUsed).toEqual(state.hintsUsed);
+    expect(result.state.positionHintsUsed).toEqual([]);
+
+    const nextHint = useHint(result.state, puzzle);
+    expect(nextHint.hintType).toBeDefined();
+    expect(hintScope(nextHint.hintType!)).toBe('position');
+    expect(nextHint.state.hintsUsed).toEqual(state.hintsUsed);
+    expect(nextHint.state.positionHintsUsed).toHaveLength(1);
+
+    const switched = selectLine(
+      {
+        ...state,
+        activeLine: null,
+        solvedLines: puzzle.tree.lines.map((_, index) => index === 0),
+      },
+      1,
+      puzzle,
+    );
+    expect(switched.hintsUsed).toEqual(state.hintsUsed);
+    expect(switched.positionHintsUsed).toEqual([]);
   });
 });
