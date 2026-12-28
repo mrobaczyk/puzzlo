@@ -799,7 +799,7 @@ h2 {
 }
 
 .move-glyph.is-blunder {
-  color: #e7a85a;
+  color: #f27776;
 }
 
 .move-glyph.is-checkmate {
@@ -835,9 +835,23 @@ h2 {
   cursor: pointer;
 }
 
+.move-token.is-solver,
+.move-token.is-preventive {
+  color: #82c98a;
+}
+
+.move-token.is-blunder,
+.move-token.is-wrong {
+  color: #f27776;
+}
+
+.move-token.is-blunder .move-glyph,
+.move-token.is-wrong .move-glyph {
+  color: #f27776;
+}
+
 .move-token[data-move-token]:hover {
   background: #334626;
-  color: #f1ffd7;
 }
 
 .move-token[data-move-token]:focus-visible {
@@ -853,6 +867,13 @@ h2 {
 
 .move-token.is-current {
   background: #4c6130;
+  color: #f1ffd7;
+}
+
+.move-token.is-current.is-solver,
+.move-token.is-current.is-preventive,
+.move-token.is-current.is-blunder,
+.move-token.is-current.is-wrong {
   color: #f1ffd7;
 }
 

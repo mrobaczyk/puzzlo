@@ -583,8 +583,9 @@ function renderLineMoves(
     const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
     const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
     const isCurrent = highlightIndex === index;
+    const moveClass = index % 2 === 0 ? ' is-solver' : '';
     tokens.push(
-      `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="line:${lineIndex}:${index}">${escapeHtml(displayNotation)}${glyph}</span>`,
+      `<span class="move-token${moveClass}${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="line:${lineIndex}:${index}">${escapeHtml(displayNotation)}${glyph}</span>`,
     );
   }
   return tokens.join('');
@@ -596,7 +597,7 @@ function renderBlunderMove(selectedPuzzle: Puzzle, currentToken?: MoveTokenRef):
   applyUci(start, selectedPuzzle.start.blunderUci);
   const kind = glyphKindForMove('blunder', start);
   const isCurrent = currentToken?.kind === 'blunder';
-  return `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="blunder">${escapeHtml(notationForGlyph(notation, kind))}</span>${glyphMarkup(kind)}`;
+  return `<span class="move-token is-blunder${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="blunder">${escapeHtml(notationForGlyph(notation, kind))}${glyphMarkup(kind)}</span>`;
 }
 
 function renderPreventiveMoveLine(
@@ -612,17 +613,14 @@ function renderPreventiveMoveLine(
         ? { symbol: '∓', label: 'Black is better', kind: 'black-better' }
         : { symbol: '=', label: 'Equal position', kind: 'equal' };
   const isCurrent = currentToken?.kind === 'preventive';
-  return `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="preventive">${escapeHtml(notation)}</span>
-    <span class="move-glyph is-good" aria-label="Good move">!</span>
-    <span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span>`;
+  return `<span class="move-token is-preventive${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="preventive">${escapeHtml(notation)}<span class="move-glyph is-good" aria-label="Good move">!</span><span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span></span>`;
 }
 
 function renderFailedMove(currentPhase: SessionState['phase']): string {
   if (!failedMove || failedMove.phase !== currentPhase) return '';
   return currentPhase === 'prophylaxis'
     ? `<div class="failed-move">
-      <span class="move-token">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}</span>
-      ${glyphMarkup(failedMove.kind)}
+      <span class="move-token is-wrong">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>
     </div>`
     : '';
 }
@@ -717,7 +715,7 @@ function renderMoveTree(
     );
     const failed =
       active && failedMove?.phase === 'tree'
-        ? `<span class="move-token">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
+        ? `<span class="move-token is-wrong">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
         : '';
     const body = `${suffixMoves}${failed}` ||
       '<span class="move-token move-slot" aria-label="Unplayed variation"></span>';
