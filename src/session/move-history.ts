@@ -1,6 +1,6 @@
 import { makeFen } from 'chessops/fen';
 import { glyphKindForMove, type BoardGlyphKind } from '../chess/board-glyph';
-import { applyUci, positionFromFen } from '../chess/position';
+import { applyUci, INITIAL_FEN, positionFromFen } from '../chess/position';
 import type { Puzzle } from '../domain/puzzle';
 import type { SessionState } from './session-machine';
 
@@ -11,7 +11,18 @@ export interface MoveFrame {
 }
 
 export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] {
-  const frames: MoveFrame[] = [{ fen: puzzle.start.fen }];
+  const frames: MoveFrame[] = [];
+  const history = puzzle.start.historyUci ?? [];
+  if (history.length > 0) {
+    const position = positionFromFen(INITIAL_FEN);
+    frames.push({ fen: INITIAL_FEN });
+    for (const move of history) {
+      applyUci(position, move);
+      frames.push({ fen: makeFen(position.toSetup()), lastMove: move });
+    }
+  } else {
+    frames.push({ fen: puzzle.start.fen });
+  }
   if (session.phase === 'diagnosis') return frames;
 
   const addLine = (moves: string[]) => {

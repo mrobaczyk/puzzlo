@@ -1,5 +1,6 @@
+import { makeFen } from 'chessops/fen';
 import type { Puzzle } from '../domain/puzzle';
-import { applyUci, positionFromFen } from './position';
+import { applyUci, INITIAL_FEN, positionFromFen } from './position';
 
 export function validatePuzzleSet(puzzles: Puzzle[]): void {
   const ids = new Set<string>();
@@ -7,6 +8,14 @@ export function validatePuzzleSet(puzzles: Puzzle[]): void {
     if (ids.has(puzzle.id)) throw new Error(`Duplicate puzzle ID: ${puzzle.id}`);
     ids.add(puzzle.id);
     if (puzzle.tree.lines.length === 0) throw new Error(`Puzzle ${puzzle.id} has no variations`);
+
+    if (puzzle.start.historyUci) {
+      const historyPosition = positionFromFen(INITIAL_FEN);
+      for (const move of puzzle.start.historyUci) applyUci(historyPosition, move);
+      if (makeFen(historyPosition.toSetup()) !== puzzle.start.fen) {
+        throw new Error(`Puzzle ${puzzle.id} game history does not lead to the start position`);
+      }
+    }
 
     const beforeBlunder = positionFromFen(puzzle.start.fen);
     const blunderingSide = beforeBlunder.turn;

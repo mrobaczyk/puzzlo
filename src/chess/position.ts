@@ -2,6 +2,8 @@ import { Chess } from 'chessops/chess';
 import { parseFen, makeFen } from 'chessops/fen';
 import { parseUci } from 'chessops/util';
 
+export const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
 export function positionFromFen(fen: string): Chess {
   const setup = parseFen(fen);
   if (!setup.isOk) throw new Error(`Invalid FEN: ${fen}`);

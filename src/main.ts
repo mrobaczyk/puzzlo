@@ -19,7 +19,7 @@ import {
   type BoardGlyph,
   type BoardGlyphKind,
 } from './chess/board-glyph';
-import { applyUci, positionFromFen, replayMoves } from './chess/position';
+import { applyUci, INITIAL_FEN, positionFromFen, replayMoves } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
   answerDiagnosis,
@@ -141,6 +141,7 @@ function resumedPosition(selected: Puzzle, state: SessionState) {
 }
 
 function lastMoveForSession(selected: Puzzle, state: SessionState): string | undefined {
+  if (state.phase === 'diagnosis') return selected.start.historyUci?.at(-1);
   if (state.phase === 'tree') {
     if (state.activeLine === null || state.nextPly === 0) return selected.start.blunderUci;
     const line = selected.tree.lines[state.activeLine];
@@ -410,6 +411,27 @@ function renderFailedMove(currentPhase: SessionState['phase']): string {
     : '';
 }
 
+function renderGameHistoryLine(selectedPuzzle: Puzzle): string {
+  const history = selectedPuzzle.start.historyUci ?? [];
+  if (history.length === 0) return '';
+  const cursor = positionFromFen(INITIAL_FEN);
+  const tokens: string[] = [];
+  for (const [index, moveUci] of history.entries()) {
+    const move = parseUci(moveUci);
+    if (!move) throw new Error(`Invalid history move ${moveUci} in puzzle ${selectedPuzzle.id}`);
+    const moveNumber = Number(makeFen(cursor.toSetup()).split(' ')[5] ?? 1);
+    const prefix =
+      cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
+    const notation = `${prefix}${makeSan(cursor, move)}`;
+    applyUci(cursor, moveUci);
+    const isLast = index === history.length - 1;
+    tokens.push(
+      `<span class="move-token${isLast ? ' is-current' : ''}">${escapeHtml(notation)}</span>`,
+    );
+  }
+  return `<div class="game-history" aria-label="Game moves"><span class="game-history-label">Game:</span><span class="game-history-moves">${tokens.join('')}</span></div>`;
+}
+
 function renderMoveTree(
   selectedPuzzle: Puzzle,
   currentSession: SessionState,
@@ -534,6 +556,7 @@ function renderMoveTree(
   return `
     <section class="move-tree" aria-label="Move tree">
       <h3 class="move-tree-heading">Move tree</h3>
+      ${renderGameHistoryLine(selectedPuzzle)}
       <p class="move-tree-root">Starting position</p>
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
@@ -618,6 +641,7 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
     return `
       <p>You play <strong>${playerColor}</strong>. <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
+      ${renderGameHistoryLine(selectedPuzzle)}
       <div class="answer-grid">
         ${answerButton(winningAnswer, "I'm winning")}
         ${answerButton('balanced', "It's equal")}

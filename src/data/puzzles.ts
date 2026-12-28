@@ -12,6 +12,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: '3r1b1r/ppq2kpp/2p1bn2/6N1/8/1QP1P2P/PP3PP1/R3K2R b KQ - 4 15',
       blunderUci: 'f7e7',
+      historyUci: ['d2d4','d7d6','c2c3','b8d7','b1d2','c7c6','d2f3','d8c7','c1f4','e7e5','d4e5','d6e5','f4e5','d7e5','f3e5','c7e5','g1f3','e5c7','e2e3','g8f6','f1c4','c8g4','c4f7','e8f7','h2h3','a8d8','d1b3','g4e6','f3g5'],
     },
     tree: {
       lines: [{ id: 'mate', moves: ['b3e6'] }],
@@ -31,6 +32,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: '3q3k/p3b1p1/2p1Qn1p/1p2p3/4P3/7N/PPP2PPP/3N2K1 w - - 1 22',
       blunderUci: 'e6c6',
+      historyUci: ['e2e4','e7e5','b1c3','d7d6','g1f3','b8d7','d2d4','c7c6','d4e5','d6e5','f1c4','f8e7','e1g1','g8f6','f3g5','e8g8','d1f3','h7h6','g5h3','d7c5','c1e3','d8c7','e3c5','e7c5','a1d1','c8e6','c4e6','f7e6','c3a4','c5e7','f3b3','b7b5','b3e6','g8h8','a4c3','a8d8','d1d8','f8d8','f1d1','d8d1','c3d1','c7d8'],
     },
     tree: {
       lines: [{ id: 'mate', moves: ['d8d1'] }],
@@ -50,6 +52,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: 'r1b3k1/pp1n2pp/2p1p2r/3pPp1q/2P1n3/1P1BP1P1/PB2NP1P/2RQ1RK1 w - - 1 15',
       blunderUci: 'e2f4',
+      historyUci: ['g1f3','d7d5','b2b3','g8f6','c1b2','e7e6','e2e3','f8d6','d2d4','e8g8','f1d3','f6e4','e1g1','f7f5','c2c4','b8d7','b1c3','c7c6','a1c1','f8f6','c3e2','f6h6','g2g3','d8e8','f3e5','d6e5','d4e5','e8h5'],
     },
     tree: {
       lines: [{ id: 'mate', moves: ['h5h2'] }],
@@ -69,6 +72,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: '6k1/2R2pp1/1P2p2p/3bP3/6Pq/4B2P/1P3Q2/r5K1 w - - 4 31',
       blunderUci: 'g1h2',
+      historyUci: ['e2e4','c7c5','g1f3','b8c6','f1b5','g8f6','b5c6','d7c6','d2d3','c8g4','h2h3','g4h5','a2a4','d8c7','a4a5','c5c4','e1g1','e7e6','d1e2','c4d3','c2d3','f8e7','b1d2','e8g8','d2c4','b7b5','a5b6','a7b6','a1a8','f8a8','g2g4','h5g6','c1e3','b6b5','c4e5','f6d7','e5d7','c7d7','f3e5','d7c7','f2f4','e7d6','e3d4','c6c5','f1c1','c7e7','d4e3','d6e5','f4e5','c5c4','d3c4','g6e4','c4b5','e4d5','b5b6','h7h6','c1c7','e7h4','e2f2','a8a1'],
     },
     tree: {
       lines: [{ id: 'mate', moves: ['a1h1'] }],
@@ -88,6 +92,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: '3r2k1/pr3ppp/1p6/2pRnB2/2P5/4PQP1/PP3PPq/2R2K2 b - - 0 27',
       blunderUci: 'e5f3',
+      historyUci: ['d2d4','d7d5','g1f3','e7e6','c1f4','g8f6','e2e3','f8d6','f4g3','e8g8','f1d3','c7c5','c2c3','d8c7','b1d2','b8d7','d1e2','b7b6','e1g1','d6g3','h2g3','c8b7','a1c1','e6e5','d4e5','d7e5','f3e5','c7e5','d2f3','e5h5','f3h4','h5g5','h4f3','g5h6','f3h4','f8e8','h4f5','h6g5','f5d6','e8e7','d6b7','e7b7','c3c4','f6g4','e2f3','g5h5','f1d1','a8d8','d3f5','h5h2','g1f1','g4e5','d1d5'],
     },
     tree: {
       lines: [{ id: 'mate', moves: ['d5d8'] }],
@@ -107,6 +112,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: 'r3kb1r/1bpnpppp/p1q2n2/8/PpNP4/2NB4/1PP2PPP/R1BQ1RK1 w kq - 2 11',
       blunderUci: 'c3e2',
+      historyUci: ['e2e4','d7d5','e4d5','d8d5','b1c3','d5d6','g1f3','g8f6','d2d4','a7a6','f1d3','b7b5','e1g1','c8b7','f3e5','b8d7','a2a4','b5b4','e5c4','d6c6'],
     },
     tree: {
       lines: [{ id: 'mate', moves: ['c6g2'] }],
@@ -126,6 +132,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: 'rnb2rk1/pp2ppbp/3p2p1/2q5/2P3n1/1P4P1/PB1NPPBP/RN1QK2R w KQ - 1 10',
       blunderUci: 'b2g7',
+      historyUci: ['b2b3','g8f6','c1b2','g7g6','g1f3','f8g7','g2g3','e8g8','f1g2','d7d6','d2d4','c7c5','d4c5','d8a5','f3d2','a5c5','c2c4','f6g4'],
     },
     tree: {
       lines: [{ id: 'mate', moves: ['c5f2'] }],
@@ -145,6 +152,7 @@ export const puzzles: Puzzle[] = [
     start: {
       fen: 'rnb2r1k/ppRpNQpp/1b5n/4P1N1/8/8/Pq1BK1PP/5B1R b - - 0 15',
       blunderUci: 'h6f7',
+      historyUci: ['e2e4','e7e5','g1f3','d8f6','d2d4','e5d4','e4e5','f6b6','d1d4','f8c5','d4f4','c5f2','e1e2','f2c5','f3g5','b6g6','b1c3','g6c2','c1d2','g8h6','c3d5','c5b6','a1c1','c2b2','c1c7','e8g8','d5e7','g8h8','f4f7'],
     },
     tree: {
       lines: [

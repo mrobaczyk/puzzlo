@@ -1,6 +1,7 @@
+import { makeFen } from 'chessops/fen';
 import { describe, expect, it } from 'vitest';
 import { lichessLink } from '../src/chess/lichess-link';
-import { applyUci, positionFromFen } from '../src/chess/position';
+import { applyUci, INITIAL_FEN, positionFromFen } from '../src/chess/position';
 import { validatePuzzleSet } from '../src/chess/validate-puzzles';
 import { puzzles } from '../src/data/puzzles';
 import type { Puzzle } from '../src/domain/puzzle';
@@ -32,6 +33,15 @@ describe('puzzle set', () => {
           expect(position.isInsufficientMaterial(), `${puzzle.id}/${line.id}`).toBe(true);
         }
       }
+    }
+  });
+
+  it('replays stored game history to each start position', () => {
+    for (const puzzle of puzzles) {
+      if (!puzzle.start.historyUci) continue;
+      const position = positionFromFen(INITIAL_FEN);
+      for (const move of puzzle.start.historyUci) applyUci(position, move);
+      expect(makeFen(position.toSetup()), puzzle.id).toBe(puzzle.start.fen);
     }
   });
 

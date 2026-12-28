@@ -39,6 +39,20 @@ function startTreeSession() {
 }
 
 describe('move history', () => {
+  it('includes game history frames before the puzzle start', () => {
+    const withHistory: Puzzle = {
+      ...puzzle,
+      start: {
+        fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
+        blunderUci: 'e2e4',
+        historyUci: ['e2e4', 'e7e5'],
+      },
+    };
+    const frames = moveHistory(withHistory, createSession(withHistory));
+    expect(frames.map((frame) => frame.lastMove)).toEqual([undefined, 'e2e4', 'e7e5']);
+    expect(frames.at(-1)?.fen).toBe(withHistory.start.fen);
+  });
+
   it('only exposes the blunder and played moves, including the opponent reply', () => {
     const started = startTreeSession();
     expect(moveHistory(puzzle, started).map((frame) => frame.lastMove))

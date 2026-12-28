@@ -542,6 +542,36 @@ h2 {
   margin-top: 4px;
 }
 
+.game-history {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #131a15;
+  color: #cbd7cc;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.game-history-label {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.game-history-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  min-width: 0;
+}
+
+.game-history .move-token {
+  padding: 1px 2px;
+}
+
 .move-tree-root {
   margin: 13px 0 0;
   padding: 9px 11px;

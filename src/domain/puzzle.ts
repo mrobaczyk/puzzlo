@@ -18,6 +18,7 @@ export interface Puzzle {
   start: {
     fen: string;
     blunderUci: string;
+    historyUci?: string[];
   };
   tree: {
     lines: PuzzleLine[];
