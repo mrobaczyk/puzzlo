@@ -1032,17 +1032,6 @@ function render(): void {
       !pendingPromotion,
   );
   boardCanMove = canMove;
-  const turnIndicator = (() => {
-    if (!displayedPosition) return '';
-    if (displayedPosition.isCheckmate()) {
-      return '<span class="turn-indicator is-over" role="status"><span class="turn-dot is-over"></span>Checkmate</span>';
-    }
-    if (displayedPosition.isStalemate()) {
-      return '<span class="turn-indicator is-over" role="status"><span class="turn-dot is-over"></span>Stalemate</span>';
-    }
-    const color = displayedPosition.turn;
-    return `<span class="turn-indicator" role="status"><span class="turn-dot is-${color}"></span>${color === 'white' ? 'White' : 'Black'} to move</span>`;
-  })();
   const preserveBoard = Boolean(ground && previousBoard);
   if (ground && !preserveBoard) {
     ground.destroy();
@@ -1100,8 +1089,7 @@ function render(): void {
               <div id="phase-content" class="phase-content">${renderPhaseInstruction(session, currentToken)}</div>
               ${renderPhaseSteps(session)}
               <nav class="board-navigation" aria-label="Move history">
-                <div class="board-nav-left">${turnIndicator}</div>
-                <div class="board-nav-center">
+                <div class="board-nav-left">
                   <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
                   <button class="secondary-button" id="next-move" aria-label="Next move" ${failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
                 </div>
