@@ -884,7 +884,7 @@ function renderBoardActions(): string {
   return actions.join('');
 }
 
-function renderPhase(
+function renderPhaseInstruction(
   currentSession: SessionState | undefined = session,
   currentToken?: MoveTokenRef,
 ): string {
@@ -914,8 +914,6 @@ function renderPhase(
     return `
       <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
       <p>${treeInstruction}</p>
-      ${renderMoveTree(selectedPuzzle, currentSession, false, currentToken)}
-      ${renderFailedMove(currentSession.phase)}
     `;
   }
 
@@ -924,8 +922,6 @@ function renderPhase(
       positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
     return `
       <p>You now move <strong>${opponentColor}</strong> pieces. Return to the position before the blunder and find the move that avoids it.</p>
-      ${renderMoveTree(selectedPuzzle, currentSession, false, currentToken)}
-      ${renderFailedMove(currentSession.phase)}
     `;
   }
 
@@ -933,7 +929,6 @@ function renderPhase(
     return `
       <p class="phase-kicker">PUZZLE ENDED</p>
       <h2>Solution</h2>
-      ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
     `;
   }
 
@@ -941,8 +936,17 @@ function renderPhase(
     <p class="phase-kicker">PUZZLE COMPLETE</p>
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
-    ${renderMoveTree(selectedPuzzle, currentSession, true, currentToken)}
   `;
+}
+
+function renderPhaseTree(
+  currentSession: SessionState | undefined = session,
+  currentToken?: MoveTokenRef,
+): string {
+  const selectedPuzzle = puzzle;
+  if (!selectedPuzzle || !currentSession || currentSession.phase === 'diagnosis') return '';
+  const revealAll = currentSession.phase === 'complete' || currentSession.phase === 'given-up';
+  return `${renderMoveTree(selectedPuzzle, currentSession, revealAll, currentToken)}${renderFailedMove(currentSession.phase)}`;
 }
 
 function renderSummaryActions(): string {
@@ -1077,6 +1081,7 @@ function render(): void {
     ground = undefined;
     boardConfigKey = undefined;
   }
+  const phaseTreeMarkup = renderPhaseTree(displaySession, currentToken);
 
   root.innerHTML = `
     <div class="app-shell">
@@ -1123,7 +1128,8 @@ function render(): void {
                   </div>`
                 : ''}
             </div>
-            <div class="board-panel">
+            <section class="board-panel" aria-label="Puzzle controls">
+              <div id="phase-content" class="phase-content">${renderPhaseInstruction(displaySession, currentToken)}</div>
               ${renderPhaseSteps(session)}
               <nav class="board-navigation" aria-label="Move history">
                 <div class="board-nav-left">${turnIndicator}</div>
@@ -1138,6 +1144,7 @@ function render(): void {
                   ${renderNextButton()}
                 </div>
               </nav>
+              ${renderSummaryActions()}
               <div class="answer-slot">${renderBoardAnswers(displaySession)}</div>
               ${hintEntries.length > 0 && !previewingPhase
                 ? `<details class="hint-history"${hintsCollapsed ? '' : ' open'}>
@@ -1150,17 +1157,18 @@ function render(): void {
                       .join('')}</div>
                   </details>`
                 : ''}
-            </div>
+            </section>
           </div>
 
           <div class="side-column">
             <aside class="session-card meta-card">
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
-            ${renderSummaryActions()}
-            <section class="interaction-panel" aria-label="Puzzle interaction" ${reviewing ? 'inert' : ''}>
-              <div id="phase-content" class="phase-content">${renderPhase(displaySession, currentToken)}</div>
-            </section>
+            ${phaseTreeMarkup
+              ? `<section class="interaction-panel" aria-label="Move tree" ${reviewing ? 'inert' : ''}>
+                  ${phaseTreeMarkup}
+                </section>`
+              : ''}
           </div>
         </section>
       </main>

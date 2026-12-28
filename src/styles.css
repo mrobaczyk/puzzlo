@@ -497,23 +497,35 @@ h2 {
 }
 
 .interaction-panel {
-  width: min(100%, var(--board-size, 580px));
-  margin: 0 auto;
-  padding: 14px 18px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
 }
 
-.interaction-panel .phase-content {
-  padding: 0 0 12px;
+.interaction-panel .move-tree-heading {
+  margin-top: 0;
 }
 
 .board-panel {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   width: min(100%, var(--board-size, 580px));
   margin: 8px auto 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.board-panel .phase-content {
+  padding: 0;
+}
+
+.board-panel .phase-content > p:not(.phase-kicker):last-child {
+  margin-bottom: 0;
 }
 
 .board-panel #next-phase {
@@ -980,10 +992,6 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 8px;
-}
-
-.side-column .summary-actions {
   margin-top: 0;
 }
 
@@ -1045,16 +1053,12 @@ h2 {
     gap: 10px;
   }
 
-  .side-column .summary-actions {
+  .side-column .interaction-panel {
     order: 0;
   }
 
-  .side-column .interaction-panel {
-    order: 1;
-  }
-
   .side-column .meta-card {
-    order: 2;
+    order: 1;
   }
 
   .session-card {
