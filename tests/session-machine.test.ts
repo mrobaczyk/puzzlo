@@ -210,6 +210,20 @@ describe('extended session', () => {
     expect(branchStartPly(branching, 1)).toBe(2);
   });
 
+  it('gives the piece hint only after all other hints are used', () => {
+    const puzzle = puzzles[0]!;
+    let state: SessionState = { ...createSession(puzzle), phase: 'tree' };
+    for (let index = 0; index < puzzle.hints.length; index++) {
+      const result = useHint(state, puzzle);
+      expect(result.hint).toBeDefined();
+      const hintIndex = result.state.hintsUsed.at(-1);
+      const isPiece = hintIndex !== undefined && puzzle.hints[hintIndex] === 'piece';
+      if (index < puzzle.hints.length - 1) expect(isPiece).toBe(false);
+      else expect(isPiece).toBe(true);
+      state = result.state;
+    }
+  });
+
   it('returns distinct hints without repeating them', () => {
     const puzzle = puzzles[0]!;
     let state: SessionState = { ...createSession(puzzle), phase: 'tree' };

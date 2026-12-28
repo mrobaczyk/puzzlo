@@ -219,8 +219,10 @@ export function useHint(
     .filter((index) => !hintsUsed.includes(index));
   if (availableIndices.length === 0) return { state };
 
-  const selectedIndex = Math.floor(Math.random() * availableIndices.length);
-  const hintIndex = availableIndices[selectedIndex];
+  const nonPieceIndices = availableIndices.filter((index) => hints[index] !== 'piece');
+  const pool = nonPieceIndices.length > 0 ? nonPieceIndices : availableIndices;
+  const selectedIndex = Math.floor(Math.random() * pool.length);
+  const hintIndex = pool[selectedIndex];
   if (hintIndex === undefined) return { state };
   const hintType = hints[hintIndex];
   if (!hintType) return { state };
