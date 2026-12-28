@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { pruneInterpositionDuplicates } from '../src/chess/variation-lines';
+import { puzzles } from '../src/data/puzzles';
+
+describe('variation line pruning', () => {
+  it('removes variations that repeat a continuation after an opponent interposition', () => {
+    const puzzle = puzzles.find((item) => item.id === 'lichess-extended-04')!;
+    expect(puzzle.tree.lines.map((line) => line.id)).toEqual(['queen-mate', 'short-mate']);
+  });
+
+  it('keeps genuinely distinct branches', () => {
+    const lines = [
+      { id: 'first', moves: ['a2a3', 'a7a6', 'b2b3'] },
+      { id: 'second', moves: ['a2a3', 'b7b6', 'b2b3'] },
+      { id: 'third', moves: ['a2a3', 'a7a6', 'c2c3'] },
+    ];
+    expect(pruneInterpositionDuplicates(lines).map((line) => line.id)).toEqual([
+      'first',
+      'second',
+      'third',
+    ]);
+  });
+
+  it('keeps the longer line and drops the interposition-free duplicate', () => {
+    const lines = [
+      { id: 'plain', moves: ['a2a3', 'a7a6', 'b2b3'] },
+      { id: 'blocked', moves: ['a2a3', 'b7b5', 'b2b4', 'a7a6', 'b2b3'] },
+    ];
+    expect(pruneInterpositionDuplicates(lines).map((line) => line.id)).toEqual(['blocked']);
+  });
+});

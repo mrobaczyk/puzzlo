@@ -509,6 +509,9 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   session = saved
     ? migrateHintState(saved.session)
     : createSession(selected);
+  if (session.solvedLines.length !== selected.tree.lines.length) {
+    session = createSession(selected);
+  }
   if (session.phase === 'tree' && session.activeLine === null) {
     const nextLine = session.solvedLines.findIndex((solved) => !solved);
     if (nextLine >= 0) session = selectLine(session, nextLine, selected);
