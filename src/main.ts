@@ -46,6 +46,55 @@ const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing #app element');
 const root: HTMLDivElement = app;
 
+const BOARD_SIZE_STORAGE_KEY = 'puzzlo.boardSize';
+const DEFAULT_BOARD_SIZE = 580;
+const MIN_BOARD_SIZE = 320;
+const MAX_BOARD_SIZE = 750;
+
+function clampBoardSize(width: number): number {
+  const shellWidth = Math.min(window.innerWidth - 40, 1200);
+  const availableMax = Math.max(
+    MIN_BOARD_SIZE,
+    shellWidth - 24 - 420,
+  );
+  const max = Math.min(MAX_BOARD_SIZE, availableMax);
+  return Math.max(MIN_BOARD_SIZE, Math.min(max, width));
+}
+
+function applyBoardSize(width: number): void {
+  root.style.setProperty('--board-size', `${Math.round(clampBoardSize(width))}px`);
+}
+
+function currentBoardSize(): number {
+  const value = Number.parseFloat(getComputedStyle(root).getPropertyValue('--board-size'));
+  return clampBoardSize(Number.isFinite(value) ? value : DEFAULT_BOARD_SIZE);
+}
+
+function saveBoardSize(width: number): void {
+  const clamped = clampBoardSize(width);
+  applyBoardSize(clamped);
+  try {
+    localStorage.setItem(BOARD_SIZE_STORAGE_KEY, String(clamped));
+  } catch {
+    // Ignore storage failures; resizing still works for the current session.
+  }
+}
+
+function restoreBoardSize(): void {
+  try {
+    const saved = Number(localStorage.getItem(BOARD_SIZE_STORAGE_KEY));
+    if (Number.isFinite(saved) && saved > 0) {
+      applyBoardSize(saved);
+      return;
+    }
+  } catch {
+    // Ignore storage failures.
+  }
+  applyBoardSize(DEFAULT_BOARD_SIZE);
+}
+
+restoreBoardSize();
+
 const store = new IndexedDbProgressStore();
 let ground: Api | undefined;
 let puzzle: Puzzle | undefined;
@@ -993,6 +1042,13 @@ function render(): void {
           <div class="board-column">
             <div class="board-frame">
               <div id="board" class="cg-wrap" role="img" aria-label="Interactive chessboard"></div>
+              <button
+                class="board-resize-handle"
+                id="board-resize-handle"
+                type="button"
+                aria-label="Resize chessboard"
+                title="Drag to resize chessboard"
+              ></button>
             </div>
             <div class="board-panel">
               ${renderPhaseSteps(session)}
@@ -1083,6 +1139,39 @@ function render(): void {
 }
 
 function bindEvents(): void {
+  const resizeHandle = document.querySelector<HTMLButtonElement>('#board-resize-handle');
+  if (resizeHandle) {
+    resizeHandle.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      const startX = event.clientX;
+      const startWidth = currentBoardSize();
+      resizeHandle.setPointerCapture(event.pointerId);
+      const onMove = (moveEvent: PointerEvent) => {
+        saveBoardSize(startWidth + (moveEvent.clientX - startX));
+      };
+      const onEnd = (endEvent: PointerEvent) => {
+        resizeHandle.removeEventListener('pointermove', onMove);
+        resizeHandle.removeEventListener('pointerup', onEnd);
+        resizeHandle.removeEventListener('pointercancel', onEnd);
+        if (resizeHandle.hasPointerCapture(endEvent.pointerId)) {
+          resizeHandle.releasePointerCapture(endEvent.pointerId);
+        }
+      };
+      resizeHandle.addEventListener('pointermove', onMove);
+      resizeHandle.addEventListener('pointerup', onEnd);
+      resizeHandle.addEventListener('pointercancel', onEnd);
+    });
+    resizeHandle.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        saveBoardSize(currentBoardSize() - 20);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        saveBoardSize(currentBoardSize() + 20);
+      }
+    });
+  }
   for (const [id, delta] of [['previous-move', -1], ['next-move', 1]] as const) {
     document.querySelector<HTMLButtonElement>(`#${id}`)?.addEventListener('click', () => {
       if (!puzzle || !session || awaitingFeedback) return;
