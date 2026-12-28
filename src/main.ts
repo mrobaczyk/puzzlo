@@ -433,13 +433,6 @@ function renderAnalysisPanel(): string {
   const canGoBack = analysisIndex > 0;
   const canGoForward = analysisIndex < analysisHistory.length - 1;
   return `<section class="analysis-panel" aria-label="Engine analysis">
-    <div class="analysis-eval-row">
-      <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
-      <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
-    </div>
-    <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
-    <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
-    ${movesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${movesMarkup}</div>` : ''}
     <div class="analysis-controls">
       <div class="analysis-nav">
         <button class="secondary-button" id="analysis-prev" aria-label="Previous move" ${canGoBack ? '' : 'disabled'}>◀</button>
@@ -448,6 +441,13 @@ function renderAnalysisPanel(): string {
       <button class="secondary-button" id="analysis-back">Back</button>
       <button class="primary-button" id="next-puzzle">Next puzzle</button>
     </div>
+    <div class="analysis-eval-row">
+      <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
+      <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
+    </div>
+    <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
+    <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
+    ${movesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${movesMarkup}</div>` : ''}
   </section>`;
 }
 
