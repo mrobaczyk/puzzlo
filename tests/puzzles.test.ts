@@ -16,6 +16,7 @@ describe('puzzle set', () => {
     const extended = puzzles.filter((puzzle) => puzzle.id.startsWith('lichess-extended-'));
     expect(extended).toHaveLength(1);
     expect(extended[0]!.id).toBe('lichess-extended-03');
+    expect(extended[0]!.tree.lines.length).toBeGreaterThanOrEqual(2);
     expect(
       Math.max(...extended[0]!.tree.lines.map((line) => line.moves.length)),
     ).toBeGreaterThanOrEqual(5);

@@ -160,6 +160,10 @@ export const puzzles: Puzzle[] = [
           id: 'back-rank-net',
           moves: ['g5f7', 'f8f7', 'c7c8', 'b6d8', 'c8d8', 'f7f8', 'd8f8'],
         },
+        {
+          id: 'rook-interposition',
+          moves: ['g5f7', 'f8f7', 'c7c8', 'f7f8', 'c8f8'],
+        },
       ],
     },
     prophylaxisUci: 'b2e5',
