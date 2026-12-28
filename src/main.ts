@@ -103,9 +103,7 @@ let puzzle: Puzzle | undefined;
 let session: SessionState | undefined;
 let position: ReturnType<typeof positionFromFen> | undefined;
 let progressMap = new Map<string, PuzzleProgress>();
-let feedback = '';
-let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
-let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
+let lastError = '';
 let topbarNotice = '';
 let topbarNoticeTimer: ReturnType<typeof setTimeout> | undefined;
 let hintsCollapsed = false;
@@ -188,31 +186,26 @@ function escapeHtml(value: string): string {
   });
 }
 
-function showFeedback(message: string, tone: typeof feedbackTone = 'neutral'): void {
-  if (feedbackTimer !== undefined) {
-    clearTimeout(feedbackTimer);
-    feedbackTimer = undefined;
+function showFeedback(
+  message: string,
+  tone: 'neutral' | 'error' | 'success' = 'neutral',
+): void {
+  lastError = tone === 'error' ? message : '';
+  const existing = document.querySelector<HTMLDivElement>('#error-toast');
+  if (!lastError) {
+    existing?.remove();
+    return;
   }
-  feedback = message;
-  feedbackTone = tone;
-  const element = document.querySelector<HTMLParagraphElement>('#feedback');
-  if (element) {
-    element.textContent = message;
-    element.dataset.tone = tone;
+  if (existing) {
+    existing.textContent = lastError;
+    return;
   }
-  if (message && tone === 'success') {
-    feedbackTimer = setTimeout(() => {
-      feedbackTimer = undefined;
-      if (feedback !== message) return;
-      feedback = '';
-      feedbackTone = 'neutral';
-      const current = document.querySelector<HTMLParagraphElement>('#feedback');
-      if (current) {
-        current.textContent = '';
-        current.dataset.tone = 'neutral';
-      }
-    }, 1800);
-  }
+  const toast = document.createElement('div');
+  toast.id = 'error-toast';
+  toast.className = 'error-toast';
+  toast.setAttribute('role', 'alert');
+  toast.textContent = lastError;
+  document.body.appendChild(toast);
 }
 
 function clearLocalHintEntries(): void {
@@ -1155,7 +1148,6 @@ function render(): void {
             <aside class="session-card meta-card">
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
-            <p id="feedback" class="feedback" data-tone="${feedbackTone}" aria-live="polite">${escapeHtml(feedback)}</p>
             ${renderSummaryActions()}
             <section class="interaction-panel" aria-label="Puzzle interaction" ${awaitingFeedback || reviewing ? 'inert' : ''}>
               <div id="phase-content" class="phase-content">${renderPhase(displaySession, currentToken)}</div>
@@ -1735,7 +1727,7 @@ async function handleUseHint(): Promise<void> {
   const result = useHint(session, puzzle);
   const nextCount = usedHintCount(result.state, puzzle);
   if (nextCount === previousCount || !result.hint || !result.hintType) {
-    showFeedback('You have used all available hints.', 'neutral');
+    showFeedback('You have used all available hints.', 'error');
     return;
   }
   session = result.state;
@@ -1957,7 +1949,7 @@ async function startApplication(): Promise<void> {
   const remaining = puzzles.filter((item) => !completedIds.has(item.id));
   const selected = chooseRandomPuzzle(remaining.length ? remaining : puzzles);
   if (!selected) {
-    showFeedback('No puzzles are available.', 'neutral');
+    showFeedback('No puzzles are available.', 'error');
     render();
     return;
   }

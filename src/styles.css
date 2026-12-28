@@ -11,7 +11,7 @@
   --green: #c7f36b;
   --green-dark: #283719;
   --red: #f28a75;
-  --lichess-good: #22ac38;
+  --lichess-good: #72d87a;
   --lichess-blunder: #df5353;
 }
 
@@ -657,7 +657,7 @@ h2 {
   margin: 4px 0 0 4px;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -706,7 +706,7 @@ h2 {
   background: #131a15;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -756,10 +756,10 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  min-height: 18px;
+  min-height: 20px;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -773,7 +773,7 @@ h2 {
   gap: 4px;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -785,7 +785,7 @@ h2 {
   margin: 7px 0;
   color: #cbd7cc;
   font-family: Consolas, monospace;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .move-glyph {
@@ -955,29 +955,22 @@ h2 {
   margin-top: 0;
 }
 
-.feedback:empty {
-  visibility: hidden;
-}
-
-.feedback {
-  min-height: 56px;
-  margin: 0;
-  padding: 10px;
-  border-radius: 6px;
-  background: #202a23;
-  color: #b9c6bc;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.feedback[data-tone='success'] {
-  background: #24331e;
-  color: var(--green);
-}
-
-.feedback[data-tone='error'] {
+.error-toast {
+  position: fixed;
+  right: auto;
+  bottom: 16px;
+  left: 50%;
+  z-index: 50;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 10px 14px;
+  border: 1px solid #6b3b33;
+  border-radius: 8px;
   background: #35221e;
   color: var(--red);
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
 }
 
 .loading-state,
@@ -1010,20 +1003,16 @@ h2 {
     gap: 10px;
   }
 
-  .side-column .feedback {
+  .side-column .summary-actions {
     order: 0;
   }
 
-  .side-column .summary-actions {
+  .side-column .interaction-panel {
     order: 1;
   }
 
-  .side-column .interaction-panel {
-    order: 2;
-  }
-
   .side-column .meta-card {
-    order: 3;
+    order: 2;
   }
 
   .session-card {
