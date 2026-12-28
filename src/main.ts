@@ -56,7 +56,16 @@ let feedbackTone: 'neutral' | 'error' | 'success' = 'neutral';
 let hintMessage = '';
 let hintedSquare: Key | undefined;
 let lastMoveUci: string | undefined;
-let failedMove: { phase: 'tree' | 'prophylaxis'; notation: string; kind: BoardGlyphKind } | undefined;
+let failedMove:
+  | {
+      phase: 'tree' | 'prophylaxis';
+      notation: string;
+      kind: BoardGlyphKind;
+      retryFen: string;
+      retryLastMove: string | undefined;
+      retryGlyph: BoardGlyph | undefined;
+    }
+  | undefined;
 let boardGlyph: BoardGlyph | undefined;
 let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let awaitingFeedback = false;
@@ -166,16 +175,6 @@ function glyphForMove(
   const destination = chessgroundLastMove(moveUci)[1];
   if (!destination) throw new Error(`Missing destination for move ${moveUci}`);
   return { square: destination, kind: glyphKindForMove(kind, positionAfterMove) };
-}
-
-function glyphForAttempt(
-  beforeMove: ReturnType<typeof positionFromFen>,
-  moveUci: string,
-  kind: BoardGlyphKind,
-): BoardGlyph {
-  const afterMove = beforeMove.clone();
-  applyUci(afterMove, moveUci);
-  return glyphForMove(moveUci, kind, afterMove);
 }
 
 function resumedGlyph(
@@ -763,7 +762,7 @@ function render(): void {
       : undefined
     : boardGlyph;
   const canMove = Boolean(
-    isActive && position && !awaitingFeedback && !reviewing && !previewingPhase,
+    isActive && position && !awaitingFeedback && !reviewing && !previewingPhase && !failedMove,
   );
   const turnIndicator = (() => {
     if (!displayedPosition) return '';
@@ -805,8 +804,8 @@ function render(): void {
             <div class="board-panel">
               ${renderPhaseSteps(session)}
               <nav class="board-navigation" aria-label="Move history">
-                <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
-                <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
+                <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
                 ${turnIndicator}
                 ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
                 ${renderNextButton()}
@@ -920,8 +919,12 @@ function bindEvents(): void {
   }
 
   document.querySelector<HTMLButtonElement>('#retry-move')?.addEventListener('click', () => {
+    if (!failedMove) return;
+    const retry = failedMove;
     failedMove = undefined;
-    boardGlyph = undefined;
+    position = positionFromFen(retry.retryFen);
+    lastMoveUci = retry.retryLastMove;
+    boardGlyph = retry.retryGlyph;
     showFeedback('Try again.', 'neutral');
     render();
   });
@@ -1106,7 +1109,7 @@ async function handleLoadPuzzle(): Promise<void> {
 }
 
 async function handleBoardMove(origin: string, destination: string): Promise<void> {
-  if (!puzzle || !session || !position || awaitingFeedback || previewPhase) return;
+  if (!puzzle || !session || !position || awaitingFeedback || previewPhase || failedMove) return;
   const moveUci = `${origin}${destination}`;
   const beforeMove = position;
   const nextPosition = position.clone();
@@ -1115,11 +1118,25 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitTreeMove(session, puzzle, moveUci);
     if (result.kind === 'wrong') {
       session = result.state;
-      const glyph = glyphForAttempt(beforeMove, moveUci, 'incorrect');
-      failedMove = { phase: 'tree', notation: moveNotation(beforeMove, moveUci), kind: glyph.kind };
+      const retry = {
+        fen: makeFen(beforeMove.toSetup()),
+        lastMove: lastMoveUci,
+        glyph: boardGlyph,
+      };
+      applyUci(nextPosition, moveUci);
+      position = nextPosition;
+      lastMoveUci = moveUci;
+      const glyph = glyphForMove(moveUci, 'incorrect', nextPosition);
+      failedMove = {
+        phase: 'tree',
+        notation: moveNotation(beforeMove, moveUci),
+        kind: glyph.kind,
+        retryFen: retry.fen,
+        retryLastMove: retry.lastMove,
+        retryGlyph: retry.glyph,
+      };
       boardGlyph = glyph;
-      setBoard(beforeMove, true, lastMoveUci, true);
-      showFeedback('That move is not part of the solution. Try again.', 'error');
+      showFeedback('That move is not part of the solution. Click Retry to try again.', 'error');
       await persistAction('tree', false, moveUci);
       render();
       return;
@@ -1173,15 +1190,25 @@ async function handleBoardMove(origin: string, destination: string): Promise<voi
     const result = submitProphylaxis(session, puzzle, moveUci);
     session = result.state;
     if (!result.correct) {
-      const glyph = glyphForAttempt(beforeMove, moveUci, 'incorrect');
+      const retry = {
+        fen: makeFen(beforeMove.toSetup()),
+        lastMove: lastMoveUci,
+        glyph: boardGlyph,
+      };
+      applyUci(nextPosition, moveUci);
+      position = nextPosition;
+      lastMoveUci = moveUci;
+      const glyph = glyphForMove(moveUci, 'incorrect', nextPosition);
       failedMove = {
         phase: 'prophylaxis',
         notation: moveNotation(beforeMove, moveUci),
         kind: glyph.kind,
+        retryFen: retry.fen,
+        retryLastMove: retry.lastMove,
+        retryGlyph: retry.glyph,
       };
       boardGlyph = glyph;
-      setBoard(beforeMove, true, lastMoveUci, true);
-      showFeedback('This move does not prevent the blunder. Try again.', 'error');
+      showFeedback('This move does not prevent the blunder. Click Retry to try again.', 'error');
       await persistAction('prophylaxis', false, moveUci);
       render();
       return;

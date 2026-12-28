@@ -217,10 +217,10 @@ h2 {
   width: min(100%, 580px);
   margin: 0 auto;
   overflow: visible;
-  border: 6px solid #26332a;
-  border-radius: 6px;
-  background: #b9c5a9;
-  box-shadow: 0 18px 45px #0005;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .cg-wrap coords {
@@ -799,10 +799,6 @@ h2 {
 
   .session-card {
     padding: 16px;
-  }
-
-  .board-frame {
-    border-width: 4px;
   }
 
   .phase-step {
