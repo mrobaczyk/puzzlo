@@ -617,7 +617,6 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     const winningAnswer: Diagnosis = playerSide === 'white' ? 'white-advantage' : 'black-advantage';
     const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
     return `
-      <h2>Position assessment</h2>
       <p>You play <strong>${playerColor}</strong>. <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
       <div class="answer-grid">
         ${answerButton(winningAnswer, "I'm winning")}
@@ -633,14 +632,11 @@ function renderPhase(currentSession: SessionState | undefined = session): string
     const blunderSan = blunderMove
       ? makeSan(before, blunderMove)
       : selectedPuzzle.start.blunderUci;
-    const lineInstruction =
-      selectedPuzzle.goal === 'draw' ? 'Find a drawing line' : 'Find the punishment';
     const treeInstruction =
       selectedPuzzle.goal === 'draw'
         ? 'Play the drawing line and explore every branch.'
         : 'Play the winning line and explore every branch.';
     return `
-      <h2>${lineInstruction}</h2>
       <p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
       <p>${treeInstruction}</p>
       ${renderMoveTree(selectedPuzzle, currentSession, false)}
@@ -650,7 +646,6 @@ function renderPhase(currentSession: SessionState | undefined = session): string
 
   if (currentSession.phase === 'prophylaxis') {
     return `
-      <h2>Find the preventive move</h2>
       <p>Return to the position before the blunder and find the move that avoids it.</p>
       ${renderMoveTree(selectedPuzzle, currentSession, false)}
       ${renderFailedMove(currentSession.phase)}
