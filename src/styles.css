@@ -1023,6 +1023,15 @@ h2 {
     width: min(100% - 24px, 480px);
   }
 
+  .error-toast {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+
   .topbar {
     min-height: 40px;
   }
