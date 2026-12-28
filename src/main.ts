@@ -393,13 +393,13 @@ function sortedAnalysisPvs(): StockfishInfo[] {
 function analysisPvsMarkup(): string {
   return sortedAnalysisPvs()
     .slice(0, 3)
-    .map(
-      (info, index) =>
-        `<div class="analysis-pv${index === 0 ? ' is-best' : ''}">
+    .map((info, index) => {
+      const line = formatAnalysisLine(info);
+      return `<div class="analysis-pv${index === 0 ? ' is-best' : ''}">
           <span class="analysis-pv-score">${escapeHtml(formatAnalysisScore(info))}</span>
-          <span class="analysis-pv-line">${escapeHtml(formatAnalysisLine(info))}</span>
-        </div>`,
-    )
+          <span class="analysis-pv-line" title="${escapeHtml(line)}">${escapeHtml(line)}</span>
+        </div>`;
+    })
     .join('');
 }
 
