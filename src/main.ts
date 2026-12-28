@@ -872,10 +872,10 @@ function render(): void {
                 <div class="board-nav-center">
                   <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
                   <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
-                  ${failedMove ? '<button class="secondary-button" id="retry-move">Retry</button>' : ''}
                 </div>
                 <div class="board-nav-right">
                   ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
+                  ${failedMove ? '<button class="secondary-button" id="retry-move">Retry</button>' : ''}
                   ${renderBoardActions()}
                   ${renderNextButton()}
                 </div>
