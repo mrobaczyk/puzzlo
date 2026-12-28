@@ -34,6 +34,10 @@ describe('checkmate glyph resolution', () => {
     );
     applyUci(quiet, 'e2e4');
     expect(glyphKindForMove('correct', quiet)).toBe('correct');
+
+    const stalemate = positionFromFen('7k/8/5K2/6Q1/8/8/8/8 w - - 0 1');
+    applyUci(stalemate, 'g5g6');
+    expect(glyphKindForMove('correct', stalemate)).toBe('stalemate');
   });
 });
 
@@ -73,6 +77,8 @@ describe('Lichess glyph stacking', () => {
     expect(boardGlyphSvg('incorrect', 0)).toContain('#df5353');
     expect(boardGlyphSvg('checkmate', 0)).toContain('#df5353');
     expect(boardGlyphSvg('checkmate', 1)).not.toBe(boardGlyphSvg('checkmate', 0));
+    expect(boardGlyphSvg('stalemate', 0)).toContain('#82c2ef');
+    expect(boardGlyphSvg('stalemate', 1)).not.toBe(boardGlyphSvg('stalemate', 0));
   });
 
   it('builds customSvg auto shapes in Lichess stack order and keeps the hint shape', () => {

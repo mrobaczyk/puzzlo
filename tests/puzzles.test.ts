@@ -8,8 +8,11 @@ import type { Puzzle } from '../src/domain/puzzle';
 
 describe('puzzle set', () => {
   it('contains locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(110);
-    expect(puzzles.filter((puzzle) => puzzle.id.startsWith('lichess-db-'))).toHaveLength(94);
+    expect(puzzles).toHaveLength(150);
+    expect(puzzles.filter((puzzle) => puzzle.id.startsWith('lichess-db-'))).toHaveLength(130);
+    expect(puzzles.filter((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toHaveLength(4);
+    expect(puzzles.filter((puzzle) => puzzle.goal === 'win')).toHaveLength(140);
+    expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(10);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
@@ -26,19 +29,32 @@ describe('puzzle set', () => {
     }
   });
 
-  it('ends winning lines in checkmate and drawn lines with insufficient material', () => {
+  it('ends drawn lines in stalemate or insufficient material and supports non-mate wins', () => {
+    let nonMateWins = 0;
+    let stalemateDraws = 0;
+    let insufficientDraws = 0;
     for (const puzzle of puzzles) {
       for (const line of puzzle.tree.lines) {
         const position = positionFromFen(puzzle.start.fen);
         applyUci(position, puzzle.start.blunderUci);
         for (const move of line.moves) applyUci(position, move);
         if (puzzle.goal === 'win') {
-          expect(position.isCheckmate(), `${puzzle.id}/${line.id}`).toBe(true);
+          if (!position.isCheckmate()) {
+            nonMateWins++;
+            expect(position.isStalemate(), `${puzzle.id}/${line.id}`).toBe(false);
+            expect(position.isInsufficientMaterial(), `${puzzle.id}/${line.id}`).toBe(false);
+          }
+        } else if (position.isStalemate()) {
+          stalemateDraws++;
         } else {
           expect(position.isInsufficientMaterial(), `${puzzle.id}/${line.id}`).toBe(true);
+          insufficientDraws++;
         }
       }
     }
+    expect(nonMateWins).toBe(30);
+    expect(stalemateDraws).toBe(4);
+    expect(insufficientDraws).toBe(6);
   });
 
   it('replays stored game history to each start position', () => {

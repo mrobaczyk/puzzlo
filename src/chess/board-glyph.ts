@@ -3,7 +3,12 @@ import { endgameGlyphs, glyphToSvg } from '@lichess-org/chessground/glyph';
 import type { Key } from '@lichess-org/chessground/types';
 import type { Chess } from 'chessops/chess';
 
-export type BoardGlyphKind = 'blunder' | 'correct' | 'incorrect' | 'checkmate';
+export type BoardGlyphKind =
+  | 'blunder'
+  | 'correct'
+  | 'incorrect'
+  | 'checkmate'
+  | 'stalemate';
 
 export type BoardGlyph = {
   square: Key;
@@ -16,7 +21,9 @@ const glyphs = glyphToSvg(MAX_BOARD_GLYPHS_PER_SQUARE);
 const endgames = endgameGlyphs(MAX_BOARD_GLYPHS_PER_SQUARE);
 
 export function glyphKindForMove(kind: BoardGlyphKind, positionAfterMove: Chess): BoardGlyphKind {
-  return positionAfterMove.isCheckmate() ? 'checkmate' : kind;
+  if (positionAfterMove.isCheckmate()) return 'checkmate';
+  if (positionAfterMove.isStalemate()) return 'stalemate';
+  return kind;
 }
 
 export function notationForGlyph(notation: string, kind: BoardGlyphKind): string {
@@ -48,6 +55,7 @@ export function stackedBoardGlyphs(
 
 export function boardGlyphSvg(kind: BoardGlyphKind, stack: number): string {
   if (kind === 'checkmate') return endgames.mate(stack);
+  if (kind === 'stalemate') return endgames.stalemate(stack);
   const key = kind === 'blunder' ? '??' : kind === 'correct' ? '✓' : '✗';
   const render = glyphs[key];
   if (!render) throw new Error(`Missing board glyph ${key}`);

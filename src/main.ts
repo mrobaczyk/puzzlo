@@ -15,6 +15,7 @@ import { lichessLink } from './chess/lichess-link';
 import {
   boardGlyphPosition,
   boardGlyphShapes,
+  boardGlyphSvg,
   glyphKindForMove,
   notationForGlyph,
   type BoardGlyph,
@@ -121,7 +122,6 @@ let failedMove:
   | undefined;
 let boardGlyph: BoardGlyph | undefined;
 let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
-let awaitingFeedback = false;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
 let previewPhase: SessionPhase | null = null;
@@ -309,6 +309,9 @@ function resumedGlyph(
 }
 
 function glyphMarkup(kind: BoardGlyphKind): string {
+  if (kind === 'stalemate') {
+    return `<span class="move-glyph is-stalemate" aria-label="Stalemate"><svg viewBox="0 0 100 100" aria-hidden="true">${boardGlyphSvg('stalemate', 0)}</svg></span>`;
+  }
   const glyphs = {
     blunder: { symbol: '??', label: 'Blunder' },
     correct: { symbol: '✓', label: 'Correct' },
@@ -317,10 +320,6 @@ function glyphMarkup(kind: BoardGlyphKind): string {
   };
   const glyph = glyphs[kind];
   return `<span class="move-glyph is-${kind}" aria-label="${glyph.label}">${glyph.symbol}</span>`;
-}
-
-function feedbackPause(): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, 800));
 }
 
 async function persistProgress(): Promise<void> {
@@ -485,7 +484,9 @@ function previewForToken(
       ? glyphForMove(lastMove, 'correct', pos)
       : pos.isCheckmate()
         ? glyphForMove(lastMove, 'checkmate', pos)
-        : undefined;
+        : pos.isStalemate()
+          ? glyphForMove(lastMove, 'stalemate', pos)
+          : undefined;
   return {
     fen: makeFen(pos.toSetup()),
     lastMove,
@@ -572,6 +573,7 @@ function renderLineMoves(
     if (index < playedCount) {
       if (index % 2 === 0) glyphKind = glyphKindForMove('correct', cursor);
       else if (cursor.isCheckmate()) glyphKind = 'checkmate';
+      else if (cursor.isStalemate()) glyphKind = 'stalemate';
     }
     const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
     const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
@@ -1043,7 +1045,6 @@ function render(): void {
   const canMove = Boolean(
     isActive &&
       position &&
-      !awaitingFeedback &&
       !reviewing &&
       !previewingPhase &&
       !failedMove &&
@@ -1119,8 +1120,8 @@ function render(): void {
               <nav class="board-navigation" aria-label="Move history">
                 <div class="board-nav-left">${turnIndicator}</div>
                 <div class="board-nav-center">
-                  <button class="secondary-button" id="previous-move" aria-label="Previous move" ${awaitingFeedback || failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
-                  <button class="secondary-button" id="next-move" aria-label="Next move" ${awaitingFeedback || failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                  <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
+                  <button class="secondary-button" id="next-move" aria-label="Next move" ${failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
                 </div>
                 <div class="board-nav-right">
                   ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
@@ -1149,7 +1150,7 @@ function render(): void {
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
             ${renderSummaryActions()}
-            <section class="interaction-panel" aria-label="Puzzle interaction" ${awaitingFeedback || reviewing ? 'inert' : ''}>
+            <section class="interaction-panel" aria-label="Puzzle interaction" ${reviewing ? 'inert' : ''}>
               <div id="phase-content" class="phase-content">${renderPhase(displaySession, currentToken)}</div>
             </section>
           </div>
@@ -1422,7 +1423,7 @@ function bindEvents(): void {
   }
   for (const [id, delta] of [['previous-move', -1], ['next-move', 1]] as const) {
     document.querySelector<HTMLButtonElement>(`#${id}`)?.addEventListener('click', () => {
-      if (!puzzle || !session || awaitingFeedback) return;
+      if (!puzzle || !session) return;
       treePreview = undefined;
       const frames = moveHistory(puzzle, session);
       const index = Math.max(0, Math.min(frames.length - 1, (historyIndex ?? frames.length - 1) + delta));
@@ -1629,7 +1630,6 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
   if (
     !puzzle ||
     !session ||
-    awaitingFeedback ||
     session.phase !== 'diagnosis' ||
     session.diagnosisSolved
   ) return;
@@ -1773,7 +1773,6 @@ async function handleBoardMove(
     !puzzle ||
     !session ||
     !position ||
-    awaitingFeedback ||
     previewPhase ||
     failedMove ||
     treePreview ||
@@ -1825,49 +1824,22 @@ async function handleBoardMove(
     }
 
     applyUci(nextPosition, moveUci);
-    position = nextPosition.clone();
-    lastMoveUci = moveUci;
-    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition);
-    failedMove = undefined;
-    awaitingFeedback = true;
-    showFeedback('Correct move.', 'success');
-    render();
-    await feedbackPause();
-    awaitingFeedback = false;
-    if (result.opponentMove) applyUci(nextPosition, result.opponentMove);
+    const solverGlyph = glyphForMove(moveUci, 'correct', nextPosition);
     session = result.state;
     failedMove = undefined;
     lastMoveUci = result.opponentMove ?? moveUci;
     clearLocalHintEntries();
-    if (result.lineComplete && !result.allLinesComplete) {
-      position = nextPosition;
-      lastMoveUci = result.opponentMove ?? moveUci;
-      if (result.opponentMove) {
-        boardGlyph = nextPosition.isCheckmate()
-          ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
-          : undefined;
-      }
-      showFeedback('Line complete. Press Next to continue.', 'neutral');
-    } else if (result.allLinesComplete) {
-      position = nextPosition;
-      lastMoveUci = result.opponentMove ?? moveUci;
-      if (result.opponentMove) {
-        boardGlyph = nextPosition.isCheckmate()
-          ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
-          : undefined;
-      }
-      showFeedback('All branches are solved. Press Next to continue.', 'neutral');
-    } else {
-      position = nextPosition;
-      if (result.opponentMove) {
-        boardGlyph = nextPosition.isCheckmate()
-          ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
-          : undefined;
-      }
-      showFeedback(result.opponentMove ? 'Opponent replied. Continue the line.' : 'Good continuation.', 'success');
-    }
-    await persistAction('tree', true, moveUci);
+    if (result.opponentMove) applyUci(nextPosition, result.opponentMove);
+    position = nextPosition;
+    boardGlyph =
+      result.opponentMove && nextPosition.isCheckmate()
+        ? glyphForMove(result.opponentMove, 'checkmate', nextPosition)
+        : result.opponentMove && nextPosition.isStalemate()
+          ? glyphForMove(result.opponentMove, 'stalemate', nextPosition)
+          : solverGlyph;
+    showFeedback('', 'neutral');
     render();
+    await persistAction('tree', true, moveUci);
     return;
   }
 

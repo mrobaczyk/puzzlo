@@ -52,7 +52,9 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
           ? glyphKindForMove('correct', position)
           : position.isCheckmate()
             ? 'checkmate'
-            : undefined;
+            : position.isStalemate()
+              ? 'stalemate'
+              : undefined;
       frames.push({
         fen: makeFen(position.toSetup()),
         lastMove: move,
