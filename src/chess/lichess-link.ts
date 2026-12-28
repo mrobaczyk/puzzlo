@@ -11,12 +11,6 @@ export function lichessLink(puzzle: Puzzle): { href: string; label: string } {
       label: 'View puzzle on Lichess',
     };
   }
-  if (puzzle.sourceGameUrl) {
-    return {
-      href: puzzle.sourceGameUrl,
-      label: 'View source game on Lichess',
-    };
-  }
 
   const position = positionFromFen(puzzle.start.fen);
   const move = parseUci(puzzle.start.blunderUci);

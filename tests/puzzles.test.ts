@@ -119,10 +119,10 @@ describe('puzzle set', () => {
       });
     }
     const custom = puzzles.find((item) => item.id === 'lichess-tactic-01')!;
-    expect(lichessLink(custom)).toEqual({
-      href: custom.sourceGameUrl,
-      label: 'View source game on Lichess',
+    expect(lichessLink(custom)).toMatchObject({
+      label: 'Analyze position on Lichess',
     });
+    expect(lichessLink(custom).href).toContain('https://lichess.org/analysis/pgn/');
     const extended = puzzles.find((item) => item.id === '0FAkv')!;
     expect(lichessLink(extended).href).toBe('https://lichess.org/training/0FAkv');
   });
