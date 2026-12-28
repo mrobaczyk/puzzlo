@@ -7,19 +7,21 @@ import { puzzles } from '../src/data/puzzles';
 import type { Puzzle } from '../src/domain/puzzle';
 
 describe('puzzle set', () => {
-  it('contains eight locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(8);
+  it('contains ten locally bundled tasks with legal moves', () => {
+    expect(puzzles).toHaveLength(10);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
-  it('includes an extended task with a longer forcing line', () => {
+  it('includes extended tasks with multi-line trees and longer forcing lines', () => {
     const extended = puzzles.filter((puzzle) => puzzle.id.startsWith('lichess-extended-'));
-    expect(extended).toHaveLength(1);
-    expect(extended[0]!.id).toBe('lichess-extended-03');
-    expect(extended[0]!.tree.lines.length).toBeGreaterThanOrEqual(2);
-    expect(
-      Math.max(...extended[0]!.tree.lines.map((line) => line.moves.length)),
-    ).toBeGreaterThanOrEqual(5);
+    expect(extended).toHaveLength(3);
+    expect(extended.some((puzzle) => puzzle.tree.lines.length >= 4)).toBe(true);
+    for (const puzzle of extended) {
+      expect(
+        Math.max(...puzzle.tree.lines.map((line) => line.moves.length)),
+        puzzle.id,
+      ).toBeGreaterThanOrEqual(5);
+    }
   });
 
   it('ends winning lines in checkmate and drawn lines with insufficient material', () => {

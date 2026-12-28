@@ -170,4 +170,66 @@ export const puzzles: Puzzle[] = [
     hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
     prophylaxisHints: ['piece', 'goal', 'moveKind'],
   },
+  {
+    id: 'lichess-extended-04',
+    rating: 1972,
+    themes: ['checkmate', 'sacrifice', 'very long'],
+    source: 'lichess-game',
+    sourceGameUrl: 'https://lichess.org/HMQcPKWv#79',
+    goal: 'win',
+    diagnosis: 'black-advantage',
+    start: {
+      fen: '8/1p2k2p/p2pB1pP/P1pP2B1/2Pb4/6P1/2Q2nK1/4q3 b - - 4 40',
+      blunderUci: 'e7e8',
+      historyUci: ['d2d4','g7g6','g1f3','f8g7','e2e4','c7c5','d4d5','d7d6','b1c3','g8f6','f1b5','c8d7','a2a4','e8g8','e1g1','d7g4','f1e1','b8d7','h2h3','g4f3','d1f3','a7a6','b5f1','f6e8','c1g5','e8c7','f3d1','a8b8','a4a5','f8e8','g5c1','d7f6','c3b1','e7e6','b1c3','e6d5','e4d5','e8e1','d1e1','d8c8','f1c4','c8d7','c1f4','b8e8','e1d2','f6e4','c3e4','e8e4','c4d3','g7b2','d3e4','b2a1','c2c4','d7e7','e4d3','a1e5','f4e3','c7e8','g2g3','f7f5','g1g2','e8f6','e3g5','g8g7','h3h4','e5d4','h4h5','g7f7','h5h6','e7e8','d2c2','f6e4','g5f4','e4f2','d3f5','e8e1','f5e6','f7e7','f4g5'],
+    },
+    tree: {
+      lines: [
+        {
+          id: 'queen-mate',
+          moves: ['c2a4','b7b5','a5b6','e8f8','g5e7','f8e7','a4d7','e7f6','d7f7','f6g5','f7f4','g5h5','f4h4'],
+        },
+        {
+          id: 'short-mate',
+          moves: ['c2a4','b7b5','a5b6','e8f8','g5e7','f8e7','a4d7','e7f6','d7f7','f6e5','f7f4'],
+        },
+        {
+          id: 'king-line',
+          moves: ['c2a4','e8f8','g5e7','f8e7','a4d7','e7f6','d7f7','f6g5','f7f4','g5h5','f4h4'],
+        },
+        {
+          id: 'king-short',
+          moves: ['c2a4','e8f8','g5e7','f8e7','a4d7','e7f6','d7f7','f6e5','f7f4'],
+        },
+      ],
+    },
+    prophylaxisUci: 'e7f8',
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
+  },
+  {
+    id: 'lichess-extended-05',
+    rating: 1903,
+    themes: ['checkmate', 'back rank mate', 'very long'],
+    source: 'lichess-game',
+    sourceGameUrl: 'https://lichess.org/RW42iGkn#69',
+    goal: 'win',
+    diagnosis: 'balanced',
+    start: {
+      fen: '5k2/pp6/4p2Q/3pP3/3q3b/PP1B3P/r7/7K b - - 3 35',
+      blunderUci: 'f8e7',
+      historyUci: ['e2e4','e7e6','f2f4','d7d5','e4e5','c7c5','g1f3','b8c6','f1e2','d8b6','e1g1','g8e7','d2d3','e7f5','g2g4','f5h6','h2h3','f8e7','c2c3','c8d7','g1g2','e8g8','b2b3','f7f6','d3d4','f6e5','f4e5','c5d4','c3d4','f8f7','c1h6','g7h6','d1d2','a8f8','b1c3','b6d8','d2h6','f7g7','e2d3','d8b6','c3e2','c6b4','d3b1','d7b5','h6d2','h7h5','a2a3','b4c6','g4g5','b5e2','d2e2','c6d4','f3d4','f8f1','g2f1','b6d4','a1a2','e7g5','b1d3','g7f7','f1g2','g5h4','e2h5','f7f2','g2h1','f2a2','h5h7','g8f8','h7h6'],
+    },
+    tree: {
+      lines: [
+        {
+          id: 'queen-net',
+          moves: ['h6g7','e7d8','g7f8','d8c7','f8d6','c7c8','d6e6','c8b8','e6d6','b8a8','d6f8','h4d8','f8d8'],
+        },
+      ],
+    },
+    prophylaxisUci: 'f8e8',
+    hints: ['themes', 'treeShape', 'moveKind', 'piece', 'goal'],
+    prophylaxisHints: ['piece', 'goal', 'moveKind'],
+  },
 ];
