@@ -546,6 +546,15 @@ h2 {
   font-weight: 700;
 }
 
+.phase-steps.is-complete .phase-step-bar {
+  background: var(--green);
+}
+
+.phase-steps.is-complete .phase-step-label {
+  color: #f1ffd7;
+  font-weight: 700;
+}
+
 .phase-content {
   padding: 21px 0;
 }

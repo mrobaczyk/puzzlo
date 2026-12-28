@@ -934,7 +934,6 @@ function renderPhaseInstruction(
   }
 
   return `
-    <p class="phase-kicker">PUZZLE COMPLETE</p>
     <h2>Well done!</h2>
     <p>You solved every branch and found the preventive move.</p>
   `;
@@ -981,8 +980,9 @@ function phaseActiveIndex(currentSession: SessionState): number {
 function renderPhaseSteps(currentSession: SessionState | undefined): string {
   if (!currentSession || currentSession.phase === 'given-up') return '';
   const activeIndex = phaseActiveIndex(currentSession);
+  const complete = currentSession.phase === 'complete';
   return `
-    <ol class="phase-steps" aria-label="Puzzle phases">
+    <ol class="phase-steps${complete ? ' is-complete' : ''}" aria-label="${complete ? 'Puzzle complete' : 'Puzzle phases'}">
       ${PHASE_STEPS.map((step, index) => {
         const current = index === activeIndex;
         const done = index < activeIndex;
@@ -1095,8 +1095,8 @@ function render(): void {
                 : ''}
             </div>
             <section class="board-panel" aria-label="Puzzle controls">
-              <div id="phase-content" class="phase-content">${renderPhaseInstruction(session, currentToken)}</div>
               ${renderPhaseSteps(session)}
+              <div id="phase-content" class="phase-content">${renderPhaseInstruction(session, currentToken)}</div>
               <nav class="board-navigation" aria-label="Move history">
                 <div class="board-nav-left">
                   <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
