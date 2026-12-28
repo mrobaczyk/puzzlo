@@ -75,14 +75,18 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
     addLine(line.moves.slice(0, session.nextPly), session.activeLine);
   }
 
-  if (session.phase === 'prophylaxis' || session.phase === 'complete') {
+  if (
+    session.phase === 'prophylaxis' ||
+    session.phase === 'complete' ||
+    session.phase === 'given-up'
+  ) {
     frames.push({
       fen: puzzle.start.fen,
       ...(history.length > 0
         ? { token: { kind: 'history' as const, index: history.length - 1 } }
         : {}),
     });
-    if (session.phase === 'complete') {
+    if (session.phase === 'complete' || session.phase === 'given-up') {
       const position = positionFromFen(puzzle.start.fen);
       applyUci(position, puzzle.prophylaxisUci);
       frames.push({
@@ -92,8 +96,6 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
         token: { kind: 'preventive' },
       });
     }
-  } else if (session.phase === 'given-up' && frames.at(-1)?.lastMove !== puzzle.start.blunderUci) {
-    addLine([]);
   }
   return frames;
 }

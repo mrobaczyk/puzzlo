@@ -240,7 +240,6 @@ function positionAfterBlunder() {
 }
 
 function resumedPosition(selected: Puzzle, state: SessionState) {
-  if (state.phase === 'given-up') return positionAfterBlunder();
   if (state.phase === 'tree') {
     const afterBlunder = positionAfterBlunder();
     if (state.activeLine === null) return afterBlunder;
@@ -249,7 +248,9 @@ function resumedPosition(selected: Puzzle, state: SessionState) {
     return replayMoves(makeFen(afterBlunder.toSetup()), line.moves.slice(0, state.nextPly));
   }
   const start = positionFromFen(selected.start.fen);
-  if (state.phase === 'complete') applyUci(start, selected.prophylaxisUci);
+  if (state.phase === 'complete' || state.phase === 'given-up') {
+    applyUci(start, selected.prophylaxisUci);
+  }
   return start;
 }
 
@@ -261,8 +262,9 @@ function lastMoveForSession(selected: Puzzle, state: SessionState): string | und
     return line?.moves[state.nextPly - 1] ?? selected.start.blunderUci;
   }
   if (state.phase === 'prophylaxis') return selected.start.historyUci?.at(-1);
-  if (state.phase === 'given-up') return selected.start.blunderUci;
-  return state.phase === 'complete' ? selected.prophylaxisUci : undefined;
+  return state.phase === 'complete' || state.phase === 'given-up'
+    ? selected.prophylaxisUci
+    : undefined;
 }
 
 function moveNotation(position: ReturnType<typeof positionFromFen>, moveUci: string): string {
@@ -304,13 +306,10 @@ function resumedGlyph(
   state: SessionState,
   displayedPosition: ReturnType<typeof positionFromFen>,
 ): BoardGlyph | undefined {
-  if (
-    state.phase === 'given-up' ||
-    (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0))
-  ) {
+  if (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0)) {
     return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
-  if (state.phase === 'complete') {
+  if (state.phase === 'complete' || state.phase === 'given-up') {
     return glyphForMove(selected.prophylaxisUci, 'correct', displayedPosition);
   }
   if (state.phase === 'tree' && state.activeLine !== null && state.nextPly % 2 === 1) {
@@ -1614,11 +1613,12 @@ async function handleGiveUp(): Promise<void> {
     const next = giveUp(session);
     if (next === session) return;
     session = next;
-    const afterBlunder = positionAfterBlunder();
-    position = afterBlunder;
-    lastMoveUci = puzzle.start.blunderUci;
+    const preventivePosition = positionFromFen(puzzle.start.fen);
+    applyUci(preventivePosition, puzzle.prophylaxisUci);
+    position = preventivePosition;
+    lastMoveUci = puzzle.prophylaxisUci;
     failedMove = undefined;
-    boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
+    boardGlyph = glyphForMove(puzzle.prophylaxisUci, 'correct', preventivePosition);
     hintEntries = [];
     showFeedback('You gave up this puzzle.', 'neutral');
     render();

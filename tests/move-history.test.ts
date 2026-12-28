@@ -83,11 +83,13 @@ describe('move history', () => {
     expect(frames.at(-1)?.glyph).toBe('correct');
   });
 
-  it('does not expose unplayed moves when giving up mid-line', () => {
+  it('does not expose unplayed line moves and shows the preventive move when giving up', () => {
     const result = submitTreeMove(startTreeSession(), puzzle, 'e7e5');
     const frames = moveHistory(puzzle, giveUp(result.state));
     expect(frames.map((frame) => frame.lastMove))
-      .toEqual([undefined, 'e2e4', 'e7e5', 'g1f3', 'e2e4']);
+      .toEqual([undefined, 'e2e4', 'e7e5', 'g1f3', undefined, 'd2d4']);
+    expect(frames.at(-1)?.lastMove).toBe('d2d4');
+    expect(frames.some((frame) => frame.lastMove === 'b8c6')).toBe(false);
   });
 
   it('marks a mating solution move with the checkmate glyph', () => {
