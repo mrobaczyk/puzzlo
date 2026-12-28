@@ -65,7 +65,7 @@ let historyIndex: number | null = null;
 let previewPhase: SessionPhase | null = null;
 
 const PHASE_STEPS = [
-  { phase: 'diagnosis', label: 'Assessment' },
+  { phase: 'diagnosis', label: 'Assess' },
   { phase: 'tree', label: 'Calculate' },
   { phase: 'prophylaxis', label: 'Prevent' },
 ] as const;
@@ -612,14 +612,17 @@ function renderPhase(currentSession: SessionState | undefined = session): string
       const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
       return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
     };
-    const playerColor = solvingSide() === 'white' ? 'White' : 'Black';
+    const playerSide = solvingSide();
+    const playerColor = playerSide === 'white' ? 'White' : 'Black';
+    const winningAnswer: Diagnosis = playerSide === 'white' ? 'white-advantage' : 'black-advantage';
+    const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
     return `
       <h2>Position assessment</h2>
       <p>You play <strong>${playerColor}</strong>. How would you evaluate the position before the blunder?</p>
       <div class="answer-grid">
-        ${answerButton('white-advantage', 'White')}
-        ${answerButton('balanced', 'Equal')}
-        ${answerButton('black-advantage', 'Black')}
+        ${answerButton(winningAnswer, "I'm winning")}
+        ${answerButton('balanced', "It's equal")}
+        ${answerButton(losingAnswer, "I'm losing")}
       </div>
     `;
   }
@@ -920,9 +923,12 @@ function bindEvents(): void {
 }
 
 function diagnosisLabel(diagnosis: Diagnosis): string {
-  if (diagnosis === 'white-advantage') return 'White is better';
-  if (diagnosis === 'black-advantage') return 'Black is better';
-  return 'Equal';
+  if (diagnosis === 'balanced') return 'It\'s equal';
+  const playerSide = solvingSide();
+  const playerWinning =
+    (playerSide === 'white' && diagnosis === 'white-advantage') ||
+    (playerSide === 'black' && diagnosis === 'black-advantage');
+  return playerWinning ? 'You are winning' : 'You are losing';
 }
 
 async function handleGiveUp(): Promise<void> {
