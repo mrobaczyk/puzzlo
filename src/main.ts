@@ -713,6 +713,31 @@ function renderMoveTree(
   `;
 }
 
+function renderBoardAnswers(currentSession: SessionState | undefined): string {
+  if (!puzzle || !currentSession || currentSession.phase !== 'diagnosis') return '';
+  const solved = Boolean(currentSession.diagnosisSolved);
+  const answerButton = (answer: Diagnosis, label: string) => {
+    const isCorrect = (solved && answer === puzzle!.diagnosis) ||
+      (diagnosisFeedback?.answer === answer && diagnosisFeedback.correct);
+    const isIncorrect = diagnosisFeedback?.answer === answer && !diagnosisFeedback.correct;
+    const marker = isIncorrect
+      ? glyphMarkup('incorrect')
+      : isCorrect
+        ? glyphMarkup('correct')
+        : '';
+    const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
+    return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
+  };
+  const playerSide = solvingSide();
+  const winningAnswer: Diagnosis = playerSide === 'white' ? 'white-advantage' : 'black-advantage';
+  const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
+  return `<div class="answer-grid">
+    ${answerButton(winningAnswer, "I'm winning")}
+    ${answerButton('balanced', "It's equal")}
+    ${answerButton(losingAnswer, "I'm losing")}
+  </div>`;
+}
+
 function renderNextButton(): string {
   if (!puzzle || !session || previewPhase) return '';
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
@@ -759,32 +784,11 @@ function renderPhase(
   if (!selectedPuzzle || !currentSession) return '<p>Select a puzzle to begin.</p>';
 
   if (currentSession.phase === 'diagnosis') {
-    const solved = Boolean(currentSession.diagnosisSolved);
-    const answerButton = (answer: Diagnosis, label: string) => {
-      const isCorrect = (solved && answer === selectedPuzzle.diagnosis) ||
-        (diagnosisFeedback?.answer === answer && diagnosisFeedback.correct);
-      const isIncorrect = diagnosisFeedback?.answer === answer && !diagnosisFeedback.correct;
-      const marker = isIncorrect
-        ? glyphMarkup('incorrect')
-        : isCorrect
-          ? glyphMarkup('correct')
-          : '';
-      const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
-      return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
-    };
-    const playerSide = solvingSide();
     const sideToMove =
       positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
-    const winningAnswer: Diagnosis = playerSide === 'white' ? 'white-advantage' : 'black-advantage';
-    const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
     return `
       <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
       ${renderGameHistoryLine(selectedPuzzle, currentToken)}
-      <div class="answer-grid">
-        ${answerButton(winningAnswer, "I'm winning")}
-        ${answerButton('balanced', "It's equal")}
-        ${answerButton(losingAnswer, "I'm losing")}
-      </div>
     `;
   }
 
@@ -997,6 +1001,7 @@ function render(): void {
                   ${renderNextButton()}
                 </div>
               </nav>
+              ${renderBoardAnswers(displaySession)}
               ${hintEntries.length > 0 && !previewingPhase
                 ? `<div class="hint-messages">${hintEntries
                     .map((entry) => `<p class="hint-message">${escapeHtml(entry.text)}</p>`)
