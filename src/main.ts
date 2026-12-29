@@ -1408,12 +1408,12 @@ function renderFailedMove(currentPhase: SessionState['phase']): string {
     : '';
 }
 
-function renderHistoryParts(
+function renderGameHistoryLine(
   selectedPuzzle: Puzzle,
   currentToken?: MoveTokenRef,
-): { earlierBox: string; lastToken: string } {
+): string {
   const history = selectedPuzzle.start.historyUci ?? [];
-  if (history.length === 0) return { earlierBox: '', lastToken: '' };
+  if (history.length === 0) return '';
   const cursor = positionFromFen(INITIAL_FEN);
   const lastIndex = history.length - 1;
   const earlierTokens: string[] = [];
@@ -1431,26 +1431,17 @@ function renderHistoryParts(
     if (index === lastIndex) lastToken = token;
     else earlierTokens.push(token);
   }
-  if (earlierTokens.length === 0) return { earlierBox: '', lastToken };
+  const lastMove = `<div class="game-history-last" aria-label="Last game move"><span class="game-history-moves">${lastToken}</span></div>`;
+  if (earlierTokens.length === 0) return lastMove;
   const moves = `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${earlierTokens.join('')}</span></div>`;
-  const earlierBox =
+  const historyMarkup =
     history.length <= GAME_HISTORY_SHORT_LIMIT
       ? moves
       : `<details class="game-history-details"${gameHistoryExpanded ? ' open' : ''}>
     <summary>Game moves</summary>
     ${moves}
   </details>`;
-  return { earlierBox, lastToken };
-}
-
-function renderGameHistoryLine(
-  selectedPuzzle: Puzzle,
-  currentToken?: MoveTokenRef,
-): string {
-  const { earlierBox, lastToken } = renderHistoryParts(selectedPuzzle, currentToken);
-  if (!lastToken) return earlierBox;
-  const lastMove = `<div class="game-history-last" aria-label="Last game move"><span class="game-history-moves">${lastToken}</span></div>`;
-  return `${earlierBox}${lastMove}`;
+  return `${historyMarkup}${lastMove}`;
 }
 
 function renderMoveTree(
@@ -1607,13 +1598,12 @@ function renderMoveTree(
     ? `<div class="branch-list">${treeMarkup}</div>`
     : treeMarkup;
 
-  const { earlierBox, lastToken } = renderHistoryParts(selectedPuzzle, currentToken);
   return `
     <section class="move-tree" aria-label="Move tree">
-      ${earlierBox}
+      ${renderGameHistoryLine(selectedPuzzle, currentToken)}
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
-          <div class="branch-line blunder-line">${lastToken}${renderBlunderMove(selectedPuzzle, currentToken)}</div>
+          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle, currentToken)}</div>
           ${blunderTree}
         </div>
         ${preventiveLine}

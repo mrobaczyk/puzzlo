@@ -180,11 +180,9 @@ describe('UI flows', () => {
     expect(details).toBeTruthy();
     expect(details.open).toBe(false);
     expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
-    const lastMove = document.querySelector<HTMLElement>('.blunder-line [data-move-token^="history:"]');
+    const lastMove = document.querySelector<HTMLElement>('.game-history-last [data-move-token]');
     expect(lastMove).toBeTruthy();
     expect(details.contains(lastMove)).toBe(false);
-    const blunder = document.querySelector<HTMLElement>('.blunder-line [data-move-token="blunder"]');
-    expect(blunder?.parentElement).toBe(lastMove?.parentElement);
     details.querySelector<HTMLElement>('summary')!.click();
     expect(details.open).toBe(true);
     details.querySelector<HTMLElement>('summary')!.click();
