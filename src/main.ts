@@ -1522,17 +1522,12 @@ function renderSummaryActions(): string {
 function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
   const puzzleNumber = puzzles.findIndex((item) => item.id === selectedPuzzle.id) + 1;
   const sourceLink = lichessLink(selectedPuzzle);
-  const showAssessment = Boolean(session && (session.diagnosisSolved || session.phase !== 'diagnosis'));
-  const assessment = showAssessment
-    ? `<span class="assessment-pill">Before blunder: <strong>${assessmentLabel(selectedPuzzle.diagnosis)}</strong></span>`
-    : '';
   return `
     <div class="puzzle-meta">
       <label class="puzzle-number" for="puzzle-jump">Puzzle
         <input id="puzzle-jump" class="puzzle-jump-input" type="number" min="1" max="${puzzles.length}" value="${puzzleNumber}" inputmode="numeric" aria-label="Go to puzzle number" />/${puzzles.length}
       </label>
       <span id="puzzle-rating" class="rating-pill">${selectedPuzzle.rating}</span>
-      ${assessment}
       <a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>
     </div>
   `;
@@ -1544,19 +1539,33 @@ function phaseActiveIndex(currentSession: SessionState): number {
     : PHASE_STEPS.findIndex((step) => step.phase === currentSession.phase);
 }
 
-function renderPhaseSteps(currentSession: SessionState | undefined): string {
+function renderPhaseSteps(
+  currentSession: SessionState | undefined,
+  selectedPuzzle: Puzzle | undefined,
+): string {
   if (!currentSession || currentSession.phase === 'given-up') return '';
   const activeIndex = phaseActiveIndex(currentSession);
   const complete = currentSession.phase === 'complete';
+  const showAssessment = Boolean(
+    currentSession.diagnosisSolved || currentSession.phase !== 'diagnosis',
+  );
   return `
     <ol class="phase-steps${complete ? ' is-complete' : ''}" aria-label="${complete ? 'Puzzle complete' : 'Puzzle phases'}">
       ${PHASE_STEPS.map((step, index) => {
         const current = index === activeIndex;
         const done = index < activeIndex;
         const classes = `phase-step${current ? ' is-current' : done ? ' is-done' : ''}`;
+        const assessmentResult =
+          index === 0 && selectedPuzzle
+            ? assessmentLabel(selectedPuzzle.diagnosis)
+            : '';
+        const label =
+          showAssessment && assessmentResult
+            ? `Assess: ${assessmentResult[0]!.toUpperCase()}${assessmentResult.slice(1)}`
+            : step.label;
         return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${step.description}">
           <span class="phase-step-bar" aria-hidden="true"></span>
-          <span class="phase-step-label">${step.label}</span>
+          <span class="phase-step-label">${label}</span>
         </li>`;
       }).join('')}
     </ol>
@@ -1665,7 +1674,7 @@ function render(): void {
             ${analysisMode
               ? ''
               : `<section class="board-panel" aria-label="Puzzle controls">
-                  ${renderPhaseSteps(session)}
+                  ${renderPhaseSteps(session, puzzle)}
                   ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
                   <nav class="board-navigation" aria-label="Move history">
                     <div class="board-nav-left">

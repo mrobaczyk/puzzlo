@@ -257,20 +257,6 @@ h2 {
   font-size: 12px;
 }
 
-.assessment-pill {
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  color: var(--muted);
-  font-family: Consolas, monospace;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.assessment-pill strong {
-  color: #d5dfd7;
-}
-
 .board-frame {
   position: relative;
   width: min(100%, var(--board-size, 580px));
