@@ -1431,6 +1431,15 @@ function renderBoardActions(): string {
   return actions.join('');
 }
 
+function assessmentLabel(diagnosis: Diagnosis): string {
+  if (diagnosis === 'balanced') return 'equal';
+  const playerSide = solvingSide();
+  const playerWinning =
+    (playerSide === 'white' && diagnosis === 'white-advantage') ||
+    (playerSide === 'black' && diagnosis === 'black-advantage');
+  return playerWinning ? 'winning' : 'losing';
+}
+
 function renderPhaseInstruction(
   currentSession: SessionState | undefined = session,
   currentToken?: MoveTokenRef,
@@ -1453,13 +1462,10 @@ function renderPhaseInstruction(
       ? makeSan(before, blunderMove)
       : selectedPuzzle.start.blunderUci;
     const playerColor = solvingSide() === 'white' ? 'White' : 'Black';
-    const treeInstruction =
-      selectedPuzzle.goal === 'draw'
-        ? 'Play the drawing line and explore every branch.'
-        : 'Play the winning line and explore every branch.';
+    const assessment = assessmentLabel(selectedPuzzle.diagnosis);
     return `
       <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
-      <p>${treeInstruction}</p>
+      <p>Before the blunder you were <strong>${assessment}</strong>. Find the best move and explore every branch.</p>
     `;
   }
 
@@ -1508,12 +1514,17 @@ function renderSummaryActions(): string {
 function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
   const puzzleNumber = puzzles.findIndex((item) => item.id === selectedPuzzle.id) + 1;
   const sourceLink = lichessLink(selectedPuzzle);
+  const showAssessment = Boolean(session && (session.diagnosisSolved || session.phase !== 'diagnosis'));
+  const assessment = showAssessment
+    ? `<span class="assessment-pill">Before blunder: <strong>${assessmentLabel(selectedPuzzle.diagnosis)}</strong></span>`
+    : '';
   return `
     <div class="puzzle-meta">
       <label class="puzzle-number" for="puzzle-jump">Puzzle
         <input id="puzzle-jump" class="puzzle-jump-input" type="number" min="1" max="${puzzles.length}" value="${puzzleNumber}" inputmode="numeric" aria-label="Go to puzzle number" />/${puzzles.length}
       </label>
       <span id="puzzle-rating" class="rating-pill">${selectedPuzzle.rating}</span>
+      ${assessment}
       <a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>
     </div>
   `;
