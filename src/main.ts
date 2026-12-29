@@ -1162,7 +1162,7 @@ function renderLineMoves(
     const prefix =
       cursor.turn === 'white'
         ? `${moveNumber}. `
-        : index === fromIndex
+        : index === 0
           ? `${moveNumber}... `
           : '';
     const notation = `${prefix}${makeSan(cursor, move)}`;

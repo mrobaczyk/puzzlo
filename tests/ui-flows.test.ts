@@ -181,6 +181,18 @@ describe('UI flows', () => {
     expect(details.open).toBe(false);
   });
 
+  it('omits move numbers and ellipses for black moves following white moves in the tree', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    const lines = [...document.querySelectorAll<HTMLElement>('.branch-line')].map(
+      (element) => element.textContent ?? '',
+    );
+    expect(lines.some((text) => text.includes('51. Kf5') && text.includes('cxd5'))).toBe(true);
+    expect(lines.some((text) => text.includes('51... cxd5'))).toBe(false);
+  });
+
   it('jumps to a tree line move in analysis and navigates with buttons and keyboard', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
