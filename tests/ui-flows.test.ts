@@ -380,7 +380,7 @@ describe('UI flows', () => {
       .filter((html): html is string => typeof html === 'string');
     expect(glyphHtmls).toContain(boardGlyphSvg('correct', 0));
     expect(glyphHtmls).toContain(boardGlyphSvg('good', 1));
-    expect(document.querySelector('[data-move-token="preventive"] .move-glyph.is-correct')).toBeTruthy();
+    expect(document.querySelector('.move-tree .move-glyph.is-correct')).toBeNull();
     expect(document.querySelector('[data-move-token="preventive"] .move-glyph.is-good')?.textContent).toBe('!');
   });
 

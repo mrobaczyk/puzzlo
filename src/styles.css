@@ -701,6 +701,34 @@ h2 {
   padding: 0;
 }
 
+.branch-list > * {
+  position: relative;
+}
+
+.branch-list > *::before {
+  position: absolute;
+  top: 0;
+  bottom: -6px;
+  left: -12px;
+  width: 1px;
+  background: #4b5d4c;
+  content: '';
+}
+
+.branch-list > *:last-child::before {
+  bottom: auto;
+  height: 15px;
+}
+
+.branch-list > *::after {
+  position: absolute;
+  top: 15px;
+  left: -12px;
+  width: 12px;
+  border-top: 1px solid #4b5d4c;
+  content: '';
+}
+
 .game-history {
   display: flex;
   gap: 6px;

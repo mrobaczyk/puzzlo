@@ -1354,8 +1354,9 @@ function renderLineMoves(
     let visibleGlyphKinds: BoardGlyphKind[] = [];
     if (index < playedCount) {
       if (index % 2 === 0) {
-        const kinds = glyphKindsForMove('correct', cursor);
-        if (kinds.length > 1) visibleGlyphKinds = kinds;
+        visibleGlyphKinds = glyphKindsForMove('correct', cursor).filter(
+          (kind) => kind !== 'correct',
+        );
       } else if (cursor.isCheckmate()) visibleGlyphKinds = ['checkmate'];
       else if (cursor.isStalemate()) visibleGlyphKinds = ['stalemate'];
     }
@@ -1397,7 +1398,7 @@ function renderPreventiveMoveLine(
         ? { symbol: '∓', label: 'Black is better', kind: 'black-better' }
         : { symbol: '=', label: 'Equal position', kind: 'equal' };
   const isCurrent = currentToken?.kind === 'preventive';
-  return `<span class="move-token is-preventive${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="preventive">${escapeHtml(notation)}${glyphMarkup('correct')}<span class="move-glyph is-good" aria-label="Good move">!</span><span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span></span>`;
+  return `<span class="move-token is-preventive${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="preventive">${escapeHtml(notation)}<span class="move-glyph is-good" aria-label="Good move">!</span><span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span></span>`;
 }
 
 function renderFailedMove(currentPhase: SessionState['phase']): string {
