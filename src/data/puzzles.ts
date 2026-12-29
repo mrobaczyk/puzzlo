@@ -1,6 +1,7 @@
 import type { Puzzle } from '../domain/puzzle';
 import {
   finalMatingMoveSan,
+  finalMoveSan,
   pruneInterpositionDuplicates,
   pruneRepeatedFinalMoves,
 } from '../chess/variation-lines';
@@ -3815,7 +3816,9 @@ export const puzzles: Puzzle[] = rawPuzzles.map((puzzle) => {
     ...puzzle,
     tree: {
       lines: pruneRepeatedFinalMoves(uniqueLines, (line) =>
-        finalMatingMoveSan(puzzle, line.moves),
+        puzzle.goal === 'draw'
+          ? finalMoveSan(puzzle, line.moves)
+          : finalMatingMoveSan(puzzle, line.moves),
       ),
     },
   };

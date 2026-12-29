@@ -13,8 +13,8 @@ describe('puzzle set', () => {
     expect(puzzles.some((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toBe(false);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'win')).toHaveLength(98);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(78);
-    expect(puzzles.filter((puzzle) => puzzle.tree.lines.length > 1)).toHaveLength(66);
-    expect(puzzles.reduce((total, puzzle) => total + puzzle.tree.lines.length, 0)).toBe(268);
+    expect(puzzles.filter((puzzle) => puzzle.tree.lines.length > 1)).toHaveLength(56);
+    expect(puzzles.reduce((total, puzzle) => total + puzzle.tree.lines.length, 0)).toBe(242);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });
 
@@ -69,8 +69,8 @@ describe('puzzle set', () => {
     }
     expect(nonMateWins).toBe(18);
     expect(stalemateDraws).toBe(0);
-    expect(insufficientDraws).toBe(17);
-    expect(positionalDraws).toBe(123);
+    expect(insufficientDraws).toBe(10);
+    expect(positionalDraws).toBe(104);
   });
 
   it('replays stored game history to each start position', () => {

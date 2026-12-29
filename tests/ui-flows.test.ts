@@ -329,9 +329,9 @@ describe('UI flows', () => {
     });
     await boot('http://localhost:3000/?puzzle=I5OkL');
     expect(document.querySelector('.phase-content')?.textContent).toContain('keeps the advantage');
-    expect(document.querySelector('.phase-step-count')?.textContent).toBe('4/4');
+    expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/2');
     const solveLines = [...document.querySelectorAll('.phase-step-line')];
-    expect(solveLines).toHaveLength(4);
+    expect(solveLines).toHaveLength(2);
     expect(solveLines.every((line) => line.classList.contains('is-done'))).toBe(true);
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(

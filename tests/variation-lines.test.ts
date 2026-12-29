@@ -13,6 +13,11 @@ describe('variation line pruning', () => {
     expect(puzzle.tree.lines.map((line) => line.id)).toEqual(['line-1']);
   });
 
+  it('keeps only the longest variation for the same final drawing move', () => {
+    const puzzle = puzzles.find((item) => item.id === 'I5OkL')!;
+    expect(puzzle.tree.lines.map((line) => line.id)).toEqual(['main', 'branch-2']);
+  });
+
   it('keeps non-mating branches that share the same final move', () => {
     const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
     expect(puzzle.tree.lines.map((line) => line.id)).toEqual([
