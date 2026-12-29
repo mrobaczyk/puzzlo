@@ -1279,7 +1279,7 @@ h2 {
   }
 
   .topbar-meta {
-    gap: 0;
+    gap: 8px;
   }
 
   .session-card {
