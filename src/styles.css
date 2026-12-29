@@ -1112,9 +1112,14 @@ h2 {
 .analysis-moves {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
   padding-top: 4px;
   border-top: 1px solid var(--line);
+  color: #cbd7cc;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .analysis-moves .is-future {
