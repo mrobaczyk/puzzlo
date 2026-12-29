@@ -69,8 +69,8 @@ describe('puzzle set', () => {
     }
     expect(nonMateWins).toBe(16);
     expect(stalemateDraws).toBe(0);
-    expect(insufficientDraws).toBe(10);
-    expect(positionalDraws).toBe(130);
+    expect(insufficientDraws).toBe(17);
+    expect(positionalDraws).toBe(123);
   });
 
   it('replays stored game history to each start position', () => {

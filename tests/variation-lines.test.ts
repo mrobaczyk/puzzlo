@@ -20,6 +20,10 @@ describe('variation line pruning', () => {
       'branch-3',
       'branch-4',
     ]);
+    expect(puzzle.tree.lines.find((line) => line.id === 'branch-4')?.moves.slice(-2)).toEqual([
+      'c7c8q',
+      'd7c8',
+    ]);
   });
 
   it('keeps genuinely distinct branches', () => {
