@@ -901,7 +901,7 @@ h2 {
 }
 
 .move-glyph.is-good {
-  color: var(--lichess-good);
+  color: #56b4e9;
 }
 
 .move-glyph.is-eval {

@@ -20,6 +20,7 @@ export const MAX_BOARD_GLYPHS_PER_SQUARE = 4;
 
 const glyphs = glyphToSvg(MAX_BOARD_GLYPHS_PER_SQUARE);
 const endgames = endgameGlyphs(MAX_BOARD_GLYPHS_PER_SQUARE);
+const GOOD_MOVE_FILL = '#56b4e9';
 
 export function glyphKindForMove(kind: BoardGlyphKind, positionAfterMove: Chess): BoardGlyphKind {
   if (positionAfterMove.isCheckmate()) return 'checkmate';
@@ -72,14 +73,12 @@ export function stackedBoardGlyphs(
 export function boardGlyphSvg(kind: BoardGlyphKind, stack: number): string {
   if (kind === 'checkmate') return endgames.mate(stack);
   if (kind === 'stalemate') return endgames.stalemate(stack);
-  const key =
-    kind === 'blunder'
-      ? '??'
-      : kind === 'correct'
-        ? '\u2713'
-        : kind === 'good'
-          ? '!'
-          : '\u2717';
+  if (kind === 'good') {
+    const renderGood = glyphs['!'];
+    if (!renderGood) throw new Error('Missing board glyph !');
+    return renderGood(stack).replaceAll('#22ac38', GOOD_MOVE_FILL);
+  }
+  const key = kind === 'blunder' ? '??' : kind === 'correct' ? '\u2713' : '\u2717';
   const render = glyphs[key];
   if (!render) throw new Error(`Missing board glyph ${key}`);
   return render(stack);
