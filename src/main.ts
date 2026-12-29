@@ -1472,8 +1472,9 @@ function renderPhaseInstruction(
   if (currentSession.phase === 'prophylaxis') {
     const opponentColor =
       positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
+    const assessment = assessmentLabel(selectedPuzzle.diagnosis);
     return `
-      <p>You now move <strong>${opponentColor}</strong> pieces. Return to the position before the blunder and find the move that avoids it.</p>
+      <p>Before the blunder you were <strong>${assessment}</strong>. You now move <strong>${opponentColor}</strong> pieces. Return to the position before the blunder and find the move that avoids it.</p>
     `;
   }
 
