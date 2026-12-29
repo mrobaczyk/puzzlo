@@ -179,6 +179,7 @@ const HINT_TYPE_LABELS: Record<HintType, string> = {
   goal: 'GOAL',
   themes: 'THEMES',
   moveKind: 'TYPE',
+  pieceType: 'PIECE TYPE',
   piece: 'PIECE',
 };
 
@@ -912,7 +913,9 @@ function enterAnalysis(): void {
   analysisMode = true;
   analysisPaths = paths;
   analysisHistory = paths[0]!.slice();
-  analysisIndex = Math.max(0, analysisHistory.length - 1);
+  const blunderEntryIndex = analysisHistory.findIndex((entry) => entry.token?.kind === 'blunder');
+  analysisIndex =
+    blunderEntryIndex > 0 ? blunderEntryIndex - 1 : Math.max(0, analysisHistory.length - 1);
   analysisPvs = [];
   analysisOutcome = undefined;
   analysisBestMove = undefined;
@@ -1348,7 +1351,9 @@ function renderGameHistoryLine(
   const history = selectedPuzzle.start.historyUci ?? [];
   if (history.length === 0) return '';
   const cursor = positionFromFen(INITIAL_FEN);
-  const tokens: string[] = [];
+  const lastIndex = history.length - 1;
+  const earlierTokens: string[] = [];
+  let lastToken = '';
   for (const [index, moveUci] of history.entries()) {
     const move = parseUci(moveUci);
     if (!move) throw new Error(`Invalid history move ${moveUci} in puzzle ${selectedPuzzle.id}`);
@@ -1358,16 +1363,21 @@ function renderGameHistoryLine(
     const notation = `${prefix}${makeSan(cursor, move)}`;
     applyUci(cursor, moveUci);
     const isCurrent = currentToken?.kind === 'history' && currentToken.index === index;
-    tokens.push(
-      `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="history:${index}">${escapeHtml(notation)}</span>`,
-    );
+    const token = `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="history:${index}">${escapeHtml(notation)}</span>`;
+    if (index === lastIndex) lastToken = token;
+    else earlierTokens.push(token);
   }
-  const moves = `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${tokens.join('')}</span></div>`;
-  if (history.length <= GAME_HISTORY_SHORT_LIMIT) return moves;
-  return `<details class="game-history-details"${gameHistoryExpanded ? ' open' : ''}>
+  const lastMove = `<div class="game-history-last" aria-label="Last game move"><span class="game-history-moves">${lastToken}</span></div>`;
+  if (earlierTokens.length === 0) return lastMove;
+  const moves = `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${earlierTokens.join('')}</span></div>`;
+  const historyMarkup =
+    history.length <= GAME_HISTORY_SHORT_LIMIT
+      ? moves
+      : `<details class="game-history-details"${gameHistoryExpanded ? ' open' : ''}>
     <summary>Game moves</summary>
     ${moves}
   </details>`;
+  return `${historyMarkup}${lastMove}`;
 }
 
 function renderMoveTree(

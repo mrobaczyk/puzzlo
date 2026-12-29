@@ -15,7 +15,7 @@ export interface SessionState {
   hintsUsed: number[];
   positionHintsUsed: number[];
   prophylaxisHintsUsed: number[];
-  hintVersion?: 4;
+  hintVersion?: 5;
 }
 
 export type TreeMoveResult =
@@ -40,7 +40,7 @@ export function createSession(puzzle: Puzzle): SessionState {
     hintsUsed: [],
     positionHintsUsed: [],
     prophylaxisHintsUsed: [],
-    hintVersion: 4,
+    hintVersion: 5,
   };
 }
 
@@ -64,7 +64,7 @@ export function giveUpTree(state: SessionState, puzzle: Puzzle): SessionState {
 
 export function migrateHintState(state: SessionState): SessionState {
   const legacyBlunder = (state.phase as string) === 'blunder';
-  if (state.hintVersion === 4 && !legacyBlunder) return state;
+  if (state.hintVersion === 5 && !legacyBlunder) return state;
   if (legacyBlunder) {
     const nextLine = state.activeLine ?? state.solvedLines.findIndex((solved) => !solved);
     return {
@@ -75,7 +75,7 @@ export function migrateHintState(state: SessionState): SessionState {
       hintsUsed: [],
       positionHintsUsed: [],
       prophylaxisHintsUsed: [],
-      hintVersion: 4,
+      hintVersion: 5,
     };
   }
   return {
@@ -83,7 +83,7 @@ export function migrateHintState(state: SessionState): SessionState {
     hintsUsed: [],
     positionHintsUsed: [],
     prophylaxisHintsUsed: [],
-    hintVersion: 4,
+    hintVersion: 5,
   };
 }
 

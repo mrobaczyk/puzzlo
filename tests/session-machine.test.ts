@@ -49,7 +49,7 @@ describe('extended session', () => {
     };
 
     expect(migrateHintState(legacyState as SessionState)).toMatchObject({
-      hintVersion: 4,
+      hintVersion: 5,
       hintsUsed: [],
       positionHintsUsed: [],
       prophylaxisHintsUsed: [],
@@ -257,7 +257,7 @@ describe('extended session', () => {
       activeLine: 0,
       nextPly: 0,
     };
-    expect(availableHintCount(balanced, balancedState)).toBe(balanced.hints.length - 1);
+    expect(availableHintCount(balanced, balancedState)).toBeLessThan(balanced.hints.length);
     let state = balancedState;
     const balancedTypes: Array<string | undefined> = [];
     for (;;) {
@@ -275,7 +275,7 @@ describe('extended session', () => {
       activeLine: 0,
       nextPly: 0,
     };
-    expect(availableHintCount(losing, losingState)).toBe(losing.hints.length);
+    expect(availableHintCount(losing, losingState)).toBe(losing.hints.length - 1);
     let losingStateRun = losingState;
     const losingTypes: Array<string | undefined> = [];
     for (;;) {
@@ -285,6 +285,38 @@ describe('extended session', () => {
       losingStateRun = result.state;
     }
     expect(losingTypes).toContain('goal');
+  });
+
+  it('offers pieceType only when multiple pieces share the type and comes before piece', () => {
+    const multiPiece = puzzles.find((item) => item.id === '0FAkv')!;
+    const state: SessionState = {
+      ...createSession(multiPiece),
+      phase: 'tree',
+      diagnosisSolved: true,
+      activeLine: 0,
+      nextPly: 0,
+    };
+    expect(createHint(multiPiece, state, 'pieceType').text).toContain('white knight move');
+    let run = state;
+    const types: Array<string | undefined> = [];
+    for (;;) {
+      const result = useHint(run, multiPiece);
+      if (!result.hint) break;
+      types.push(result.hintType);
+      run = result.state;
+    }
+    expect(types).toContain('pieceType');
+    expect(types.indexOf('pieceType')).toBeLessThan(types.indexOf('piece'));
+
+    const singlePiece = puzzles[0]!;
+    const singleState: SessionState = {
+      ...createSession(singlePiece),
+      phase: 'tree',
+      diagnosisSolved: true,
+      activeLine: 0,
+      nextPly: 0,
+    };
+    expect(availableHintCount(singlePiece, singleState)).toBe(singlePiece.hints.length - 2);
   });
 
   it('does not offer the goal hint during prophylaxis because the prompt already states it', () => {

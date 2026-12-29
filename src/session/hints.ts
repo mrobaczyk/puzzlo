@@ -47,29 +47,49 @@ function positionForHintMove(puzzle: Puzzle, state: SessionState) {
   return position;
 }
 
-function pieceHint(puzzle: Puzzle, state: SessionState): GeneratedHint {
+const PIECE_NAMES = {
+  pawn: 'pawn',
+  knight: 'knight',
+  bishop: 'bishop',
+  rook: 'rook',
+  queen: 'queen',
+  king: 'king',
+} as const;
+
+function hintedPiece(puzzle: Puzzle, state: SessionState) {
   const next = nextHintMove(puzzle, state);
   const move = next ? parseUci(next.uci) : undefined;
-  if (!next || !move || !('from' in move)) {
-    throw new Error(`Cannot determine the next piece for puzzle ${puzzle.id}`);
-  }
-
+  if (!next || !move || !('from' in move)) return undefined;
   const position = positionForHintMove(puzzle, state);
   const piece = position.board.get(move.from);
-  if (!piece) throw new Error(`No piece on ${makeSquare(move.from)} for puzzle ${puzzle.id}`);
-  const pieceName: Record<typeof piece.role, string> = {
-    pawn: 'pawn',
-    knight: 'knight',
-    bishop: 'bishop',
-    rook: 'rook',
-    queen: 'queen',
-    king: 'king',
-  };
-  const colorName = piece.color === 'white' ? 'white' : 'black';
-  const square = makeSquare(move.from);
+  if (!piece) return undefined;
   return {
-    text: `Look at the ${colorName} ${pieceName[piece.role]} on ${square}.`,
-    highlightedSquare: square,
+    piece,
+    position,
+    square: makeSquare(move.from),
+    colorName: piece.color === 'white' ? 'white' : 'black',
+    pieceName: PIECE_NAMES[piece.role],
+  };
+}
+
+function pieceHint(puzzle: Puzzle, state: SessionState): GeneratedHint {
+  const hinted = hintedPiece(puzzle, state);
+  if (!hinted) {
+    throw new Error(`Cannot determine the next piece for puzzle ${puzzle.id}`);
+  }
+  return {
+    text: `Look at the ${hinted.colorName} ${hinted.pieceName} on ${hinted.square}.`,
+    highlightedSquare: hinted.square,
+  };
+}
+
+function pieceTypeHint(puzzle: Puzzle, state: SessionState): GeneratedHint {
+  const hinted = hintedPiece(puzzle, state);
+  if (!hinted) {
+    throw new Error(`Cannot determine the next piece type for puzzle ${puzzle.id}`);
+  }
+  return {
+    text: `Look for a ${hinted.colorName} ${hinted.pieceName} move.`,
   };
 }
 
@@ -102,6 +122,13 @@ export function isHintAvailable(
   state: SessionState,
   type: HintType,
 ): boolean {
+  if (type === 'pieceType') {
+    const hinted = hintedPiece(puzzle, state);
+    return Boolean(
+      hinted &&
+        hinted.position.board.pieces(hinted.piece.color, hinted.piece.role).size() > 1,
+    );
+  }
   if (type !== 'goal') return true;
   if (state.phase !== 'tree') return false;
   const blunderer = positionFromFen(puzzle.start.fen).turn;
@@ -127,6 +154,7 @@ export function createHint(puzzle: Puzzle, state: SessionState, type: HintType):
           : 'No theme labels are available for this puzzle.',
     };
   }
+  if (type === 'pieceType') return pieceTypeHint(puzzle, state);
   if (type === 'piece') return pieceHint(puzzle, state);
   return { text: moveKindHint(puzzle, state) };
 }

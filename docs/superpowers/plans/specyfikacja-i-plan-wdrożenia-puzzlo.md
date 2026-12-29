@@ -60,10 +60,11 @@ Wyliczana statycznie w `precompute_shards.py` na obiekcie `chess.Board` przed `b
 * **Faza 3 (atak/drzewko):** pula z `hints` (typy: `themes`, `moveKind`, `piece`, `goal`; podpowiedź o kształcie drzewa `treeShape` została usunięta):
   * `themes` — motywy z CSV Lichess,
   * `moveKind` — charakter szukanego ruchu (`capture` / `check` / `capture_check` / `quiet`),
+  * `pieceType` — typ i kolor bierki bez pola; pojawia się tylko wtedy, gdy na planszy są co najmniej 2 bierki tego samego koloru i typu, i zawsze przed `piece`,
   * `piece` — podświetlenie pola startowego bierki z UCI,
   * `goal` — `win` / `draw`; w fazie drzewka dostępny tylko wtedy, gdy przed blundem przewagę miała strona popełniająca błąd (rozwiązujący przegrywał), bo wtedy wynik po blundzie nie jest oczywisty.
 * **Faza 4 (obrona):** pula z `prophylaxisHints` (`piece`, `moveKind`; `goal` jest wyłączany dynamicznie, bo polecenie w tej fazie już podaje cel).
-* Nigdy nie zwracaj pustej podpowiedzi; każde kolejne kliknięcie losuje z niewykorzystanej reszty. Stan wykorzystania jest zapisywany w `SessionState` (`hintsUsed`, `positionHintsUsed`, `prophylaxisHintsUsed`, `hintVersion: 4`).
+* Nigdy nie zwracaj pustej podpowiedzi; każde kolejne kliknięcie losuje z niewykorzystanej reszty. Stan wykorzystania jest zapisywany w `SessionState` (`hintsUsed`, `positionHintsUsed`, `prophylaxisHintsUsed`, `hintVersion: 5`).
 
 ---
 
@@ -169,7 +170,7 @@ Stan obecny: `filterPuzzles` oraz `chooseRandomPuzzle` (`src/data/filter-puzzles
 
 ### Krok 4: Integracja `session-machine` z UI i hintami
 
-* **Zrealizowane:** `HintType` obejmuje `goal`, `themes`, `moveKind`, `piece` (podpowiedź `treeShape` usunięta); logika w `src/session/hints.ts`, stan sesji w `src/session/session-machine.ts`, `hintVersion: 4`.
+* **Zrealizowane:** `HintType` obejmuje `goal`, `themes`, `moveKind`, `piece` (podpowiedź `treeShape` usunięta); logika w `src/session/hints.ts`, stan sesji w `src/session/session-machine.ts`, `hintVersion: 5`.
 * **Zrealizowane:** losowanie podpowiedzi bez powtórek, zapis `PuzzleProgress` w `IndexedDbProgressStore`, widok drzewka wariantów i historia ruchów.
 * **Decyzja:** model pozostaje przy jednym poprawnym ruchu na węźle; zadania z alternatywnymi wygrywającymi/remisowymi/matującymi ruchami są odrzucane w kuracji, zamiast być przedstawiane jako obsługiwane.
 
@@ -204,7 +205,7 @@ Stan obecny: `filterPuzzles` oraz `chooseRandomPuzzle` (`src/data/filter-puzzles
 ## 9. Stan wdrożenia (2026-12-28)
 
 Zrealizowano:
-* Zbiór **176 zadań**: 98 wygranych (85 matowych + 13 pozycyjnych/materialnych na głównej linii) i 78 remisów (73 pozycyjne + 5 przez niewystarczający materiał na głównej linii). `66` zadań ma rozgałęzienia (27 wygranych i 39 remisowych; dodatkowe zweryfikowane obrony przeciwnika), łącznie 268 linii (18 linii wygranych pozycyjnych/materialnych, 123 linie remisów pozycyjnych, 17 przez niewystarczający materiał, reszta maty). Wszystkie ruchy rozwiązującego i profilaktyczne zweryfikowane Stockfishem depth 16 z `MultiPV = 2`; w pozycjach `balanced` drugi ruch profilaktyczny jest co najmniej 2.5 piona gorszy (`PV1 - PV2 >= 2.5`), a przy przewadze `PV2 <= 0.0`; zadania z drugim dobrym ruchem rozwiązującego są odrzucone. `hintVersion: 4`.
+* Zbiór **176 zadań**: 98 wygranych (85 matowych + 13 pozycyjnych/materialnych na głównej linii) i 78 remisów (73 pozycyjne + 5 przez niewystarczający materiał na głównej linii). `66` zadań ma rozgałęzienia (27 wygranych i 39 remisowych; dodatkowe zweryfikowane obrony przeciwnika), łącznie 268 linii (18 linii wygranych pozycyjnych/materialnych, 123 linie remisów pozycyjnych, 17 przez niewystarczający materiał, reszta maty). Wszystkie ruchy rozwiązującego i profilaktyczne zweryfikowane Stockfishem depth 16 z `MultiPV = 2`; w pozycjach `balanced` drugi ruch profilaktyczny jest co najmniej 2.5 piona gorszy (`PV1 - PV2 >= 2.5`), a przy przewadze `PV2 <= 0.0`; zadania z drugim dobrym ruchem rozwiązującego są odrzucone. `hintVersion: 5`.
 * Plansza na `@lichess-org/chessground` 10.5.0 z glifami SVG Lichess: `??`, `✓`, `✗`, `#` mata, niebieska kłódka pata (glif pata lokowany na polu króla w patie). Współrzędne w planszy, last-move/check/legal-dest, strzałki/kółka, stosowanie glifów jak na Lichessie.
 * Pełny przepływ 3 faz (`Assess` → `Solve` → `Save draw` / `Keep advantage`, z etykietą `Prevent` przed wynikiem oceny), statyczne paski postępu, historia partii i drzewko wariantów, otwieranie zadania przez `?puzzle=<id>` lub `?puzzle=<number>`, linki Lichess do `https://lichess.org/training/<id>` (dla zadań ręcznych do analizy pozycji).
 * Analiza po ukończeniu/oddaniu zadania: Stockfish WASM (`stockfish.js` 10.0.2, GPL-3.0) z 3 liniami PV, eval gauge przy planszy, strzałkami Lichess, nawigacją po historii (w tym ruchach z zadania), `+` uruchamiającym `go infinite` do zatrzymania `Stop`, przyciskami pokazywanymi naprzemiennie i etykietą `depth`.

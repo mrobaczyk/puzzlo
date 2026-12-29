@@ -179,10 +179,23 @@ describe('UI flows', () => {
     expect(details).toBeTruthy();
     expect(details.open).toBe(false);
     expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
+    const lastMove = document.querySelector<HTMLElement>('.game-history-last [data-move-token]');
+    expect(lastMove).toBeTruthy();
+    expect(details.contains(lastMove)).toBe(false);
     details.querySelector<HTMLElement>('summary')!.click();
     expect(details.open).toBe(true);
     details.querySelector<HTMLElement>('summary')!.click();
     expect(details.open).toBe(false);
+  });
+
+  it('starts analysis from the last game move position', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    expect(currentFen()).toBe(puzzle.start.fen);
+    expect(document.querySelector<HTMLButtonElement>('#analysis-next')!.disabled).toBe(false);
   });
 
   it('omits move numbers and ellipses for black moves following white moves in the tree', async () => {
