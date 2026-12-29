@@ -1602,7 +1602,7 @@ function render(): void {
   const currentIndex = historyIndex ?? frames.length - 1;
   const previewIndex = treePreview ? frameIndexForToken(frames, treePreview.token) : -1;
   const navigationIndex = previewIndex >= 0 ? previewIndex : currentIndex;
-  const reviewing = historyIndex !== null;
+  const reviewing = !analysisMode && historyIndex !== null;
   const currentToken = treePreview ? treePreview.token : frames[currentIndex]?.token;
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
   if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
@@ -2044,9 +2044,16 @@ function bindEvents(): void {
     hintsCollapsed = !hintHistory.open;
   });
   const gameHistory = document.querySelector<HTMLDetailsElement>('.game-history-details');
-  gameHistory?.addEventListener('toggle', () => {
-    gameHistoryExpanded = gameHistory.open;
-  });
+  if (gameHistory) {
+    gameHistory.addEventListener('toggle', () => {
+      gameHistoryExpanded = gameHistory.open;
+    });
+    gameHistory.querySelector<HTMLElement>('summary')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      gameHistory.open = !gameHistory.open;
+      gameHistoryExpanded = gameHistory.open;
+    });
+  }
   const choosePromotion = (choice: 'q' | 'r' | 'b' | 'n') => {
     const pending = pendingPromotion;
     pendingPromotion = undefined;
