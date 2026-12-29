@@ -1461,7 +1461,7 @@ function renderBoardActions(): string {
     if (!session.diagnosisSolved) actions.push(giveUpButton);
   } else if (session.phase === 'tree') {
     const allSolved = session.solvedLines.every((solved) => solved);
-    if (!allSolved) {
+    if (!allSolved && session.activeLine !== null) {
       const usedHints = usedHintCount(session, puzzle);
       const totalHints = availableHintCount(puzzle, session);
       actions.push(`<button class="secondary-button" id="use-hint" ${usedHints >= totalHints ? 'disabled' : ''}>

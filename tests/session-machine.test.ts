@@ -216,9 +216,27 @@ describe('extended session', () => {
     expect(branchStartPly(branching, 1)).toBe(2);
   });
 
+  it('does not offer a tree hint while waiting for the next line to be selected', () => {
+    const puzzle = puzzles.find((item) => item.tree.lines.length > 1)!;
+    const state: SessionState = {
+      ...createSession(puzzle),
+      phase: 'tree',
+      diagnosisSolved: true,
+      solvedLines: puzzle.tree.lines.map((_, index) => index === 0),
+      activeLine: null,
+      nextPly: 0,
+    };
+    expect(useHint(state, puzzle).hint).toBeUndefined();
+  });
+
   it('gives the piece hint only after all other hints are used', () => {
     const puzzle = puzzles[0]!;
-    let state: SessionState = { ...createSession(puzzle), phase: 'tree' };
+    let state: SessionState = {
+      ...createSession(puzzle),
+      phase: 'tree',
+      activeLine: 0,
+      nextPly: 0,
+    };
     const totalHints = availableHintCount(puzzle, state);
     for (let index = 0; index < totalHints; index++) {
       const result = useHint(state, puzzle);
@@ -233,7 +251,12 @@ describe('extended session', () => {
 
   it('offers the goal hint in the tree only when the solver was losing before the blunder', () => {
     const balanced = puzzles.find((item) => item.diagnosis === 'balanced')!;
-    const balancedState: SessionState = { ...createSession(balanced), phase: 'tree' };
+    const balancedState: SessionState = {
+      ...createSession(balanced),
+      phase: 'tree',
+      activeLine: 0,
+      nextPly: 0,
+    };
     expect(availableHintCount(balanced, balancedState)).toBe(balanced.hints.length - 1);
     let state = balancedState;
     const balancedTypes: Array<string | undefined> = [];
@@ -246,7 +269,12 @@ describe('extended session', () => {
     expect(balancedTypes).not.toContain('goal');
 
     const losing = puzzles.find((item) => item.id === 'bFV4j')!;
-    const losingState: SessionState = { ...createSession(losing), phase: 'tree' };
+    const losingState: SessionState = {
+      ...createSession(losing),
+      phase: 'tree',
+      activeLine: 0,
+      nextPly: 0,
+    };
     expect(availableHintCount(losing, losingState)).toBe(losing.hints.length);
     let losingStateRun = losingState;
     const losingTypes: Array<string | undefined> = [];
@@ -261,7 +289,12 @@ describe('extended session', () => {
 
   it('returns distinct hints without repeating them', () => {
     const puzzle = puzzles[0]!;
-    let state: SessionState = { ...createSession(puzzle), phase: 'tree' };
+    let state: SessionState = {
+      ...createSession(puzzle),
+      phase: 'tree',
+      activeLine: 0,
+      nextPly: 0,
+    };
     const totalHints = availableHintCount(puzzle, state);
     const seen = new Set<string>();
 

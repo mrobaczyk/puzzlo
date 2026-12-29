@@ -262,11 +262,7 @@ export function useHint(
   puzzle: Puzzle,
 ): { state: SessionState; hint?: string; highlightedSquare?: Key; hintType?: HintType } {
   const treePhase = state.phase === 'tree';
-  if (
-    treePhase &&
-    state.activeLine === null &&
-    state.solvedLines.every((solved) => solved)
-  ) {
+  if (treePhase && state.activeLine === null) {
     return { state };
   }
   const globalUsed = treePhase ? state.hintsUsed : state.prophylaxisHintsUsed;
