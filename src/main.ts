@@ -1470,10 +1470,18 @@ function renderPhaseInstruction(
   }
 
   if (currentSession.phase === 'prophylaxis') {
-    const opponentColor =
-      positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
+    const blundererSide = positionFromFen(selectedPuzzle.start.fen).turn;
+    const opponentColor = blundererSide === 'white' ? 'White' : 'Black';
+    const blundererAdvantage =
+      blundererSide === 'white' ? 'white-advantage' : 'black-advantage';
+    const prophylaxisPrompt =
+      selectedPuzzle.diagnosis === 'balanced'
+        ? 'Find the move that saves the draw.'
+        : selectedPuzzle.diagnosis === blundererAdvantage
+          ? 'Find the move that is winning.'
+          : 'Find the best move.';
     return `
-      <p>You now play <strong>${opponentColor}</strong> — the side that blundered. Rewind to the position before the blunder and find the move that would have avoided it.</p>
+      <p>You now play <strong>${opponentColor}</strong> — the side that blundered. ${prophylaxisPrompt}</p>
     `;
   }
 
