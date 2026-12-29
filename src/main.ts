@@ -1195,7 +1195,7 @@ function renderGameHistoryLine(
   const moves = `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${tokens.join('')}</span></div>`;
   if (history.length <= GAME_HISTORY_SHORT_LIMIT) return moves;
   return `<details class="game-history-details"${gameHistoryExpanded ? ' open' : ''}>
-    <summary>Game moves (${history.length})</summary>
+    <summary>Game moves</summary>
     ${moves}
   </details>`;
 }
