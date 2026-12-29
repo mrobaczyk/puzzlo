@@ -1702,14 +1702,9 @@ function renderPhaseInstruction(
       : selectedPuzzle.start.blunderUci;
     const playerColor = solvingSide() === 'white' ? 'White' : 'Black';
     const assessment = assessmentLabel(selectedPuzzle.diagnosis);
-    const lineCount = selectedPuzzle.tree.lines.length;
-    const lineProgress =
-      lineCount > 1 && currentSession.activeLine !== null
-        ? `Variation ${currentSession.activeLine + 1} of ${lineCount}. `
-        : '';
     return `
       <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
-      <p>${lineProgress}Before the blunder you were <strong>${assessment}</strong>. Find the best move and explore every branch.</p>
+      <p>Before the blunder you were <strong>${assessment}</strong>. Find the best move and explore every branch.</p>
     `;
   }
 
@@ -1789,6 +1784,19 @@ function phaseActiveIndex(currentSession: SessionState): number {
     : PHASE_STEPS.findIndex((step) => step.phase === currentSession.phase);
 }
 
+function solveLineCounter(
+  selectedPuzzle: Puzzle,
+  currentSession: SessionState,
+): { current: number; total: number } | undefined {
+  if (currentSession.phase !== 'tree') return undefined;
+  const total = selectedPuzzle.tree.lines.length;
+  if (total === 0) return undefined;
+  const nextUnsolved = currentSession.solvedLines.findIndex((solved) => !solved);
+  const currentLine =
+    currentSession.activeLine ?? (nextUnsolved >= 0 ? nextUnsolved : total - 1);
+  return { current: currentLine + 1, total };
+}
+
 function renderPhaseSteps(
   currentSession: SessionState | undefined,
   selectedPuzzle: Puzzle | undefined,
@@ -1799,6 +1807,8 @@ function renderPhaseSteps(
   const showAssessment = Boolean(
     currentSession.diagnosisSolved || currentSession.phase !== 'diagnosis',
   );
+  const lineCounter =
+    selectedPuzzle ? solveLineCounter(selectedPuzzle, currentSession) : undefined;
   return `
     <ol class="phase-steps${complete ? ' is-complete' : ''}" aria-label="${complete ? 'Puzzle complete' : 'Puzzle phases'}">
       ${PHASE_STEPS.map((step, index) => {
@@ -1815,9 +1825,17 @@ function renderPhaseSteps(
             : showAssessment && index === 2 && selectedPuzzle
               ? prophylaxisPhaseLabel(selectedPuzzle)
               : step.label;
-        return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${step.description}">
+        const counter =
+          index === 1 && lineCounter
+            ? ` <span class="phase-step-count" aria-label="Line ${lineCounter.current} of ${lineCounter.total}">${lineCounter.current}/${lineCounter.total}</span>`
+            : '';
+        const description =
+          index === 1 && lineCounter
+            ? `${step.description} (line ${lineCounter.current} of ${lineCounter.total})`
+            : step.description;
+        return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${description}">
           <span class="phase-step-bar" aria-hidden="true"></span>
-          <span class="phase-step-label">${label}</span>
+          <span class="phase-step-label">${label}${counter}</span>
         </li>`;
       }).join('')}
     </ol>

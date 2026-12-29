@@ -365,6 +365,7 @@ describe('UI flows', () => {
       puzzleFingerprint: puzzleFingerprint(puzzle),
     });
     await boot('http://localhost:3000/?puzzle=Rh3aa');
+    expect(document.querySelector('.phase-step-count')?.textContent).toBe('1/3');
     const play = async (from: string, to: string) => {
       const ground = harness.grounds[harness.grounds.length - 1]!;
       ground.config.movable.events.after(from, to);
@@ -375,8 +376,10 @@ describe('UI flows', () => {
     await play('d5', 'd4');
     const nextButton = document.querySelector<HTMLButtonElement>('#next-phase')!;
     expect(nextButton.textContent).toBe('Next line (2/3)');
+    expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
     nextButton.click();
     await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
     const notice = document.querySelector('.board-notice')?.textContent ?? '';
     expect(notice).toContain('Variation 2 of 3');
     expect(notice).toContain('instead of');

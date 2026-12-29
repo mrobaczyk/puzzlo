@@ -562,6 +562,12 @@ h2 {
   white-space: nowrap;
 }
 
+.phase-step-count {
+  font-family: Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
 .phase-step.is-done .phase-step-bar {
   background: #58723f;
 }
