@@ -156,6 +156,7 @@ let analysisEngine: StockfishAnalysis | undefined;
 const ANALYSIS_BASE_DEPTH = 16;
 let analysisSearching = false;
 let analysisPositionFen = '';
+let analysisUiFrame: number | undefined;
 const analysisLineCache = new WeakMap<StockfishInfo, string>();
 
 const PHASE_STEPS = [
@@ -585,6 +586,21 @@ function refreshAnalysisBoardShapes(): void {
   ground.setAutoShapes(shapes);
 }
 
+function cancelScheduledAnalysisUiUpdate(): void {
+  if (analysisUiFrame === undefined) return;
+  cancelAnimationFrame(analysisUiFrame);
+  analysisUiFrame = undefined;
+}
+
+function scheduleAnalysisUiUpdate(): void {
+  if (analysisUiFrame !== undefined) return;
+  analysisUiFrame = requestAnimationFrame(() => {
+    analysisUiFrame = undefined;
+    updateAnalysisPanelDom();
+    refreshAnalysisBoardShapes();
+  });
+}
+
 function analysisCanDeepen(): boolean {
   return (
     analysisMode &&
@@ -599,6 +615,7 @@ function deepenAnalysis(): void {
   if (!analysisCanDeepen() || analysisSearching || !position || !analysisEngine) return;
   const fen = makeFen(position.toSetup());
   analysisSearching = true;
+  cancelScheduledAnalysisUiUpdate();
   updateAnalysisPanelDom();
   analysisEngine.analyze(fen, 'infinite');
 }
@@ -607,11 +624,13 @@ function stopAnalysis(): void {
   if (!analysisMode) return;
   analysisSearching = false;
   analysisEngine?.stop();
+  cancelScheduledAnalysisUiUpdate();
   updateAnalysisPanelDom();
 }
 
 function requestAnalysis(): void {
   if (!analysisMode || !position) return;
+  cancelScheduledAnalysisUiUpdate();
   const fen = makeFen(position.toSetup());
   analysisPositionFen = fen;
   if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) {
@@ -639,6 +658,7 @@ function requestAnalysis(): void {
         if (!analysisMode) return;
         analysisSearching = true;
         analysisStatus = '';
+        cancelScheduledAnalysisUiUpdate();
         updateAnalysisPanelDom();
       },
       onInfo: (info) => {
@@ -652,8 +672,7 @@ function requestAnalysis(): void {
         next[index] = info;
         analysisPvs = next;
         analysisBestMove = sortedAnalysisPvs()[0]?.pv[0];
-        updateAnalysisPanelDom();
-        refreshAnalysisBoardShapes();
+        scheduleAnalysisUiUpdate();
       },
       onDone: (doneFen, bestMove) => {
         if (!analysisMode || !position) return;
@@ -661,6 +680,7 @@ function requestAnalysis(): void {
         analysisSearching = false;
         if (bestMove) analysisBestMove = bestMove;
         analysisStatus = '';
+        cancelScheduledAnalysisUiUpdate();
         updateAnalysisPanelDom();
         refreshAnalysisBoardShapes();
       },
@@ -668,6 +688,7 @@ function requestAnalysis(): void {
         if (!analysisMode) return;
         analysisSearching = false;
         analysisStatus = `Engine error: ${message}`;
+        cancelScheduledAnalysisUiUpdate();
         updateAnalysisPanelDom();
       },
     });
@@ -798,6 +819,7 @@ function exitAnalysis(): void {
   analysisMode = false;
   analysisEngine?.stop();
   analysisSearching = false;
+  cancelScheduledAnalysisUiUpdate();
   analysisPvs = [];
   analysisOutcome = undefined;
   analysisBestMove = undefined;
@@ -1007,6 +1029,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
     analysisEngine?.stop();
     analysisMode = false;
     analysisSearching = false;
+    cancelScheduledAnalysisUiUpdate();
     analysisPaths = [];
     analysisHistory = [];
     analysisIndex = 0;
@@ -2483,7 +2506,7 @@ async function persistAction(
 }
 
 async function startApplication(): Promise<void> {
-  validatePuzzleSet(puzzles);
+  if (import.meta.env.DEV) validatePuzzleSet(puzzles);
   progressMap = await store.getProgressMap();
   root.innerHTML = '<div class="loading-state">Loading Puzzlo…</div>';
 
