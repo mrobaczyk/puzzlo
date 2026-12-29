@@ -97,6 +97,9 @@ describe('Lichess glyph stacking', () => {
     expect(boardGlyphSvg('good', 0)).toContain('#56b4e9');
     expect(boardGlyphSvg('good', 0)).not.toContain('#22ac38');
     expect(boardGlyphSvg('good', 1)).not.toBe(boardGlyphSvg('good', 0));
+    expect(boardGlyphSvg('white-better', 0)).toContain('#aaa');
+    expect(boardGlyphSvg('black-better', 0)).toContain('#444');
+    expect(boardGlyphSvg('equal', 0)).toContain('#82c2ef');
     expect(boardGlyphSvg('stalemate', 0)).toContain('#82c2ef');
     expect(boardGlyphSvg('stalemate', 1)).not.toBe(boardGlyphSvg('stalemate', 0));
   });

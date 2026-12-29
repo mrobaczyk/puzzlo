@@ -174,7 +174,7 @@ const analysisLineCache = new WeakMap<StockfishInfo, string>();
 
 const PHASE_STEPS = [
   { phase: 'diagnosis', label: 'Assess', description: 'Assess the position' },
-  { phase: 'tree', label: 'Solve', description: 'Solve every variation' },
+  { phase: 'tree', label: 'Solve', description: 'Solve every line' },
   { phase: 'prophylaxis', label: 'Prevent', description: 'Find the best move for the position before the blunder' },
 ] as const;
 
@@ -303,7 +303,7 @@ function resumedPosition(selected: Puzzle, state: SessionState) {
     const afterBlunder = positionAfterBlunderFor(selected);
     if (state.activeLine === null) return afterBlunder;
     const line = selected.tree.lines[state.activeLine];
-    if (!line) throw new Error('Saved variation was not found');
+    if (!line) throw new Error('Saved line was not found');
     return replayMoves(makeFen(afterBlunder.toSetup()), line.moves.slice(0, state.nextPly));
   }
   const start = positionFromFen(selected.start.fen);
@@ -372,7 +372,10 @@ function resumedGlyph(
     return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
   if (state.phase === 'complete' || state.phase === 'given-up') {
-    return glyphForMove(selected.prophylaxisUci, 'correct', displayedPosition, ['good']);
+    return glyphForMove(selected.prophylaxisUci, 'correct', displayedPosition, [
+      'good',
+      advantageGlyphKind(selected),
+    ]);
   }
   if (state.phase === 'tree' && state.activeLine !== null && state.nextPly % 2 === 1) {
     const move = selected.tree.lines[state.activeLine]?.moves[state.nextPly - 1];
@@ -381,11 +384,14 @@ function resumedGlyph(
   return undefined;
 }
 
-function glyphForFrame(frame: MoveFrame): BoardGlyph[] | undefined {
+function glyphForFrame(frame: MoveFrame, selectedPuzzle?: Puzzle): BoardGlyph[] | undefined {
   if (!frame.glyph || !frame.lastMove) return undefined;
   const isSolverMove = frame.token?.kind === 'line' && frame.token.index % 2 === 0;
   const baseKind = isSolverMove ? 'correct' : frame.glyph;
-  const extraKinds = frame.token?.kind === 'preventive' ? (['good'] as const) : [];
+  const extraKinds =
+    frame.token?.kind === 'preventive' && selectedPuzzle
+      ? (['good', advantageGlyphKind(selectedPuzzle)] as const)
+      : [];
   return glyphForMove(frame.lastMove, baseKind, positionFromFen(frame.fen), extraKinds);
 }
 
@@ -471,7 +477,9 @@ function branchDifferenceNotice(
   const moverSide =
     difference.moveIndex % 2 === 0 ? solvingSide() : opposite(solvingSide());
   const color = moverSide === 'white' ? 'White' : 'Black';
-  return `${color} plays ${makeSan(position, newMove)} instead of ${makeSan(position, oldMove)}.`;
+  const movePrefix =
+    position.turn === 'white' ? `${position.fullmoves}.` : `${position.fullmoves}...`;
+  return `${movePrefix} ${color} plays ${makeSan(position, newMove)} instead of ${makeSan(position, oldMove)}.`;
 }
 
 function commonPrefixLength(left: readonly string[], right: readonly string[]): number {
@@ -530,6 +538,15 @@ function glyphMarkup(kind: BoardGlyphKind): string {
   if (kind === 'good') {
     return '<span class="move-glyph is-good" aria-label="Good move">!</span>';
   }
+  if (kind === 'white-better') {
+    return '<span class="move-glyph is-eval is-eval-white-better" aria-label="White is better">\u00b1</span>';
+  }
+  if (kind === 'black-better') {
+    return '<span class="move-glyph is-eval is-eval-black-better" aria-label="Black is better">\u2213</span>';
+  }
+  if (kind === 'equal') {
+    return '<span class="move-glyph is-eval is-eval-equal" aria-label="Equal position">=</span>';
+  }
   const glyphs = {
     blunder: { symbol: '??', label: 'Blunder' },
     correct: { symbol: '✓', label: 'Correct' },
@@ -538,6 +555,12 @@ function glyphMarkup(kind: BoardGlyphKind): string {
   };
   const glyph = glyphs[kind];
   return `<span class="move-glyph is-${kind}" aria-label="${glyph.label}">${glyph.symbol}</span>`;
+}
+
+function advantageGlyphKind(selectedPuzzle: Puzzle): BoardGlyphKind {
+  if (selectedPuzzle.diagnosis === 'white-advantage') return 'white-better';
+  if (selectedPuzzle.diagnosis === 'black-advantage') return 'black-better';
+  return 'equal';
 }
 
 function analysisWhiteScore(info: StockfishInfo): { type: 'cp' | 'mate'; value: number } {
@@ -1190,7 +1213,10 @@ function previewForToken(
     return {
       fen: makeFen(pos.toSetup()),
       lastMove: selectedPuzzle.prophylaxisUci,
-      glyph: glyphForMove(selectedPuzzle.prophylaxisUci, 'correct', pos, ['good']),
+      glyph: glyphForMove(selectedPuzzle.prophylaxisUci, 'correct', pos, [
+        'good',
+        advantageGlyphKind(selectedPuzzle),
+      ]),
     };
   }
   const line = selectedPuzzle.tree.lines[token.lineIndex];
@@ -1515,7 +1541,7 @@ function renderMoveTree(
         ? `<span class="move-token is-wrong">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
         : '';
     const body = `${suffixMoves}${failed}` ||
-      '<span class="move-token move-slot" aria-label="Unplayed variation"></span>';
+      '<span class="move-token move-slot" aria-label="Unplayed line"></span>';
     const selectable = interactive && !solved && !active && !locked;
     return `
       <div
@@ -1523,7 +1549,7 @@ function renderMoveTree(
         role="button"
         tabindex="${selectable ? 0 : -1}"
         data-line="${lineIndex}"
-        aria-label="Variation ${lineIndex + 1}"
+        aria-label="Line ${lineIndex + 1}"
         ${selectable ? '' : 'aria-disabled="true"'}
       >
         <span class="branch-moves">${body}</span>
@@ -1595,7 +1621,9 @@ function renderMoveTree(
 
   const preventiveLine = revealAll
     ? `<div class="branch-fork"><div class="branch-line preventive-line">${renderPreventiveMoveLine(selectedPuzzle, currentToken)}</div></div>`
-    : '';
+    : currentSession.phase === 'prophylaxis'
+      ? `<div class="branch-fork"><div class="branch-button is-active preventive-button" role="group" aria-label="Preventive move"><span class="branch-moves"><span class="move-token move-slot" aria-label="Unplayed preventive move"></span></span></div></div>`
+      : '';
   const blunderTree = treeMarkup.startsWith('<button')
     ? `<div class="branch-list">${treeMarkup}</div>`
     : treeMarkup;
@@ -1925,7 +1953,7 @@ function render(): void {
   const displayedGlyph = treePreview
     ? treePreview.glyph
     : displayedFrame
-      ? glyphForFrame(displayedFrame)
+      ? glyphForFrame(displayedFrame, puzzle)
       : boardGlyph;
   const canMove = analysisMode
     ? Boolean(position && !pendingPromotion)
@@ -2114,6 +2142,20 @@ function render(): void {
   if (boardElement && boardElement.dataset.keyboardBound !== 'true') {
     boardElement.dataset.keyboardBound = 'true';
     boardElement.addEventListener('keydown', handleBoardKeydown);
+  }
+  const boardFrame = document.querySelector<HTMLElement>('.board-frame');
+  if (boardFrame) {
+    boardFrame.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (!treePreview) return;
+        if ((event.target as HTMLElement).closest('.promotion-choice')) return;
+        treePreview = undefined;
+        historyIndex = null;
+        render();
+      },
+      true,
+    );
   }
 }
 
@@ -2416,7 +2458,7 @@ function bindEvents(): void {
     const select = () => {
       if (button.getAttribute('aria-disabled') === 'true') return;
       void handleSelectLine(Number(button.dataset.line)).catch((error: unknown) =>
-        reportError('Could not open the variation', error),
+        reportError('Could not open the line', error),
       );
     };
     button.addEventListener('click', (event) => {
@@ -2568,7 +2610,10 @@ async function handleGiveUp(): Promise<void> {
     position = preventivePosition;
     lastMoveUci = puzzle.prophylaxisUci;
     failedMove = undefined;
-    boardGlyph = glyphForMove(puzzle.prophylaxisUci, 'correct', preventivePosition, ['good']);
+    boardGlyph = glyphForMove(puzzle.prophylaxisUci, 'correct', preventivePosition, [
+      'good',
+      advantageGlyphKind(puzzle),
+    ]);
     hintEntries = [];
     showFeedback('You gave up this puzzle.', 'neutral');
     render();
@@ -2682,7 +2727,7 @@ async function startNextLine(nextLine: number): Promise<void> {
     syncBoardToSession();
     const differenceNotice = branchDifferenceNotice(selectedPuzzle, difference);
     showBoardNotice(
-      `Variation ${nextLine + 1} of ${selectedPuzzle.tree.lines.length} — ${
+      `Line ${nextLine + 1} of ${selectedPuzzle.tree.lines.length} - ${
         differenceNotice ?? 'your move'
       }`.replace(/\.$/, ''),
       3200,
@@ -2711,7 +2756,7 @@ async function handleSelectLine(index: number): Promise<void> {
   syncBoardToSession();
   const differenceNotice = branchDifferenceNotice(puzzle, difference);
   showBoardNotice(
-    `Variation ${index + 1} of ${puzzle.tree.lines.length} — ${
+    `Line ${index + 1} of ${puzzle.tree.lines.length} - ${
       differenceNotice ?? 'your move'
     }`.replace(/\.$/, ''),
     differenceNotice ? 3200 : 2400,
@@ -2922,7 +2967,10 @@ async function handleBoardMove(
     applyUci(nextPosition, moveUci);
     position = nextPosition;
     lastMoveUci = moveUci;
-    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition, ['good']);
+    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition, [
+      'good',
+      advantageGlyphKind(puzzle),
+    ]);
     failedMove = undefined;
     hintEntries = [];
     showFeedback('Puzzle complete. Progress saved locally.', 'success');

@@ -333,6 +333,7 @@ describe('UI flows', () => {
     const solveLines = [...document.querySelectorAll('.phase-step-line')];
     expect(solveLines).toHaveLength(2);
     expect(solveLines.every((line) => line.classList.contains('is-done'))).toBe(true);
+    expect(document.querySelector('.preventive-button .move-slot')).toBeTruthy();
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(
       ground.autoShapes.some(
@@ -380,11 +381,43 @@ describe('UI flows', () => {
       .filter((html): html is string => typeof html === 'string');
     expect(glyphHtmls).toContain(boardGlyphSvg('correct', 0));
     expect(glyphHtmls).toContain(boardGlyphSvg('good', 1));
+    expect(glyphHtmls).toContain(boardGlyphSvg('white-better', 2));
     expect(document.querySelector('.move-tree .move-glyph.is-correct')).toBeNull();
     expect(document.querySelector('[data-move-token="preventive"] .move-glyph.is-good')?.textContent).toBe('!');
   });
 
-  it('labels and transitions to the next variation with a notice and branch arrow', async () => {
+  it('lets the player continue after previewing a move in a solve line', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    expect(ground.config.movable.dests.size).toBeGreaterThan(0);
+    document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
+    expect(ground.config.movable.dests.size).toBe(0);
+    document
+      .querySelector<HTMLElement>('#board')!
+      .dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    await waitFor(() => ground.config.movable.dests.size > 0);
+  });
+
+  it('labels and transitions to the next line with a notice and branch arrow', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
     const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
@@ -424,8 +457,8 @@ describe('UI flows', () => {
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
     expect(document.querySelectorAll('.phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
     const notice = document.querySelector('.board-notice')?.textContent ?? '';
-    expect(notice).toContain('Variation 2 of 3');
-    expect(notice).toContain('instead of');
+    expect(notice).toContain('Line 2 of 3');
+    expect(notice).toMatch(/\d+\. White plays .+ instead of /);
     expect(document.querySelector('.analysis-panel')).toBeNull();
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(

@@ -9,7 +9,10 @@ export type BoardGlyphKind =
   | 'incorrect'
   | 'checkmate'
   | 'stalemate'
-  | 'good';
+  | 'good'
+  | 'white-better'
+  | 'black-better'
+  | 'equal';
 
 export type BoardGlyph = {
   square: Key;
@@ -70,18 +73,21 @@ export function stackedBoardGlyphs(
   return result;
 }
 
-export function boardGlyphSvg(kind: BoardGlyphKind, stack: number): string {
-  if (kind === 'checkmate') return endgames.mate(stack);
-  if (kind === 'stalemate') return endgames.stalemate(stack);
-  if (kind === 'good') {
-    const renderGood = glyphs['!'];
-    if (!renderGood) throw new Error('Missing board glyph !');
-    return renderGood(stack).replaceAll('#22ac38', GOOD_MOVE_FILL);
-  }
-  const key = kind === 'blunder' ? '??' : kind === 'correct' ? '\u2713' : '\u2717';
+function renderGlyph(key: string, stack: number): string {
   const render = glyphs[key];
   if (!render) throw new Error(`Missing board glyph ${key}`);
   return render(stack);
+}
+
+export function boardGlyphSvg(kind: BoardGlyphKind, stack: number): string {
+  if (kind === 'checkmate') return endgames.mate(stack);
+  if (kind === 'stalemate') return endgames.stalemate(stack);
+  if (kind === 'good') return renderGlyph('!', stack).replaceAll('#22ac38', GOOD_MOVE_FILL);
+  if (kind === 'white-better') return renderGlyph('\u00b1', stack);
+  if (kind === 'black-better') return renderGlyph('\u2213', stack);
+  if (kind === 'equal') return renderGlyph('=', stack);
+  const key = kind === 'blunder' ? '??' : kind === 'correct' ? '\u2713' : '\u2717';
+  return renderGlyph(key, stack);
 }
 
 export function boardGlyphShapes(
