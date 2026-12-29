@@ -163,7 +163,7 @@ let analysisUiFrame: number | undefined;
 const analysisLineCache = new WeakMap<StockfishInfo, string>();
 
 const PHASE_STEPS = [
-  { phase: 'diagnosis', label: 'Assess position', description: 'Assess the position' },
+  { phase: 'diagnosis', label: 'Assess', description: 'Assess the position' },
   { phase: 'tree', label: 'Solve', description: 'Solve every variation' },
   { phase: 'prophylaxis', label: 'Prevent', description: 'Find the only preventive move' },
 ] as const;
