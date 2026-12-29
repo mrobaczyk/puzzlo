@@ -163,8 +163,8 @@ let analysisUiFrame: number | undefined;
 const analysisLineCache = new WeakMap<StockfishInfo, string>();
 
 const PHASE_STEPS = [
-  { phase: 'diagnosis', label: 'Assess', description: 'Assess the position before the blunder' },
-  { phase: 'tree', label: 'Calculate', description: 'Solve every variation' },
+  { phase: 'diagnosis', label: 'Assess position', description: 'Assess the position' },
+  { phase: 'tree', label: 'Solve', description: 'Solve every variation' },
   { phase: 'prophylaxis', label: 'Prevent', description: 'Find the only preventive move' },
 ] as const;
 
@@ -1395,11 +1395,11 @@ function renderBoardAnswers(currentSession: SessionState | undefined): string {
 function renderNextButton(): string {
   if (!puzzle || !session) return '';
   if (session.phase === 'diagnosis' && session.diagnosisSolved) {
-    return '<button class="primary-button" id="next-phase">Continue to Calculate</button>';
+    return '<button class="primary-button" id="next-phase">Continue to Solve</button>';
   }
   if (session.phase === 'tree' && session.activeLine === null) {
     const allSolved = session.solvedLines.every((solved) => solved);
-    return `<button class="primary-button" id="next-phase">${allSolved ? 'Continue to Prevent' : 'Next line'}</button>`;
+    return `<button class="primary-button" id="next-phase">${allSolved ? `Continue to ${prophylaxisPhaseLabel(puzzle)}` : 'Next line'}</button>`;
   }
   return '';
 }
@@ -1438,6 +1438,14 @@ function assessmentLabel(diagnosis: Diagnosis): string {
     (playerSide === 'white' && diagnosis === 'white-advantage') ||
     (playerSide === 'black' && diagnosis === 'black-advantage');
   return playerWinning ? 'winning' : 'losing';
+}
+
+function prophylaxisPhaseLabel(selectedPuzzle: Puzzle): string {
+  if (selectedPuzzle.diagnosis === 'balanced') return 'Save draw';
+  const blundererSide = positionFromFen(selectedPuzzle.start.fen).turn;
+  const blundererAdvantage =
+    blundererSide === 'white' ? 'white-advantage' : 'black-advantage';
+  return selectedPuzzle.diagnosis === blundererAdvantage ? 'Keep advantage' : 'Prevent';
 }
 
 function renderPhaseInstruction(
@@ -1562,7 +1570,9 @@ function renderPhaseSteps(
         const label =
           showAssessment && assessmentResult
             ? `Assess: ${assessmentResult[0]!.toUpperCase()}${assessmentResult.slice(1)}`
-            : step.label;
+            : showAssessment && index === 2 && selectedPuzzle
+              ? prophylaxisPhaseLabel(selectedPuzzle)
+              : step.label;
         return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${step.description}">
           <span class="phase-step-bar" aria-hidden="true"></span>
           <span class="phase-step-label">${label}</span>
