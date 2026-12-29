@@ -62,7 +62,7 @@ Wyliczana statycznie w `precompute_shards.py` na obiekcie `chess.Board` przed `b
   * `moveKind` — charakter szukanego ruchu (`capture` / `check` / `capture_check` / `quiet`),
   * `piece` — podświetlenie pola startowego bierki z UCI,
   * `goal` — `win` / `draw`; w fazie drzewka dostępny tylko wtedy, gdy przed blundem przewagę miała strona popełniająca błąd (rozwiązujący przegrywał), bo wtedy wynik po blundzie nie jest oczywisty.
-* **Faza 4 (obrona):** pula z `prophylaxisHints` (`piece`, `goal`, `moveKind`).
+* **Faza 4 (obrona):** pula z `prophylaxisHints` (`piece`, `moveKind`; `goal` jest wyłączany dynamicznie, bo polecenie w tej fazie już podaje cel).
 * Nigdy nie zwracaj pustej podpowiedzi; każde kolejne kliknięcie losuje z niewykorzystanej reszty. Stan wykorzystania jest zapisywany w `SessionState` (`hintsUsed`, `positionHintsUsed`, `prophylaxisHintsUsed`, `hintVersion: 4`).
 
 ---
