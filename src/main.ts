@@ -1385,10 +1385,8 @@ function renderBoardAnswers(currentSession: SessionState | undefined): string {
     return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
   };
   const playerSide = solvingSide();
-  const winningAnswer: Diagnosis = playerSide === 'white' ? 'white-advantage' : 'black-advantage';
   const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
   return `<div class="answer-grid">
-    ${answerButton(winningAnswer, "I'm winning")}
     ${answerButton('balanced', "It's equal")}
     ${answerButton(losingAnswer, "I'm losing")}
   </div>`;
