@@ -379,11 +379,10 @@ describe('UI flows', () => {
     const glyphHtmls = ground.autoShapes
       .map((shape) => shape.customSvg?.html)
       .filter((html): html is string => typeof html === 'string');
-    expect(glyphHtmls).toContain(boardGlyphSvg('correct', 0));
-    expect(glyphHtmls).toContain(boardGlyphSvg('good', 1));
-    expect(glyphHtmls).toContain(boardGlyphSvg('white-better', 2));
+    expect(glyphHtmls).toEqual([boardGlyphSvg('correct', 0)]);
     expect(document.querySelector('.move-tree .move-glyph.is-correct')).toBeNull();
     expect(document.querySelector('[data-move-token="preventive"] .move-glyph.is-good')?.textContent).toBe('!');
+    expect(document.querySelector('[data-move-token="preventive"] .move-glyph.is-eval')).toBeTruthy();
   });
 
   it('lets the player continue after previewing a move in a solve line', async () => {
