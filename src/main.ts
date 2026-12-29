@@ -1127,8 +1127,11 @@ function renderLineMoves(
       else if (cursor.isCheckmate()) glyphKind = 'checkmate';
       else if (cursor.isStalemate()) glyphKind = 'stalemate';
     }
-    const glyph = glyphKind ? glyphMarkup(glyphKind) : '';
-    const displayNotation = glyphKind ? notationForGlyph(notation, glyphKind) : notation;
+    const visibleGlyphKind = glyphKind === 'correct' ? undefined : glyphKind;
+    const glyph = visibleGlyphKind ? glyphMarkup(visibleGlyphKind) : '';
+    const displayNotation = visibleGlyphKind
+      ? notationForGlyph(notation, visibleGlyphKind)
+      : notation;
     const isCurrent = highlightIndex === index;
     const moveClass = index % 2 === 0 ? ' is-solver' : '';
     tokens.push(

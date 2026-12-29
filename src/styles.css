@@ -823,7 +823,7 @@ h2 {
 }
 
 .move-glyph.is-checkmate {
-  color: var(--lichess-blunder);
+  color: var(--lichess-good);
 }
 
 .move-glyph.is-stalemate {
