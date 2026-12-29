@@ -972,6 +972,10 @@ function sameMoveToken(left: MoveTokenRef, right: MoveTokenRef): boolean {
   return true;
 }
 
+function frameIndexForToken(frames: MoveFrame[], token: MoveTokenRef): number {
+  return frames.findIndex((frame) => frame.token && sameMoveToken(frame.token, token));
+}
+
 function previewForToken(
   selectedPuzzle: Puzzle,
   token: MoveTokenRef,
@@ -1596,6 +1600,8 @@ function render(): void {
     (session?.phase === 'tree' && session.activeLine !== null);
   const frames = puzzle && session ? moveHistory(puzzle, session) : [];
   const currentIndex = historyIndex ?? frames.length - 1;
+  const previewIndex = treePreview ? frameIndexForToken(frames, treePreview.token) : -1;
+  const navigationIndex = previewIndex >= 0 ? previewIndex : currentIndex;
   const reviewing = historyIndex !== null;
   const currentToken = treePreview ? treePreview.token : frames[currentIndex]?.token;
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
@@ -1691,8 +1697,8 @@ function render(): void {
                   ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
                   <nav class="board-navigation" aria-label="Move history">
                     <div class="board-nav-left">
-                      <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || currentIndex <= 0 ? 'disabled' : ''}>◀</button>
-                      <button class="secondary-button" id="next-move" aria-label="Next move" ${failedMove || currentIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
+                      <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || navigationIndex <= 0 ? 'disabled' : ''}>◀</button>
+                      <button class="secondary-button" id="next-move" aria-label="Next move" ${failedMove || navigationIndex >= frames.length - 1 ? 'disabled' : ''}>▶</button>
                     </div>
                     <div class="board-nav-right">
                       ${reviewing ? '<span class="history-notice" role="status">Return to the latest move to continue.</span>' : ''}
@@ -2012,9 +2018,11 @@ function bindEvents(): void {
   for (const [id, delta] of [['previous-move', -1], ['next-move', 1]] as const) {
     document.querySelector<HTMLButtonElement>(`#${id}`)?.addEventListener('click', () => {
       if (!puzzle || !session) return;
-      treePreview = undefined;
       const frames = moveHistory(puzzle, session);
-      const index = Math.max(0, Math.min(frames.length - 1, (historyIndex ?? frames.length - 1) + delta));
+      const previewIndex = treePreview ? frameIndexForToken(frames, treePreview.token) : -1;
+      const baseIndex = previewIndex >= 0 ? previewIndex : (historyIndex ?? frames.length - 1);
+      treePreview = undefined;
+      const index = Math.max(0, Math.min(frames.length - 1, baseIndex + delta));
       historyIndex = index === frames.length - 1 ? null : index;
       render();
       const currentButton = document.querySelector<HTMLButtonElement>(`#${id}`);
