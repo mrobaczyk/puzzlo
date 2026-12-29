@@ -33,6 +33,7 @@ import {
   giveUp,
   giveUpTree,
   migrateHintState,
+  nextLineToSolve,
   revealedMoveCount,
   selectLine,
   startProphylaxis,
@@ -1235,7 +1236,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
     resetSavedSession = true;
   }
   if (nextSession.phase === 'tree' && nextSession.activeLine === null) {
-    const nextLine = nextSession.solvedLines.findIndex((solved) => !solved);
+    const nextLine = nextLineToSolve(selected, nextSession);
     if (nextLine >= 0) nextSession = selectLine(nextSession, nextLine, selected);
   }
   let nextPosition: ReturnType<typeof positionFromFen>;
@@ -1645,7 +1646,7 @@ function renderNextButton(): string {
     if (allSolved) {
       return `<button class="primary-button" id="next-phase">Continue to ${prophylaxisPhaseLabel(puzzle)}</button>`;
     }
-    const nextLine = session.solvedLines.findIndex((solved) => !solved);
+    const nextLine = nextLineToSolve(puzzle, session, lastCompletedLineIndex);
     const total = puzzle.tree.lines.length;
     const label =
       total > 1 && nextLine >= 0 ? `Next line (${nextLine + 1}/${total})` : 'Next line';
@@ -2619,7 +2620,7 @@ async function handleNextPhase(): Promise<void> {
     return;
   }
   if (session.phase === 'tree' && session.activeLine === null) {
-    const nextLine = session.solvedLines.findIndex((solved) => !solved);
+    const nextLine = nextLineToSolve(puzzle, session, lastCompletedLineIndex);
     if (nextLine >= 0) {
       await startNextLine(nextLine);
       return;

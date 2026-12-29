@@ -10,6 +10,7 @@ import {
   giveUp,
   giveUpTree,
   migrateHintState,
+  nextLineToSolve,
   revealedMoveCount,
   selectLine,
   startProphylaxis,
@@ -199,6 +200,28 @@ describe('extended session', () => {
     const selected = selectLine(state, 1, branching);
     expect(selected.activeLine).toBe(1);
     expect(selected.nextPly).toBe(2);
+  });
+
+  it('picks the next unsolved line that needs the fewest moves to rewind', () => {
+    const puzzle = {
+      ...puzzles[0]!,
+      tree: {
+        lines: [
+          { id: 'current', moves: ['a2a3', 'a7a6', 'b2b3'] },
+          { id: 'far', moves: ['a2a3', 'b7b6', 'b2b3'] },
+          { id: 'near', moves: ['a2a3', 'a7a6', 'b2b4'] },
+        ],
+      },
+    };
+    const state: SessionState = {
+      ...createSession(puzzle),
+      phase: 'tree',
+      diagnosisSolved: true,
+      solvedLines: [true, false, false],
+    };
+    expect(nextLineToSolve(puzzle, state, 0)).toBe(2);
+    expect(nextLineToSolve(puzzle, state)).toBe(1);
+    expect(nextLineToSolve(puzzle, { ...state, solvedLines: [true, true, true] }, 0)).toBe(-1);
   });
 
   it('starts a branch right at the shared position when the fork is on a solver move', () => {

@@ -151,6 +151,38 @@ export function selectLine(
   };
 }
 
+export function nextLineToSolve(
+  puzzle: Puzzle,
+  state: SessionState,
+  previousLineIndex?: number | null,
+): number {
+  const unsolved = state.solvedLines
+    .map((solved, index) => ({ solved, index }))
+    .filter(({ solved }) => !solved)
+    .map(({ index }) => index);
+  if (unsolved.length === 0) return -1;
+  const previousMoves =
+    previousLineIndex !== undefined && previousLineIndex !== null
+      ? puzzle.tree.lines[previousLineIndex]?.moves
+      : undefined;
+  if (!previousMoves || previousMoves.length === 0) return unsolved[0]!;
+  let bestIndex = unsolved[0]!;
+  let bestRewind = Number.POSITIVE_INFINITY;
+  for (const index of unsolved) {
+    const moves = puzzle.tree.lines[index]?.moves ?? [];
+    let shared = 0;
+    while (shared < previousMoves.length && shared < moves.length && moves[shared] === previousMoves[shared]) {
+      shared++;
+    }
+    const rewind = previousMoves.length - shared;
+    if (rewind < bestRewind) {
+      bestRewind = rewind;
+      bestIndex = index;
+    }
+  }
+  return bestIndex;
+}
+
 export function revealedMoveCount(
   state: SessionState,
   lineIndex: number,
