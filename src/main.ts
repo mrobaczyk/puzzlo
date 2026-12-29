@@ -144,7 +144,8 @@ let globalShortcutsBound = false;
 let lineTransitionInProgress = false;
 let lineTransitionToken = 0;
 let lastCompletedLineIndex: number | null = null;
-let branchMoveArrow: { orig: Key; dest: Key } | undefined;
+let branchMoveArrows: DrawShape[] = [];
+let prophylaxisMoveAttempted = false;
 let boardNotice = '';
 let boardNoticeTimer: ReturnType<typeof setTimeout> | undefined;
 interface AnalysisEntry {
@@ -392,29 +393,72 @@ function arrowShapeForMove(
   };
 }
 
-function branchArrowForLine(
+interface BranchDifference {
+  oldMove: string;
+  newMove: string;
+  moveIndex: number;
+  prefixMoves: string[];
+}
+
+function branchDifferenceBetween(
+  previousMoves: readonly string[],
+  nextMoves: readonly string[],
+): BranchDifference | undefined {
+  const shared = commonPrefixLength(previousMoves, nextMoves);
+  if (
+    shared >= previousMoves.length ||
+    shared >= nextMoves.length ||
+    shared % 2 !== 1
+  ) {
+    return undefined;
+  }
+  const oldMove = previousMoves[shared];
+  const newMove = nextMoves[shared];
+  if (!oldMove || !newMove || oldMove === newMove) return undefined;
+  return {
+    oldMove,
+    newMove,
+    moveIndex: shared,
+    prefixMoves: nextMoves.slice(0, shared),
+  };
+}
+
+function branchDifferenceForLine(
   selectedPuzzle: Puzzle,
   lineIndex: number,
-): { orig: Key; dest: Key } | undefined {
+): BranchDifference | undefined {
   const moves = selectedPuzzle.tree.lines[lineIndex]?.moves;
   if (!moves) return undefined;
-  let maxShared = 0;
+  let best: BranchDifference | undefined;
   for (const [otherIndex, other] of selectedPuzzle.tree.lines.entries()) {
     if (otherIndex === lineIndex) continue;
-    let shared = 0;
-    while (
-      shared < moves.length &&
-      shared < other.moves.length &&
-      moves[shared] === other.moves[shared]
-    ) {
-      shared++;
-    }
-    maxShared = Math.max(maxShared, shared);
+    const difference = branchDifferenceBetween(other.moves, moves);
+    if (difference && (!best || difference.moveIndex > best.moveIndex)) best = difference;
   }
-  if (maxShared % 2 !== 1 || moves.length <= maxShared) return undefined;
-  const move = parseUci(moves[maxShared]!);
-  if (!move || !('from' in move) || !('to' in move)) return undefined;
-  return { orig: makeSquare(move.from), dest: makeSquare(move.to) };
+  return best;
+}
+
+function branchArrowsForDifference(difference: BranchDifference | undefined): DrawShape[] {
+  if (!difference) return [];
+  const oldArrow = arrowShapeForMove(difference.oldMove, 'yellow');
+  const newArrow = arrowShapeForMove(difference.newMove, 'blue');
+  return [...(oldArrow ? [oldArrow] : []), ...(newArrow ? [newArrow] : [])];
+}
+
+function branchDifferenceNotice(
+  selectedPuzzle: Puzzle,
+  difference: BranchDifference | undefined,
+): string | undefined {
+  if (!difference) return undefined;
+  const position = positionAfterBlunderFor(selectedPuzzle);
+  for (const move of difference.prefixMoves) applyUci(position, move);
+  const oldMove = parseUci(difference.oldMove);
+  const newMove = parseUci(difference.newMove);
+  if (!oldMove || !newMove) return undefined;
+  const moverSide =
+    difference.moveIndex % 2 === 0 ? solvingSide() : opposite(solvingSide());
+  const color = moverSide === 'white' ? 'White' : 'Black';
+  return `${color} plays ${makeSan(position, newMove)} instead of ${makeSan(position, oldMove)}.`;
 }
 
 function commonPrefixLength(left: readonly string[], right: readonly string[]): number {
@@ -1211,7 +1255,8 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   lineTransitionInProgress = false;
   historyIndex = null;
   treePreview = undefined;
-  branchMoveArrow = undefined;
+  branchMoveArrows = [];
+  prophylaxisMoveAttempted = false;
   lastCompletedLineIndex = null;
   clearBoardNotice();
   gameHistoryExpanded = false;
@@ -1972,10 +2017,13 @@ function render(): void {
       }
     }
   }
-  if (branchMoveArrow && !analysisMode) {
-    autoShapes.push({ orig: branchMoveArrow.orig, dest: branchMoveArrow.dest, brush: 'blue' });
-  }
-  if (!analysisMode && puzzle && session?.phase === 'prophylaxis') {
+  if (!analysisMode) autoShapes.push(...branchMoveArrows);
+  if (
+    !analysisMode &&
+    puzzle &&
+    session?.phase === 'prophylaxis' &&
+    !prophylaxisMoveAttempted
+  ) {
     const blunderArrow = arrowShapeForMove(puzzle.start.blunderUci, 'red');
     if (blunderArrow) autoShapes.push(blunderArrow);
   }
@@ -2425,7 +2473,7 @@ function diagnosisLabel(diagnosis: Diagnosis): string {
 async function handleGiveUp(): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
   treePreview = undefined;
-  branchMoveArrow = undefined;
+  branchMoveArrows = [];
   if (session.phase === 'diagnosis') {
     if (session.diagnosisSolved) return;
     session = { ...session, diagnosisSolved: true };
@@ -2442,6 +2490,7 @@ async function handleGiveUp(): Promise<void> {
     failedMove = undefined;
     boardGlyph = undefined;
     hintEntries = [];
+    prophylaxisMoveAttempted = false;
     showFeedback('Solution revealed. Now find the best move.', 'neutral');
     await persistProgress();
     render();
@@ -2521,7 +2570,8 @@ async function handleNextPhase(): Promise<void> {
       failedMove = undefined;
       boardGlyph = undefined;
       hintEntries = [];
-      branchMoveArrow = undefined;
+      branchMoveArrows = [];
+      prophylaxisMoveAttempted = false;
       lastCompletedLineIndex = null;
       showFeedback('', 'neutral');
       try {
@@ -2561,10 +2611,18 @@ async function startNextLine(nextLine: number): Promise<void> {
     if (token !== lineTransitionToken || puzzle !== selectedPuzzle || !session) return;
     session = nextSession;
     lastCompletedLineIndex = null;
-    branchMoveArrow = branchArrowForLine(selectedPuzzle, nextLine);
+    const difference =
+      (previousMoves
+        ? branchDifferenceBetween(previousMoves, nextLineMoves)
+        : undefined) ?? branchDifferenceForLine(selectedPuzzle, nextLine);
+    branchMoveArrows = branchArrowsForDifference(difference);
     syncBoardToSession();
+    const differenceNotice = branchDifferenceNotice(selectedPuzzle, difference);
     showBoardNotice(
-      `Variation ${nextLine + 1} of ${selectedPuzzle.tree.lines.length} — your move`,
+      `Variation ${nextLine + 1} of ${selectedPuzzle.tree.lines.length} — ${
+        differenceNotice ?? 'your move'
+      }`.replace(/\.$/, ''),
+      3200,
     );
     showFeedback('', 'neutral');
     try {
@@ -2585,8 +2643,16 @@ async function handleSelectLine(index: number): Promise<void> {
   if (nextSession === session) return;
   session = nextSession;
   lastCompletedLineIndex = null;
-  branchMoveArrow = branchArrowForLine(puzzle, index);
+  const difference = branchDifferenceForLine(puzzle, index);
+  branchMoveArrows = branchArrowsForDifference(difference);
   syncBoardToSession();
+  const differenceNotice = branchDifferenceNotice(puzzle, difference);
+  showBoardNotice(
+    `Variation ${index + 1} of ${puzzle.tree.lines.length} — ${
+      differenceNotice ?? 'your move'
+    }`.replace(/\.$/, ''),
+    differenceNotice ? 3200 : 2400,
+  );
   showFeedback('', 'neutral');
   await persistAction('tree', true);
   render();
@@ -2664,7 +2730,8 @@ async function handleBoardMove(
   ) return;
   treePreview = undefined;
   keyboardSelected = undefined;
-  branchMoveArrow = undefined;
+  branchMoveArrows = [];
+  if (session.phase === 'prophylaxis') prophylaxisMoveAttempted = true;
   const beforeMove = position;
   const baseMove = parseUci(`${origin}${destination}`);
   if (!baseMove || !('from' in baseMove) || !('to' in baseMove)) return;

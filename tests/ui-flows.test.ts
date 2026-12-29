@@ -338,6 +338,10 @@ describe('UI flows', () => {
           shape.label?.text === '=Q',
       ),
     ).toBe(true);
+    ground.config.movable.events.after('e2', 'f2');
+    await waitFor(
+      () => !ground.autoShapes.some((shape) => shape.brush === 'red'),
+    );
   });
 
   it('labels and transitions to the next variation with a notice and branch arrow', async () => {
@@ -373,12 +377,19 @@ describe('UI flows', () => {
     expect(nextButton.textContent).toBe('Next line (2/3)');
     nextButton.click();
     await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
-    expect(document.querySelector('.board-notice')?.textContent).toContain('Variation 2 of 3');
+    const notice = document.querySelector('.board-notice')?.textContent ?? '';
+    expect(notice).toContain('Variation 2 of 3');
+    expect(notice).toContain('instead of');
     expect(document.querySelector('.analysis-panel')).toBeNull();
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(
       ground.autoShapes.some(
         (shape) => shape.orig === 'b4' && shape.dest === 'b5' && shape.brush === 'blue',
+      ),
+    ).toBe(true);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'f5' && shape.dest === 'e5' && shape.brush === 'yellow',
       ),
     ).toBe(true);
   });
