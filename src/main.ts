@@ -478,8 +478,8 @@ function branchDifferenceNotice(
     difference.moveIndex % 2 === 0 ? solvingSide() : opposite(solvingSide());
   const color = moverSide === 'white' ? 'White' : 'Black';
   const movePrefix =
-    position.turn === 'white' ? `${position.fullmoves}.` : `${position.fullmoves}...`;
-  return `${movePrefix} ${color} plays ${makeSan(position, newMove)} instead of ${makeSan(position, oldMove)}.`;
+    position.turn === 'white' ? `${position.fullmoves}. ` : `${position.fullmoves}... `;
+  return `${color} plays ${movePrefix}${makeSan(position, newMove)} instead of ${makeSan(position, oldMove)}.`;
 }
 
 function commonPrefixLength(left: readonly string[], right: readonly string[]): number {

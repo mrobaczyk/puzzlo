@@ -458,7 +458,7 @@ describe('UI flows', () => {
     expect(document.querySelectorAll('.phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
     const notice = document.querySelector('.board-notice')?.textContent ?? '';
     expect(notice).toContain('Line 2 of 3');
-    expect(notice).toMatch(/\d+\. White plays .+ instead of /);
+    expect(notice).toMatch(/White plays \d+\. .+ instead of /);
     expect(document.querySelector('.analysis-panel')).toBeNull();
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(
