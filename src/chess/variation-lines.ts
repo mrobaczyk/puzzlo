@@ -66,6 +66,18 @@ export function finalMoveSan(puzzle: Puzzle, moves: readonly string[]): string |
   return makeSan(position, move);
 }
 
+export function finalMatingMoveSan(
+  puzzle: Puzzle,
+  moves: readonly string[],
+): string | undefined {
+  const san = finalMoveSan(puzzle, moves);
+  if (san === undefined) return undefined;
+  const position = positionFromFen(puzzle.start.fen);
+  applyUci(position, puzzle.start.blunderUci);
+  for (const move of moves) applyUci(position, move);
+  return position.isCheckmate() ? san : undefined;
+}
+
 export function pruneRepeatedFinalMoves<T extends VariationLineLike>(
   lines: readonly T[],
   finalKey: (line: T) => string | undefined,

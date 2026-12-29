@@ -13,6 +13,15 @@ describe('variation line pruning', () => {
     expect(puzzle.tree.lines.map((line) => line.id)).toEqual(['line-1']);
   });
 
+  it('keeps non-mating branches that share the same final move', () => {
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    expect(puzzle.tree.lines.map((line) => line.id)).toEqual([
+      'main',
+      'branch-3',
+      'branch-4',
+    ]);
+  });
+
   it('keeps genuinely distinct branches', () => {
     const lines = [
       { id: 'first', moves: ['a2a3', 'a7a6', 'b2b3'] },
