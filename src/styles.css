@@ -726,8 +726,6 @@ h2 {
   border: 0;
   border-radius: 0 0 6px 6px;
   background: transparent;
-  max-height: 220px;
-  overflow: auto;
 }
 
 .game-history-moves {
