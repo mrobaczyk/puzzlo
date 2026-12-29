@@ -165,7 +165,7 @@ const analysisLineCache = new WeakMap<StockfishInfo, string>();
 const PHASE_STEPS = [
   { phase: 'diagnosis', label: 'Assess', description: 'Assess the position' },
   { phase: 'tree', label: 'Solve', description: 'Solve every variation' },
-  { phase: 'prophylaxis', label: 'Prevent', description: 'Find the only preventive move' },
+  { phase: 'prophylaxis', label: 'Prevent', description: 'Find the best move for the position before the blunder' },
 ] as const;
 
 const HINT_TYPE_LABELS: Record<HintType, string> = {
@@ -1504,9 +1504,15 @@ function renderPhaseInstruction(
     return '';
   }
 
-  return `
-    <p>You solved every branch and found the preventive move.</p>
-  `;
+  const blundererSide = positionFromFen(selectedPuzzle.start.fen).turn;
+  const blundererAdvantage = blundererSide === 'white' ? 'white-advantage' : 'black-advantage';
+  const completion =
+    selectedPuzzle.diagnosis === 'balanced'
+      ? 'You solved every branch and found the move that saves the draw.'
+      : selectedPuzzle.diagnosis === blundererAdvantage
+        ? 'You solved every branch and found the move that keeps the advantage.'
+        : 'You solved every branch and found the best move.';
+  return `<p>${completion}</p>`;
 }
 
 function renderPhaseTree(
@@ -2241,7 +2247,7 @@ async function handleGiveUp(): Promise<void> {
     failedMove = undefined;
     boardGlyph = undefined;
     hintEntries = [];
-    showFeedback('Solution revealed. Now find the preventive move.', 'neutral');
+    showFeedback('Solution revealed. Now find the best move.', 'neutral');
     await persistProgress();
     render();
     return;
