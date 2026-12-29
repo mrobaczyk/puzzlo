@@ -40,6 +40,7 @@ import {
   submitTreeMove,
   useHint,
   usedHintCount,
+  availableHintCount,
   type SessionState,
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
@@ -1415,15 +1416,17 @@ function renderBoardActions(): string {
     const allSolved = session.solvedLines.every((solved) => solved);
     if (!allSolved) {
       const usedHints = usedHintCount(session, puzzle);
-      actions.push(`<button class="secondary-button" id="use-hint" ${usedHints >= puzzle.hints.length ? 'disabled' : ''}>
-        Hint (${usedHints}/${puzzle.hints.length})
+      const totalHints = availableHintCount(puzzle, session);
+      actions.push(`<button class="secondary-button" id="use-hint" ${usedHints >= totalHints ? 'disabled' : ''}>
+        Hint (${usedHints}/${totalHints})
       </button>`);
     }
     actions.push(giveUpButton);
   } else if (session.phase === 'prophylaxis') {
     const usedHints = usedHintCount(session, puzzle);
-    actions.push(`<button class="secondary-button" id="use-hint" ${usedHints >= puzzle.prophylaxisHints.length ? 'disabled' : ''}>
-      Hint (${usedHints}/${puzzle.prophylaxisHints.length})
+    const totalHints = availableHintCount(puzzle, session);
+    actions.push(`<button class="secondary-button" id="use-hint" ${usedHints >= totalHints ? 'disabled' : ''}>
+      Hint (${usedHints}/${totalHints})
     </button>`);
     actions.push(giveUpButton);
   }

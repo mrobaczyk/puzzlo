@@ -97,6 +97,17 @@ function moveKindHint(puzzle: Puzzle, state: SessionState): string {
   return 'The move is quiet: it is neither a capture nor a check.';
 }
 
+export function isHintAvailable(
+  puzzle: Puzzle,
+  state: SessionState,
+  type: HintType,
+): boolean {
+  if (type !== 'goal' || state.phase !== 'tree') return true;
+  const blunderer = positionFromFen(puzzle.start.fen).turn;
+  const losingDiagnosis = blunderer === 'white' ? 'white-advantage' : 'black-advantage';
+  return puzzle.diagnosis === losingDiagnosis;
+}
+
 export function createHint(puzzle: Puzzle, state: SessionState, type: HintType): GeneratedHint {
   if (type === 'goal') {
     const text =

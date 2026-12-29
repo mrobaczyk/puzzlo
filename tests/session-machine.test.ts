@@ -4,6 +4,7 @@ import { hintScope } from '../src/domain/puzzle';
 import { createHint } from '../src/session/hints';
 import {
   answerDiagnosis,
+  availableHintCount,
   branchStartPly,
   createSession,
   giveUp,
@@ -218,30 +219,60 @@ describe('extended session', () => {
   it('gives the piece hint only after all other hints are used', () => {
     const puzzle = puzzles[0]!;
     let state: SessionState = { ...createSession(puzzle), phase: 'tree' };
-    for (let index = 0; index < puzzle.hints.length; index++) {
+    const totalHints = availableHintCount(puzzle, state);
+    for (let index = 0; index < totalHints; index++) {
       const result = useHint(state, puzzle);
       expect(result.hint).toBeDefined();
       expect(result.hintType).toBeDefined();
       const isPiece = result.hintType === 'piece';
-      if (index < puzzle.hints.length - 1) expect(isPiece).toBe(false);
+      if (index < totalHints - 1) expect(isPiece).toBe(false);
       else expect(isPiece).toBe(true);
       state = result.state;
     }
   });
 
+  it('offers the goal hint in the tree only when the solver was losing before the blunder', () => {
+    const balanced = puzzles.find((item) => item.diagnosis === 'balanced')!;
+    const balancedState: SessionState = { ...createSession(balanced), phase: 'tree' };
+    expect(availableHintCount(balanced, balancedState)).toBe(balanced.hints.length - 1);
+    let state = balancedState;
+    const balancedTypes: Array<string | undefined> = [];
+    for (;;) {
+      const result = useHint(state, balanced);
+      if (!result.hint) break;
+      balancedTypes.push(result.hintType);
+      state = result.state;
+    }
+    expect(balancedTypes).not.toContain('goal');
+
+    const losing = puzzles.find((item) => item.id === 'bFV4j')!;
+    const losingState: SessionState = { ...createSession(losing), phase: 'tree' };
+    expect(availableHintCount(losing, losingState)).toBe(losing.hints.length);
+    let losingStateRun = losingState;
+    const losingTypes: Array<string | undefined> = [];
+    for (;;) {
+      const result = useHint(losingStateRun, losing);
+      if (!result.hint) break;
+      losingTypes.push(result.hintType);
+      losingStateRun = result.state;
+    }
+    expect(losingTypes).toContain('goal');
+  });
+
   it('returns distinct hints without repeating them', () => {
     const puzzle = puzzles[0]!;
     let state: SessionState = { ...createSession(puzzle), phase: 'tree' };
+    const totalHints = availableHintCount(puzzle, state);
     const seen = new Set<string>();
 
-    for (let index = 0; index < puzzle.hints.length; index++) {
+    for (let index = 0; index < totalHints; index++) {
       const result = useHint(state, puzzle);
       expect(result.hint).toBeDefined();
       seen.add(result.hint!);
       state = result.state;
     }
 
-    expect(seen.size).toBe(puzzle.hints.length);
+    expect(seen.size).toBe(totalHints);
     expect(useHint(state, puzzle).hint).toBeUndefined();
 
     state = {

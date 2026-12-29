@@ -1,6 +1,6 @@
 import { hintScope, type Diagnosis, type HintType, type Puzzle } from '../domain/puzzle';
 import type { Key } from '@lichess-org/chessground/types';
-import { createHint } from './hints';
+import { createHint, isHintAvailable } from './hints';
 
 export type SessionPhase = 'diagnosis' | 'tree' | 'prophylaxis' | 'complete' | 'given-up';
 
@@ -227,15 +227,28 @@ export function submitProphylaxis(
   return { state: { ...state, phase: 'complete' }, correct: true };
 }
 
-export function usedHintCount(state: SessionState, puzzle: Puzzle): number {
+function activeHints(
+  puzzle: Puzzle,
+  state: SessionState,
+): Array<{ index: number; type: HintType }> {
   const hints =
     state.phase === 'tree'
       ? puzzle.hints
       : state.phase === 'prophylaxis'
         ? puzzle.prophylaxisHints
         : [];
+  return hints
+    .map((type, index) => ({ index, type }))
+    .filter(({ type }) => isHintAvailable(puzzle, state, type));
+}
+
+export function availableHintCount(puzzle: Puzzle, state: SessionState): number {
+  return activeHints(puzzle, state).length;
+}
+
+export function usedHintCount(state: SessionState, puzzle: Puzzle): number {
   const globalUsed = state.phase === 'tree' ? state.hintsUsed : state.prophylaxisHintsUsed;
-  return hints.reduce((count, type, index) => {
+  return activeHints(puzzle, state).reduce((count, { index, type }) => {
     const used =
       hintScope(type) === 'global'
         ? globalUsed.includes(index)
@@ -256,27 +269,19 @@ export function useHint(
   ) {
     return { state };
   }
-  const hints =
-    treePhase ? puzzle.hints : state.phase === 'prophylaxis' ? puzzle.prophylaxisHints : [];
   const globalUsed = treePhase ? state.hintsUsed : state.prophylaxisHintsUsed;
-  const availableIndices = hints
-    .map((_, index) => index)
-    .filter((index) => {
-      const type = hints[index];
-      if (!type) return false;
-      return hintScope(type) === 'global'
-        ? !globalUsed.includes(index)
-        : !state.positionHintsUsed.includes(index);
-    });
-  if (availableIndices.length === 0) return { state };
+  const available = activeHints(puzzle, state).filter(({ index, type }) =>
+    hintScope(type) === 'global'
+      ? !globalUsed.includes(index)
+      : !state.positionHintsUsed.includes(index),
+  );
+  if (available.length === 0) return { state };
 
-  const nonPieceIndices = availableIndices.filter((index) => hints[index] !== 'piece');
-  const pool = nonPieceIndices.length > 0 ? nonPieceIndices : availableIndices;
-  const selectedIndex = Math.floor(Math.random() * pool.length);
-  const hintIndex = pool[selectedIndex];
-  if (hintIndex === undefined) return { state };
-  const hintType = hints[hintIndex];
-  if (!hintType) return { state };
+  const nonPiece = available.filter(({ type }) => type !== 'piece');
+  const pool = nonPiece.length > 0 ? nonPiece : available;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  if (!chosen) return { state };
+  const { index: hintIndex, type: hintType } = chosen;
   const generated = createHint(puzzle, state, hintType);
   const nextState: SessionState =
     hintScope(hintType) === 'global'
