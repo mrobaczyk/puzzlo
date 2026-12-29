@@ -126,6 +126,8 @@ let boardGlyph: BoardGlyph | undefined;
 let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
+const GAME_HISTORY_SHORT_LIMIT = 20;
+let gameHistoryExpanded = false;
 let treePreview:
   | { fen: string; lastMove?: string; glyph?: BoardGlyph; token: MoveTokenRef }
   | undefined;
@@ -1040,6 +1042,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   }
   historyIndex = null;
   treePreview = undefined;
+  gameHistoryExpanded = false;
   clearTopbarNotice();
   puzzle = selected;
   session = saved
@@ -1179,7 +1182,7 @@ function renderGameHistoryLine(
   for (const [index, moveUci] of history.entries()) {
     const move = parseUci(moveUci);
     if (!move) throw new Error(`Invalid history move ${moveUci} in puzzle ${selectedPuzzle.id}`);
-    const moveNumber = Number(makeFen(cursor.toSetup()).split(' ')[5] ?? 1);
+    const moveNumber = cursor.fullmoves;
     const prefix =
       cursor.turn === 'white' ? `${moveNumber}. ` : index === 0 ? `${moveNumber}... ` : '';
     const notation = `${prefix}${makeSan(cursor, move)}`;
@@ -1189,7 +1192,12 @@ function renderGameHistoryLine(
       `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="history:${index}">${escapeHtml(notation)}</span>`,
     );
   }
-  return `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${tokens.join('')}</span></div>`;
+  const moves = `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${tokens.join('')}</span></div>`;
+  if (history.length <= GAME_HISTORY_SHORT_LIMIT) return moves;
+  return `<details class="game-history-details"${gameHistoryExpanded ? ' open' : ''}>
+    <summary>Game moves (${history.length})</summary>
+    ${moves}
+  </details>`;
 }
 
 function renderMoveTree(
@@ -1984,6 +1992,10 @@ function bindEvents(): void {
   const hintHistory = document.querySelector<HTMLDetailsElement>('.hint-history');
   hintHistory?.addEventListener('toggle', () => {
     hintsCollapsed = !hintHistory.open;
+  });
+  const gameHistory = document.querySelector<HTMLDetailsElement>('.game-history-details');
+  gameHistory?.addEventListener('toggle', () => {
+    gameHistoryExpanded = gameHistory.open;
   });
   const choosePromotion = (choice: 'q' | 'r' | 'b' | 'n') => {
     const pending = pendingPromotion;
