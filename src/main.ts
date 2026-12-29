@@ -1451,7 +1451,7 @@ function renderPhaseInstruction(
     const sideToMove =
       positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
     return `
-      <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position before the blunder?</p>
+      <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position?</p>
     `;
   }
 
