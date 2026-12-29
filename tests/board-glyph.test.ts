@@ -4,6 +4,7 @@ import {
   boardGlyphShapes,
   boardGlyphSvg,
   glyphKindForMove,
+  glyphKindsForMove,
   notationForGlyph,
   stackedBoardGlyphs,
   type BoardGlyph,
@@ -22,6 +23,22 @@ describe('board glyph positioning', () => {
 });
 
 describe('checkmate glyph resolution', () => {
+  it('keeps the checkmark alongside checkmate and extra good-move glyphs', () => {
+    const mating = positionFromFen(
+      'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
+    );
+    applyUci(mating, 'd8h4');
+    expect(glyphKindsForMove('correct', mating)).toEqual(['correct', 'checkmate']);
+
+    const quiet = positionFromFen(
+      'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    );
+    applyUci(quiet, 'e2e4');
+    expect(glyphKindsForMove('correct', quiet)).toEqual(['correct']);
+    expect(glyphKindsForMove('correct', quiet, ['good'])).toEqual(['correct', 'good']);
+    expect(glyphKindsForMove('incorrect', quiet)).toEqual(['incorrect']);
+  });
+
   it('returns checkmate for a mating position and keeps the base kind otherwise', () => {
     const mating = positionFromFen(
       'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
@@ -77,6 +94,8 @@ describe('Lichess glyph stacking', () => {
     expect(boardGlyphSvg('incorrect', 0)).toContain('#df5353');
     expect(boardGlyphSvg('checkmate', 0)).toContain('#df5353');
     expect(boardGlyphSvg('checkmate', 1)).not.toBe(boardGlyphSvg('checkmate', 0));
+    expect(boardGlyphSvg('good', 0)).toContain('#22ac38');
+    expect(boardGlyphSvg('good', 1)).not.toBe(boardGlyphSvg('good', 0));
     expect(boardGlyphSvg('stalemate', 0)).toContain('#82c2ef');
     expect(boardGlyphSvg('stalemate', 1)).not.toBe(boardGlyphSvg('stalemate', 0));
   });

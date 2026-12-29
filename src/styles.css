@@ -594,6 +594,28 @@ h2 {
   font-weight: 700;
 }
 
+.phase-step .phase-step-bar.phase-step-bar-lines {
+  display: flex;
+  gap: 2px;
+  background: transparent;
+}
+
+.phase-step-line {
+  flex: 1;
+  min-width: 2px;
+  height: 100%;
+  border-radius: 999px;
+  background: #2a352c;
+}
+
+.phase-step-line.is-current {
+  background: #58723f;
+}
+
+.phase-step-line.is-done {
+  background: var(--green);
+}
+
 .phase-content {
   padding: 21px 0;
 }
@@ -774,7 +796,8 @@ h2 {
   line-height: 1.55;
 }
 
-.game-history-last .move-token {
+.game-history-last .move-token,
+.blunder-line .move-token[data-move-token^='history:'] {
   padding: 1px 2px;
 }
 

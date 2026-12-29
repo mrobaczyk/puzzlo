@@ -18,6 +18,7 @@ import {
   boardGlyphShapes,
   boardGlyphSvg,
   glyphKindForMove,
+  glyphKindsForMove,
   notationForGlyph,
   type BoardGlyph,
   type BoardGlyphKind,
@@ -121,17 +122,17 @@ let failedMove:
       kind: BoardGlyphKind;
       retryFen: string;
       retryLastMove: string | undefined;
-      retryGlyph: BoardGlyph | undefined;
+      retryGlyph: BoardGlyph[] | undefined;
     }
   | undefined;
-let boardGlyph: BoardGlyph | undefined;
+let boardGlyph: BoardGlyph[] | undefined;
 let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
 const GAME_HISTORY_SHORT_LIMIT = 20;
 let gameHistoryExpanded = false;
 let treePreview:
-  | { fen: string; lastMove?: string; glyph?: BoardGlyph; token: MoveTokenRef }
+  | { fen: string; lastMove?: string; glyph?: BoardGlyph[]; token: MoveTokenRef }
   | undefined;
 let pendingPromotion: { origin: Key; destination: Key; color: 'white' | 'black' } | undefined;
 let keyboardCursor: Key | undefined;
@@ -345,35 +346,46 @@ function glyphForMove(
   moveUci: string,
   kind: BoardGlyphKind,
   positionAfterMove: ReturnType<typeof positionFromFen>,
-): BoardGlyph {
-  const resolvedKind = glyphKindForMove(kind, positionAfterMove);
-  if (resolvedKind === 'stalemate') {
-    const stalematedKing = positionAfterMove.board.kingOf(positionAfterMove.turn);
-    if (stalematedKing !== undefined) {
-      return { square: makeSquare(stalematedKing), kind: resolvedKind };
-    }
-  }
+  extraKinds: readonly BoardGlyphKind[] = [],
+): BoardGlyph[] {
   const destination = chessgroundLastMove(moveUci)[1];
   if (!destination) throw new Error(`Missing destination for move ${moveUci}`);
-  return { square: destination, kind: resolvedKind };
+  const kinds = glyphKindsForMove(kind, positionAfterMove, extraKinds);
+  return kinds.map((resolvedKind) => {
+    if (resolvedKind === 'stalemate') {
+      const stalematedKing = positionAfterMove.board.kingOf(positionAfterMove.turn);
+      if (stalematedKing !== undefined) {
+        return { square: makeSquare(stalematedKing), kind: resolvedKind };
+      }
+    }
+    return { square: destination, kind: resolvedKind };
+  });
 }
 
 function resumedGlyph(
   selected: Puzzle,
   state: SessionState,
   displayedPosition: ReturnType<typeof positionFromFen>,
-): BoardGlyph | undefined {
+): BoardGlyph[] | undefined {
   if (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0)) {
     return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
   if (state.phase === 'complete' || state.phase === 'given-up') {
-    return glyphForMove(selected.prophylaxisUci, 'correct', displayedPosition);
+    return glyphForMove(selected.prophylaxisUci, 'correct', displayedPosition, ['good']);
   }
   if (state.phase === 'tree' && state.activeLine !== null && state.nextPly % 2 === 1) {
     const move = selected.tree.lines[state.activeLine]?.moves[state.nextPly - 1];
     if (move) return glyphForMove(move, 'correct', displayedPosition);
   }
   return undefined;
+}
+
+function glyphForFrame(frame: MoveFrame): BoardGlyph[] | undefined {
+  if (!frame.glyph || !frame.lastMove) return undefined;
+  const isSolverMove = frame.token?.kind === 'line' && frame.token.index % 2 === 0;
+  const baseKind = isSolverMove ? 'correct' : frame.glyph;
+  const extraKinds = frame.token?.kind === 'preventive' ? (['good'] as const) : [];
+  return glyphForMove(frame.lastMove, baseKind, positionFromFen(frame.fen), extraKinds);
 }
 
 function arrowShapeForMove(
@@ -513,6 +525,9 @@ async function animateLineTransition(
 function glyphMarkup(kind: BoardGlyphKind): string {
   if (kind === 'stalemate') {
     return `<span class="move-glyph is-stalemate" aria-label="Stalemate"><svg viewBox="0 0 100 100" aria-hidden="true">${boardGlyphSvg('stalemate', 0)}</svg></span>`;
+  }
+  if (kind === 'good') {
+    return '<span class="move-glyph is-good" aria-label="Good move">!</span>';
   }
   const glyphs = {
     blunder: { symbol: '??', label: 'Blunder' },
@@ -1148,7 +1163,7 @@ function frameIndexForToken(frames: MoveFrame[], token: MoveTokenRef): number {
 function previewForToken(
   selectedPuzzle: Puzzle,
   token: MoveTokenRef,
-): { fen: string; lastMove?: string; glyph?: BoardGlyph } | undefined {
+): { fen: string; lastMove?: string; glyph?: BoardGlyph[] } | undefined {
   const history = selectedPuzzle.start.historyUci ?? [];
   if (token.kind === 'history') {
     const move = history[token.index];
@@ -1174,7 +1189,7 @@ function previewForToken(
     return {
       fen: makeFen(pos.toSetup()),
       lastMove: selectedPuzzle.prophylaxisUci,
-      glyph: glyphForMove(selectedPuzzle.prophylaxisUci, 'correct', pos),
+      glyph: glyphForMove(selectedPuzzle.prophylaxisUci, 'correct', pos, ['good']),
     };
   }
   const line = selectedPuzzle.tree.lines[token.lineIndex];
@@ -1225,7 +1240,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   }
   let nextPosition: ReturnType<typeof positionFromFen>;
   let nextLastMove: string | undefined;
-  let nextGlyph: BoardGlyph | undefined;
+  let nextGlyph: BoardGlyph[] | undefined;
   try {
     nextPosition = resumedPosition(selected, nextSession);
     nextLastMove = lastMoveForSession(selected, nextSession);
@@ -1335,16 +1350,20 @@ function renderLineMoves(
           : '';
     const notation = `${prefix}${makeSan(cursor, move)}`;
     applyUci(cursor, moveUci);
-    let glyphKind: BoardGlyphKind | undefined;
+    let visibleGlyphKinds: BoardGlyphKind[] = [];
     if (index < playedCount) {
-      if (index % 2 === 0) glyphKind = glyphKindForMove('correct', cursor);
-      else if (cursor.isCheckmate()) glyphKind = 'checkmate';
-      else if (cursor.isStalemate()) glyphKind = 'stalemate';
+      if (index % 2 === 0) {
+        const kinds = glyphKindsForMove('correct', cursor);
+        if (kinds.length > 1) visibleGlyphKinds = kinds;
+      } else if (cursor.isCheckmate()) visibleGlyphKinds = ['checkmate'];
+      else if (cursor.isStalemate()) visibleGlyphKinds = ['stalemate'];
     }
-    const visibleGlyphKind = glyphKind === 'correct' ? undefined : glyphKind;
-    const glyph = visibleGlyphKind ? glyphMarkup(visibleGlyphKind) : '';
-    const displayNotation = visibleGlyphKind
-      ? notationForGlyph(notation, visibleGlyphKind)
+    const glyph = visibleGlyphKinds.map(glyphMarkup).join('');
+    const notationKind = visibleGlyphKinds.find(
+      (kind) => kind === 'checkmate' || kind === 'stalemate',
+    );
+    const displayNotation = notationKind
+      ? notationForGlyph(notation, notationKind)
       : notation;
     const isCurrent = highlightIndex === index;
     const moveClass = index % 2 === 0 ? ' is-solver' : '';
@@ -1377,7 +1396,7 @@ function renderPreventiveMoveLine(
         ? { symbol: '∓', label: 'Black is better', kind: 'black-better' }
         : { symbol: '=', label: 'Equal position', kind: 'equal' };
   const isCurrent = currentToken?.kind === 'preventive';
-  return `<span class="move-token is-preventive${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="preventive">${escapeHtml(notation)}<span class="move-glyph is-good" aria-label="Good move">!</span><span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span></span>`;
+  return `<span class="move-token is-preventive${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="preventive">${escapeHtml(notation)}${glyphMarkup('correct')}<span class="move-glyph is-good" aria-label="Good move">!</span><span class="move-glyph is-eval is-eval-${evaluation.kind}" aria-label="${evaluation.label}">${evaluation.symbol}</span></span>`;
 }
 
 function renderFailedMove(currentPhase: SessionState['phase']): string {
@@ -1389,12 +1408,12 @@ function renderFailedMove(currentPhase: SessionState['phase']): string {
     : '';
 }
 
-function renderGameHistoryLine(
+function renderHistoryParts(
   selectedPuzzle: Puzzle,
   currentToken?: MoveTokenRef,
-): string {
+): { earlierBox: string; lastToken: string } {
   const history = selectedPuzzle.start.historyUci ?? [];
-  if (history.length === 0) return '';
+  if (history.length === 0) return { earlierBox: '', lastToken: '' };
   const cursor = positionFromFen(INITIAL_FEN);
   const lastIndex = history.length - 1;
   const earlierTokens: string[] = [];
@@ -1412,17 +1431,26 @@ function renderGameHistoryLine(
     if (index === lastIndex) lastToken = token;
     else earlierTokens.push(token);
   }
-  const lastMove = `<div class="game-history-last" aria-label="Last game move"><span class="game-history-moves">${lastToken}</span></div>`;
-  if (earlierTokens.length === 0) return lastMove;
+  if (earlierTokens.length === 0) return { earlierBox: '', lastToken };
   const moves = `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${earlierTokens.join('')}</span></div>`;
-  const historyMarkup =
+  const earlierBox =
     history.length <= GAME_HISTORY_SHORT_LIMIT
       ? moves
       : `<details class="game-history-details"${gameHistoryExpanded ? ' open' : ''}>
     <summary>Game moves</summary>
     ${moves}
   </details>`;
-  return `${historyMarkup}${lastMove}`;
+  return { earlierBox, lastToken };
+}
+
+function renderGameHistoryLine(
+  selectedPuzzle: Puzzle,
+  currentToken?: MoveTokenRef,
+): string {
+  const { earlierBox, lastToken } = renderHistoryParts(selectedPuzzle, currentToken);
+  if (!lastToken) return earlierBox;
+  const lastMove = `<div class="game-history-last" aria-label="Last game move"><span class="game-history-moves">${lastToken}</span></div>`;
+  return `${earlierBox}${lastMove}`;
 }
 
 function renderMoveTree(
@@ -1579,12 +1607,13 @@ function renderMoveTree(
     ? `<div class="branch-list">${treeMarkup}</div>`
     : treeMarkup;
 
+  const { earlierBox, lastToken } = renderHistoryParts(selectedPuzzle, currentToken);
   return `
     <section class="move-tree" aria-label="Move tree">
-      ${renderGameHistoryLine(selectedPuzzle, currentToken)}
+      ${earlierBox}
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
-          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle, currentToken)}</div>
+          <div class="branch-line blunder-line">${lastToken}${renderBlunderMove(selectedPuzzle, currentToken)}</div>
           ${blunderTree}
         </div>
         ${preventiveLine}
@@ -1788,12 +1817,25 @@ function solveLineCounter(
   selectedPuzzle: Puzzle,
   currentSession: SessionState,
 ): { current: number; total: number } | undefined {
-  if (currentSession.phase !== 'tree') return undefined;
+  if (
+    currentSession.phase !== 'tree' &&
+    currentSession.phase !== 'prophylaxis' &&
+    currentSession.phase !== 'complete'
+  ) {
+    return undefined;
+  }
   const total = selectedPuzzle.tree.lines.length;
   if (total === 0) return undefined;
-  const nextUnsolved = currentSession.solvedLines.findIndex((solved) => !solved);
-  const currentLine =
-    currentSession.activeLine ?? (nextUnsolved >= 0 ? nextUnsolved : total - 1);
+  let currentLine = currentSession.activeLine;
+  if (currentLine === null) {
+    const lastSolved = currentSession.solvedLines.lastIndexOf(true);
+    if (lastSolved >= 0) {
+      currentLine = lastSolved;
+    } else {
+      const nextUnsolved = currentSession.solvedLines.findIndex((solved) => !solved);
+      currentLine = nextUnsolved >= 0 ? nextUnsolved : total - 1;
+    }
+  }
   return { current: currentLine + 1, total };
 }
 
@@ -1809,6 +1851,14 @@ function renderPhaseSteps(
   );
   const lineCounter =
     selectedPuzzle ? solveLineCounter(selectedPuzzle, currentSession) : undefined;
+  const solveSegments =
+    selectedPuzzle && lineCounter
+      ? selectedPuzzle.tree.lines.map((_, lineIndex) => ({
+          solved: Boolean(currentSession.solvedLines[lineIndex]),
+          current:
+            currentSession.phase === 'tree' && currentSession.activeLine === lineIndex,
+        }))
+      : [];
   return `
     <ol class="phase-steps${complete ? ' is-complete' : ''}" aria-label="${complete ? 'Puzzle complete' : 'Puzzle phases'}">
       ${PHASE_STEPS.map((step, index) => {
@@ -1833,8 +1883,17 @@ function renderPhaseSteps(
           index === 1 && lineCounter
             ? `${step.description} (line ${lineCounter.current} of ${lineCounter.total})`
             : step.description;
+        const bar =
+          index === 1 && solveSegments.length > 0
+            ? `<span class="phase-step-bar phase-step-bar-lines" aria-hidden="true">${solveSegments
+                .map(
+                  (segment) =>
+                    `<span class="phase-step-line${segment.solved ? ' is-done' : ''}${segment.current ? ' is-current' : ''}"></span>`,
+                )
+                .join('')}</span>`
+            : '<span class="phase-step-bar" aria-hidden="true"></span>';
         return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${description}">
-          <span class="phase-step-bar" aria-hidden="true"></span>
+          ${bar}
           <span class="phase-step-label">${label}${counter}</span>
         </li>`;
       }).join('')}
@@ -1874,13 +1933,7 @@ function render(): void {
   const displayedGlyph = treePreview
     ? treePreview.glyph
     : displayedFrame
-      ? displayedFrame.glyph && displayedFrame.lastMove
-        ? glyphForMove(
-            displayedFrame.lastMove,
-            displayedFrame.glyph,
-            positionFromFen(displayedFrame.fen),
-          )
-        : undefined
+      ? glyphForFrame(displayedFrame)
       : boardGlyph;
   const canMove = analysisMode
     ? Boolean(position && !pendingPromotion)
@@ -2027,7 +2080,7 @@ function render(): void {
   }
 
   if (displayedPosition) setBoard(displayedPosition, canMove, displayedMove);
-  const autoShapes = boardGlyphShapes(displayedGlyph ? [displayedGlyph] : []);
+  const autoShapes = boardGlyphShapes(displayedGlyph ?? []);
   if (!reviewing) {
     for (const entry of hintEntries) {
       if (entry.highlightedSquare) {
@@ -2523,7 +2576,7 @@ async function handleGiveUp(): Promise<void> {
     position = preventivePosition;
     lastMoveUci = puzzle.prophylaxisUci;
     failedMove = undefined;
-    boardGlyph = glyphForMove(puzzle.prophylaxisUci, 'correct', preventivePosition);
+    boardGlyph = glyphForMove(puzzle.prophylaxisUci, 'correct', preventivePosition, ['good']);
     hintEntries = [];
     showFeedback('You gave up this puzzle.', 'neutral');
     render();
@@ -2809,16 +2862,16 @@ async function handleBoardMove(
       applyUci(nextPosition, moveUci);
       position = nextPosition;
       lastMoveUci = moveUci;
-      const glyph = glyphForMove(moveUci, 'incorrect', nextPosition);
+      const glyphs = glyphForMove(moveUci, 'incorrect', nextPosition);
       failedMove = {
         phase: 'tree',
         notation: moveNotation(beforeMove, moveUci),
-        kind: glyph.kind,
+        kind: glyphs[0]?.kind ?? 'incorrect',
         retryFen: retry.fen,
         retryLastMove: retry.lastMove,
         retryGlyph: retry.glyph,
       };
-      boardGlyph = glyph;
+      boardGlyph = glyphs;
       showFeedback('That move is not part of the solution. Click Retry to try again.', 'error');
       await persistAction('tree', false, moveUci);
       render();
@@ -2859,16 +2912,16 @@ async function handleBoardMove(
       applyUci(nextPosition, moveUci);
       position = nextPosition;
       lastMoveUci = moveUci;
-      const glyph = glyphForMove(moveUci, 'incorrect', nextPosition);
+      const glyphs = glyphForMove(moveUci, 'incorrect', nextPosition);
       failedMove = {
         phase: 'prophylaxis',
         notation: moveNotation(beforeMove, moveUci),
-        kind: glyph.kind,
+        kind: glyphs[0]?.kind ?? 'incorrect',
         retryFen: retry.fen,
         retryLastMove: retry.lastMove,
         retryGlyph: retry.glyph,
       };
-      boardGlyph = glyph;
+      boardGlyph = glyphs;
       showFeedback('This move does not prevent the blunder. Click Retry to try again.', 'error');
       await persistAction('prophylaxis', false, moveUci);
       render();
@@ -2877,7 +2930,7 @@ async function handleBoardMove(
     applyUci(nextPosition, moveUci);
     position = nextPosition;
     lastMoveUci = moveUci;
-    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition);
+    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition, ['good']);
     failedMove = undefined;
     hintEntries = [];
     showFeedback('Puzzle complete. Progress saved locally.', 'success');

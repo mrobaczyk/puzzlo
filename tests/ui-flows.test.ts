@@ -4,6 +4,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { makeFen } from 'chessops/fen';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyUci, positionFromFen } from '../src/chess/position';
+import { boardGlyphSvg } from '../src/chess/board-glyph';
 import { puzzles } from '../src/data/puzzles';
 import { answerDiagnosis, createSession, startTree } from '../src/session/session-machine';
 import { puzzleFingerprint } from '../src/session/resume';
@@ -179,9 +180,11 @@ describe('UI flows', () => {
     expect(details).toBeTruthy();
     expect(details.open).toBe(false);
     expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
-    const lastMove = document.querySelector<HTMLElement>('.game-history-last [data-move-token]');
+    const lastMove = document.querySelector<HTMLElement>('.blunder-line [data-move-token^="history:"]');
     expect(lastMove).toBeTruthy();
     expect(details.contains(lastMove)).toBe(false);
+    const blunder = document.querySelector<HTMLElement>('.blunder-line [data-move-token="blunder"]');
+    expect(blunder?.parentElement).toBe(lastMove?.parentElement);
     details.querySelector<HTMLElement>('summary')!.click();
     expect(details.open).toBe(true);
     details.querySelector<HTMLElement>('summary')!.click();
@@ -328,6 +331,10 @@ describe('UI flows', () => {
     });
     await boot('http://localhost:3000/?puzzle=I5OkL');
     expect(document.querySelector('.phase-content')?.textContent).toContain('keeps the advantage');
+    expect(document.querySelector('.phase-step-count')?.textContent).toBe('4/4');
+    const solveLines = [...document.querySelectorAll('.phase-step-line')];
+    expect(solveLines).toHaveLength(4);
+    expect(solveLines.every((line) => line.classList.contains('is-done'))).toBe(true);
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(
       ground.autoShapes.some(
@@ -342,6 +349,41 @@ describe('UI flows', () => {
     await waitFor(
       () => !ground.autoShapes.some((shape) => shape.brush === 'red'),
     );
+  });
+
+  it('stacks the checkmark and good-move glyph after a correct preventive move', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'I5OkL')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      phase: 'prophylaxis' as const,
+      solvedLines: puzzle.tree.lines.map(() => true),
+      activeLine: null,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'prophylaxis',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('e2', 'd2');
+    await waitFor(() => document.querySelector('.phase-content')?.textContent?.includes('solved every branch') === true);
+    const glyphHtmls = ground.autoShapes
+      .map((shape) => shape.customSvg?.html)
+      .filter((html): html is string => typeof html === 'string');
+    expect(glyphHtmls).toContain(boardGlyphSvg('correct', 0));
+    expect(glyphHtmls).toContain(boardGlyphSvg('good', 1));
+    expect(document.querySelector('[data-move-token="preventive"] .move-glyph.is-correct')).toBeTruthy();
+    expect(document.querySelector('[data-move-token="preventive"] .move-glyph.is-good')?.textContent).toBe('!');
   });
 
   it('labels and transitions to the next variation with a notice and branch arrow', async () => {
@@ -366,6 +408,7 @@ describe('UI flows', () => {
     });
     await boot('http://localhost:3000/?puzzle=Rh3aa');
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('1/3');
+    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(3);
     const play = async (from: string, to: string) => {
       const ground = harness.grounds[harness.grounds.length - 1]!;
       ground.config.movable.events.after(from, to);
@@ -376,10 +419,12 @@ describe('UI flows', () => {
     await play('d5', 'd4');
     const nextButton = document.querySelector<HTMLButtonElement>('#next-phase')!;
     expect(nextButton.textContent).toBe('Next line (2/3)');
-    expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
+    expect(document.querySelector('.phase-step-count')?.textContent).toBe('1/3');
+    expect(document.querySelectorAll('.phase-step-line')[0]?.classList.contains('is-done')).toBe(true);
     nextButton.click();
     await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
+    expect(document.querySelectorAll('.phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
     const notice = document.querySelector('.board-notice')?.textContent ?? '';
     expect(notice).toContain('Variation 2 of 3');
     expect(notice).toContain('instead of');

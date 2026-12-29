@@ -8,7 +8,8 @@ export type BoardGlyphKind =
   | 'correct'
   | 'incorrect'
   | 'checkmate'
-  | 'stalemate';
+  | 'stalemate'
+  | 'good';
 
 export type BoardGlyph = {
   square: Key;
@@ -24,6 +25,21 @@ export function glyphKindForMove(kind: BoardGlyphKind, positionAfterMove: Chess)
   if (positionAfterMove.isCheckmate()) return 'checkmate';
   if (positionAfterMove.isStalemate()) return 'stalemate';
   return kind;
+}
+
+export function glyphKindsForMove(
+  kind: BoardGlyphKind,
+  positionAfterMove: Chess,
+  extraKinds: readonly BoardGlyphKind[] = [],
+): BoardGlyphKind[] {
+  if (kind === 'correct') {
+    const kinds: BoardGlyphKind[] = ['correct'];
+    if (positionAfterMove.isCheckmate()) kinds.push('checkmate');
+    else if (positionAfterMove.isStalemate()) kinds.push('stalemate');
+    kinds.push(...extraKinds);
+    return kinds;
+  }
+  return [glyphKindForMove(kind, positionAfterMove), ...extraKinds];
 }
 
 export function notationForGlyph(notation: string, kind: BoardGlyphKind): string {
@@ -56,7 +72,14 @@ export function stackedBoardGlyphs(
 export function boardGlyphSvg(kind: BoardGlyphKind, stack: number): string {
   if (kind === 'checkmate') return endgames.mate(stack);
   if (kind === 'stalemate') return endgames.stalemate(stack);
-  const key = kind === 'blunder' ? '??' : kind === 'correct' ? '✓' : '✗';
+  const key =
+    kind === 'blunder'
+      ? '??'
+      : kind === 'correct'
+        ? '\u2713'
+        : kind === 'good'
+          ? '!'
+          : '\u2717';
   const render = glyphs[key];
   if (!render) throw new Error(`Missing board glyph ${key}`);
   return render(stack);
