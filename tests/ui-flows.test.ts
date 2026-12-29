@@ -1,0 +1,277 @@
+// @vitest-environment happy-dom
+import 'fake-indexeddb/auto';
+import { IDBFactory } from 'fake-indexeddb';
+import { makeFen } from 'chessops/fen';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { applyUci, positionFromFen } from '../src/chess/position';
+import { puzzles } from '../src/data/puzzles';
+import { answerDiagnosis, createSession, startTree } from '../src/session/session-machine';
+import { puzzleFingerprint } from '../src/session/resume';
+
+interface FakeGround {
+  element: HTMLElement;
+  config: Record<string, any>;
+  lastFen?: string;
+  destroyed: boolean;
+  set(next: Record<string, any>): void;
+  destroy(): void;
+  setAutoShapes(): void;
+}
+
+const harness = vi.hoisted(() => ({
+  grounds: [] as FakeGround[],
+  engines: [] as Array<{ callbacks: any; fen?: string }>,
+}));
+
+vi.mock('@lichess-org/chessground', () => ({
+  Chessground: (element: HTMLElement, config: Record<string, any>) => {
+    const ground: FakeGround = {
+      element,
+      config,
+      destroyed: false,
+      set(next) {
+        ground.config = { ...ground.config, ...next };
+        if (typeof next.fen === 'string') ground.lastFen = next.fen;
+      },
+      destroy() {
+        ground.destroyed = true;
+      },
+      setAutoShapes() {},
+    };
+    harness.grounds.push(ground);
+    return ground;
+  },
+}));
+
+vi.mock('../src/engine/stockfish-wasm', () => ({
+  StockfishAnalysis: class {
+    callbacks: any;
+    fen?: string;
+    constructor(callbacks: any) {
+      this.callbacks = callbacks;
+      harness.engines.push(this);
+    }
+    analyze(fen: string) {
+      this.fen = fen;
+      this.callbacks.onStart(fen);
+    }
+    stop() {}
+    dispose() {}
+  },
+}));
+
+function waitFor(predicate: () => boolean, timeoutMs = 2000): Promise<void> {
+  const started = Date.now();
+  return new Promise((resolve, reject) => {
+    const check = () => {
+      if (predicate()) {
+        resolve();
+        return;
+      }
+      if (Date.now() - started > timeoutMs) {
+        reject(new Error('Timed out waiting for UI condition'));
+        return;
+      }
+      setTimeout(check, 10);
+    };
+    check();
+  });
+}
+
+async function seedCompletedPuzzle(puzzleId: string): Promise<void> {
+  const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+  const store = new IndexedDbProgressStore();
+  const puzzle = puzzles.find((item) => item.id === puzzleId)!;
+  let session = startTree(
+    answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
+  );
+  session = {
+    ...session,
+    phase: 'complete',
+    solvedLines: puzzle.tree.lines.map(() => true),
+    activeLine: null,
+    nextPly: 0,
+  };
+  await store.upsertProgress({
+    puzzleId: puzzle.id,
+    rating: puzzle.rating,
+    status: 'completed',
+    phase: 'complete',
+    attempts: 0,
+    hintsUsed: 0,
+    updatedAt: Date.now(),
+    session,
+    puzzleFingerprint: (await import('../src/session/resume')).puzzleFingerprint(puzzle),
+  });
+}
+
+async function boot(url: string): Promise<void> {
+  document.body.innerHTML = '<div id="app"></div>';
+  window.history.replaceState(null, '', url);
+  await import('../src/main');
+  await waitFor(() => Boolean(document.querySelector('.topbar')));
+}
+
+function currentFen(): string | undefined {
+  return harness.grounds[harness.grounds.length - 1]?.lastFen;
+}
+
+describe('UI flows', () => {
+  const trackedDocumentListeners: Array<{
+    type: string;
+    listener: EventListenerOrEventListenerObject;
+    options: boolean | AddEventListenerOptions | undefined;
+  }> = [];
+  const originalAddEventListener = document.addEventListener.bind(document);
+
+  beforeEach(() => {
+    vi.resetModules();
+    harness.grounds.length = 0;
+    harness.engines.length = 0;
+    trackedDocumentListeners.length = 0;
+    document.addEventListener = ((type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions) => {
+      trackedDocumentListeners.push({ type, listener, options });
+      return originalAddEventListener(type, listener, options);
+    }) as typeof document.addEventListener;
+    vi.stubGlobal('indexedDB', new IDBFactory());
+    document.body.innerHTML = '<div id="app"></div>';
+  });
+
+  afterEach(() => {
+    for (const entry of trackedDocumentListeners) {
+      document.removeEventListener(entry.type, entry.listener, entry.options);
+    }
+    document.addEventListener = originalAddEventListener;
+    vi.unstubAllGlobals();
+  });
+
+  it('navigates from a selected tree-history preview with both buttons and keyboard arrows', async () => {
+    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    const historyTokens = [...document.querySelectorAll<HTMLElement>('[data-move-token^="history:"]')];
+    expect(historyTokens.length).toBeGreaterThan(3);
+    const token = historyTokens[2]!;
+    token.click();
+    const previous = document.querySelector<HTMLButtonElement>('#previous-move')!;
+    const next = document.querySelector<HTMLButtonElement>('#next-move')!;
+    expect(previous.disabled).toBe(false);
+    expect(next.disabled).toBe(false);
+    const beforeFen = currentFen();
+    next.click();
+    await waitFor(() => currentFen() !== beforeFen);
+    const afterButtonFen = currentFen();
+
+    const anotherToken = [...document.querySelectorAll<HTMLElement>('[data-move-token^="history:"]')][2]!;
+    anotherToken.click();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await waitFor(() => currentFen() !== afterButtonFen);
+  });
+
+  it('expands and collapses Game moves in analysis mode without an inert panel', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    const details = document.querySelector<HTMLDetailsElement>('.game-history-details')!;
+    expect(details).toBeTruthy();
+    expect(details.open).toBe(false);
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
+    details.querySelector<HTMLElement>('summary')!.click();
+    expect(details.open).toBe(true);
+    details.querySelector<HTMLElement>('summary')!.click();
+    expect(details.open).toBe(false);
+  });
+
+  it('jumps to a tree line move in analysis and navigates with buttons and keyboard', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    const branchToken = document.querySelector<HTMLElement>('[data-move-token="line:1:3"]')!;
+    branchToken.click();
+    await waitFor(() => document.querySelector('#analysis-prev') !== null);
+    const prev = document.querySelector<HTMLButtonElement>('#analysis-prev')!;
+    const next = document.querySelector<HTMLButtonElement>('#analysis-next')!;
+    expect(prev.disabled).toBe(false);
+    expect(next.disabled).toBe(false);
+    const before = currentFen();
+    next.click();
+    await waitFor(() => currentFen() !== before);
+    const afterNext = currentFen();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await waitFor(() => currentFen() !== afterNext);
+  });
+
+  it('opens the promotion picker in analysis and plays the chosen promotion', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    const token = document.querySelector<HTMLElement>('[data-move-token="line:2:4"]')!;
+    token.click();
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('c7', 'c8');
+    await waitFor(() => Boolean(document.querySelector('.promotion-choice')));
+    document.querySelector<HTMLButtonElement>('[data-promotion="q"]')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-moves')?.textContent?.includes('c8=Q')));
+  });
+
+  it('resets an incompatible saved session instead of showing a fatal error', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
+    const session = { ...createSession(puzzle), phase: 'tree' as const, activeLine: 99, nextPly: 0 };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: 'stale',
+    });
+    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    expect(document.querySelector('.fatal-error')).toBeNull();
+    expect(document.querySelector('[data-diagnosis="balanced"]')).toBeTruthy();
+    expect(document.querySelector('.topbar-notice')?.textContent).toContain('restarted');
+  });
+
+  it('resumes a compatible saved tree session at the right board position', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
+    const session = startTree(
+      answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
+    );
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    expect(document.querySelector('.topbar-notice')?.textContent).toContain('Resumed');
+    expect(document.querySelector('[data-diagnosis="balanced"]')).toBeNull();
+    const afterBlunder = positionFromFen(puzzle.start.fen);
+    applyUci(afterBlunder, puzzle.start.blunderUci);
+    expect(currentFen()).toBe(makeFen(afterBlunder.toSetup()));
+  });
+
+  it('does not clear completed status when replaying a completed puzzle', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    expect(document.querySelector('.completed-count')?.textContent).toBe('1 completed');
+    document.querySelector<HTMLButtonElement>('#restart-puzzle')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-diagnosis="balanced"]')));
+    expect(document.querySelector('.completed-count')?.textContent).toBe('1 completed');
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const progress = await new IndexedDbProgressStore().getProgress('Rh3aa');
+    expect(progress?.status).toBe('completed');
+  });
+});

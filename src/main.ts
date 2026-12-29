@@ -45,6 +45,7 @@ import {
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
 import { moveHistory, type MoveFrame, type MoveTokenRef } from './session/move-history';
+import { progressStatusFor, puzzleFingerprint, resolveSavedSession } from './session/resume';
 import { buildVariationTree, type VariationTreeChild, type VariationTreeNode } from './session/variation-tree';
 import './styles.css';
 
@@ -258,16 +259,20 @@ function solvingSide(): 'white' | 'black' {
   return opposite(positionFromFen(puzzle.start.fen).turn);
 }
 
+function positionAfterBlunderFor(selected: Puzzle) {
+  const next = positionFromFen(selected.start.fen);
+  applyUci(next, selected.start.blunderUci);
+  return next;
+}
+
 function positionAfterBlunder() {
   if (!puzzle) throw new Error('No puzzle selected');
-  const next = positionFromFen(puzzle.start.fen);
-  applyUci(next, puzzle.start.blunderUci);
-  return next;
+  return positionAfterBlunderFor(puzzle);
 }
 
 function resumedPosition(selected: Puzzle, state: SessionState) {
   if (state.phase === 'tree') {
-    const afterBlunder = positionAfterBlunder();
+    const afterBlunder = positionAfterBlunderFor(selected);
     if (state.activeLine === null) return afterBlunder;
     const line = selected.tree.lines[state.activeLine];
     if (!line) throw new Error('Saved variation was not found');
@@ -857,10 +862,11 @@ function stepAnalysis(delta: number): void {
 
 async function persistProgress(): Promise<void> {
   if (!puzzle || !session) return;
+  const previousStatus = progressMap.get(puzzle.id)?.status;
   const progress: PuzzleProgress = {
     puzzleId: puzzle.id,
     rating: puzzle.rating,
-    status: session.phase === 'complete' ? 'completed' : session.phase === 'given-up' ? 'given-up' : 'in-progress',
+    status: progressStatusFor(session.phase, previousStatus),
     phase: session.phase,
     attempts: session.mistakes + session.diagnosisAttempts,
     hintsUsed:
@@ -869,6 +875,7 @@ async function persistProgress(): Promise<void> {
       session.prophylaxisHintsUsed.length,
     updatedAt: Date.now(),
     session,
+    puzzleFingerprint: puzzleFingerprint(puzzle),
   };
   await store.upsertProgress(progress);
   progressMap.set(puzzle.id, progress);
@@ -1032,6 +1039,43 @@ function previewForToken(
 }
 
 function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
+  let nextSession = createSession(selected);
+  let resetSavedSession = Boolean(saved);
+  try {
+    if (saved) {
+      const migrated = migrateHintState(saved.session);
+      const resolved = resolveSavedSession(selected, {
+        session: migrated,
+        ...(saved.puzzleFingerprint !== undefined
+          ? { puzzleFingerprint: saved.puzzleFingerprint }
+          : {}),
+      });
+      nextSession = resolved.session;
+      resetSavedSession = resolved.reset;
+    }
+  } catch {
+    nextSession = createSession(selected);
+    resetSavedSession = true;
+  }
+  if (nextSession.phase === 'tree' && nextSession.activeLine === null) {
+    const nextLine = nextSession.solvedLines.findIndex((solved) => !solved);
+    if (nextLine >= 0) nextSession = selectLine(nextSession, nextLine, selected);
+  }
+  let nextPosition: ReturnType<typeof positionFromFen>;
+  let nextLastMove: string | undefined;
+  let nextGlyph: BoardGlyph | undefined;
+  try {
+    nextPosition = resumedPosition(selected, nextSession);
+    nextLastMove = lastMoveForSession(selected, nextSession);
+    nextGlyph = resumedGlyph(selected, nextSession, nextPosition);
+  } catch {
+    nextSession = createSession(selected);
+    resetSavedSession = Boolean(saved);
+    nextPosition = resumedPosition(selected, nextSession);
+    nextLastMove = lastMoveForSession(selected, nextSession);
+    nextGlyph = resumedGlyph(selected, nextSession, nextPosition);
+  }
+
   if (analysisMode || analysisEngine) {
     analysisEngine?.stop();
     analysisMode = false;
@@ -1050,20 +1094,11 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   gameHistoryExpanded = false;
   clearTopbarNotice();
   puzzle = selected;
-  session = saved
-    ? migrateHintState(saved.session)
-    : createSession(selected);
-  if (session.solvedLines.length !== selected.tree.lines.length) {
-    session = createSession(selected);
-  }
-  if (session.phase === 'tree' && session.activeLine === null) {
-    const nextLine = session.solvedLines.findIndex((solved) => !solved);
-    if (nextLine >= 0) session = selectLine(session, nextLine, selected);
-  }
-  position = resumedPosition(selected, session);
-  lastMoveUci = lastMoveForSession(selected, session);
+  session = nextSession;
+  position = nextPosition;
+  lastMoveUci = nextLastMove;
   failedMove = undefined;
-  boardGlyph = resumedGlyph(selected, session, position);
+  boardGlyph = nextGlyph;
   diagnosisFeedback = undefined;
   hintEntries = [];
   hintsCollapsed = false;
@@ -1071,7 +1106,14 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   keyboardCursor = undefined;
   keyboardSelected = undefined;
   if (saved) {
-    showTopbarNotice('Resumed your previous session.');
+    if (resetSavedSession) {
+      showTopbarNotice('Saved session was outdated and has been restarted.');
+      void persistProgress().catch((error: unknown) =>
+        reportError('Could not save progress', error),
+      );
+    } else {
+      showTopbarNotice('Resumed your previous session.');
+    }
   }
   const puzzleNumber = puzzles.findIndex((item) => item.id === selected.id) + 1;
   if (puzzleNumber > 0) {

@@ -15,6 +15,7 @@ export interface PuzzleProgress {
   hintsUsed: number;
   updatedAt: number;
   session: SessionState;
+  puzzleFingerprint?: string;
 }
 
 export interface PuzzleAttempt {
