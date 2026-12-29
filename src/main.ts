@@ -374,6 +374,23 @@ function resumedGlyph(
   return undefined;
 }
 
+function arrowShapeForMove(
+  moveUci: string,
+  brush: string,
+): DrawShape | undefined {
+  const move = parseUci(moveUci);
+  if (!move || !('from' in move) || !('to' in move)) return undefined;
+  const orig = makeSquare(move.from);
+  const dest = makeSquare(move.to);
+  const promotion = moveUci.length === 5 ? moveUci[4]?.toUpperCase() : undefined;
+  return {
+    orig,
+    dest,
+    brush,
+    ...(promotion ? { label: { text: `=${promotion}` } } : {}),
+  };
+}
+
 function branchArrowForLine(
   selectedPuzzle: Puzzle,
   lineIndex: number,
@@ -1650,7 +1667,7 @@ function renderPhaseInstruction(
       selectedPuzzle.diagnosis === 'balanced'
         ? 'Find the move that saves the draw.'
         : selectedPuzzle.diagnosis === blundererAdvantage
-          ? 'Find the move that is winning.'
+          ? 'Find the move that keeps the advantage.'
           : 'Find the best move.';
     return `
       <p>You now play <strong>${opponentColor}</strong> — the side that blundered. ${prophylaxisPrompt}</p>
@@ -1947,6 +1964,10 @@ function render(): void {
   }
   if (branchMoveArrow && !analysisMode) {
     autoShapes.push({ orig: branchMoveArrow.orig, dest: branchMoveArrow.dest, brush: 'blue' });
+  }
+  if (!analysisMode && puzzle && session?.phase === 'prophylaxis') {
+    const blunderArrow = arrowShapeForMove(puzzle.start.blunderUci, 'red');
+    if (blunderArrow) autoShapes.push(blunderArrow);
   }
   if (keyboardCursor && canMove) {
     autoShapes.push({

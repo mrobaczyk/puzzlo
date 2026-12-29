@@ -291,6 +291,42 @@ describe('UI flows', () => {
     expect(progress?.status).toBe('completed');
   });
 
+  it('shows the blunder arrow in prophylaxis and labels a promotion blunder', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'I5OkL')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      phase: 'prophylaxis' as const,
+      solvedLines: puzzle.tree.lines.map(() => true),
+      activeLine: null,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'prophylaxis',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    expect(document.querySelector('.phase-content')?.textContent).toContain('keeps the advantage');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'b7' &&
+          shape.dest === 'b8' &&
+          shape.brush === 'red' &&
+          shape.label?.text === '=Q',
+      ),
+    ).toBe(true);
+  });
+
   it('labels and transitions to the next variation with a notice and branch arrow', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();

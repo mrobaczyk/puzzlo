@@ -287,6 +287,27 @@ describe('extended session', () => {
     expect(losingTypes).toContain('goal');
   });
 
+  it('does not offer the goal hint during prophylaxis because the prompt already states it', () => {
+    const puzzle = puzzles[0]!;
+    const state: SessionState = {
+      ...createSession(puzzle),
+      phase: 'prophylaxis',
+      diagnosisSolved: true,
+      activeLine: null,
+      nextPly: 0,
+    };
+    expect(availableHintCount(puzzle, state)).toBe(puzzle.prophylaxisHints.length - 1);
+    let run = state;
+    const types: Array<string | undefined> = [];
+    for (;;) {
+      const result = useHint(run, puzzle);
+      if (!result.hint) break;
+      types.push(result.hintType);
+      run = result.state;
+    }
+    expect(types).not.toContain('goal');
+  });
+
   it('returns distinct hints without repeating them', () => {
     const puzzle = puzzles[0]!;
     let state: SessionState = {

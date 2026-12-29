@@ -102,7 +102,8 @@ export function isHintAvailable(
   state: SessionState,
   type: HintType,
 ): boolean {
-  if (type !== 'goal' || state.phase !== 'tree') return true;
+  if (type !== 'goal') return true;
+  if (state.phase !== 'tree') return false;
   const blunderer = positionFromFen(puzzle.start.fen).turn;
   const losingDiagnosis = blunderer === 'white' ? 'white-advantage' : 'black-advantage';
   return puzzle.diagnosis === losingDiagnosis;
@@ -112,7 +113,7 @@ export function createHint(puzzle: Puzzle, state: SessionState, type: HintType):
   if (type === 'goal') {
     const text =
       state.phase === 'prophylaxis'
-        ? 'Prevent the blunder and keep the position safe.'
+        ? 'Find the move that avoids the blunder.'
         : puzzle.goal === 'draw'
           ? 'You have a chance to draw now.'
           : 'You are winning now.';
