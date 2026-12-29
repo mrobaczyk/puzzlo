@@ -12,10 +12,11 @@ interface FakeGround {
   element: HTMLElement;
   config: Record<string, any>;
   lastFen?: string;
+  autoShapes: any[];
   destroyed: boolean;
   set(next: Record<string, any>): void;
   destroy(): void;
-  setAutoShapes(): void;
+  setAutoShapes(shapes: any[]): void;
 }
 
 const harness = vi.hoisted(() => ({
@@ -28,6 +29,7 @@ vi.mock('@lichess-org/chessground', () => ({
     const ground: FakeGround = {
       element,
       config,
+      autoShapes: [],
       destroyed: false,
       set(next) {
         ground.config = { ...ground.config, ...next };
@@ -36,7 +38,9 @@ vi.mock('@lichess-org/chessground', () => ({
       destroy() {
         ground.destroyed = true;
       },
-      setAutoShapes() {},
+      setAutoShapes(shapes) {
+        ground.autoShapes = shapes;
+      },
     };
     harness.grounds.push(ground);
     return ground;
@@ -285,5 +289,48 @@ describe('UI flows', () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const progress = await new IndexedDbProgressStore().getProgress('Rh3aa');
     expect(progress?.status).toBe('completed');
+  });
+
+  it('labels and transitions to the next variation with a notice and branch arrow', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const play = async (from: string, to: string) => {
+      const ground = harness.grounds[harness.grounds.length - 1]!;
+      ground.config.movable.events.after(from, to);
+      await new Promise((resolve) => setTimeout(resolve, 15));
+    };
+    await play('c7', 'c6');
+    await play('c6', 'd5');
+    await play('d5', 'd4');
+    const nextButton = document.querySelector<HTMLButtonElement>('#next-phase')!;
+    expect(nextButton.textContent).toBe('Next line (2/3)');
+    nextButton.click();
+    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    expect(document.querySelector('.board-notice')?.textContent).toContain('Variation 2 of 3');
+    expect(document.querySelector('.analysis-panel')).toBeNull();
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'b4' && shape.dest === 'b5' && shape.brush === 'blue',
+      ),
+    ).toBe(true);
   });
 });
