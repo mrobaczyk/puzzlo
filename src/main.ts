@@ -158,6 +158,7 @@ let globalShortcutsBound = false;
 let lineTransitionInProgress = false;
 let lineTransitionToken = 0;
 let lastCompletedLineIndex: number | null = null;
+let lastPlayedTreeToken: MoveTokenRef | undefined;
 let branchMoveArrows: DrawShape[] = [];
 let prophylaxisMoveAttempted = false;
 let boardNotice = '';
@@ -1165,6 +1166,7 @@ function exitAnalysis(): void {
   pendingPromotion = undefined;
   historyIndex = null;
   treePreview = undefined;
+  lastPlayedTreeToken = undefined;
   failedMove = undefined;
   keyboardSelected = undefined;
   keyboardCursor = undefined;
@@ -1430,6 +1432,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   branchMoveArrows = [];
   prophylaxisMoveAttempted = false;
   lastCompletedLineIndex = null;
+  lastPlayedTreeToken = undefined;
   clearBoardNotice();
   gameHistoryExpanded = false;
   clearTopbarNotice();
@@ -2199,7 +2202,14 @@ function render(): void {
   const previewIndex = treePreview ? frameIndexForToken(frames, treePreview.token) : -1;
   const navigationIndex = previewIndex >= 0 ? previewIndex : currentIndex;
   const reviewing = !analysisMode && safeHistoryIndex !== null;
-  const currentToken = treePreview ? treePreview.token : frames[currentIndex]?.token;
+  const frameToken = frames[currentIndex]?.token;
+  const currentToken = treePreview
+    ? treePreview.token
+    : reviewing
+      ? frameToken
+      : session?.phase === 'tree'
+        ? (lastPlayedTreeToken ?? frameToken)
+        : frameToken;
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
   if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
   const displayedPosition = analysisMode
@@ -2553,7 +2563,22 @@ function bindGlobalShortcuts(): void {
       }
       return;
     }
-    if (inBoard && (event.key.startsWith('Arrow') || event.key === 'Enter' || event.key === ' ' || event.key === 'Escape')) {
+    if (event.key === ' ') {
+      if (
+        target?.closest(
+          'button, a, summary, input, textarea, select, [contenteditable="true"]',
+        )
+      ) {
+        return;
+      }
+      const next = document.querySelector<HTMLButtonElement>('#next-phase');
+      if (next && !next.disabled) {
+        event.preventDefault();
+        next.click();
+      }
+      return;
+    }
+    if (inBoard && (event.key.startsWith('Arrow') || event.key === 'Enter' || event.key === 'Escape')) {
       return;
     }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -2848,6 +2873,7 @@ async function handleGiveUp(): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
   treePreview = undefined;
   historyIndex = null;
+  lastPlayedTreeToken = undefined;
   branchMoveArrows = [];
   if (session.phase === 'diagnosis') {
     if (session.diagnosisSolved) return;
@@ -2945,6 +2971,7 @@ async function handleNextPhase(): Promise<void> {
   if (!puzzle || !session) return;
   treePreview = undefined;
   historyIndex = null;
+  lastPlayedTreeToken = undefined;
   if (session.phase === 'diagnosis') {
     const stage = assessmentStage(session);
     const afterBlunder = positionAfterBlunder();
@@ -3034,6 +3061,7 @@ async function startNextLine(nextLine: number): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
   treePreview = undefined;
   historyIndex = null;
+  lastPlayedTreeToken = undefined;
   const selectedPuzzle = puzzle;
   const nextLineMoves = selectedPuzzle.tree.lines[nextLine]?.moves;
   if (!nextLineMoves) return;
@@ -3094,6 +3122,7 @@ async function handleSelectLine(index: number): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
   treePreview = undefined;
   historyIndex = null;
+  lastPlayedTreeToken = undefined;
   const nextSession = selectLine(session, index, puzzle);
   if (nextSession === session) return;
   session = nextSession;
@@ -3237,6 +3266,7 @@ async function handleBoardMove(
 
   if (session.phase === 'tree') {
     const activeLineBeforeMove = session.activeLine;
+    const lineMoveIndexBeforeMove = session.nextPly;
     const result = submitTreeMove(session, puzzle, moveUci);
     if (result.kind === 'wrong') {
       session = result.state;
@@ -3267,6 +3297,10 @@ async function handleBoardMove(
     applyUci(nextPosition, moveUci);
     const solverGlyph = glyphForMove(moveUci, 'correct', nextPosition);
     session = result.state;
+    lastPlayedTreeToken =
+      activeLineBeforeMove !== null
+        ? { kind: 'line', lineIndex: activeLineBeforeMove, index: lineMoveIndexBeforeMove }
+        : undefined;
     lastCompletedLineIndex =
       result.lineComplete && activeLineBeforeMove !== null ? activeLineBeforeMove : null;
     failedMove = undefined;

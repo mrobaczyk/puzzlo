@@ -914,6 +914,57 @@ describe('UI flows', () => {
     expect(document.querySelector('.phase-content')?.textContent).toContain('You are now winning');
   });
 
+  it('moves the tree highlight with manually played moves', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const currentTokens = () =>
+      [...document.querySelectorAll<HTMLElement>('.move-tree .move-token.is-current')].map(
+        (element) => element.dataset.moveToken,
+      );
+    expect(currentTokens()).toEqual(['blunder']);
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('c7', 'c6');
+    await waitFor(() => currentTokens()[0] === 'line:0:0');
+    ground.config.movable.events.after('c6', 'd5');
+    await waitFor(() => currentTokens()[0] === 'line:0:2');
+  });
+
+  it('triggers the primary next action with Space even when the board has focus', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    const board = document.querySelector<HTMLDivElement>('#board')!;
+    board.focus();
+    board.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
+    board.focus();
+    board.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    await waitFor(() => Boolean(document.querySelector('[data-outcome="draw"]')));
+    document.querySelector<HTMLButtonElement>('[data-outcome="draw"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    board.focus();
+    board.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+  });
+
   it('labels branch arrows with ranges when several lines share a differing move', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
