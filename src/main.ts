@@ -487,16 +487,14 @@ function wait(milliseconds: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
+const TRANSITION_ANIMATION_MS = 120;
+
 async function animateLineTransition(
   selectedPuzzle: Puzzle,
   previousMoves: readonly string[],
   nextMoves: readonly string[],
   token: number,
 ): Promise<boolean> {
-  const reducedMotion =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) return token === lineTransitionToken;
   const shared = commonPrefixLength(previousMoves, nextMoves);
   const frames: Array<{ position: ReturnType<typeof positionFromFen>; move?: string }> = [];
   for (let count = previousMoves.length - 1; count >= shared; count--) {
@@ -515,10 +513,13 @@ async function animateLineTransition(
     for (const move of nextMoves.slice(0, shared + 1)) applyUci(position, move);
     frames.push({ position, move: nextMoves[shared] });
   }
-  const delay = Math.max(70, Math.min(160, Math.round(950 / Math.max(1, frames.length))));
+  const delay = Math.max(
+    TRANSITION_ANIMATION_MS + 15,
+    Math.min(180, Math.round(850 / Math.max(1, frames.length))),
+  );
   for (const frame of frames) {
     if (token !== lineTransitionToken) return false;
-    setBoard(frame.position, false, frame.move, true);
+    setBoard(frame.position, false, frame.move, true, TRANSITION_ANIMATION_MS);
     await wait(delay);
   }
   return token === lineTransitionToken;
@@ -1088,6 +1089,7 @@ function setBoard(
   movable: boolean,
   displayedMove: string | undefined,
   force = false,
+  animationDuration = 180,
 ): void {
   if (!ground) return;
   const fen = makeFen(nextPosition.toSetup());
@@ -1102,6 +1104,7 @@ function setBoard(
     turnColor: nextPosition.turn,
     check: nextPosition.isCheck() ? nextPosition.turn : false,
     lastMove,
+    animation: { enabled: true, duration: animationDuration },
     coordinates: true,
     coordinatesOnSquares: false,
     disableContextMenu: true,
