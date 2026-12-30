@@ -537,6 +537,34 @@ describe('UI flows', () => {
     await waitFor(() => Boolean(document.querySelector('.analysis-moves')?.textContent?.includes('c8=Q')));
   });
 
+  it('highlights matching tree moves played manually in analysis', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    document.querySelector<HTMLButtonElement>('#analysis-next')!.click();
+    await waitFor(
+      () => document.querySelector('.analysis-tree [data-move-token="blunder"]')?.classList.contains('is-current') === true,
+    );
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+
+    ground.config.movable.events.after('c7', 'c6');
+    await waitFor(
+      () =>
+        document.querySelector('.analysis-tree [data-move-token="line:0:0"]')?.classList.contains('is-current') === true,
+    );
+    expect(document.querySelector('.analysis-moves')?.textContent).toContain('c6');
+
+    ground.config.movable.events.after('g6', 'f5');
+    await waitFor(
+      () =>
+        document.querySelector('.analysis-tree [data-move-token="line:0:1"]')?.classList.contains('is-current') === true,
+    );
+    expect(
+      document.querySelector('.analysis-tree [data-move-token="line:0:0"]')?.classList.contains('is-current'),
+    ).toBe(false);
+  });
+
   it('starts in temporary mode when IndexedDB is unavailable', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.stubGlobal('indexedDB', {

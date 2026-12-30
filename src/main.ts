@@ -185,6 +185,7 @@ interface AnalysisEntry {
   lastMove?: string;
   notation?: string;
   token?: MoveTokenRef;
+  treeToken?: MoveTokenRef;
 }
 
 let analysisMode = false;
@@ -807,7 +808,8 @@ function renderAnalysisPanel(): string {
   const score = primary ? formatAnalysisScore(primary) : '...';
   const depth = formatAnalysisDepth(primary);
   const addedMovesMarkup = analysisAddedMovesMarkup();
-  const currentToken = analysisHistory[analysisIndex]?.token;
+  const currentEntry = analysisHistory[analysisIndex];
+  const currentToken = currentEntry?.token ?? currentEntry?.treeToken;
   const treeMarkup =
     puzzle && session ? renderMoveTree(puzzle, session, true, currentToken) : '';
   const canGoBack = analysisIndex > 0;
@@ -1066,10 +1068,11 @@ function analysisEntryFor(frame: MoveFrame, previousFen?: string): AnalysisEntry
 
 function analysisGlyphForEntry(entry: AnalysisEntry): BoardGlyph[] | undefined {
   if (!entry.lastMove) return undefined;
-  if (entry.token?.kind === 'blunder') {
+  const token = entry.token ?? entry.treeToken;
+  if (token?.kind === 'blunder') {
     return glyphForMove(entry.lastMove, 'blunder', positionFromFen(entry.fen));
   }
-  if (entry.token?.kind === 'preventive') {
+  if (token?.kind === 'preventive') {
     return glyphForMove(entry.lastMove, 'good', positionFromFen(entry.fen));
   }
   return undefined;
@@ -1107,6 +1110,17 @@ function buildAnalysisPaths(
     paths.push(buildAnalysisPath(historyFrames, [preventiveFrame]));
   }
   return paths;
+}
+
+function analysisTokenForMove(beforeFen: string, moveUci: string): MoveTokenRef | undefined {
+  for (const path of analysisPaths) {
+    for (let index = 1; index < path.length; index++) {
+      const entry = path[index];
+      if (!entry?.token || entry.lastMove !== moveUci) continue;
+      if (path[index - 1]?.fen === beforeFen) return entry.token;
+    }
+  }
+  return undefined;
 }
 
 function jumpAnalysisToToken(token: MoveTokenRef): boolean {
@@ -3262,17 +3276,21 @@ async function handleBoardMove(
       return;
     }
     const before = position;
+    const beforeFen = analysisHistory[analysisIndex]?.fen ?? makeFen(before.toSetup());
     const notation = moveNotation(before, moveUci);
-    analysisHistory = analysisHistory.slice(0, analysisIndex + 1);
-    analysisHistory.push({
+    const matchedTreeToken = analysisTokenForMove(beforeFen, moveUci);
+    const entry: AnalysisEntry = {
       fen: makeFen(nextPosition.toSetup()),
       lastMove: moveUci,
       notation,
-    });
+      ...(matchedTreeToken ? { treeToken: matchedTreeToken } : {}),
+    };
+    analysisHistory = analysisHistory.slice(0, analysisIndex + 1);
+    analysisHistory.push(entry);
     analysisIndex = analysisHistory.length - 1;
     position = nextPosition;
     lastMoveUci = moveUci;
-    boardGlyph = undefined;
+    boardGlyph = analysisGlyphForEntry(entry);
     failedMove = undefined;
     pendingPromotion = undefined;
     keyboardSelected = undefined;
