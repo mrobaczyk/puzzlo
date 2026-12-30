@@ -350,7 +350,10 @@ describe('UI flows', () => {
     await boot('http://localhost:3000/?puzzle=I5OkL');
     expect(document.querySelector('.phase-content')?.textContent).toContain('keeps the advantage');
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/2');
-    const solveLines = [...document.querySelectorAll('.phase-step-line')];
+    const assessLines = [...document.querySelectorAll('.phase-step:nth-child(1) .phase-step-line')];
+    expect(assessLines).toHaveLength(3);
+    expect(assessLines.every((line) => line.classList.contains('is-done'))).toBe(true);
+    const solveLines = [...document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')];
     expect(solveLines).toHaveLength(2);
     expect(solveLines.every((line) => line.classList.contains('is-done'))).toBe(true);
     expect(document.querySelector('.preventive-button .move-slot')).toBeTruthy();
@@ -500,7 +503,10 @@ describe('UI flows', () => {
     });
     await boot('http://localhost:3000/?puzzle=Rh3aa');
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('1/3');
-    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(3);
+    const assessLines = [...document.querySelectorAll('.phase-step:nth-child(1) .phase-step-line')];
+    expect(assessLines).toHaveLength(3);
+    expect(assessLines.every((line) => line.classList.contains('is-done'))).toBe(true);
+    expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')).toHaveLength(3);
     const play = async (from: string, to: string) => {
       const ground = harness.grounds[harness.grounds.length - 1]!;
       ground.config.movable.events.after(from, to);
@@ -512,11 +518,11 @@ describe('UI flows', () => {
     const nextButton = document.querySelector<HTMLButtonElement>('#next-phase')!;
     expect(nextButton.textContent).toBe('Next line (2/3)');
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('1/3');
-    expect(document.querySelectorAll('.phase-step-line')[0]?.classList.contains('is-done')).toBe(true);
+    expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')[0]?.classList.contains('is-done')).toBe(true);
     nextButton.click();
     await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
-    expect(document.querySelectorAll('.phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
+    expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
     const notice = document.querySelector('.board-notice')?.textContent ?? '';
     expect(notice).toContain('Line 2 of 3');
     expect(notice).toMatch(/White plays \d+\. .+ instead of /);

@@ -1980,15 +1980,17 @@ function renderPhaseSteps(
       : 0;
   const assessStage = assessmentStage(currentSession);
   const activeAssessSubstep =
-    assessStage === 'before'
-      ? 0
-      : assessStage === 'blunder'
-        ? 1
-        : assessStage === 'outcome'
-          ? 2
-          : assessStepCount;
+    currentSession.phase !== 'diagnosis'
+      ? assessStepCount
+      : assessStage === 'before'
+        ? 0
+        : assessStage === 'blunder'
+          ? 1
+          : assessStage === 'outcome'
+            ? 2
+            : assessStepCount;
   const evaluateSubsteps =
-    selectedPuzzle && currentSession.phase === 'diagnosis'
+    selectedPuzzle && assessStepCount > 0
       ? Array.from({ length: assessStepCount }, (_, index) => ({
           done: index < activeAssessSubstep,
           current: index === activeAssessSubstep,
