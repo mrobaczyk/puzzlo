@@ -198,7 +198,7 @@ let analysisOutcome: 'white' | 'black' | 'draw' | undefined;
 let analysisStatus = '';
 let analysisBestMove: string | undefined;
 let analysisEngine: StockfishAnalysis | undefined;
-const ANALYSIS_BASE_DEPTH = 16;
+const ANALYSIS_TIME_MS = 5_000;
 let analysisSearching = false;
 let analysisPositionFen = '';
 let analysisUiFrame: number | undefined;
@@ -1092,7 +1092,7 @@ function requestAnalysis(): void {
   analysisSearching = true;
   updateAnalysisPanelDom();
   refreshAnalysisBoardShapes();
-  analysisEngine.analyze(fen, ANALYSIS_BASE_DEPTH);
+  analysisEngine.analyze(fen, { movetimeMs: ANALYSIS_TIME_MS });
 }
 
 function analysisEntryFor(frame: MoveFrame, previousFen?: string): AnalysisEntry {

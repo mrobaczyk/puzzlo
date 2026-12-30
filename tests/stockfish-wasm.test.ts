@@ -64,6 +64,31 @@ describe('Stockfish WASM worker lifecycle', () => {
     expect(worker.messages).toContain('go infinite');
     expect(events).toEqual(['start:fen-a', 'done:fen-a:e2e4', 'start:fen-a']);
   });
+
+  it('supports time-limited searches and ignores duplicate weaker requests for the same FEN', () => {
+    const events: string[] = [];
+    const engine = new StockfishAnalysis({
+      onStart: (fen) => events.push(`start:${fen}`),
+      onInfo: () => {},
+      onDone: (fen, best) => events.push(`done:${fen}:${best ?? ''}`),
+      onError: (message) => events.push(`error:${message}`),
+    });
+
+    engine.analyze('fen-a', { movetimeMs: 5000 });
+    const worker = FakeWorker.instances[0]!;
+    worker.emit('readyok');
+    expect(worker.messages).toContain('go movetime 5000');
+
+    engine.analyze('fen-a', { movetimeMs: 5000 });
+    expect(worker.messages.filter((message) => message === 'stop')).toHaveLength(0);
+    expect(events).toEqual(['start:fen-a']);
+
+    engine.analyze('fen-b', { movetimeMs: 5000 });
+    expect(worker.messages.filter((message) => message === 'stop')).toHaveLength(1);
+    worker.emit('bestmove e2e4');
+    expect(worker.messages).toContain('position fen fen-b');
+    expect(events).toEqual(['start:fen-a', 'done:fen-a:e2e4', 'start:fen-b']);
+  });
 });
 
 describe('Stockfish WASM info parsing', () => {

@@ -23,7 +23,7 @@ interface FakeGround {
 
 const harness = vi.hoisted(() => ({
   grounds: [] as FakeGround[],
-  engines: [] as Array<{ callbacks: any; fen?: string }>,
+  engines: [] as Array<{ callbacks: any; fen?: string; limit?: unknown }>,
 }));
 
 vi.mock('@lichess-org/chessground', () => ({
@@ -53,12 +53,14 @@ vi.mock('../src/engine/stockfish-wasm', () => ({
   StockfishAnalysis: class {
     callbacks: any;
     fen?: string;
+    limit?: unknown;
     constructor(callbacks: any) {
       this.callbacks = callbacks;
       harness.engines.push(this);
     }
-    analyze(fen: string) {
+    analyze(fen: string, limit?: unknown) {
       this.fen = fen;
+      this.limit = limit;
       this.callbacks.onStart(fen);
     }
     stop() {}
@@ -199,7 +201,7 @@ describe('UI flows', () => {
     expect(document.querySelectorAll('[data-move-token^="history:"]')).toHaveLength(historyLength);
   });
 
-  it('starts analysis from the last game move position', async () => {
+  it('starts analysis from the last game move position with a five-second default search', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
     document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
@@ -207,6 +209,14 @@ describe('UI flows', () => {
     const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
     expect(currentFen()).toBe(puzzle.start.fen);
     expect(document.querySelector<HTMLButtonElement>('#analysis-next')!.disabled).toBe(false);
+    const engine = harness.engines[harness.engines.length - 1]!;
+    expect(engine.limit).toEqual({ movetimeMs: 5000 });
+    engine.callbacks.onDone(engine.fen);
+    await waitFor(
+      () => document.querySelector<HTMLButtonElement>('#analysis-deepen')?.hidden === false,
+    );
+    document.querySelector<HTMLButtonElement>('#analysis-deepen')!.click();
+    expect(engine.limit).toBe('infinite');
   });
 
   it('omits move numbers and ellipses for black moves following white moves in the tree', async () => {

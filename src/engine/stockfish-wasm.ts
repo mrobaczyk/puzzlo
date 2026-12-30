@@ -34,11 +34,29 @@ export function parseStockfishInfo(line: string, fen: string): StockfishInfo | u
   };
 }
 
-type AnalysisDepth = number | 'infinite';
+export type AnalysisLimit = number | 'infinite' | { movetimeMs: number };
 
 interface AnalysisRequest {
   fen: string;
-  depth: AnalysisDepth;
+  limit: AnalysisLimit;
+}
+
+function requestIsCoveredBy(request: AnalysisLimit, current: AnalysisLimit): boolean {
+  if (current === 'infinite') return true;
+  if (request === 'infinite') return false;
+  if (typeof request === 'number' && typeof current === 'number') {
+    return request <= current;
+  }
+  if (typeof request === 'object' && typeof current === 'object') {
+    return request.movetimeMs <= current.movetimeMs;
+  }
+  return false;
+}
+
+function goCommand(limit: AnalysisLimit): string {
+  if (limit === 'infinite') return 'go infinite';
+  if (typeof limit === 'number') return `go depth ${limit}`;
+  return `go movetime ${limit.movetimeMs}`;
 }
 
 export class StockfishAnalysis {
@@ -48,17 +66,19 @@ export class StockfishAnalysis {
   private stopping = false;
   private pendingRequest: AnalysisRequest | undefined;
   private currentFen: string | undefined;
-  private currentDepth: AnalysisDepth = 0;
+  private currentLimit: AnalysisLimit = 0;
 
   constructor(private readonly callbacks: StockfishCallbacks) {}
 
-  analyze(fen: string, depth: AnalysisDepth = 16): void {
-    const request: AnalysisRequest = { fen, depth };
+  analyze(fen: string, limit: AnalysisLimit = { movetimeMs: 5000 }): void {
+    const request: AnalysisRequest = { fen, limit };
     this.ensureWorker();
     if (this.searching) {
-      const currentRank = this.currentDepth === 'infinite' ? Infinity : this.currentDepth;
-      const requestRank = depth === 'infinite' ? Infinity : depth;
-      if (this.currentFen === fen && requestRank <= currentRank && !this.stopping) {
+      if (
+        this.currentFen === fen &&
+        requestIsCoveredBy(limit, this.currentLimit) &&
+        !this.stopping
+      ) {
         this.pendingRequest = undefined;
         return;
       }
@@ -87,7 +107,7 @@ export class StockfishAnalysis {
     this.searching = false;
     this.stopping = false;
     this.currentFen = undefined;
-    this.currentDepth = 0;
+    this.currentLimit = 0;
     this.worker?.terminate();
     this.worker = undefined;
   }
@@ -111,14 +131,12 @@ export class StockfishAnalysis {
     const request = this.pendingRequest;
     this.pendingRequest = undefined;
     this.currentFen = request.fen;
-    this.currentDepth = request.depth;
+    this.currentLimit = request.limit;
     this.searching = true;
     this.stopping = false;
     this.callbacks.onStart(request.fen);
     this.worker.postMessage(`position fen ${request.fen}`);
-    this.worker.postMessage(
-      request.depth === 'infinite' ? 'go infinite' : `go depth ${request.depth}`,
-    );
+    this.worker.postMessage(goCommand(request.limit));
   }
 
   private handleMessage(line: string): void {
@@ -139,7 +157,7 @@ export class StockfishAnalysis {
     this.searching = false;
     this.stopping = false;
     this.currentFen = undefined;
-    this.currentDepth = 0;
+    this.currentLimit = 0;
     if (finishedFen) {
       this.callbacks.onDone(finishedFen, best && best !== '(none)' ? best : undefined);
     }
