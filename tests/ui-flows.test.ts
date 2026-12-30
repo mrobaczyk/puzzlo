@@ -372,6 +372,8 @@ describe('UI flows', () => {
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain('Find the best move.');
+    expect(document.querySelector('.phase-content')?.textContent).not.toContain('every branch');
     const ground = harness.grounds[harness.grounds.length - 1]!;
     ground.config.movable.events.after('d8', 'h4');
     await waitFor(
@@ -388,6 +390,14 @@ describe('UI flows', () => {
         (shape) => shape.orig === 'h4' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
       ),
     ).toBe(true);
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    ground.config.movable.events.after('e2', 'e3');
+    await waitFor(
+      () =>
+        document.querySelector('.phase-content')?.textContent ===
+        'You found the move that saves the draw.',
+    );
   });
 
   it('requires underpromotion to a rook in the Saavedra test puzzle', async () => {

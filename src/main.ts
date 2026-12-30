@@ -1880,9 +1880,13 @@ function renderPhaseInstruction(
       ? makeSan(before, blunderMove)
       : selectedPuzzle.start.blunderUci;
     const playerColor = solvingSide() === 'white' ? 'White' : 'Black';
+    const solvePrompt =
+      selectedPuzzle.tree.lines.length > 1
+        ? 'Find the best move and explore every branch.'
+        : 'Find the best move.';
     return `
       <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
-      <p>${goalOutcomeText(selectedPuzzle)} Find the best move and explore every branch.</p>
+      <p>${goalOutcomeText(selectedPuzzle)} ${solvePrompt}</p>
     `;
   }
 
@@ -1913,12 +1917,16 @@ function renderPhaseInstruction(
 
   const blundererSide = positionFromFen(selectedPuzzle.start.fen).turn;
   const blundererAdvantage = blundererSide === 'white' ? 'white-advantage' : 'black-advantage';
+  const completionPrefix =
+    selectedPuzzle.tree.lines.length > 1
+      ? 'You solved every branch and found'
+      : 'You found';
   const completion =
     selectedPuzzle.diagnosis === 'balanced'
-      ? 'You solved every branch and found the move that saves the draw.'
+      ? `${completionPrefix} the move that saves the draw.`
       : selectedPuzzle.diagnosis === blundererAdvantage
-        ? 'You solved every branch and found the move that keeps the advantage.'
-        : 'You solved every branch and found the best move.';
+        ? `${completionPrefix} the move that keeps the advantage.`
+        : `${completionPrefix} the best move.`;
   return `<p>${completion}</p>`;
 }
 
