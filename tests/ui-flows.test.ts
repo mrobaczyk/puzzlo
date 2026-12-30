@@ -528,6 +528,151 @@ describe('UI flows', () => {
     await waitFor(() => ground.config.movable.dests.size > 0);
   });
 
+  it('shows only valid Assess buttons, disables them, and reveals Continue after answering', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    const equal = document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!;
+    const losing = document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!;
+    expect(equal).toBeTruthy();
+    expect(losing).toBeTruthy();
+    expect(document.querySelector('[data-diagnosis="black-advantage"]')).toBeNull();
+    expect(equal.disabled).toBe(false);
+    expect(losing.disabled).toBe(false);
+    expect(document.querySelector('#next-phase')).toBeNull();
+    const giveUp = document.querySelector<HTMLButtonElement>('#give-up')!;
+    expect(giveUp).toBeTruthy();
+    expect(giveUp.disabled).toBe(false);
+    losing.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    expect(document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.disabled).toBe(true);
+    expect(
+      document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.disabled,
+    ).toBe(true);
+    expect(document.querySelector('#give-up')).toBeNull();
+  });
+
+  it('shows Give up in Assess, then replaces it with Continue after giving up', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    expect(document.querySelector('#give-up')).toBeNull();
+    expect(
+      [...document.querySelectorAll<HTMLButtonElement>('[data-diagnosis]')].every(
+        (button) => button.disabled,
+      ),
+    ).toBe(true);
+  });
+
+  it('shows outcome buttons only in the second Assess and disables them after answering', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
+    expect(document.querySelectorAll('[data-outcome]')).toHaveLength(0);
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-outcome="draw"]')));
+    const win = document.querySelector<HTMLButtonElement>('[data-outcome="win"]')!;
+    const draw = document.querySelector<HTMLButtonElement>('[data-outcome="draw"]')!;
+    expect(win.textContent).toContain("I'm winning");
+    expect(draw.textContent).toContain('I can draw');
+    expect(win.disabled).toBe(false);
+    expect(draw.disabled).toBe(false);
+    draw.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    const winAfter = document.querySelector<HTMLButtonElement>('[data-outcome="win"]')!;
+    const drawAfter = document.querySelector<HTMLButtonElement>('[data-outcome="draw"]')!;
+    expect(winAfter.disabled).toBe(true);
+    expect(drawAfter.disabled).toBe(true);
+    expect(drawAfter.classList.contains('is-correct')).toBe(true);
+    expect(winAfter.classList.contains('is-correct')).toBe(false);
+  });
+
+  it('shows Retry after a wrong Solve move and restores the position after clicking it', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    expect(document.querySelector('#retry-move')).toBeNull();
+    expect(document.querySelector('#next-phase')).toBeNull();
+    expect(document.querySelector('#use-hint')).toBeTruthy();
+    expect(document.querySelector('#give-up')).toBeTruthy();
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('a7', 'a6');
+    await waitFor(() => Boolean(document.querySelector('#retry-move')));
+    document.querySelector<HTMLButtonElement>('#retry-move')!.click();
+    await waitFor(() => document.querySelector('#retry-move') === null);
+    expect(document.querySelector<HTMLButtonElement>('#next-phase')).toBeNull();
+  });
+
+  it('shows summary actions after completion, returns from analysis, and restarts into Assess', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    expect(document.querySelector('#restart-puzzle')).toBeTruthy();
+    expect(document.querySelector('#analyze-position')).toBeTruthy();
+    expect(document.querySelector('#next-puzzle')).toBeTruthy();
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    expect(document.querySelector('#analysis-back')).toBeTruthy();
+    document.querySelector<HTMLButtonElement>('#analysis-back')!.click();
+    await waitFor(() => document.querySelector('.analysis-panel') === null);
+    expect(document.querySelector('#restart-puzzle')).toBeTruthy();
+    document.querySelector<HTMLButtonElement>('#restart-puzzle')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-diagnosis="white-advantage"]')));
+    expect(document.querySelector('.summary-actions')).toBeNull();
+    expect(document.querySelector('[data-diagnosis="balanced"]')).toBeTruthy();
+  });
+
+  it('disables the hint button after all available hints are used', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const button = document.querySelector<HTMLButtonElement>('#use-hint');
+      if (!button || button.disabled) break;
+      const before = button.textContent;
+      button.click();
+      await waitFor(() => {
+        const current = document.querySelector<HTMLButtonElement>('#use-hint');
+        return Boolean(current && (current.textContent !== before || current.disabled));
+      });
+    }
+    expect(document.querySelector<HTMLButtonElement>('#use-hint')?.disabled).toBe(true);
+    expect(document.querySelectorAll('.hint-message').length).toBeGreaterThan(0);
+  });
+
   it('runs Assess, Blunder, and a second Assess before Solve for a losing start', async () => {
     await boot('http://localhost:3000/?puzzle=I5OkL');
     expect(document.querySelector('.phase-step-label')?.textContent).toBe('Assess');
