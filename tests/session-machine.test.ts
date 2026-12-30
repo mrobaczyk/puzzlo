@@ -224,6 +224,20 @@ describe('extended session', () => {
     expect(nextLineToSolve(puzzle, { ...state, solvedLines: [true, true, true] }, 0)).toBe(-1);
   });
 
+  it('keeps puzzle 133 lines in sequential next-line order', () => {
+    const puzzle = puzzles.find((item) => item.id === 'vUQlu')!;
+    const state = (solvedLines: boolean[], activeLine: number | null): SessionState => ({
+      ...createSession(puzzle),
+      phase: 'tree',
+      diagnosisSolved: true,
+      solvedLines,
+      activeLine,
+    });
+    expect(nextLineToSolve(puzzle, state([true, false, false, false], 0), 0)).toBe(1);
+    expect(nextLineToSolve(puzzle, state([true, true, false, false], 1), 1)).toBe(2);
+    expect(nextLineToSolve(puzzle, state([true, true, true, false], 2), 2)).toBe(3);
+  });
+
   it('starts a branch right at the shared position when the fork is on a solver move', () => {
     const puzzle = puzzles[0]!;
     const branching = {

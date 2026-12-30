@@ -2871,8 +2871,8 @@ const rawPuzzles: Puzzle[] = [
       lines: [
         { id: 'main', moves: ['b3c4', 'a5a4', 'c4c5', 'a6a5', 'c5c4', 'a4a3', 'c4c3', 'a5a4', 'c3c2'] },
         { id: 'branch-2', moves: ['b3c4', 'a5a4', 'c4c5', 'a4a5', 'c5c4'] },
-        { id: 'branch-3', moves: ['b3c4', 'a5b6', 'c4d5', 'a6a5', 'd5e4', 'b6b7', 'e4d5', 'b7b6', 'd5e4', 'b6c7', 'e4d5', 'c7b6', 'd5e4'] },
-        { id: 'branch-4', moves: ['b3c4', 'a5a4', 'c4c5', 'a4b3', 'c5b6', 'b3b4', 'b6a6'] },
+        { id: 'branch-3', moves: ['b3c4', 'a5a4', 'c4c5', 'a4b3', 'c5b6', 'b3b4', 'b6a6'] },
+        { id: 'branch-4', moves: ['b3c4', 'a5b6', 'c4d5', 'a6a5', 'd5e4', 'b6b7', 'e4d5', 'b7b6', 'd5e4', 'b6c7', 'e4d5', 'c7b6', 'd5e4'] },
       ],
     },
     prophylaxisUci: 'a5b6',
