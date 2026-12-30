@@ -635,13 +635,6 @@ h2 {
   line-height: 1.6;
 }
 
-.phase-content > p.solution-notice {
-  padding: 6px 9px;
-  border: 1px solid #51683a;
-  border-radius: 6px;
-  background: #20291d;
-  color: #d6e4c8;
-}
 
 .answer-slot {
   min-height: 32px;

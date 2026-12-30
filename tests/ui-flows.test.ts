@@ -285,8 +285,7 @@ describe('UI flows', () => {
     document.querySelector<HTMLButtonElement>('#previous-move')!.click();
     expect(document.querySelector('.history-notice')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
-    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
-    expect(document.querySelector('#give-up')).toBeNull();
+    await waitFor(() => document.querySelector('#give-up') === null);
     expect(document.querySelector('.history-notice')).toBeNull();
     const before = currentFen();
     document.querySelector<HTMLElement>('[data-move-token="line:0:0"]')!.click();
@@ -827,9 +826,10 @@ describe('UI flows', () => {
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
     expect(document.querySelector('#give-up')).toBeNull();
-    expect(document.querySelector('.solution-notice')?.textContent).toContain(
-      'Correct evaluation:',
-    );
+    expect(
+      document.querySelector('[data-diagnosis="white-advantage"]')?.classList.contains('is-correct'),
+    ).toBe(true);
+    expect(document.querySelector('.solution-notice')).toBeNull();
     expect(
       [...document.querySelectorAll<HTMLButtonElement>('[data-diagnosis]')].every(
         (button) => button.disabled,
@@ -1006,8 +1006,10 @@ describe('UI flows', () => {
       () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
     );
     document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
-    await waitFor(
-      () => document.querySelector('.solution-notice')?.textContent?.includes('Next move:') === true,
+    await waitFor(() =>
+      [...document.querySelectorAll('.hint-message')].some((element) =>
+        element.textContent?.includes('FINAL HINT'),
+      ),
     );
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(
@@ -1018,15 +1020,16 @@ describe('UI flows', () => {
     ).toBe(true);
     expect(
       ground.autoShapes.some(
-        (shape) => shape.orig === 'c6' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(ground.config.movable.dests.size).toBeGreaterThan(0);
     const finalHint = [...document.querySelectorAll('.hint-message')].find((element) =>
       element.textContent?.includes('FINAL HINT'),
     );
-    expect(finalHint?.textContent).toContain('Play the next move:');
+    expect(finalHint?.textContent).toContain('The correct move is');
     expect(finalHint?.textContent).toContain('c6');
+    expect(document.querySelector('.solution-notice')).toBeNull();
     expect(document.querySelector('[data-move-token="line:0:4"]')).toBeNull();
 
     const finalHints = () =>
@@ -1043,11 +1046,15 @@ describe('UI flows', () => {
         document.querySelector('[data-move-token="line:0:0"]')?.classList.contains('is-current') ===
         true,
     );
-    expect(document.querySelector('.solution-notice')).toBeNull();
     expect(
       ground.autoShapes.some(
         (shape) =>
           shape.orig === 'c7' && shape.dest === 'c6' && shape.brush === 'paleBlue',
+      ),
+    ).toBe(false);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
       ),
     ).toBe(false);
     expect(finalHints()).toHaveLength(0);
@@ -1066,8 +1073,10 @@ describe('UI flows', () => {
       () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
     );
     document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
-    await waitFor(
-      () => document.querySelector('.solution-notice')?.textContent?.includes('Next move:') === true,
+    await waitFor(() =>
+      [...document.querySelectorAll('.hint-message')].some((element) =>
+        element.textContent?.includes('FINAL HINT'),
+      ),
     );
     expect(
       ground.autoShapes.some(
@@ -1075,6 +1084,11 @@ describe('UI flows', () => {
           shape.orig === 'c6' && shape.dest === 'd5' && shape.brush === 'paleBlue',
       ),
     ).toBe(true);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(false);
     ground.config.movable.events.after('c6', 'd5');
     await waitFor(
       () =>
@@ -1121,8 +1135,10 @@ describe('UI flows', () => {
       () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
     );
     document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
-    await waitFor(
-      () => document.querySelector('.solution-notice')?.textContent?.includes('Next move:') === true,
+    await waitFor(() =>
+      [...document.querySelectorAll('.hint-message')].some((element) =>
+        element.textContent?.includes('FINAL HINT'),
+      ),
     );
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(
@@ -1132,19 +1148,29 @@ describe('UI flows', () => {
       ),
     ).toBe(true);
     expect(ground.autoShapes.some((shape) => shape.brush === 'red')).toBe(false);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(false);
     expect(ground.config.movable.dests.size).toBeGreaterThan(0);
     expect(document.querySelector('.preventive-button')).toBeTruthy();
     expect(
-      [...document.querySelectorAll('.hint-message')].some((element) =>
+      [...document.querySelectorAll('.hint-message')].find((element) =>
         element.textContent?.includes('FINAL HINT'),
-      ),
-    ).toBe(true);
+      )?.textContent,
+    ).toContain('The correct move is');
 
     ground.config.movable.events.after('e2', 'd2');
     await waitFor(() => Boolean(document.querySelector('.summary-actions')));
     expect(document.querySelector('.phase-content')?.textContent).toContain(
       'You solved every branch and found the move that keeps the advantage.',
     );
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(false);
   });
 
   it('runs Assess, Blunder, and a second Assess before Solve for a losing start', async () => {
@@ -1511,9 +1537,10 @@ describe('UI flows', () => {
 
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
-    expect(document.querySelector('.solution-notice')?.textContent).toContain(
-      'Correct evaluation:',
-    );
+    expect(
+      document.querySelector('[data-diagnosis="white-advantage"]')?.classList.contains('is-correct'),
+    ).toBe(true);
+    expect(document.querySelector('.solution-notice')).toBeNull();
     expect(document.querySelector('#give-up')).toBeNull();
 
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
@@ -1529,11 +1556,11 @@ describe('UI flows', () => {
     const solveFen = currentFen();
     expect(document.querySelector('#give-up')?.textContent).toBe('Show solution');
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
-    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
-    expect(currentFen()).toBe(solveFen);
-    expect(document.querySelector('.phase-content')?.textContent).toContain(
-      'Correct next move:',
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Keep advantage',
     );
+    expect(currentFen()).toBe(solveFen);
+    expect(document.querySelector('.solution-notice')).toBeNull();
     expect(document.querySelector('.phase-step-count')).toBeTruthy();
     expect(document.querySelector('.preventive-button')).toBeNull();
     expect(document.querySelector('#give-up')).toBeNull();
@@ -1569,9 +1596,9 @@ describe('UI flows', () => {
     const preventFen = currentFen();
     expect(document.querySelector('#give-up')?.textContent).toBe('Show solution');
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
-    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
+    await waitFor(() => Boolean(document.querySelector('#finish-puzzle')));
     expect(currentFen()).toBe(preventFen);
-    expect(document.querySelector('.phase-content')?.textContent).toContain('Correct move:');
+    expect(document.querySelector('.solution-notice')).toBeNull();
     expect(document.querySelector('.summary-actions')).toBeNull();
     expect(document.querySelector('#give-up')).toBeNull();
     expect(document.querySelector('#finish-puzzle')?.textContent).toBe('Finish puzzle');
@@ -1630,7 +1657,9 @@ describe('UI flows', () => {
     const ground = harness.grounds[harness.grounds.length - 1]!;
     const before = currentFen();
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
-    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Keep advantage',
+    );
     expect(currentFen()).toBe(before);
     expect(ground.config.movable.dests.size).toBe(0);
     expect(
@@ -1641,9 +1670,9 @@ describe('UI flows', () => {
     ).toBe(true);
     expect(
       ground.autoShapes.some(
-        (shape) => shape.orig === 'd5' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
       ),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       document
         .querySelector('[data-move-token="line:0:2"]')

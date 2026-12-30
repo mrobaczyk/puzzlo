@@ -180,6 +180,7 @@ let lastPlayedTreeToken: MoveTokenRef | undefined;
 let branchMoveArrows: DrawShape[] = [];
 let prophylaxisMoveAttempted = false;
 let nextMoveRevealed = false;
+let nextMoveHintedUci: string | undefined;
 let boardNotice = '';
 let boardNoticeTimer: ReturnType<typeof setTimeout> | undefined;
 interface AnalysisEntry {
@@ -378,19 +379,6 @@ function nextMoveSan(selected: Puzzle, state: SessionState): string | undefined 
   return makeSan(before, move);
 }
 
-function nextMoveGlyph(selected: Puzzle, state: SessionState): BoardGlyph[] | undefined {
-  const moveUci = nextMoveForSession(selected, state);
-  const before = nextMoveBeforePosition(selected, state);
-  if (!moveUci || !before) return undefined;
-  const after = before.clone();
-  try {
-    applyUci(after, moveUci);
-  } catch {
-    return undefined;
-  }
-  return glyphForMove(moveUci, 'correct', after);
-}
-
 function resumedPosition(selected: Puzzle, state: SessionState) {
   if (state.phase === 'diagnosis') {
     return assessmentStage(state) === 'before'
@@ -474,7 +462,7 @@ function resumedGlyph(
     if (assessmentStage(state) === 'before') return undefined;
     return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
-  if (state.solutionRevealed) return nextMoveGlyph(selected, state);
+  if (state.solutionRevealed) return undefined;
   if (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0)) {
     return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
@@ -484,6 +472,21 @@ function resumedGlyph(
   if (state.phase === 'tree' && state.activeLine !== null && state.nextPly % 2 === 1) {
     const move = selected.tree.lines[state.activeLine]?.moves[state.nextPly - 1];
     if (move) return glyphForMove(move, 'correct', displayedPosition);
+  }
+  return undefined;
+}
+
+function glyphForPlayedMove(
+  moveUci: string,
+  positionAfterMove: ReturnType<typeof positionFromFen>,
+  wasHinted: boolean,
+): BoardGlyph[] | undefined {
+  if (!wasHinted) return glyphForMove(moveUci, 'correct', positionAfterMove);
+  if (positionAfterMove.isCheckmate()) {
+    return glyphForMove(moveUci, 'checkmate', positionAfterMove);
+  }
+  if (positionAfterMove.isStalemate()) {
+    return glyphForMove(moveUci, 'stalemate', positionAfterMove);
   }
   return undefined;
 }
@@ -2050,12 +2053,8 @@ function renderPhaseInstruction(
     const stage = assessmentStage(currentSession);
     if (stage === 'before') {
       const sideToMove = before.turn === 'white' ? 'White' : 'Black';
-      const revealedEvaluation = currentSession.diagnosisSolved
-        ? `<p class="solution-notice" role="status">Correct evaluation: <strong>${escapeHtml(diagnosisLabel(selectedPuzzle.diagnosis))}</strong>.</p>`
-        : '';
       return `
         <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position?</p>
-        ${revealedEvaluation}
       `;
     }
     if (stage === 'blunder') {
@@ -2078,22 +2077,9 @@ function renderPhaseInstruction(
       selectedPuzzle.tree.lines.length > 1
         ? 'Find the best move and explore every branch.'
         : 'Find the best move.';
-    const solutionSan = currentSession.solutionRevealed
-      ? nextMoveSan(selectedPuzzle, currentSession)
-      : undefined;
-    const nextMoveSanText =
-      !currentSession.solutionRevealed && nextMoveRevealed
-        ? nextMoveSan(selectedPuzzle, currentSession)
-        : undefined;
-    const revealedSolution = currentSession.solutionRevealed
-      ? `<p class="solution-notice" role="status">Solution revealed.${solutionSan ? ` Correct next move: <strong>${escapeHtml(solutionSan)}</strong>.` : ''}</p>`
-      : nextMoveSanText
-        ? `<p class="solution-notice" role="status">Next move: <strong>${escapeHtml(nextMoveSanText)}</strong>.</p>`
-        : '';
     return `
       <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
       <p>${goalOutcomeText(selectedPuzzle)} ${solvePrompt}</p>
-      ${revealedSolution}
     `;
   }
 
@@ -2113,22 +2099,8 @@ function renderPhaseInstruction(
         : selectedPuzzle.diagnosis === blundererAdvantage
           ? 'Find the move that keeps the advantage.'
           : 'Find the best move.';
-    const solutionSan = currentSession.solutionRevealed
-      ? nextMoveSan(selectedPuzzle, currentSession)
-      : undefined;
-    const nextMoveSanText =
-      !currentSession.solutionRevealed && nextMoveRevealed
-        ? nextMoveSan(selectedPuzzle, currentSession)
-        : undefined;
-    const revealedSolution =
-      currentSession.solutionRevealed && solutionSan
-        ? `<p class="solution-notice" role="status">Correct move: <strong>${escapeHtml(solutionSan)}</strong>.</p>`
-        : nextMoveSanText
-          ? `<p class="solution-notice" role="status">Next move: <strong>${escapeHtml(nextMoveSanText)}</strong>.</p>`
-          : '';
     return `
       <p>You now play <strong>${opponentColor}</strong> - the side that blundered with <strong>${escapeHtml(blunderSan)}</strong>. ${prophylaxisPrompt}</p>
-      ${revealedSolution}
     `;
   }
 
@@ -3063,11 +3035,12 @@ function handleShowNextMove(): void {
   treePreview = undefined;
   historyIndex = null;
   nextMoveRevealed = true;
-  boardGlyph = nextMoveGlyph(puzzle, session);
+  nextMoveHintedUci = moveUci;
+  boardGlyph = undefined;
   hintsCollapsed = false;
   hintEntries = [
     ...hintEntries.filter((entry) => entry.type !== 'nextMove'),
-    { text: `Play the next move: ${san}.`, type: 'nextMove' },
+    { text: `The correct move is ${san}.`, type: 'nextMove' },
   ];
   render();
 }
@@ -3099,7 +3072,7 @@ async function handleGiveUp(): Promise<void> {
     session = giveUpTree(session);
     failedMove = undefined;
     hintEntries = [];
-    boardGlyph = nextMoveGlyph(puzzle, session);
+    boardGlyph = undefined;
     await persistProgress();
     render();
     return;
@@ -3110,7 +3083,7 @@ async function handleGiveUp(): Promise<void> {
     lastMoveUci = puzzle.start.historyUci?.at(-1);
     failedMove = undefined;
     prophylaxisMoveAttempted = false;
-    boardGlyph = nextMoveGlyph(puzzle, session);
+    boardGlyph = undefined;
     hintEntries = [];
     await persistProgress();
     render();
@@ -3131,7 +3104,7 @@ async function handleFinishPuzzle(): Promise<void> {
   position = preventivePosition;
   lastMoveUci = puzzle.prophylaxisUci;
   failedMove = undefined;
-  boardGlyph = glyphForMove(puzzle.prophylaxisUci, 'correct', preventivePosition);
+  boardGlyph = undefined;
   hintEntries = [];
   render();
   await persistProgress();
@@ -3458,6 +3431,7 @@ async function handleBoardMove(
     pendingPromotion ||
     session.solutionRevealed
   ) return;
+  const hintedUci = nextMoveRevealed ? nextMoveHintedUci : undefined;
   treePreview = undefined;
   historyIndex = null;
   keyboardSelected = undefined;
@@ -3545,7 +3519,7 @@ async function handleBoardMove(
     }
 
     applyUci(nextPosition, moveUci);
-    const solverGlyph = glyphForMove(moveUci, 'correct', nextPosition);
+    const solverGlyph = glyphForPlayedMove(moveUci, nextPosition, hintedUci === moveUci);
     session = result.state;
     lastPlayedTreeToken =
       activeLineBeforeMove !== null
@@ -3600,7 +3574,7 @@ async function handleBoardMove(
     applyUci(nextPosition, moveUci);
     position = nextPosition;
     lastMoveUci = moveUci;
-    boardGlyph = glyphForMove(moveUci, 'correct', nextPosition);
+    boardGlyph = glyphForPlayedMove(moveUci, nextPosition, hintedUci === moveUci);
     failedMove = undefined;
     hintEntries = [];
     showFeedback('Puzzle complete. Progress saved locally.', 'success');
