@@ -436,6 +436,48 @@ describe('UI flows', () => {
     await waitFor(() => ground.config.movable.dests.size > 0);
   });
 
+  it('runs Assess, Blunder, and a second Assess before Solve for a losing start', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    expect(document.querySelector('.phase-step-label')?.textContent).toBe('Assess');
+    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(3);
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
+    expect(document.querySelector('.phase-content')?.textContent).toContain('which is a blunder');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('blunder', 0),
+      ),
+    ).toBe(true);
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-outcome="draw"]')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain('What can you get now?');
+    document.querySelector<HTMLButtonElement>('[data-outcome="draw"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    expect(document.querySelector('.phase-content')?.textContent).toContain('You can now draw');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    expect(document.querySelector('.phase-step-label')?.textContent).toBe('Assess');
+    expect(document.querySelector('.phase-content')?.textContent).toContain('You can now draw');
+  });
+
+  it('skips the second Assess for an equal starting position', async () => {
+    const puzzle = puzzles.find((item) => item.diagnosis === 'balanced')!;
+    expect(puzzle.goal).toBe('win');
+    await boot(`http://localhost:3000/?puzzle=${puzzle.id}`);
+    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(2);
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    expect(document.querySelector('[data-outcome]')).toBeNull();
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain('You are now winning');
+  });
+
   it('labels and transitions to the next line with a notice and branch arrow', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();

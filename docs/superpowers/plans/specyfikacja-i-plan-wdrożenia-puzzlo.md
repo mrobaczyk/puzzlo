@@ -50,7 +50,7 @@ Wyliczana statycznie w `precompute_shards.py` na obiekcie `chess.Board` przed `b
 
 ## 3. Przepływ 4 faz trybu `Extended`
 
-1. **Diagnoza (`diagnosis`):** gracz ocenia pozycję przed błędem: remis, przewaga białych lub przewaga czarnych. W kwalifikujących się zadaniach przewaga nie należy do rozwiązującego.
+1. **Diagnoza (`diagnosis`):** gracz ocenia pozycję przed błędem: remis, przewaga białych lub przewaga czarnych. W kwalifikujących się zadaniach przewaga nie należy do rozwiązującego. Gdy start jest przegrywający dla rozwiązującego, po błędzie przeciwnika pojawia się drugi podkrok oceny (czy teraz wygrywa, czy remisuje); dla startu równego wystarcza Assess i blunder.
 2. **Blunder (`blunder`):** animacja błędu z partii (`start.blunderUci`).
 3. **Kara + drzewko (`tree`):** gracz wykonuje ruchy i zamyka wszystkie istotne gałęzie drzewka wariantów.
 4. **Profilaktyka (`prophylaxis`):** cofnięcie do pozycji sprzed błędu — gracz wskazuje lepszy ruch obronny utrzymujący co najmniej równowagę albo przewagę strony broniącej się.
@@ -62,7 +62,7 @@ Wyliczana statycznie w `precompute_shards.py` na obiekcie `chess.Board` przed `b
   * `moveKind` — charakter szukanego ruchu (`capture` / `check` / `capture_check` / `quiet`),
   * `pieceType` — typ i kolor bierki bez pola; pojawia się tylko wtedy, gdy na planszy są co najmniej 2 bierki tego samego koloru i typu, i zawsze przed `piece`,
   * `piece` — podświetlenie pola startowego bierki z UCI,
-  * `goal` — `win` / `draw`; w fazie drzewka dostępny tylko wtedy, gdy przed blundem przewagę miała strona popełniająca błąd (rozwiązujący przegrywał), bo wtedy wynik po blundzie nie jest oczywisty.
+  * `goal` - `win` / `draw`; obecnie wyłączany dynamicznie wszędzie, bo polecenie w fazie Solve po ocenie pozycji podaje wynik, a w Prevent cel jest już w treści.
 * **Faza 4 (obrona):** pula z `prophylaxisHints` (`piece`, `moveKind`; `goal` jest wyłączany dynamicznie, bo polecenie w tej fazie już podaje cel).
 * Nigdy nie zwracaj pustej podpowiedzi; każde kolejne kliknięcie losuje z niewykorzystanej reszty. Stan wykorzystania jest zapisywany w `SessionState` (`hintsUsed`, `positionHintsUsed`, `prophylaxisHintsUsed`, `hintVersion: 5`).
 
@@ -209,7 +209,7 @@ Zrealizowano:
 * Plansza na `@lichess-org/chessground` 10.5.0 z glifami SVG Lichess: `??`, `✓`, `✗`, `#` mata, niebieska kłódka pata (glif pata lokowany na polu króla w patie). Współrzędne w planszy, last-move/check/legal-dest, strzałki/kółka, stosowanie glifów jak na Lichessie.
 * Pełny przepływ 3 faz (`Assess` → `Solve` → `Save draw` / `Keep advantage`, z etykietą `Prevent` przed wynikiem oceny), statyczne paski postępu, historia partii i drzewko wariantów, otwieranie zadania przez `?puzzle=<id>` lub `?puzzle=<number>`, linki Lichess do `https://lichess.org/training/<id>` (dla zadań ręcznych do analizy pozycji).
 * Analiza po ukończeniu/oddaniu zadania: Stockfish WASM (`stockfish.js` 10.0.2, GPL-3.0) z 3 liniami PV, eval gauge przy planszy, strzałkami Lichess, nawigacją po historii (w tym ruchach z zadania), `+` uruchamiającym `go infinite` do zatrzymania `Stop`, przyciskami pokazywanymi naprzemiennie i etykietą `depth`.
-* Podpowiedzi: `themes`, `moveKind`, `piece`, `goal` (bez `treeShape`), bez powtórek; sesje i postęp w IndexedDB; workflow GitHub Pages.
+* Podpowiedzi: `themes`, `moveKind`, `pieceType`, `piece` (`goal` wyłączany dynamicznie, `treeShape` usunięta), bez powtórek; sesje i postęp w IndexedDB; workflow GitHub Pages.
 
 Pozostało do wdrożenia:
 1. Pełny interfejs filtrów (`filterPuzzles`: rating, goal, motywy AND/OR, `excludeCompleted`), presety oraz eksport/import JSON (`merge` / `replace`) z `ProgressStore`.

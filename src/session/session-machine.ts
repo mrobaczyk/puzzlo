@@ -3,11 +3,14 @@ import type { Key } from '@lichess-org/chessground/types';
 import { createHint, isHintAvailable } from './hints';
 
 export type SessionPhase = 'diagnosis' | 'tree' | 'prophylaxis' | 'complete' | 'given-up';
+export type AssessmentStage = 'before' | 'blunder' | 'outcome' | 'outcome-done';
 
 export interface SessionState {
   phase: SessionPhase;
   diagnosisAttempts: number;
   diagnosisSolved?: boolean;
+  assessmentStage?: AssessmentStage;
+  outcomeAttempts?: number;
   mistakes: number;
   solvedLines: boolean[];
   activeLine: number | null;
@@ -33,6 +36,8 @@ export function createSession(puzzle: Puzzle): SessionState {
     phase: 'diagnosis',
     diagnosisAttempts: 0,
     diagnosisSolved: false,
+    assessmentStage: 'before',
+    outcomeAttempts: 0,
     mistakes: 0,
     solvedLines: puzzle.tree.lines.map(() => false),
     activeLine: null,

@@ -129,11 +129,8 @@ export function isHintAvailable(
         hinted.position.board.pieces(hinted.piece.color, hinted.piece.role).size() > 1,
     );
   }
-  if (type !== 'goal') return true;
-  if (state.phase !== 'tree') return false;
-  const blunderer = positionFromFen(puzzle.start.fen).turn;
-  const losingDiagnosis = blunderer === 'white' ? 'white-advantage' : 'black-advantage';
-  return puzzle.diagnosis === losingDiagnosis;
+  if (type === 'goal') return false;
+  return true;
 }
 
 export function createHint(puzzle: Puzzle, state: SessionState, type: HintType): GeneratedHint {

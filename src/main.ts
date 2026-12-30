@@ -43,6 +43,7 @@ import {
   useHint,
   usedHintCount,
   availableHintCount,
+  type AssessmentStage,
   type SessionState,
 } from './session/session-machine';
 import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
@@ -127,7 +128,10 @@ let failedMove:
     }
   | undefined;
 let boardGlyph: BoardGlyph[] | undefined;
-let diagnosisFeedback: { answer: Diagnosis; correct: boolean } | undefined;
+type AssessmentFeedback =
+  | { kind: 'diagnosis'; answer: Diagnosis; correct: boolean }
+  | { kind: 'outcome'; answer: 'win' | 'draw'; correct: boolean };
+let diagnosisFeedback: AssessmentFeedback | undefined;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
 const GAME_HISTORY_SHORT_LIMIT = 20;
@@ -287,6 +291,23 @@ function solvingSide(): 'white' | 'black' {
   return opposite(positionFromFen(puzzle.start.fen).turn);
 }
 
+function assessmentStage(state: SessionState): AssessmentStage {
+  return state.assessmentStage ?? 'before';
+}
+
+function solverWasLosingBeforeBlunder(selectedPuzzle: Puzzle): boolean {
+  const blunderer = positionFromFen(selectedPuzzle.start.fen).turn;
+  const blundererAdvantage =
+    blunderer === 'white' ? 'white-advantage' : 'black-advantage';
+  return selectedPuzzle.diagnosis === blundererAdvantage;
+}
+
+function goalOutcomeText(selectedPuzzle: Puzzle): string {
+  return selectedPuzzle.goal === 'draw'
+    ? 'You can now <strong>draw</strong>.'
+    : 'You are now <strong>winning</strong>.';
+}
+
 function positionAfterBlunderFor(selected: Puzzle) {
   const next = positionFromFen(selected.start.fen);
   applyUci(next, selected.start.blunderUci);
@@ -299,6 +320,11 @@ function positionAfterBlunder() {
 }
 
 function resumedPosition(selected: Puzzle, state: SessionState) {
+  if (state.phase === 'diagnosis') {
+    return assessmentStage(state) === 'before'
+      ? positionFromFen(selected.start.fen)
+      : positionAfterBlunderFor(selected);
+  }
   if (state.phase === 'tree') {
     const afterBlunder = positionAfterBlunderFor(selected);
     if (state.activeLine === null) return afterBlunder;
@@ -314,7 +340,11 @@ function resumedPosition(selected: Puzzle, state: SessionState) {
 }
 
 function lastMoveForSession(selected: Puzzle, state: SessionState): string | undefined {
-  if (state.phase === 'diagnosis') return selected.start.historyUci?.at(-1);
+  if (state.phase === 'diagnosis') {
+    return assessmentStage(state) === 'before'
+      ? selected.start.historyUci?.at(-1)
+      : selected.start.blunderUci;
+  }
   if (state.phase === 'tree') {
     if (state.activeLine === null || state.nextPly === 0) return selected.start.blunderUci;
     const line = selected.tree.lines[state.activeLine];
@@ -368,6 +398,10 @@ function resumedGlyph(
   state: SessionState,
   displayedPosition: ReturnType<typeof positionFromFen>,
 ): BoardGlyph[] | undefined {
+  if (state.phase === 'diagnosis') {
+    if (assessmentStage(state) === 'before') return undefined;
+    return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
+  }
   if (state.phase === 'tree' && (state.activeLine === null || state.nextPly === 0)) {
     return glyphForMove(selected.start.blunderUci, 'blunder', displayedPosition);
   }
@@ -1645,31 +1679,75 @@ function renderMoveTree(
 
 function renderBoardAnswers(currentSession: SessionState | undefined): string {
   if (!puzzle || !currentSession || currentSession.phase !== 'diagnosis') return '';
-  const solved = Boolean(currentSession.diagnosisSolved);
-  const answerButton = (answer: Diagnosis, label: string) => {
-    const isCorrect = (solved && answer === puzzle!.diagnosis) ||
-      (diagnosisFeedback?.answer === answer && diagnosisFeedback.correct);
-    const isIncorrect = diagnosisFeedback?.answer === answer && !diagnosisFeedback.correct;
-    const marker = isIncorrect
-      ? glyphMarkup('incorrect')
-      : isCorrect
-        ? glyphMarkup('correct')
-        : '';
-    const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
-    return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
-  };
-  const playerSide = solvingSide();
-  const losingAnswer: Diagnosis = playerSide === 'white' ? 'black-advantage' : 'white-advantage';
-  return `<div class="answer-grid">
-    ${answerButton('balanced', "It's equal")}
-    ${answerButton(losingAnswer, "I'm losing")}
-  </div>`;
+  const stage = assessmentStage(currentSession);
+  if (stage === 'before') {
+    const solved = Boolean(currentSession.diagnosisSolved);
+    const feedback =
+      diagnosisFeedback?.kind === 'diagnosis' ? diagnosisFeedback : undefined;
+    const answerButton = (answer: Diagnosis, label: string) => {
+      const isCorrect = (solved && answer === puzzle!.diagnosis) ||
+        (feedback?.answer === answer && feedback.correct);
+      const isIncorrect = feedback?.answer === answer && !feedback.correct;
+      const marker = isIncorrect
+        ? glyphMarkup('incorrect')
+        : isCorrect
+          ? glyphMarkup('correct')
+          : '';
+      const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
+      return `<button class="${classes}" data-diagnosis="${answer}" ${solved ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
+    };
+    const playerSide = solvingSide();
+    const losingAnswer: Diagnosis =
+      playerSide === 'white' ? 'black-advantage' : 'white-advantage';
+    return `<div class="answer-grid">
+      ${answerButton('balanced', "It's equal")}
+      ${answerButton(losingAnswer, "I'm losing")}
+    </div>`;
+  }
+  if (stage === 'outcome' || stage === 'outcome-done') {
+    const assessed = stage === 'outcome-done';
+    const expected = puzzle.goal;
+    const feedback = diagnosisFeedback?.kind === 'outcome' ? diagnosisFeedback : undefined;
+    const answerButton = (answer: 'win' | 'draw', label: string) => {
+      const isCorrect =
+        (assessed && answer === expected) ||
+        (feedback?.answer === answer && feedback.correct);
+      const isIncorrect = feedback?.answer === answer && !feedback.correct;
+      const marker = isIncorrect
+        ? glyphMarkup('incorrect')
+        : isCorrect
+          ? glyphMarkup('correct')
+          : '';
+      const classes = `secondary-button${isCorrect ? ' is-correct' : ''}${isIncorrect ? ' is-incorrect' : ''}`;
+      return `<button class="${classes}" data-outcome="${answer}" ${assessed ? 'disabled' : ''}><span>${label}</span>${marker}</button>`;
+    };
+    return `<div class="answer-grid">
+      ${answerButton('win', "I'm winning")}
+      ${answerButton('draw', 'I can draw')}
+    </div>`;
+  }
+  return '';
 }
 
 function renderNextButton(): string {
   if (!puzzle || !session) return '';
-  if (session.phase === 'diagnosis' && session.diagnosisSolved) {
-    return '<button class="primary-button" id="next-phase">Continue to Solve</button>';
+  if (session.phase === 'diagnosis') {
+    const stage = assessmentStage(session);
+    if (stage === 'before') {
+      return session.diagnosisSolved
+        ? '<button class="primary-button" id="next-phase">Continue to Blunder</button>'
+        : '';
+    }
+    if (stage === 'blunder') {
+      const label = solverWasLosingBeforeBlunder(puzzle)
+        ? 'Continue to Assess'
+        : 'Continue to Solve';
+      return `<button class="primary-button" id="next-phase">${label}</button>`;
+    }
+    if (stage === 'outcome-done') {
+      return '<button class="primary-button" id="next-phase">Continue to Solve</button>';
+    }
+    return '';
   }
   if (session.phase === 'tree' && session.activeLine === null) {
     const allSolved = session.solvedLines.every((solved) => solved);
@@ -1712,15 +1790,6 @@ function renderBoardActions(): string {
   return actions.join('');
 }
 
-function assessmentLabel(diagnosis: Diagnosis): string {
-  if (diagnosis === 'balanced') return 'equal';
-  const playerSide = solvingSide();
-  const playerWinning =
-    (playerSide === 'white' && diagnosis === 'white-advantage') ||
-    (playerSide === 'black' && diagnosis === 'black-advantage');
-  return playerWinning ? 'winning' : 'losing';
-}
-
 function prophylaxisPhaseLabel(selectedPuzzle: Puzzle): string {
   if (selectedPuzzle.diagnosis === 'balanced') return 'Save draw';
   const blundererSide = positionFromFen(selectedPuzzle.start.fen).turn;
@@ -1737,11 +1806,25 @@ function renderPhaseInstruction(
   if (!selectedPuzzle || !currentSession) return '<p>Select a puzzle to begin.</p>';
 
   if (currentSession.phase === 'diagnosis') {
-    const sideToMove =
-      positionFromFen(selectedPuzzle.start.fen).turn === 'white' ? 'White' : 'Black';
-    return `
-      <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position?</p>
-    `;
+    const before = positionFromFen(selectedPuzzle.start.fen);
+    const blunderMove = parseUci(selectedPuzzle.start.blunderUci);
+    const blunderSan = blunderMove
+      ? makeSan(before, blunderMove)
+      : selectedPuzzle.start.blunderUci;
+    const stage = assessmentStage(currentSession);
+    if (stage === 'before') {
+      const sideToMove = before.turn === 'white' ? 'White' : 'Black';
+      return `
+        <p>It's <strong>${sideToMove}</strong> to move. How would you evaluate the position?</p>
+      `;
+    }
+    if (stage === 'blunder') {
+      return `<p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>`;
+    }
+    if (stage === 'outcome') {
+      return `<p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder. What can you get now?</p>`;
+    }
+    return `<p>${goalOutcomeText(selectedPuzzle)}</p>`;
   }
 
   if (currentSession.phase === 'tree') {
@@ -1751,10 +1834,9 @@ function renderPhaseInstruction(
       ? makeSan(before, blunderMove)
       : selectedPuzzle.start.blunderUci;
     const playerColor = solvingSide() === 'white' ? 'White' : 'Black';
-    const assessment = assessmentLabel(selectedPuzzle.diagnosis);
     return `
       <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
-      <p>Before the blunder you were <strong>${assessment}</strong>. Find the best move and explore every branch.</p>
+      <p>${goalOutcomeText(selectedPuzzle)} Find the best move and explore every branch.</p>
     `;
   }
 
@@ -1797,8 +1879,18 @@ function renderPhaseTree(
   if (!selectedPuzzle || !currentSession) return '';
   if (currentSession.phase === 'diagnosis') {
     const historyLine = renderGameHistoryLine(selectedPuzzle, currentToken);
+    if (assessmentStage(currentSession) === 'before') {
+      return `<section class="move-tree" aria-label="Move tree">
+        ${historyLine || '<p class="move-tree-empty">Game moves will appear here when available.</p>'}
+      </section>`;
+    }
     return `<section class="move-tree" aria-label="Move tree">
-      ${historyLine || '<p class="move-tree-empty">Game moves will appear here when available.</p>'}
+      ${historyLine}
+      <div class="branch-list move-tree-root-list">
+        <div class="branch-fork">
+          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle, currentToken)}</div>
+        </div>
+      </div>
     </section>`;
   }
   const revealAll = currentSession.phase === 'complete' || currentSession.phase === 'given-up';
@@ -1880,22 +1972,38 @@ function renderPhaseSteps(
             currentSession.phase === 'tree' && currentSession.activeLine === lineIndex,
         }))
       : [];
+  const assessStepCount =
+    selectedPuzzle
+      ? solverWasLosingBeforeBlunder(selectedPuzzle)
+        ? 3
+        : 2
+      : 0;
+  const assessStage = assessmentStage(currentSession);
+  const activeAssessSubstep =
+    assessStage === 'before'
+      ? 0
+      : assessStage === 'blunder'
+        ? 1
+        : assessStage === 'outcome'
+          ? 2
+          : assessStepCount;
+  const evaluateSubsteps =
+    selectedPuzzle && currentSession.phase === 'diagnosis'
+      ? Array.from({ length: assessStepCount }, (_, index) => ({
+          done: index < activeAssessSubstep,
+          current: index === activeAssessSubstep,
+        }))
+      : [];
   return `
     <ol class="phase-steps${complete ? ' is-complete' : ''}" aria-label="${complete ? 'Puzzle complete' : 'Puzzle phases'}">
       ${PHASE_STEPS.map((step, index) => {
         const current = index === activeIndex;
         const done = index < activeIndex;
         const classes = `phase-step${current ? ' is-current' : done ? ' is-done' : ''}`;
-        const assessmentResult =
-          index === 0 && selectedPuzzle
-            ? assessmentLabel(selectedPuzzle.diagnosis)
-            : '';
         const label =
-          showAssessment && assessmentResult
-            ? `Assess: ${assessmentResult[0]!.toUpperCase()}${assessmentResult.slice(1)}`
-            : showAssessment && index === 2 && selectedPuzzle
-              ? prophylaxisPhaseLabel(selectedPuzzle)
-              : step.label;
+          showAssessment && index === 2 && selectedPuzzle
+            ? prophylaxisPhaseLabel(selectedPuzzle)
+            : step.label;
         const counter =
           index === 1 && lineCounter
             ? ` <span class="phase-step-count" aria-label="Line ${lineCounter.current} of ${lineCounter.total}">${lineCounter.current}/${lineCounter.total}</span>`
@@ -1905,14 +2013,21 @@ function renderPhaseSteps(
             ? `${step.description} (line ${lineCounter.current} of ${lineCounter.total})`
             : step.description;
         const bar =
-          index === 1 && solveSegments.length > 0
-            ? `<span class="phase-step-bar phase-step-bar-lines" aria-hidden="true">${solveSegments
+          index === 0 && evaluateSubsteps.length > 0
+            ? `<span class="phase-step-bar phase-step-bar-lines" aria-hidden="true">${evaluateSubsteps
                 .map(
                   (segment) =>
-                    `<span class="phase-step-line${segment.solved ? ' is-done' : ''}${segment.current ? ' is-current' : ''}"></span>`,
+                    `<span class="phase-step-line${segment.done ? ' is-done' : ''}${segment.current ? ' is-current' : ''}"></span>`,
                 )
                 .join('')}</span>`
-            : '<span class="phase-step-bar" aria-hidden="true"></span>';
+            : index === 1 && solveSegments.length > 0
+              ? `<span class="phase-step-bar phase-step-bar-lines" aria-hidden="true">${solveSegments
+                  .map(
+                    (segment) =>
+                      `<span class="phase-step-line${segment.solved ? ' is-done' : ''}${segment.current ? ' is-current' : ''}"></span>`,
+                  )
+                  .join('')}</span>`
+              : '<span class="phase-step-bar" aria-hidden="true"></span>';
         return `<li class="${classes}"${current ? ' aria-current="step"' : ''} title="${description}">
           ${bar}
           <span class="phase-step-label">${label}${counter}</span>
@@ -2391,6 +2506,13 @@ function bindEvents(): void {
       );
     });
   }
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-outcome]')) {
+    button.addEventListener('click', () => {
+      void handleOutcome(button.dataset.outcome as 'win' | 'draw').catch((error: unknown) =>
+        reportError('Could not save your answer', error),
+      );
+    });
+  }
 
 
   const hintHistory = document.querySelector<HTMLDetailsElement>('.hint-history');
@@ -2624,16 +2746,17 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
     !puzzle ||
     !session ||
     session.phase !== 'diagnosis' ||
+    assessmentStage(session) !== 'before' ||
     session.diagnosisSolved
   ) return;
   treePreview = undefined;
   const previousPhase = session.phase;
   const next = answerDiagnosis(session, answer, puzzle.diagnosis);
   const correct = Boolean(next.diagnosisSolved);
-  diagnosisFeedback = { answer, correct };
+  diagnosisFeedback = { kind: 'diagnosis', answer, correct };
   showFeedback(
     correct
-      ? 'Correct. Continue to the puzzle.'
+      ? 'Correct. Continue to the blunder.'
       : `Incorrect. Correct answer: ${diagnosisLabel(puzzle.diagnosis)}.`,
     correct ? 'success' : 'error',
   );
@@ -2642,25 +2765,92 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
   await persistAction(previousPhase, correct);
 }
 
+async function handleOutcome(answer: 'win' | 'draw'): Promise<void> {
+  if (
+    !puzzle ||
+    !session ||
+    session.phase !== 'diagnosis' ||
+    assessmentStage(session) !== 'outcome'
+  ) return;
+  treePreview = undefined;
+  const previousPhase = session.phase;
+  const expected = puzzle.goal;
+  const correct = answer === expected;
+  diagnosisFeedback = { kind: 'outcome', answer, correct };
+  showFeedback(
+    correct
+      ? 'Correct. Continue to Solve.'
+      : `Incorrect. Correct answer: ${expected === 'win' ? "You're winning." : 'You can draw.'}`,
+    correct ? 'success' : 'error',
+  );
+  session = {
+    ...session,
+    assessmentStage: 'outcome-done',
+    outcomeAttempts: (session.outcomeAttempts ?? 0) + (correct ? 0 : 1),
+  };
+  render();
+  await persistAction(previousPhase, correct);
+}
+
 async function handleNextPhase(): Promise<void> {
   if (!puzzle || !session) return;
   treePreview = undefined;
-  if (session.phase === 'diagnosis' && session.diagnosisSolved) {
-    session = startTree(session);
+  if (session.phase === 'diagnosis') {
+    const stage = assessmentStage(session);
     const afterBlunder = positionAfterBlunder();
-    position = afterBlunder;
-    lastMoveUci = puzzle.start.blunderUci;
-    failedMove = undefined;
-    boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
-    diagnosisFeedback = undefined;
-    hintEntries = [];
-    showFeedback('', 'neutral');
-    try {
-      await persistProgress();
-    } catch (error) {
-      reportError('Could not save progress', error);
+    const enterSolve = async () => {
+      session = startTree(session!);
+      position = afterBlunder;
+      lastMoveUci = puzzle!.start.blunderUci;
+      failedMove = undefined;
+      boardGlyph = glyphForMove(puzzle!.start.blunderUci, 'blunder', afterBlunder);
+      diagnosisFeedback = undefined;
+      hintEntries = [];
+      showFeedback('', 'neutral');
+      try {
+        await persistProgress();
+      } catch (error) {
+        reportError('Could not save progress', error);
+      }
+      render();
+    };
+    if (stage === 'before') {
+      if (!session.diagnosisSolved) return;
+      session = { ...session, assessmentStage: 'blunder' };
+      position = afterBlunder;
+      lastMoveUci = puzzle.start.blunderUci;
+      failedMove = undefined;
+      boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
+      diagnosisFeedback = undefined;
+      hintEntries = [];
+      showFeedback('', 'neutral');
+      try {
+        await persistProgress();
+      } catch (error) {
+        reportError('Could not save progress', error);
+      }
+      render();
+      return;
     }
-    render();
+    if (stage === 'blunder') {
+      if (solverWasLosingBeforeBlunder(puzzle)) {
+        session = { ...session, assessmentStage: 'outcome' };
+        diagnosisFeedback = undefined;
+        try {
+          await persistProgress();
+        } catch (error) {
+          reportError('Could not save progress', error);
+        }
+        render();
+        return;
+      }
+      await enterSolve();
+      return;
+    }
+    if (stage === 'outcome-done') {
+      await enterSolve();
+      return;
+    }
     return;
   }
   if (session.phase === 'tree' && session.activeLine === null) {

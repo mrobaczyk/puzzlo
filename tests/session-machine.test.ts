@@ -272,7 +272,7 @@ describe('extended session', () => {
     }
   });
 
-  it('offers the goal hint in the tree only when the solver was losing before the blunder', () => {
+  it('does not offer the goal hint in the tree because the instruction states the outcome', () => {
     const balanced = puzzles.find((item) => item.diagnosis === 'balanced')!;
     const balancedState: SessionState = {
       ...createSession(balanced),
@@ -298,7 +298,7 @@ describe('extended session', () => {
       activeLine: 0,
       nextPly: 0,
     };
-    expect(availableHintCount(losing, losingState)).toBe(losing.hints.length - 1);
+    expect(availableHintCount(losing, losingState)).toBeLessThan(losing.hints.length);
     let losingStateRun = losingState;
     const losingTypes: Array<string | undefined> = [];
     for (;;) {
@@ -307,7 +307,7 @@ describe('extended session', () => {
       losingTypes.push(result.hintType);
       losingStateRun = result.state;
     }
-    expect(losingTypes).toContain('goal');
+    expect(losingTypes).not.toContain('goal');
   });
 
   it('offers pieceType only when multiple pieces share the type and comes before piece', () => {
@@ -409,7 +409,7 @@ describe('extended session', () => {
       state = hint.state;
       hint = useHint(state, puzzle);
     }
-    expect(state.hintsUsed).toHaveLength(2);
+    expect(state.hintsUsed).toHaveLength(1);
     expect(state.positionHintsUsed).toHaveLength(2);
     expect(state.hintsUsed.every((index) => hintScope(puzzle.hints[index]!) === 'global')).toBe(true);
     expect(

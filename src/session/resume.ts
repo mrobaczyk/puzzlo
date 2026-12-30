@@ -23,6 +23,13 @@ const VALID_PHASES = new Set<SessionPhase>([
   'given-up',
 ]);
 
+const VALID_ASSESSMENT_STAGES = new Set([
+  'before',
+  'blunder',
+  'outcome',
+  'outcome-done',
+]);
+
 function isInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value);
 }
@@ -79,6 +86,18 @@ export function puzzleFingerprint(puzzle: Puzzle): string {
 export function sessionIsCompatible(puzzle: Puzzle, state: SessionState): boolean {
   if (!state || typeof state !== 'object') return false;
   if (!VALID_PHASES.has(state.phase)) return false;
+  if (
+    state.assessmentStage !== undefined &&
+    !VALID_ASSESSMENT_STAGES.has(state.assessmentStage)
+  ) {
+    return false;
+  }
+  if (
+    state.outcomeAttempts !== undefined &&
+    (!isInteger(state.outcomeAttempts) || state.outcomeAttempts < 0)
+  ) {
+    return false;
+  }
   if (!Array.isArray(state.solvedLines) || state.solvedLines.length !== puzzle.tree.lines.length) {
     return false;
   }
