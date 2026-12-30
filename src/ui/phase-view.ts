@@ -184,25 +184,29 @@ export function renderBoardActions(
     if (!allSolved && currentSession.activeLine !== null) {
       const usedHints = usedHintCount(currentSession, selectedPuzzle);
       const totalHints = availableHintCount(selectedPuzzle, currentSession);
-      const hintsExhausted = usedHints >= totalHints;
-      actions.push(`<button class="secondary-button" id="use-hint" ${hintsExhausted ? 'disabled' : ''}>
-        Hint (${usedHints}/${totalHints})
-      </button>`);
-      actions.push(
-        `<button class="secondary-button" id="show-next-move" ${hintsExhausted && !failedMove ? '' : 'disabled'}${!hintsExhausted ? ' title="Use all hints first"' : ''}>Show next move</button>`,
-      );
+      if (usedHints >= totalHints) {
+        actions.push(
+          `<button class="secondary-button" id="show-next-move" ${failedMove ? 'disabled' : ''}>Show correct move</button>`,
+        );
+      } else {
+        actions.push(`<button class="secondary-button" id="use-hint">
+          Hint (${usedHints}/${totalHints})
+        </button>`);
+      }
     }
     actions.push(giveUpButton);
   } else if (currentSession.phase === 'prophylaxis') {
     const usedHints = usedHintCount(currentSession, selectedPuzzle);
     const totalHints = availableHintCount(selectedPuzzle, currentSession);
-    const hintsExhausted = usedHints >= totalHints;
-    actions.push(`<button class="secondary-button" id="use-hint" ${hintsExhausted ? 'disabled' : ''}>
-      Hint (${usedHints}/${totalHints})
-    </button>`);
-    actions.push(
-      `<button class="secondary-button" id="show-next-move" ${hintsExhausted && !failedMove ? '' : 'disabled'}${!hintsExhausted ? ' title="Use all hints first"' : ''}>Show next move</button>`,
-    );
+    if (usedHints >= totalHints) {
+      actions.push(
+        `<button class="secondary-button" id="show-next-move" ${failedMove ? 'disabled' : ''}>Show correct move</button>`,
+      );
+    } else {
+      actions.push(`<button class="secondary-button" id="use-hint">
+        Hint (${usedHints}/${totalHints})
+      </button>`);
+    }
     actions.push(giveUpButton);
   }
   return actions.join('');

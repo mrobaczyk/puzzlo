@@ -967,14 +967,16 @@ describe('UI flows', () => {
       button.click();
       await waitFor(() => {
         const current = document.querySelector<HTMLButtonElement>('#use-hint');
-        return Boolean(current && (current.textContent !== before || current.disabled));
+        if (!current) return Boolean(document.querySelector('#show-next-move'));
+        return current.textContent !== before || current.disabled;
       });
     }
-    expect(document.querySelector<HTMLButtonElement>('#use-hint')?.disabled).toBe(true);
+    expect(document.querySelector('#use-hint')).toBeNull();
+    expect(document.querySelector('#show-next-move')?.textContent).toBe('Show correct move');
     expect(document.querySelectorAll('.hint-message').length).toBeGreaterThan(0);
   });
 
-  it('shows the next move as a final hint after all hints and keeps the board playable', async () => {
+  it('replaces Hint with Show correct move after all hints and keeps the board playable', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
     const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
@@ -995,7 +997,8 @@ describe('UI flows', () => {
       puzzleFingerprint: puzzleFingerprint(puzzle),
     });
     await boot('http://localhost:3000/?puzzle=Rh3aa');
-    expect(document.querySelector<HTMLButtonElement>('#show-next-move')!.disabled).toBe(true);
+    expect(document.querySelector('#show-next-move')).toBeNull();
+    expect(document.querySelector('#use-hint')).toBeTruthy();
     for (let attempt = 0; attempt < 8; attempt++) {
       const button = document.querySelector<HTMLButtonElement>('#use-hint');
       if (!button || button.disabled) break;
@@ -1003,16 +1006,19 @@ describe('UI flows', () => {
       button.click();
       await waitFor(() => {
         const current = document.querySelector<HTMLButtonElement>('#use-hint');
-        return Boolean(current && (current.textContent !== before || current.disabled));
+        if (!current) return Boolean(document.querySelector('#show-next-move'));
+        return current.textContent !== before || current.disabled;
       });
     }
     await waitFor(
       () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
     );
+    expect(document.querySelector('#use-hint')).toBeNull();
+    expect(document.querySelector('#show-next-move')?.textContent).toBe('Show correct move');
     document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
     await waitFor(() =>
       [...document.querySelectorAll('.hint-message')].some((element) =>
-        element.textContent?.includes('FINAL HINT'),
+        element.textContent?.includes('CORRECT MOVE'),
       ),
     );
     const ground = harness.grounds[harness.grounds.length - 1]!;
@@ -1029,7 +1035,7 @@ describe('UI flows', () => {
     ).toBe(false);
     expect(ground.config.movable.dests.size).toBeGreaterThan(0);
     const finalHint = [...document.querySelectorAll('.hint-message')].find((element) =>
-      element.textContent?.includes('FINAL HINT'),
+      element.textContent?.includes('CORRECT MOVE'),
     );
     expect(finalHint?.textContent).toContain('The correct move is');
     expect(finalHint?.textContent).toContain('c6');
@@ -1038,9 +1044,11 @@ describe('UI flows', () => {
 
     const finalHints = () =>
       [...document.querySelectorAll('.hint-type')].filter(
-        (element) => element.textContent === 'FINAL HINT',
+        (element) => element.textContent === 'CORRECT MOVE',
       );
     expect(finalHints()).toHaveLength(1);
+    expect(document.querySelector('#use-hint')).toBeNull();
+    expect(document.querySelector('#show-next-move')?.textContent).toBe('Show correct move');
     document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
     expect(finalHints()).toHaveLength(1);
 
@@ -1070,16 +1078,19 @@ describe('UI flows', () => {
       button.click();
       await waitFor(() => {
         const current = document.querySelector<HTMLButtonElement>('#use-hint');
-        return Boolean(current && (current.textContent !== before || current.disabled));
+        if (!current) return Boolean(document.querySelector('#show-next-move'));
+        return current.textContent !== before || current.disabled;
       });
     }
     await waitFor(
       () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
     );
+    expect(document.querySelector('#use-hint')).toBeNull();
+    expect(document.querySelector('#show-next-move')?.textContent).toBe('Show correct move');
     document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
     await waitFor(() =>
       [...document.querySelectorAll('.hint-message')].some((element) =>
-        element.textContent?.includes('FINAL HINT'),
+        element.textContent?.includes('CORRECT MOVE'),
       ),
     );
     expect(
@@ -1101,7 +1112,7 @@ describe('UI flows', () => {
     );
   });
 
-  it('shows the Preventive move as a final hint and still lets the player play it', async () => {
+  it('shows the Preventive correct move after hints and still lets the player play it', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
     const puzzle = puzzles.find((item) => item.id === 'I5OkL')!;
@@ -1124,7 +1135,8 @@ describe('UI flows', () => {
       puzzleFingerprint: puzzleFingerprint(puzzle),
     });
     await boot('http://localhost:3000/?puzzle=I5OkL');
-    expect(document.querySelector<HTMLButtonElement>('#show-next-move')!.disabled).toBe(true);
+    expect(document.querySelector('#show-next-move')).toBeNull();
+    expect(document.querySelector('#use-hint')).toBeTruthy();
     for (let attempt = 0; attempt < 8; attempt++) {
       const button = document.querySelector<HTMLButtonElement>('#use-hint');
       if (!button || button.disabled) break;
@@ -1132,16 +1144,19 @@ describe('UI flows', () => {
       button.click();
       await waitFor(() => {
         const current = document.querySelector<HTMLButtonElement>('#use-hint');
-        return Boolean(current && (current.textContent !== before || current.disabled));
+        if (!current) return Boolean(document.querySelector('#show-next-move'));
+        return current.textContent !== before || current.disabled;
       });
     }
     await waitFor(
       () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
     );
+    expect(document.querySelector('#use-hint')).toBeNull();
+    expect(document.querySelector('#show-next-move')?.textContent).toBe('Show correct move');
     document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
     await waitFor(() =>
       [...document.querySelectorAll('.hint-message')].some((element) =>
-        element.textContent?.includes('FINAL HINT'),
+        element.textContent?.includes('CORRECT MOVE'),
       ),
     );
     const ground = harness.grounds[harness.grounds.length - 1]!;
@@ -1161,7 +1176,7 @@ describe('UI flows', () => {
     expect(document.querySelector('.preventive-button')).toBeTruthy();
     expect(
       [...document.querySelectorAll('.hint-message')].find((element) =>
-        element.textContent?.includes('FINAL HINT'),
+        element.textContent?.includes('CORRECT MOVE'),
       )?.textContent,
     ).toContain('The correct move is');
 

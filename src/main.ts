@@ -232,7 +232,7 @@ const HINT_TYPE_LABELS: Record<HintType, string> = {
   moveKind: 'TYPE',
   pieceType: 'PIECE TYPE',
   piece: 'PIECE',
-  nextMove: 'FINAL HINT',
+  nextMove: 'CORRECT MOVE',
 };
 
 const PROMOTION_OPTIONS = [
