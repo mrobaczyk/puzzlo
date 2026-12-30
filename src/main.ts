@@ -1708,6 +1708,7 @@ function renderMoveTree(
   }
 
   let treeMarkup = '';
+  let prefixMarkup = '';
   if (lines.length === 1) {
     treeMarkup = leafButton(0, 0);
   } else {
@@ -1721,9 +1722,7 @@ function renderMoveTree(
       node = child.node;
       depth += 1;
     }
-    if (prefixTokens.length > 0) {
-      treeMarkup += `<div class="move-tree-prefix">${prefixTokens.join('')}</div>`;
-    }
+    prefixMarkup = prefixTokens.join('');
     treeMarkup += renderSubtree(node, depth);
   }
 
@@ -1741,7 +1740,7 @@ function renderMoveTree(
       ${renderGameHistoryLine(selectedPuzzle, currentToken)}
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
-          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle, currentToken)}</div>
+          <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle, currentToken)}${prefixMarkup}</div>
           ${blunderTree}
         </div>
         ${preventiveLine}
@@ -2329,7 +2328,9 @@ function render(): void {
     !analysisMode &&
     puzzle &&
     session?.phase === 'prophylaxis' &&
-    !prophylaxisMoveAttempted
+    !prophylaxisMoveAttempted &&
+    !treePreview &&
+    !reviewing
   ) {
     const blunderArrow = arrowShapeForMove(puzzle.start.blunderUci, 'red');
     if (blunderArrow) autoShapes.push(blunderArrow);

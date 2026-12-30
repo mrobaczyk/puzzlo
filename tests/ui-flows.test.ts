@@ -211,6 +211,10 @@ describe('UI flows', () => {
   it('omits move numbers and ellipses for black moves following white moves in the tree', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const blunderLine = document.querySelector<HTMLElement>('.blunder-line')!;
+    expect(blunderLine.textContent).toContain('Kxg6');
+    expect(blunderLine.textContent).toContain('c6');
+    expect(document.querySelector('.move-tree-prefix')).toBeNull();
     document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
     await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
     const lines = [...document.querySelectorAll<HTMLElement>('.branch-line')].map(
@@ -635,6 +639,16 @@ describe('UI flows', () => {
           shape.label?.text === '=Q',
       ),
     ).toBe(true);
+    document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
+    expect(ground.autoShapes.some((shape) => shape.brush === 'red')).toBe(false);
+    document
+      .querySelector<HTMLElement>('#board')!
+      .dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    await waitFor(() => ground.autoShapes.some((shape) => shape.brush === 'red'));
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(ground.autoShapes.some((shape) => shape.brush === 'red')).toBe(false);
+    document.querySelector<HTMLButtonElement>('#next-move')!.click();
+    await waitFor(() => ground.autoShapes.some((shape) => shape.brush === 'red'));
     ground.config.movable.events.after('e2', 'f2');
     await waitFor(
       () => !ground.autoShapes.some((shape) => shape.brush === 'red'),
