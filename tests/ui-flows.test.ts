@@ -535,10 +535,14 @@ describe('UI flows', () => {
     ground.config.movable.events.after('c7', 'c8');
     await waitFor(() => Boolean(document.querySelector('.promotion-choice')));
     document.querySelector<HTMLButtonElement>('[data-promotion="q"]')!.click();
-    await waitFor(() => Boolean(document.querySelector('.analysis-moves')?.textContent?.includes('c8=Q')));
+    await waitFor(
+      () =>
+        document.querySelector('.analysis-tree [data-move-token="line:2:5"]')?.classList.contains('is-current') === true,
+    );
+    expect(document.querySelector('.analysis-moves')).toBeNull();
   });
 
-  it('highlights matching tree moves played manually in analysis', async () => {
+  it('highlights matching tree moves played manually in analysis without duplicating them', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
     document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
@@ -554,7 +558,7 @@ describe('UI flows', () => {
       () =>
         document.querySelector('.analysis-tree [data-move-token="line:0:0"]')?.classList.contains('is-current') === true,
     );
-    expect(document.querySelector('.analysis-moves')?.textContent).toContain('c6');
+    expect(document.querySelector('.analysis-moves')).toBeNull();
 
     ground.config.movable.events.after('g6', 'f5');
     await waitFor(
@@ -564,6 +568,12 @@ describe('UI flows', () => {
     expect(
       document.querySelector('.analysis-tree [data-move-token="line:0:0"]')?.classList.contains('is-current'),
     ).toBe(false);
+    expect(document.querySelector('.analysis-moves')).toBeNull();
+
+    ground.config.movable.events.after('c6', 'c5');
+    await waitFor(() =>
+      Boolean(document.querySelector('.analysis-moves')?.textContent?.includes('c5')),
+    );
   });
 
   it('starts in temporary mode when IndexedDB is unavailable', async () => {

@@ -814,7 +814,10 @@ function analysisPvsMarkup(): string {
 function analysisAddedMovesMarkup(): string {
   return analysisHistory
     .map((entry, index) => ({ entry, index }))
-    .filter(({ entry, index }) => index > 0 && !entry.token && entry.notation)
+    .filter(
+      ({ entry, index }) =>
+        index > 0 && !entry.token && !entry.treeToken && entry.notation,
+    )
     .map(({ entry, index }) => {
       const classes = `move-token is-solver${index === analysisIndex ? ' is-current' : ''}${index > analysisIndex ? ' is-future' : ''}`;
       return `<span class="${classes}">${escapeHtml(entry.notation ?? '')}</span>`;
