@@ -914,6 +914,55 @@ describe('UI flows', () => {
     expect(document.querySelector('.phase-content')?.textContent).toContain('You are now winning');
   });
 
+  it('labels branch arrows with ranges when several lines share a differing move', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'vUQlu')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      solvedLines: [true, true, false, false],
+      activeLine: 2,
+      nextPly: 6,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=vUQlu');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('b6', 'a6');
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Next line (4/4)',
+    );
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'a5' &&
+          shape.dest === 'b6' &&
+          shape.brush === 'blue' &&
+          shape.label?.text === '4',
+      ),
+    ).toBe(true);
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'a5' &&
+          shape.dest === 'a4' &&
+          shape.brush === 'yellow' &&
+          shape.label?.text === '1-3',
+      ),
+    ).toBe(true);
+  });
+
   it('labels and transitions to the next line with a notice and branch arrow', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
