@@ -211,6 +211,26 @@ describe('UI flows', () => {
     expect(lines.some((text) => text.includes('51... cxd5'))).toBe(false);
   });
 
+  it('shows the blunder glyph on the board when analysis reaches the blunder move', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    document.querySelector<HTMLButtonElement>('#analysis-next')!.click();
+    await waitFor(() =>
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('blunder', 0),
+      ),
+    );
+    document.querySelector<HTMLButtonElement>('#analysis-next')!.click();
+    await waitFor(() =>
+      !ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('blunder', 0),
+      ),
+    );
+  });
+
   it('jumps to a tree line move in analysis and navigates with buttons and keyboard', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');

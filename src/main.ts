@@ -780,7 +780,7 @@ function analysisEngineShapes(): DrawShape[] {
 
 function refreshAnalysisBoardShapes(): void {
   if (!ground || !analysisMode) return;
-  const shapes = analysisEngineShapes();
+  const shapes = [...boardGlyphShapes(boardGlyph ?? []), ...analysisEngineShapes()];
   if (keyboardCursor && boardCanMove) {
     shapes.push({
       orig: keyboardCursor,
@@ -928,6 +928,11 @@ function analysisEntryFor(frame: MoveFrame, previousFen?: string): AnalysisEntry
   };
 }
 
+function analysisGlyphForEntry(entry: AnalysisEntry): BoardGlyph[] | undefined {
+  if (entry.token?.kind !== 'blunder' || !entry.lastMove) return undefined;
+  return glyphForMove(entry.lastMove, 'blunder', positionFromFen(entry.fen));
+}
+
 function buildAnalysisPath(historyFrames: MoveFrame[], suffix: MoveFrame[]): AnalysisEntry[] {
   const sequence = [...historyFrames, ...suffix];
   return sequence.map((frame, index) => analysisEntryFor(frame, sequence[index - 1]?.fen));
@@ -978,7 +983,7 @@ function jumpAnalysisToToken(token: MoveTokenRef): boolean {
   if (!entry) return false;
   position = positionFromFen(entry.fen);
   lastMoveUci = entry.lastMove;
-  boardGlyph = undefined;
+  boardGlyph = analysisGlyphForEntry(entry);
   pendingPromotion = undefined;
   keyboardSelected = undefined;
   render();
@@ -1008,7 +1013,7 @@ function enterAnalysis(): void {
   }
   position = positionFromFen(current.fen);
   lastMoveUci = current.lastMove;
-  boardGlyph = undefined;
+  boardGlyph = analysisGlyphForEntry(current);
   failedMove = undefined;
   hintEntries = [];
   historyIndex = null;
@@ -1051,7 +1056,7 @@ function stepAnalysis(delta: number): void {
   if (!entry) return;
   position = positionFromFen(entry.fen);
   lastMoveUci = entry.lastMove;
-  boardGlyph = undefined;
+  boardGlyph = analysisGlyphForEntry(entry);
   pendingPromotion = undefined;
   keyboardSelected = undefined;
   render();
