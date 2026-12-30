@@ -389,6 +389,8 @@ describe('UI flows', () => {
     await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
     expect(document.querySelector('.phase-content')?.textContent).toContain('Find the best move.');
     expect(document.querySelector('.phase-content')?.textContent).not.toContain('every branch');
+    expect(document.querySelector('.phase-content')?.textContent).not.toContain('You play');
+    expect(document.querySelector('.phase-content')?.textContent).not.toContain('which is a blunder');
     const ground = harness.grounds[harness.grounds.length - 1]!;
     ground.config.movable.events.after('d8', 'h4');
     await waitFor(

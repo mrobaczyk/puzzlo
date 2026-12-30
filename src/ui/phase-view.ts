@@ -237,20 +237,11 @@ export function renderPhaseInstruction(
   }
 
   if (currentSession.phase === 'tree') {
-    const before = positionFromFen(selectedPuzzle.start.fen);
-    const blunderMove = parseUci(selectedPuzzle.start.blunderUci);
-    const blunderSan = blunderMove
-      ? makeSan(before, blunderMove)
-      : selectedPuzzle.start.blunderUci;
-    const playerColor = solvingSideFor(selectedPuzzle) === 'white' ? 'White' : 'Black';
     const solvePrompt =
       selectedPuzzle.tree.lines.length > 1
         ? 'Find the best move and explore every branch.'
         : 'Find the best move.';
-    return `
-      <p>You play <strong>${playerColor}</strong>. Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>
-      <p>${goalOutcomeText(selectedPuzzle)} ${solvePrompt}</p>
-    `;
+    return `<p>${goalOutcomeText(selectedPuzzle)} ${solvePrompt}</p>`;
   }
 
   if (currentSession.phase === 'prophylaxis') {
