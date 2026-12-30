@@ -1989,8 +1989,10 @@ function renderPhaseSteps(
           : assessStage === 'outcome'
             ? 2
             : assessStepCount;
+  const revealAssessSubsteps =
+    currentSession.phase !== 'diagnosis' || Boolean(currentSession.diagnosisSolved);
   const evaluateSubsteps =
-    selectedPuzzle && assessStepCount > 0
+    selectedPuzzle && assessStepCount > 0 && revealAssessSubsteps
       ? Array.from({ length: assessStepCount }, (_, index) => ({
           done: index < activeAssessSubstep,
           current: index === activeAssessSubstep,

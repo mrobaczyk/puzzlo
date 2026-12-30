@@ -442,9 +442,10 @@ describe('UI flows', () => {
   it('runs Assess, Blunder, and a second Assess before Solve for a losing start', async () => {
     await boot('http://localhost:3000/?puzzle=I5OkL');
     expect(document.querySelector('.phase-step-label')?.textContent).toBe('Assess');
-    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(3);
+    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(0);
     document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(3);
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
     expect(document.querySelector('.phase-content')?.textContent).toContain('which is a blunder');
@@ -470,9 +471,10 @@ describe('UI flows', () => {
     const puzzle = puzzles.find((item) => item.diagnosis === 'balanced')!;
     expect(puzzle.goal).toBe('win');
     await boot(`http://localhost:3000/?puzzle=${puzzle.id}`);
-    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(2);
+    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(0);
     document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    expect(document.querySelectorAll('.phase-step-line')).toHaveLength(2);
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
     expect(document.querySelector('[data-outcome]')).toBeNull();
