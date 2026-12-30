@@ -607,7 +607,7 @@ function render(): void {
     : renderPhaseTree(puzzle, session, currentToken, failedMove, gameHistoryState);
   const phaseInstructionMarkup = analysis.isActive()
     ? '<p>Play any legal moves to explore the position.</p>'
-    : renderPhaseInstruction(puzzle, session, diagnosisFeedback);
+    : renderPhaseInstruction(puzzle, session);
 
   root.innerHTML = `
     <div class="app-shell">

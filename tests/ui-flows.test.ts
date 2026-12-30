@@ -1203,7 +1203,8 @@ describe('UI flows', () => {
     ).toBe(true);
     document.querySelector<HTMLButtonElement>('[data-outcome="draw"]')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
-    expect(document.querySelector('.phase-content')?.textContent).toContain('You can now draw');
+    expect(document.querySelector('.phase-content')?.textContent).toContain('What can you get now?');
+    expect(document.querySelector('.phase-content')?.textContent).not.toContain('You can now draw');
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
     expect(document.querySelector('.phase-step-label')?.textContent).toBe('Assess');
