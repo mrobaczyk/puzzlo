@@ -1,6 +1,6 @@
 export type PuzzleGoal = 'win' | 'draw';
 export type Diagnosis = 'balanced' | 'white-advantage' | 'black-advantage';
-export type HintType = 'goal' | 'themes' | 'moveKind' | 'pieceType' | 'piece';
+export type HintType = 'goal' | 'themes' | 'moveKind' | 'pieceType' | 'piece' | 'nextMove';
 export type HintScope = 'global' | 'position';
 
 export function hintScope(type: HintType): HintScope {

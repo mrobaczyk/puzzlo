@@ -970,6 +970,183 @@ describe('UI flows', () => {
     expect(document.querySelectorAll('.hint-message').length).toBeGreaterThan(0);
   });
 
+  it('shows the next move as a final hint after all hints and keeps the board playable', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    expect(document.querySelector<HTMLButtonElement>('#show-next-move')!.disabled).toBe(true);
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const button = document.querySelector<HTMLButtonElement>('#use-hint');
+      if (!button || button.disabled) break;
+      const before = button.textContent;
+      button.click();
+      await waitFor(() => {
+        const current = document.querySelector<HTMLButtonElement>('#use-hint');
+        return Boolean(current && (current.textContent !== before || current.disabled));
+      });
+    }
+    await waitFor(
+      () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
+    );
+    document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
+    await waitFor(
+      () => document.querySelector('.solution-notice')?.textContent?.includes('Next move:') === true,
+    );
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'c7' && shape.dest === 'c6' && shape.brush === 'paleBlue',
+      ),
+    ).toBe(true);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'c6' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(true);
+    expect(ground.config.movable.dests.size).toBeGreaterThan(0);
+    const finalHint = [...document.querySelectorAll('.hint-message')].find((element) =>
+      element.textContent?.includes('FINAL HINT'),
+    );
+    expect(finalHint?.textContent).toContain('Play the next move:');
+    expect(finalHint?.textContent).toContain('c6');
+    expect(document.querySelector('[data-move-token="line:0:4"]')).toBeNull();
+
+    const finalHints = () =>
+      [...document.querySelectorAll('.hint-type')].filter(
+        (element) => element.textContent === 'FINAL HINT',
+      );
+    expect(finalHints()).toHaveLength(1);
+    document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
+    expect(finalHints()).toHaveLength(1);
+
+    ground.config.movable.events.after('c7', 'c6');
+    await waitFor(
+      () =>
+        document.querySelector('[data-move-token="line:0:0"]')?.classList.contains('is-current') ===
+        true,
+    );
+    expect(document.querySelector('.solution-notice')).toBeNull();
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'c7' && shape.dest === 'c6' && shape.brush === 'paleBlue',
+      ),
+    ).toBe(false);
+    expect(finalHints()).toHaveLength(0);
+
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const button = document.querySelector<HTMLButtonElement>('#use-hint');
+      if (!button || button.disabled) break;
+      const before = button.textContent;
+      button.click();
+      await waitFor(() => {
+        const current = document.querySelector<HTMLButtonElement>('#use-hint');
+        return Boolean(current && (current.textContent !== before || current.disabled));
+      });
+    }
+    await waitFor(
+      () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
+    );
+    document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
+    await waitFor(
+      () => document.querySelector('.solution-notice')?.textContent?.includes('Next move:') === true,
+    );
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'c6' && shape.dest === 'd5' && shape.brush === 'paleBlue',
+      ),
+    ).toBe(true);
+    ground.config.movable.events.after('c6', 'd5');
+    await waitFor(
+      () =>
+        document.querySelector('[data-move-token="line:0:2"]')?.classList.contains('is-current') ===
+        true,
+    );
+  });
+
+  it('shows the Preventive move as a final hint and still lets the player play it', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'I5OkL')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      phase: 'prophylaxis' as const,
+      solvedLines: puzzle.tree.lines.map(() => true),
+      activeLine: null,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'prophylaxis',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    expect(document.querySelector<HTMLButtonElement>('#show-next-move')!.disabled).toBe(true);
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const button = document.querySelector<HTMLButtonElement>('#use-hint');
+      if (!button || button.disabled) break;
+      const before = button.textContent;
+      button.click();
+      await waitFor(() => {
+        const current = document.querySelector<HTMLButtonElement>('#use-hint');
+        return Boolean(current && (current.textContent !== before || current.disabled));
+      });
+    }
+    await waitFor(
+      () => document.querySelector<HTMLButtonElement>('#show-next-move')?.disabled === false,
+    );
+    document.querySelector<HTMLButtonElement>('#show-next-move')!.click();
+    await waitFor(
+      () => document.querySelector('.solution-notice')?.textContent?.includes('Next move:') === true,
+    );
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'e2' && shape.dest === 'd2' && shape.brush === 'paleBlue',
+      ),
+    ).toBe(true);
+    expect(ground.autoShapes.some((shape) => shape.brush === 'red')).toBe(false);
+    expect(ground.config.movable.dests.size).toBeGreaterThan(0);
+    expect(document.querySelector('.preventive-button')).toBeTruthy();
+    expect(
+      [...document.querySelectorAll('.hint-message')].some((element) =>
+        element.textContent?.includes('FINAL HINT'),
+      ),
+    ).toBe(true);
+
+    ground.config.movable.events.after('e2', 'd2');
+    await waitFor(() => Boolean(document.querySelector('.summary-actions')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain(
+      'You solved every branch and found the move that keeps the advantage.',
+    );
+  });
+
   it('runs Assess, Blunder, and a second Assess before Solve for a losing start', async () => {
     await boot('http://localhost:3000/?puzzle=I5OkL');
     expect(document.querySelector('.phase-step-label')?.textContent).toBe('Assess');
