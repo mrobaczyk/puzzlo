@@ -49,6 +49,11 @@ describe('saved session compatibility', () => {
       reset: true,
       reason: 'invalid-session',
     });
+    const invalidReveal = {
+      ...baseSession(puzzle),
+      solutionRevealed: 'yes',
+    } as unknown as SessionState;
+    expect(sessionIsCompatible(puzzle, invalidReveal)).toBe(false);
   });
 
   it('rejects sessions whose puzzle lines changed while preserving the line count', () => {

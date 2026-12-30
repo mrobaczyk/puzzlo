@@ -98,6 +98,9 @@ export function sessionIsCompatible(puzzle: Puzzle, state: SessionState): boolea
   ) {
     return false;
   }
+  if (state.solutionRevealed !== undefined && typeof state.solutionRevealed !== 'boolean') {
+    return false;
+  }
   if (!Array.isArray(state.solvedLines) || state.solvedLines.length !== puzzle.tree.lines.length) {
     return false;
   }

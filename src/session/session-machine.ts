@@ -19,6 +19,7 @@ export interface SessionState {
   positionHintsUsed: number[];
   prophylaxisHintsUsed: number[];
   hintVersion?: 5;
+  solutionRevealed?: boolean;
 }
 
 export type TreeMoveResult =
@@ -46,25 +47,23 @@ export function createSession(puzzle: Puzzle): SessionState {
     positionHintsUsed: [],
     prophylaxisHintsUsed: [],
     hintVersion: 5,
+    solutionRevealed: false,
   };
 }
 
 export function giveUp(state: SessionState): SessionState {
   if (state.phase === 'complete' || state.phase === 'given-up') return state;
-  return { ...state, phase: 'given-up' };
+  return { ...state, phase: 'given-up', solutionRevealed: false };
 }
 
-export function giveUpTree(state: SessionState, puzzle: Puzzle): SessionState {
-  if (state.phase !== 'tree') return state;
-  return {
-    ...state,
-    phase: 'prophylaxis',
-    solvedLines: puzzle.tree.lines.map(() => true),
-    activeLine: null,
-    nextPly: 0,
-    positionHintsUsed: [],
-    prophylaxisHintsUsed: [],
-  };
+export function giveUpTree(state: SessionState): SessionState {
+  if (state.phase !== 'tree' || state.solutionRevealed) return state;
+  return { ...state, solutionRevealed: true };
+}
+
+export function revealProphylaxisSolution(state: SessionState): SessionState {
+  if (state.phase !== 'prophylaxis' || state.solutionRevealed) return state;
+  return { ...state, solutionRevealed: true };
 }
 
 export function migrateHintState(state: SessionState): SessionState {
@@ -113,6 +112,7 @@ export function startTree(state: SessionState): SessionState {
     activeLine: firstUnsolvedLine >= 0 ? firstUnsolvedLine : null,
     nextPly: 0,
     positionHintsUsed: [],
+    solutionRevealed: false,
   };
 }
 
@@ -247,6 +247,7 @@ export function startProphylaxis(state: SessionState): SessionState {
     nextPly: 0,
     positionHintsUsed: [],
     prophylaxisHintsUsed: [],
+    solutionRevealed: false,
   };
 }
 
@@ -261,7 +262,10 @@ export function submitProphylaxis(
       correct: false,
     };
   }
-  return { state: { ...state, phase: 'complete' }, correct: true };
+  return {
+    state: { ...state, phase: 'complete', solutionRevealed: false },
+    correct: true,
+  };
 }
 
 function activeHints(

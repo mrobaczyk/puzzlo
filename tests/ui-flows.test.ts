@@ -275,10 +275,11 @@ describe('UI flows', () => {
     document.querySelector<HTMLButtonElement>('#previous-move')!.click();
     expect(document.querySelector('.history-notice')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
-    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
+    expect(document.querySelector('#give-up')).toBeNull();
     expect(document.querySelector('.history-notice')).toBeNull();
     const before = currentFen();
-    document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
+    document.querySelector<HTMLElement>('[data-move-token="line:0:0"]')!.click();
     await waitFor(() => currentFen() !== before);
   });
 
@@ -800,11 +801,15 @@ describe('UI flows', () => {
     expect(document.querySelector('#give-up')).toBeNull();
   });
 
-  it('shows Give up in Assess, then replaces it with Continue after giving up', async () => {
+  it('shows Show answer in Assess, then replaces it with Continue after revealing the evaluation', async () => {
     await boot('http://localhost:3000/?puzzle=I5OkL');
+    expect(document.querySelector('#give-up')?.textContent).toBe('Show answer');
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
     expect(document.querySelector('#give-up')).toBeNull();
+    expect(document.querySelector('.solution-notice')?.textContent).toContain(
+      'Correct evaluation:',
+    );
     expect(
       [...document.querySelectorAll<HTMLButtonElement>('[data-diagnosis]')].every(
         (button) => button.disabled,
@@ -1279,15 +1284,17 @@ describe('UI flows', () => {
     );
   });
 
-  it('lets the player give up in Assess, Solve, and Prevent', async () => {
+  it('reveals solutions in place in Assess, Solve, and Prevent', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
     const puzzle = puzzles.find((item) => item.id === 'I5OkL')!;
     await boot('http://localhost:3000/?puzzle=I5OkL');
 
-    expect(document.querySelector('#give-up')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    expect(document.querySelector('.solution-notice')?.textContent).toContain(
+      'Correct evaluation:',
+    );
     expect(document.querySelector('#give-up')).toBeNull();
 
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
@@ -1299,22 +1306,77 @@ describe('UI flows', () => {
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
 
-    expect(document.querySelector('#give-up')).toBeTruthy();
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    const solveFen = currentFen();
+    expect(document.querySelector('#give-up')?.textContent).toBe('Show solution');
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
+    expect(currentFen()).toBe(solveFen);
+    expect(document.querySelector('.phase-content')?.textContent).toContain(
+      'Correct next move:',
+    );
+    expect(document.querySelector('.phase-step-count')).toBeTruthy();
+    expect(document.querySelector('.preventive-button')).toBeNull();
+    expect(document.querySelector('#give-up')).toBeNull();
+    expect(document.querySelector('#use-hint')).toBeNull();
+    expect(document.querySelector('#next-phase')?.textContent).toBe('Continue to Keep advantage');
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'c2' &&
+          shape.dest === 'c1' &&
+          shape.brush === 'paleBlue' &&
+          shape.label?.text === '=Q',
+      ),
+    ).toBe(true);
+    expect(
+      document
+        .querySelector('[data-move-token="line:0:0"]')
+        ?.classList.contains('is-current'),
+    ).toBe(true);
+    expect(document.querySelector('[data-move-token="line:1:2"]')).toBeTruthy();
+    expect((await store.getProgress(puzzle.id))?.phase).toBe('tree');
+    expect((await store.getProgress(puzzle.id))?.session.solutionRevealed).toBe(true);
+
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.preventive-button')));
     expect(document.querySelector('.phase-content')?.textContent).toContain('You now play');
     expect(document.querySelector('.phase-content')?.textContent).toContain(
       'the side that blundered with',
     );
-    expect(document.querySelector('#give-up')).toBeTruthy();
-    expect(
-      document.querySelectorAll('.move-token[data-move-token^="line:"]').length,
-    ).toBeGreaterThan(0);
     expect((await store.getProgress(puzzle.id))?.phase).toBe('prophylaxis');
+    expect((await store.getProgress(puzzle.id))?.session.solutionRevealed).toBe(false);
 
+    const preventFen = currentFen();
+    expect(document.querySelector('#give-up')?.textContent).toBe('Show solution');
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
+    expect(currentFen()).toBe(preventFen);
+    expect(document.querySelector('.phase-content')?.textContent).toContain('Correct move:');
+    expect(document.querySelector('.summary-actions')).toBeNull();
+    expect(document.querySelector('#give-up')).toBeNull();
+    expect(document.querySelector('#finish-puzzle')?.textContent).toBe('Finish puzzle');
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'e2' &&
+          shape.dest === 'd2' &&
+          shape.brush === 'paleBlue',
+      ),
+    ).toBe(true);
+    expect(ground.autoShapes.some((shape) => shape.brush === 'red')).toBe(false);
+    expect(
+      document
+        .querySelector('[data-move-token="preventive"]')
+        ?.classList.contains('is-current'),
+    ).toBe(true);
+    expect((await store.getProgress(puzzle.id))?.phase).toBe('prophylaxis');
+    expect((await store.getProgress(puzzle.id))?.session.solutionRevealed).toBe(true);
+
+    document.querySelector<HTMLButtonElement>('#finish-puzzle')!.click();
     await waitFor(() => Boolean(document.querySelector('.summary-actions')));
     expect(document.querySelector('#give-up')).toBeNull();
+    expect(document.querySelector('#finish-puzzle')).toBeNull();
     expect(document.querySelector('#restart-puzzle')).toBeTruthy();
     const expectedPosition = positionFromFen(puzzle.start.fen);
     applyUci(expectedPosition, puzzle.prophylaxisUci);
@@ -1322,6 +1384,63 @@ describe('UI flows', () => {
     const progress = await store.getProgress(puzzle.id);
     expect(progress?.status).toBe('given-up');
     expect(progress?.phase).toBe('given-up');
+    expect(progress?.session.solutionRevealed).toBe(false);
+  });
+
+  it('reveals the next Solve move in the current position without skipping ahead', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 2,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    const before = currentFen();
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => Boolean(document.querySelector('.solution-notice')));
+    expect(currentFen()).toBe(before);
+    expect(ground.config.movable.dests.size).toBe(0);
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'c6' && shape.dest === 'd5' && shape.brush === 'paleBlue',
+      ),
+    ).toBe(true);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'd5' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(true);
+    expect(
+      document
+        .querySelector('[data-move-token="line:0:2"]')
+        ?.classList.contains('is-current'),
+    ).toBe(true);
+    expect(document.querySelector('[data-move-token="line:2:6"]')).toBeTruthy();
+    expect(document.querySelector('#next-phase')?.textContent).toBe('Continue to Keep advantage');
+
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    expect((await store.getProgress(puzzle.id))?.phase).toBe('prophylaxis');
+    expect((await store.getProgress(puzzle.id))?.session.solvedLines).toEqual([
+      true,
+      true,
+      true,
+    ]);
   });
 
   it('restarts a completed puzzle and lets the player complete it again', async () => {

@@ -11,6 +11,7 @@ import {
   giveUpTree,
   migrateHintState,
   nextLineToSolve,
+  revealProphylaxisSolution,
   revealedMoveCount,
   selectLine,
   startProphylaxis,
@@ -31,14 +32,40 @@ describe('extended session', () => {
     const complete = { ...state, phase: 'complete' as const };
     expect(giveUp(complete)).toBe(complete);
   });
-  it('reveals the tree phase and advances to prophylaxis when giving up the tree', () => {
+  it('reveals the tree solution without leaving the tree phase', () => {
     const puzzle = puzzles.find((item) => item.id === 'bFV4j')!;
-    const state = { ...createSession(puzzle), phase: 'tree' as const, activeLine: 0 };
-    const revealed = giveUpTree(state, puzzle);
+    const state = {
+      ...createSession(puzzle),
+      phase: 'tree' as const,
+      activeLine: 0,
+      nextPly: 2,
+    };
+    const revealed = giveUpTree(state);
+    expect(revealed.phase).toBe('tree');
+    expect(revealed.solutionRevealed).toBe(true);
+    expect(revealed.activeLine).toBe(0);
+    expect(revealed.nextPly).toBe(2);
+    expect(revealed.solvedLines).toEqual(state.solvedLines);
+    expect(giveUpTree(revealed)).toBe(revealed);
+  });
+
+  it('reveals the prophylaxis solution before ending a given-up session', () => {
+    const puzzle = puzzles.find((item) => item.id === 'bFV4j')!;
+    const state = {
+      ...createSession(puzzle),
+      phase: 'prophylaxis' as const,
+      diagnosisSolved: true,
+      solvedLines: puzzle.tree.lines.map(() => true),
+      activeLine: null,
+      nextPly: 0,
+    };
+    const revealed = revealProphylaxisSolution(state);
     expect(revealed.phase).toBe('prophylaxis');
-    expect(revealed.solvedLines).toEqual(puzzle.tree.lines.map(() => true));
-    expect(revealed.activeLine).toBeNull();
-    expect(giveUpTree(revealed, puzzle)).toBe(revealed);
+    expect(revealed.solutionRevealed).toBe(true);
+    expect(revealProphylaxisSolution(revealed)).toBe(revealed);
+    const finished = giveUp(revealed);
+    expect(finished.phase).toBe('given-up');
+    expect(finished.solutionRevealed).toBe(false);
   });
 
   it('resets hint indices from older saved sessions after hint types change', () => {
