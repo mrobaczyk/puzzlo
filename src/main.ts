@@ -487,7 +487,19 @@ function wait(milliseconds: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-const TRANSITION_ANIMATION_MS = 120;
+const TRANSITION_ANIMATION_MS = 130;
+const TRANSITION_FRAME_PAUSE_MS = 50;
+
+async function waitForBoardIdle(token: number, timeoutMs: number): Promise<void> {
+  const started = Date.now();
+  while (
+    token === lineTransitionToken &&
+    ground?.state?.animation?.current &&
+    Date.now() - started < timeoutMs
+  ) {
+    await wait(16);
+  }
+}
 
 async function animateLineTransition(
   selectedPuzzle: Puzzle,
@@ -513,14 +525,11 @@ async function animateLineTransition(
     for (const move of nextMoves.slice(0, shared + 1)) applyUci(position, move);
     frames.push({ position, move: nextMoves[shared] });
   }
-  const delay = Math.max(
-    TRANSITION_ANIMATION_MS + 15,
-    Math.min(180, Math.round(850 / Math.max(1, frames.length))),
-  );
   for (const frame of frames) {
     if (token !== lineTransitionToken) return false;
     setBoard(frame.position, false, frame.move, true, TRANSITION_ANIMATION_MS);
-    await wait(delay);
+    await waitForBoardIdle(token, 1000);
+    await wait(TRANSITION_FRAME_PAUSE_MS);
   }
   return token === lineTransitionToken;
 }
