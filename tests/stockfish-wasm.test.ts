@@ -74,16 +74,16 @@ describe('Stockfish WASM worker lifecycle', () => {
       onError: (message) => events.push(`error:${message}`),
     });
 
-    engine.analyze('fen-a', { movetimeMs: 5000 });
+    engine.analyze('fen-a', { movetimeMs: 3000 });
     const worker = FakeWorker.instances[0]!;
     worker.emit('readyok');
-    expect(worker.messages).toContain('go movetime 5000');
+    expect(worker.messages).toContain('go movetime 3000');
 
-    engine.analyze('fen-a', { movetimeMs: 5000 });
+    engine.analyze('fen-a', { movetimeMs: 3000 });
     expect(worker.messages.filter((message) => message === 'stop')).toHaveLength(0);
     expect(events).toEqual(['start:fen-a']);
 
-    engine.analyze('fen-b', { movetimeMs: 5000 });
+    engine.analyze('fen-b', { movetimeMs: 3000 });
     expect(worker.messages.filter((message) => message === 'stop')).toHaveLength(1);
     worker.emit('bestmove e2e4');
     expect(worker.messages).toContain('position fen fen-b');

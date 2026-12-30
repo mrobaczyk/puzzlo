@@ -74,7 +74,7 @@ export interface AnalysisController {
   reset(): void;
 }
 
-const ANALYSIS_TIME_MS = 5_000;
+const ANALYSIS_TIME_MS = 3_000;
 
 export function createAnalysisController(host: AnalysisHost): AnalysisController {
   let active = false;

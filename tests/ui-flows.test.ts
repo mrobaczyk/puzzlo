@@ -201,7 +201,7 @@ describe('UI flows', () => {
     expect(document.querySelectorAll('[data-move-token^="history:"]')).toHaveLength(historyLength);
   });
 
-  it('starts analysis from the last game move position with a five-second default search', async () => {
+  it('starts analysis from the last game move position with a three-second default search', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
     document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
@@ -210,7 +210,7 @@ describe('UI flows', () => {
     expect(currentFen()).toBe(puzzle.start.fen);
     expect(document.querySelector<HTMLButtonElement>('#analysis-next')!.disabled).toBe(false);
     const engine = harness.engines[harness.engines.length - 1]!;
-    expect(engine.limit).toEqual({ movetimeMs: 5000 });
+    expect(engine.limit).toEqual({ movetimeMs: 3000 });
     engine.callbacks.onDone(engine.fen);
     await waitFor(
       () => document.querySelector<HTMLButtonElement>('#analysis-deepen')?.hidden === false,

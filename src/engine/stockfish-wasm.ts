@@ -70,7 +70,7 @@ export class StockfishAnalysis {
 
   constructor(private readonly callbacks: StockfishCallbacks) {}
 
-  analyze(fen: string, limit: AnalysisLimit = { movetimeMs: 5000 }): void {
+  analyze(fen: string, limit: AnalysisLimit = { movetimeMs: 3000 }): void {
     const request: AnalysisRequest = { fen, limit };
     this.ensureWorker();
     if (this.searching) {
