@@ -171,22 +171,30 @@ describe('UI flows', () => {
     await waitFor(() => currentFen() !== afterButtonFen);
   });
 
-  it('expands and collapses Game moves in analysis mode without an inert panel', async () => {
+  it('shows head and tail game moves with an inline expand that cannot collapse', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const historyLength = puzzle.start.historyUci?.length ?? 0;
+    expect(document.querySelector('.game-history-details')).toBeNull();
+    expect(document.querySelector('.game-history-last')).toBeNull();
+    const historyBox = document.querySelector<HTMLElement>('.game-history')!;
+    const visibleTokens = [...historyBox.querySelectorAll<HTMLElement>('[data-move-token^="history:"]')];
+    expect(visibleTokens).toHaveLength(12);
+    const expand = historyBox.querySelector<HTMLButtonElement>('.game-history-expand')!;
+    expect(expand).toBeTruthy();
+    expect(historyBox.contains(expand)).toBe(true);
+    expect(
+      historyBox.contains(document.querySelector(`[data-move-token="history:${historyLength - 1}"]`)),
+    ).toBe(true);
+    expand.click();
+    expect(document.querySelector('.game-history-expand')).toBeNull();
+    expect(document.querySelectorAll('[data-move-token^="history:"]')).toHaveLength(historyLength);
     document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
     await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
-    const details = document.querySelector<HTMLDetailsElement>('.game-history-details')!;
-    expect(details).toBeTruthy();
-    expect(details.open).toBe(false);
     expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
-    const lastMove = document.querySelector<HTMLElement>('.game-history-last [data-move-token]');
-    expect(lastMove).toBeTruthy();
-    expect(details.contains(lastMove)).toBe(false);
-    details.querySelector<HTMLElement>('summary')!.click();
-    expect(details.open).toBe(true);
-    details.querySelector<HTMLElement>('summary')!.click();
-    expect(details.open).toBe(false);
+    expect(document.querySelector('.game-history-expand')).toBeNull();
+    expect(document.querySelectorAll('[data-move-token^="history:"]')).toHaveLength(historyLength);
   });
 
   it('starts analysis from the last game move position', async () => {

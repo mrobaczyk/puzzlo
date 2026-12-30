@@ -134,7 +134,8 @@ type AssessmentFeedback =
 let diagnosisFeedback: AssessmentFeedback | undefined;
 let boardConfigKey: string | undefined;
 let historyIndex: number | null = null;
-const GAME_HISTORY_SHORT_LIMIT = 20;
+const GAME_HISTORY_COLLAPSED_HEAD = 6;
+const GAME_HISTORY_COLLAPSED_TAIL = 6;
 let gameHistoryExpanded = false;
 let treePreview:
   | { fen: string; lastMove?: string; glyph?: BoardGlyph[]; token: MoveTokenRef }
@@ -1478,9 +1479,7 @@ function renderGameHistoryLine(
   const history = selectedPuzzle.start.historyUci ?? [];
   if (history.length === 0) return '';
   const cursor = positionFromFen(INITIAL_FEN);
-  const lastIndex = history.length - 1;
-  const earlierTokens: string[] = [];
-  let lastToken = '';
+  const tokens: string[] = [];
   for (const [index, moveUci] of history.entries()) {
     const move = parseUci(moveUci);
     if (!move) throw new Error(`Invalid history move ${moveUci} in puzzle ${selectedPuzzle.id}`);
@@ -1490,21 +1489,20 @@ function renderGameHistoryLine(
     const notation = `${prefix}${makeSan(cursor, move)}`;
     applyUci(cursor, moveUci);
     const isCurrent = currentToken?.kind === 'history' && currentToken.index === index;
-    const token = `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="history:${index}">${escapeHtml(notation)}</span>`;
-    if (index === lastIndex) lastToken = token;
-    else earlierTokens.push(token);
+    tokens.push(
+      `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="history:${index}">${escapeHtml(notation)}</span>`,
+    );
   }
-  const lastMove = `<div class="game-history-last" aria-label="Last game move"><span class="game-history-moves">${lastToken}</span></div>`;
-  if (earlierTokens.length === 0) return lastMove;
-  const moves = `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${earlierTokens.join('')}</span></div>`;
-  const historyMarkup =
-    history.length <= GAME_HISTORY_SHORT_LIMIT
-      ? moves
-      : `<details class="game-history-details"${gameHistoryExpanded ? ' open' : ''}>
-    <summary>Game moves</summary>
-    ${moves}
-  </details>`;
-  return `${historyMarkup}${lastMove}`;
+  const visibleTokens =
+    gameHistoryExpanded ||
+    history.length <= GAME_HISTORY_COLLAPSED_HEAD + GAME_HISTORY_COLLAPSED_TAIL
+      ? tokens
+      : [
+          ...tokens.slice(0, GAME_HISTORY_COLLAPSED_HEAD),
+          `<button type="button" class="game-history-expand" data-expand-history aria-label="Show all ${history.length} game moves" title="Show all game moves">… ${history.length - GAME_HISTORY_COLLAPSED_HEAD - GAME_HISTORY_COLLAPSED_TAIL}</button>`,
+          ...tokens.slice(-GAME_HISTORY_COLLAPSED_TAIL),
+        ];
+  return `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${visibleTokens.join('')}</span></div>`;
 }
 
 function renderMoveTree(
@@ -2523,17 +2521,11 @@ function bindEvents(): void {
   hintHistory?.addEventListener('toggle', () => {
     hintsCollapsed = !hintHistory.open;
   });
-  const gameHistory = document.querySelector<HTMLDetailsElement>('.game-history-details');
-  if (gameHistory) {
-    gameHistory.addEventListener('toggle', () => {
-      gameHistoryExpanded = gameHistory.open;
-    });
-    gameHistory.querySelector<HTMLElement>('summary')?.addEventListener('click', (event) => {
-      event.preventDefault();
-      gameHistory.open = !gameHistory.open;
-      gameHistoryExpanded = gameHistory.open;
-    });
-  }
+  document.querySelector<HTMLButtonElement>('[data-expand-history]')?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    gameHistoryExpanded = true;
+    render();
+  });
   const choosePromotion = (choice: 'q' | 'r' | 'b' | 'n') => {
     const pending = pendingPromotion;
     pendingPromotion = undefined;
