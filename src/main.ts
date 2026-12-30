@@ -433,17 +433,22 @@ function glyphForFrame(frame: MoveFrame): BoardGlyph[] | undefined {
 function arrowShapeForMove(
   moveUci: string,
   brush: string,
+  lineNumber?: number,
 ): DrawShape | undefined {
   const move = parseUci(moveUci);
   if (!move || !('from' in move) || !('to' in move)) return undefined;
   const orig = makeSquare(move.from);
   const dest = makeSquare(move.to);
-  const promotion = moveUci.length === 5 ? moveUci[4]?.toUpperCase() : undefined;
+  const promotion = moveUci.length === 5 ? `=${moveUci[4]?.toUpperCase()}` : undefined;
+  const labelParts = [
+    ...(lineNumber !== undefined ? [String(lineNumber)] : []),
+    ...(promotion ? [promotion] : []),
+  ];
   return {
     orig,
     dest,
     brush,
-    ...(promotion ? { label: { text: `=${promotion}` } } : {}),
+    ...(labelParts.length > 0 ? { label: { text: labelParts.join(' ') } } : {}),
   };
 }
 
@@ -452,11 +457,15 @@ interface BranchDifference {
   newMove: string;
   moveIndex: number;
   prefixMoves: string[];
+  oldLineIndex: number;
+  newLineIndex: number;
 }
 
 function branchDifferenceBetween(
   previousMoves: readonly string[],
   nextMoves: readonly string[],
+  oldLineIndex: number,
+  newLineIndex: number,
 ): BranchDifference | undefined {
   const shared = commonPrefixLength(previousMoves, nextMoves);
   if (
@@ -474,6 +483,8 @@ function branchDifferenceBetween(
     newMove,
     moveIndex: shared,
     prefixMoves: nextMoves.slice(0, shared),
+    oldLineIndex,
+    newLineIndex,
   };
 }
 
@@ -486,7 +497,7 @@ function branchDifferenceForLine(
   let best: BranchDifference | undefined;
   for (const [otherIndex, other] of selectedPuzzle.tree.lines.entries()) {
     if (otherIndex === lineIndex) continue;
-    const difference = branchDifferenceBetween(other.moves, moves);
+    const difference = branchDifferenceBetween(other.moves, moves, otherIndex, lineIndex);
     if (difference && (!best || difference.moveIndex > best.moveIndex)) best = difference;
   }
   return best;
@@ -494,8 +505,16 @@ function branchDifferenceForLine(
 
 function branchArrowsForDifference(difference: BranchDifference | undefined): DrawShape[] {
   if (!difference) return [];
-  const oldArrow = arrowShapeForMove(difference.oldMove, 'yellow');
-  const newArrow = arrowShapeForMove(difference.newMove, 'blue');
+  const oldArrow = arrowShapeForMove(
+    difference.oldMove,
+    'yellow',
+    difference.oldLineIndex + 1,
+  );
+  const newArrow = arrowShapeForMove(
+    difference.newMove,
+    'blue',
+    difference.newLineIndex + 1,
+  );
   return [...(oldArrow ? [oldArrow] : []), ...(newArrow ? [newArrow] : [])];
 }
 
@@ -2960,9 +2979,10 @@ async function startNextLine(nextLine: number): Promise<void> {
   const selectedPuzzle = puzzle;
   const nextLineMoves = selectedPuzzle.tree.lines[nextLine]?.moves;
   if (!nextLineMoves) return;
+  const previousLineIndex = lastCompletedLineIndex;
   const previousMoves =
-    lastCompletedLineIndex !== null
-      ? selectedPuzzle.tree.lines[lastCompletedLineIndex]?.moves
+    previousLineIndex !== null
+      ? selectedPuzzle.tree.lines[previousLineIndex]?.moves
       : undefined;
   const nextSession = selectLine(session, nextLine, selectedPuzzle);
   if (nextSession === session) return;
@@ -2983,8 +3003,13 @@ async function startNextLine(nextLine: number): Promise<void> {
     session = nextSession;
     lastCompletedLineIndex = null;
     const difference =
-      (previousMoves
-        ? branchDifferenceBetween(previousMoves, nextLineMoves)
+      (previousMoves && previousLineIndex !== null
+        ? branchDifferenceBetween(
+            previousMoves,
+            nextLineMoves,
+            previousLineIndex,
+            nextLine,
+          )
         : undefined) ?? branchDifferenceForLine(selectedPuzzle, nextLine);
     branchMoveArrows = branchArrowsForDifference(difference);
     syncBoardToSession();

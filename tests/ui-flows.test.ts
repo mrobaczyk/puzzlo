@@ -919,12 +919,20 @@ describe('UI flows', () => {
     const ground = harness.grounds[harness.grounds.length - 1]!;
     expect(
       ground.autoShapes.some(
-        (shape) => shape.orig === 'b4' && shape.dest === 'b5' && shape.brush === 'blue',
+        (shape) =>
+          shape.orig === 'b4' &&
+          shape.dest === 'b5' &&
+          shape.brush === 'blue' &&
+          shape.label?.text === '2',
       ),
     ).toBe(true);
     expect(
       ground.autoShapes.some(
-        (shape) => shape.orig === 'f5' && shape.dest === 'e5' && shape.brush === 'yellow',
+        (shape) =>
+          shape.orig === 'f5' &&
+          shape.dest === 'e5' &&
+          shape.brush === 'yellow' &&
+          shape.label?.text === '1',
       ),
     ).toBe(true);
   });
