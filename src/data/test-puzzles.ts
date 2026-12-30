@@ -117,6 +117,28 @@ const saavedraPuzzle: Puzzle = {
   prophylaxisHints: standardProphylaxisHints,
 };
 
+const promotionBranchPuzzle: Puzzle = {
+  id: 'test8',
+  rating: 1000,
+  themes: ['promotion', 'branch', 'test'],
+  source: 'handcrafted-demo',
+  goal: 'win',
+  diagnosis: 'balanced',
+  start: {
+    fen: '7k/p7/8/8/4Q3/8/2p5/K7 b - - 0 1',
+    blunderUci: 'a7a6',
+  },
+  tree: {
+    lines: [
+      { id: 'queen', moves: ['e4d5', 'c2c1q', 'a1a2'] },
+      { id: 'rook', moves: ['e4d5', 'c2c1r', 'a1a2'] },
+    ],
+  },
+  prophylaxisUci: 'c2c1q',
+  hints: standardHints,
+  prophylaxisHints: standardProphylaxisHints,
+};
+
 export const testPuzzles: Puzzle[] = [
   stalematePuzzle,
   foolMatePuzzle,
@@ -125,6 +147,7 @@ export const testPuzzles: Puzzle[] = [
   insufficientMaterialPuzzle,
   cloneCorpusPuzzle('test6', 'bFV4j'),
   saavedraPuzzle,
+  promotionBranchPuzzle,
 ];
 
 const basePath = import.meta.env.BASE_URL.endsWith('/')

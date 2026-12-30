@@ -60,6 +60,12 @@ describe('hidden test puzzles', () => {
     applyUci(queenLine, 'd4c4');
     applyUci(queenLine, 'c8c4');
     expect(queenLine.isStalemate()).toBe(true);
-    expect(testPuzzles.length).toBeGreaterThanOrEqual(7);
+
+    const promotionBranch = byId.get('test8')!;
+    expect(promotionBranch.tree.lines.map((line) => line.moves[1])).toEqual([
+      'c2c1q',
+      'c2c1r',
+    ]);
+    expect(testPuzzles.length).toBeGreaterThanOrEqual(8);
   });
 });

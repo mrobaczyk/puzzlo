@@ -223,7 +223,7 @@ function showTopbarNotice(message: string, durationMs = 3500): void {
   topbarNoticeTimer = setTimeout(() => {
     topbarNotice = '';
     topbarNoticeTimer = undefined;
-    render();
+    if (root.isConnected) render();
   }, durationMs);
 }
 
@@ -241,7 +241,7 @@ function showBoardNotice(message: string, durationMs = 2400): void {
   boardNoticeTimer = setTimeout(() => {
     boardNotice = '';
     boardNoticeTimer = undefined;
-    render();
+    if (root.isConnected) render();
   }, durationMs);
 }
 
@@ -505,6 +505,14 @@ function branchDifferenceForLine(
 
 function branchArrowsForDifference(difference: BranchDifference | undefined): DrawShape[] {
   if (!difference) return [];
+  if (difference.oldMove.slice(0, 4) === difference.newMove.slice(0, 4)) {
+    const newArrow = arrowShapeForMove(
+      difference.newMove,
+      'blue',
+      difference.newLineIndex + 1,
+    );
+    return newArrow ? [newArrow] : [];
+  }
   const oldArrow = arrowShapeForMove(
     difference.oldMove,
     'yellow',

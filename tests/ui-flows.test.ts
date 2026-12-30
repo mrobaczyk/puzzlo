@@ -327,7 +327,7 @@ describe('UI flows', () => {
 
   it('loads hidden test puzzles only by URL path and renders a stalemate line', async () => {
     await boot('http://localhost:3000/test1');
-    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 1/7');
+    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 1/8');
     expect(document.querySelector('#puzzle-jump')).toBeNull();
     expect(window.location.pathname).toBe('/test1');
     document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
@@ -402,7 +402,7 @@ describe('UI flows', () => {
 
   it('requires underpromotion to a rook in the Saavedra test puzzle', async () => {
     await boot('http://localhost:3000/test7');
-    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 7/7');
+    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 7/8');
     document.querySelector<HTMLButtonElement>('[data-diagnosis="black-advantage"]')!.click();
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
@@ -429,6 +429,39 @@ describe('UI flows', () => {
     await waitFor(
       () => document.querySelector('#next-phase')?.textContent === 'Continue to Keep advantage',
     );
+  });
+
+  it('uses a single labelled arrow when lines differ only by promotion piece', async () => {
+    await boot('http://localhost:3000/test8');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('e4', 'd5');
+    await waitFor(() =>
+      Boolean(document.querySelector('[data-move-token="line:0:1"]')),
+    );
+    ground.config.movable.events.after('a1', 'a2');
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Next line (2/2)',
+    );
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    const notice = document.querySelector('.board-notice')?.textContent ?? '';
+    expect(notice).toContain('Line 2 of 2');
+    expect(notice).toContain('c1=R');
+    expect(notice).toContain('c1=Q');
+    const arrows = ground.autoShapes.filter((shape) => shape.brush === 'blue' || shape.brush === 'yellow');
+    expect(arrows).toHaveLength(1);
+    expect(arrows[0]).toMatchObject({
+      orig: 'c2',
+      dest: 'c1',
+      brush: 'blue',
+      label: { text: '2 =R' },
+    });
   });
 
   it('shows the good-move glyph on the board for the preventive move in analysis', async () => {
