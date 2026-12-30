@@ -606,7 +606,7 @@ function render(): void {
     ? analysis.renderPanel()
     : renderPhaseTree(puzzle, session, currentToken, failedMove, gameHistoryState);
   const phaseInstructionMarkup = analysis.isActive()
-    ? '<p>Free analysis. Play any legal moves to explore the position.</p>'
+    ? ''
     : renderPhaseInstruction(puzzle, session);
 
   root.innerHTML = `
