@@ -39,6 +39,7 @@ Puzzlo has no backend or account system. Progress and attempts are stored locall
   - `filter_presets` (key `id`, index `by_updated_at`): reserved for saved filter presets;
   - `meta` (key `key`): reserved metadata.
 - **`localStorage` key `puzzlo.boardSize`:** board width chosen with the resize handle; storage failures are ignored and resizing still works for the current tab.
+- **Temporary in-memory mode:** if IndexedDB cannot be opened or fails while reading or writing (blocked or private storage, quota errors, a corrupt database or corrupt records), Puzzlo switches to an in-memory store for the current tab and shows **Progress not saved** in the top bar. Puzzles remain fully playable, but progress and attempts from that tab are discarded when it closes.
 - Hidden test puzzles (`/test1`–`/test8`) do **not** write progress or attempts, so they never affect completed counts or saved sessions.
 - Progress is scoped to the browser origin, so `http://localhost:3000`, `http://127.0.0.1:3000`, and the deployed GitHub Pages URL have separate databases. Private/incognito windows may discard storage when closed.
 - Each saved session includes a puzzle fingerprint. If the puzzle definition changes, an outdated saved session is restarted with a notice; completed status is preserved when replaying or restarting a puzzle.
@@ -72,7 +73,7 @@ req.onsuccess = () => {
 ```
 
 4. To reset one puzzle, delete its record from `puzzle_progress` in DevTools and reload. To reset everything, use DevTools **Delete database** for `puzzlo_db` or run `indexedDB.deleteDatabase('puzzlo_db')`, close all Puzzlo tabs, and reload. If deletion is blocked, an open tab still holds a connection to the database.
-5. If progress is not saving, confirm you are on the same origin as the saved session, you are not in private mode with storage disabled, and the browser has storage/quota available; check the Console for IndexedDB errors. A notice such as **“Saved session was outdated and has been restarted.”** means the saved session's puzzle fingerprint no longer matches the current puzzle data and was intentionally reset.
+5. If progress is not saving, confirm you are on the same origin as the saved session, you are not in private mode with storage disabled, and the browser has storage/quota available; check the Console for IndexedDB errors. A persistent **Progress not saved** badge in the top bar means Puzzlo could not use IndexedDB and is running in temporary in-memory mode until the tab is closed. A notice such as **“Saved session was outdated and has been restarted.”** means the saved session's puzzle fingerprint no longer matches the current puzzle data and was intentionally reset.
 
 ## Prototype
 

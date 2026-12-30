@@ -107,6 +107,12 @@ button:disabled {
   white-space: nowrap;
 }
 
+.topbar-notice-warning {
+  border-color: #6b4b24;
+  background: #2a2117;
+  color: #f0d7b0;
+}
+
 .demo-badge {
   padding: 4px 6px;
   border: 1px solid #55633b;

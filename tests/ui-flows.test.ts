@@ -536,6 +536,30 @@ describe('UI flows', () => {
     await waitFor(() => Boolean(document.querySelector('.analysis-moves')?.textContent?.includes('c8=Q')));
   });
 
+  it('starts in temporary mode when IndexedDB is unavailable', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.stubGlobal('indexedDB', {
+      open() {
+        throw new Error('IndexedDB is blocked');
+      },
+    });
+    try {
+      await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+      expect(document.querySelector('.fatal-error')).toBeNull();
+      expect(document.querySelector('.topbar-notice-warning')?.textContent).toBe(
+        'Progress not saved',
+      );
+      expect(document.querySelector('[data-diagnosis="balanced"]')).toBeTruthy();
+      document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+      await waitFor(
+        () => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder',
+      );
+      expect(document.querySelector('#error-toast')).toBeNull();
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it('resets an incompatible saved session instead of showing a fatal error', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();

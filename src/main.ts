@@ -53,7 +53,12 @@ import {
   type AssessmentStage,
   type SessionState,
 } from './session/session-machine';
-import { IndexedDbProgressStore, type PuzzleProgress } from './storage/progress-store';
+import {
+  IndexedDbProgressStore,
+  InMemoryProgressStore,
+  ResilientProgressStore,
+  type PuzzleProgress,
+} from './storage/progress-store';
 import { moveHistory, type MoveFrame, type MoveTokenRef } from './session/move-history';
 import { progressStatusFor, puzzleFingerprint, resolveSavedSession } from './session/resume';
 import { buildVariationTree, type VariationTreeChild, type VariationTreeNode } from './session/variation-tree';
@@ -112,7 +117,18 @@ function restoreBoardSize(): void {
 
 restoreBoardSize();
 
-const store = new IndexedDbProgressStore();
+const store = new ResilientProgressStore(
+  new IndexedDbProgressStore(),
+  new InMemoryProgressStore(),
+  (error: unknown) => {
+    storageFallback = true;
+    console.warn(
+      'IndexedDB is unavailable. Progress will not be saved after this tab closes.',
+      error,
+    );
+    if (root.querySelector('.topbar')) render();
+  },
+);
 let ground: Api | undefined;
 let puzzle: Puzzle | undefined;
 let session: SessionState | undefined;
@@ -121,6 +137,7 @@ let progressMap = new Map<string, PuzzleProgress>();
 let lastError = '';
 let topbarNotice = '';
 let topbarNoticeTimer: ReturnType<typeof setTimeout> | undefined;
+let storageFallback = false;
 let hintsCollapsed = false;
 let hintEntries: Array<{ text: string; highlightedSquare?: Key; type?: HintType }> = [];
 let lastMoveUci: string | undefined;
@@ -2261,6 +2278,7 @@ function render(): void {
           <span>puzzlo</span>
         </a>
         <div class="topbar-meta">
+          ${storageFallback ? '<span class="topbar-notice topbar-notice-warning" role="status" title="IndexedDB is unavailable. Progress and attempts are kept only in this tab until you close it.">Progress not saved</span>' : ''}
           ${topbarNotice ? `<span class="topbar-notice" role="status">${escapeHtml(topbarNotice)}</span>` : ''}
           <span class="demo-badge">DEMO PUZZLES</span>
           <span class="completed-count">${completedCount} completed</span>
@@ -3436,7 +3454,7 @@ async function initialize(): Promise<void> {
         <p class="eyebrow">PUZZLO</p>
         <h1>Could not start Puzzlo</h1>
         <p>${escapeHtml(errorMessage(error))}</p>
-        <p>Refresh the page. If the problem persists, check whether IndexedDB is enabled in your browser.</p>
+        <p>Refresh the page. If the problem persists, check the browser console for details.</p>
       </main>
     `;
   }
