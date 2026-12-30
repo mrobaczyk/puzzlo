@@ -32,8 +32,6 @@ import {
 } from './chess/board-glyph';
 import { applyUci, INITIAL_FEN, positionFromFen } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
-import { StockfishAnalysis, type StockfishInfo } from './engine/stockfish-wasm';
-import { povChances, povDiff, type EvalScore } from './engine/winning-chances';
 import {
   answerDiagnosis,
   createSession,
@@ -66,6 +64,10 @@ import {
   restoreBoardSize,
   saveBoardSize,
 } from './ui/board-size';
+import {
+  createAnalysisController,
+  type AnalysisEntry,
+} from './ui/analysis';
 import {
   escapeHtml,
   errorMessage,
@@ -172,28 +174,68 @@ let nextMoveRevealed = false;
 let nextMoveHintedUci: string | undefined;
 let boardNotice = '';
 let boardNoticeTimer: ReturnType<typeof setTimeout> | undefined;
-interface AnalysisEntry {
-  fen: string;
-  lastMove?: string;
-  notation?: string;
-  token?: MoveTokenRef;
-  treeToken?: MoveTokenRef;
-}
 
-let analysisMode = false;
-let analysisPaths: AnalysisEntry[][] = [];
-let analysisHistory: AnalysisEntry[] = [];
-let analysisIndex = 0;
-let analysisPvs: Array<StockfishInfo | undefined> = [];
-let analysisOutcome: 'white' | 'black' | 'draw' | undefined;
-let analysisStatus = '';
-let analysisBestMove: string | undefined;
-let analysisEngine: StockfishAnalysis | undefined;
-const ANALYSIS_TIME_MS = 5_000;
-let analysisSearching = false;
-let analysisPositionFen = '';
-let analysisUiFrame: number | undefined;
-const analysisLineCache = new WeakMap<StockfishInfo, string>();
+const analysis = createAnalysisController({
+  getPuzzle: () => puzzle,
+  getSession: () => session,
+  getPosition: () => position,
+  getBoardGlyph: () => boardGlyph,
+  getGround: () => ground,
+  getBoardCanMove: () => boardCanMove,
+  getKeyboardCursor: () => keyboardCursor,
+  getKeyboardSelected: () => keyboardSelected,
+  getFailedMove: () => failedMove,
+  getHistoryState: () => gameHistoryState,
+  onEnter: (entry: AnalysisEntry, glyph: BoardGlyph[] | undefined) => {
+    position = positionFromFen(entry.fen);
+    lastMoveUci = entry.lastMove;
+    boardGlyph = glyph;
+    failedMove = undefined;
+    hintEntries = [];
+    historyIndex = null;
+    treePreview = undefined;
+    nextMoveRevealed = false;
+    pendingPromotion = undefined;
+    keyboardSelected = undefined;
+    keyboardCursor = undefined;
+  },
+  onNavigate: (entry: AnalysisEntry, glyph: BoardGlyph[] | undefined) => {
+    position = positionFromFen(entry.fen);
+    lastMoveUci = entry.lastMove;
+    boardGlyph = glyph;
+    failedMove = undefined;
+    pendingPromotion = undefined;
+    keyboardSelected = undefined;
+  },
+  onPlay: (
+    entry: AnalysisEntry,
+    nextPosition: ReturnType<typeof positionFromFen>,
+    glyph: BoardGlyph[] | undefined,
+  ) => {
+    position = nextPosition;
+    lastMoveUci = entry.lastMove;
+    boardGlyph = glyph;
+    failedMove = undefined;
+    pendingPromotion = undefined;
+    keyboardSelected = undefined;
+  },
+  onExit: () => {
+    pendingPromotion = undefined;
+    historyIndex = null;
+    treePreview = undefined;
+    lastPlayedTreeToken = undefined;
+    nextMoveRevealed = false;
+    failedMove = undefined;
+    keyboardSelected = undefined;
+    keyboardCursor = undefined;
+    if (puzzle && session) {
+      position = resumedPosition(puzzle, session);
+      lastMoveUci = lastMoveForSession(puzzle, session);
+      boardGlyph = resumedGlyph(puzzle, session, position);
+    }
+  },
+  render: () => render(),
+});
 
 const PHASE_STEPS = [
   { phase: 'diagnosis', label: 'Assess', description: 'Assess the position' },
@@ -322,539 +364,6 @@ async function animateLineTransition(
     await wait(TRANSITION_FRAME_PAUSE_MS);
   }
   return token === lineTransitionToken;
-}
-
-function analysisWhiteScore(info: StockfishInfo): { type: 'cp' | 'mate'; value: number } {
-  const sign = info.fen.split(' ')[1] === 'w' ? 1 : -1;
-  return { type: info.scoreType, value: info.scoreValue * sign };
-}
-
-function analysisEvalScore(info: StockfishInfo): EvalScore {
-  const score = analysisWhiteScore(info);
-  return score.type === 'cp' ? { cp: score.value } : { mate: score.value };
-}
-
-function formatAnalysisScore(info: StockfishInfo): string {
-  const score = analysisWhiteScore(info);
-  if (score.type === 'mate') {
-    return score.value > 0 ? `#${score.value}` : `-#${Math.abs(score.value)}`;
-  }
-  const pawns = score.value / 100;
-  return `${pawns > 0 ? '+' : ''}${pawns.toFixed(2)}`;
-}
-
-function analysisWhitePercent(info: StockfishInfo): number {
-  const chances = povChances('white', analysisEvalScore(info));
-  return Math.max(2, Math.min(98, (chances + 1) * 50));
-}
-
-function formatAnalysisLine(info: StockfishInfo): string {
-  const pos = positionFromFen(info.fen);
-  let moveNumber = Number(info.fen.split(' ')[5] ?? 1);
-  const parts: string[] = [];
-  for (const uci of info.pv.slice(0, 8)) {
-    const move = parseUci(uci);
-    if (!move) break;
-    const prefix =
-      pos.turn === 'white' ? `${moveNumber}. ` : parts.length === 0 ? `${moveNumber}... ` : '';
-    parts.push(`${prefix}${makeSan(pos, move)}`);
-    applyUci(pos, uci);
-    if (pos.turn === 'white') moveNumber += 1;
-  }
-  return parts.join(' ');
-}
-
-function formatAnalysisLineCached(info: StockfishInfo): string {
-  const cached = analysisLineCache.get(info);
-  if (cached !== undefined) return cached;
-  const line = formatAnalysisLine(info);
-  analysisLineCache.set(info, line);
-  return line;
-}
-
-function sortedAnalysisPvs(): StockfishInfo[] {
-  return analysisPvs
-    .filter((info): info is StockfishInfo => info !== undefined)
-    .sort((left, right) => left.multipv - right.multipv);
-}
-
-function analysisPvsMarkup(): string {
-  return sortedAnalysisPvs()
-    .slice(0, 3)
-    .map((info, index) => {
-      const line = formatAnalysisLineCached(info);
-      return `<div class="analysis-pv${index === 0 ? ' is-best' : ''}">
-          <span class="analysis-pv-score">${escapeHtml(formatAnalysisScore(info))}</span>
-          <span class="analysis-pv-line" title="${escapeHtml(line)}">${escapeHtml(line)}</span>
-        </div>`;
-    })
-    .join('');
-}
-
-function analysisAddedMovesMarkup(): string {
-  return analysisHistory
-    .map((entry, index) => ({ entry, index }))
-    .filter(
-      ({ entry, index }) =>
-        index > 0 && !entry.token && !entry.treeToken && entry.notation,
-    )
-    .map(({ entry, index }) => {
-      const classes = `move-token is-solver${index === analysisIndex ? ' is-current' : ''}${index > analysisIndex ? ' is-future' : ''}`;
-      return `<span class="${classes}">${escapeHtml(entry.notation ?? '')}</span>`;
-    })
-    .join('');
-}
-
-function analysisGaugePercent(): number {
-  if (analysisOutcome === 'white') return 0;
-  if (analysisOutcome === 'black') return 100;
-  if (analysisOutcome === 'draw') return 50;
-  const primary = sortedAnalysisPvs()[0];
-  return primary ? 100 - analysisWhitePercent(primary) : 50;
-}
-
-function analysisHasGaugeValue(): boolean {
-  return analysisOutcome !== undefined || sortedAnalysisPvs().length > 0;
-}
-
-function renderEvalGauge(): string {
-  const percent = analysisGaugePercent();
-  const reversed = solvingSide() === 'black' ? ' reverse' : '';
-  const ticks = Array.from(
-    { length: 7 },
-    (_, index) =>
-      `<span class="eval-tick${index === 3 ? ' is-zero' : ''}" style="height:${(index + 1) * 12.5}%"></span>`,
-  ).join('');
-  return `<div id="analysis-eval-gauge" class="eval-gauge${analysisHasGaugeValue() ? '' : ' is-empty'}${reversed}" aria-hidden="true" style="--eval-percent: ${percent}%">${ticks}</div>`;
-}
-
-function formatAnalysisDepth(info: StockfishInfo | undefined): string {
-  return info ? `depth ${info.depth}` : '';
-}
-
-function renderAnalysisPanel(): string {
-  const pvs = sortedAnalysisPvs();
-  const primary = pvs[0];
-  const score = primary ? formatAnalysisScore(primary) : '...';
-  const depth = formatAnalysisDepth(primary);
-  const addedMovesMarkup = analysisAddedMovesMarkup();
-  const currentEntry = analysisHistory[analysisIndex];
-  const currentToken = currentEntry?.token ?? currentEntry?.treeToken;
-  const treeMarkup =
-    puzzle && session ? renderMoveTree(puzzle, session, true, currentToken, { failedMove, history: gameHistoryState }) : '';
-  const canGoBack = analysisIndex > 0;
-  const canGoForward = analysisIndex < analysisHistory.length - 1;
-  const canDeepen = analysisCanDeepen();
-  return `<section class="analysis-panel" aria-label="Engine analysis">
-    <div class="analysis-controls">
-      <div class="analysis-nav">
-        <button class="secondary-button" id="analysis-prev" aria-label="Previous move" ${canGoBack ? '' : 'disabled'}>◀</button>
-        <button class="secondary-button" id="analysis-next" aria-label="Next move" ${canGoForward ? '' : 'disabled'}>▶</button>
-      </div>
-      <button class="secondary-button" id="analysis-back">Back</button>
-      <button class="primary-button" id="next-puzzle">Next puzzle</button>
-    </div>
-    <div class="analysis-eval-row">
-      <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
-      <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
-      <div class="analysis-engine-controls">
-        <button class="secondary-button analysis-icon-button" id="analysis-deepen" aria-label="Analyze deeper" title="Analyze deeper until stopped" ${canDeepen && !analysisSearching ? '' : 'hidden'}>+</button>
-        <button class="secondary-button analysis-icon-button" id="analysis-stop" aria-label="Stop analysis" title="Stop analysis" ${canDeepen && analysisSearching ? '' : 'hidden'}><span class="analysis-stop-square" aria-hidden="true"></span></button>
-      </div>
-    </div>
-    <div id="analysis-pvs" class="analysis-pvs">${analysisPvsMarkup()}</div>
-    <p id="analysis-status" class="analysis-status">${escapeHtml(analysisStatus)}</p>
-    <div class="analysis-tree">${treeMarkup}</div>
-    ${addedMovesMarkup ? `<div class="analysis-moves" aria-label="Analysis moves">${addedMovesMarkup}</div>` : ''}
-  </section>`;
-}
-
-function updateAnalysisPanelDom(): void {
-  const scoreElement = document.querySelector<HTMLSpanElement>('#analysis-score');
-  if (!scoreElement) return;
-  const primary = sortedAnalysisPvs()[0];
-  scoreElement.textContent = primary ? formatAnalysisScore(primary) : '...';
-  const depthElement = document.querySelector<HTMLSpanElement>('#analysis-depth');
-  if (depthElement) depthElement.textContent = formatAnalysisDepth(primary);
-  const pvsElement = document.querySelector<HTMLDivElement>('#analysis-pvs');
-  if (pvsElement) pvsElement.innerHTML = analysisPvsMarkup();
-  const gaugeElement = document.querySelector<HTMLDivElement>('#analysis-eval-gauge');
-  if (gaugeElement) {
-    gaugeElement.classList.toggle('is-empty', !analysisHasGaugeValue());
-    gaugeElement.style.setProperty('--eval-percent', `${analysisGaugePercent()}%`);
-  }
-  const statusElement = document.querySelector<HTMLParagraphElement>('#analysis-status');
-  if (statusElement) statusElement.textContent = analysisStatus;
-  const canDeepen = analysisCanDeepen();
-  const deepenButton = document.querySelector<HTMLButtonElement>('#analysis-deepen');
-  if (deepenButton) deepenButton.hidden = !canDeepen || analysisSearching;
-  const stopButton = document.querySelector<HTMLButtonElement>('#analysis-stop');
-  if (stopButton) stopButton.hidden = !canDeepen || !analysisSearching;
-}
-
-function moveArrowShapes(
-  moverColor: 'white' | 'black',
-  brush: string,
-  uci: string | undefined,
-  modifiers?: { lineWidth?: number },
-): DrawShape[] {
-  if (!uci || !position) return [];
-  const move = parseUci(uci);
-  if (!move || !('from' in move) || !('to' in move)) return [];
-  if (!position.isLegal(move)) return [];
-  const orig = makeSquare(move.from);
-  const dest = makeSquare(move.to);
-  const shapes: DrawShape[] = [
-    {
-      orig,
-      dest,
-      brush,
-      ...(modifiers ? { modifiers } : {}),
-    },
-  ];
-  if ('promotion' in move && move.promotion) {
-    shapes.push({
-      orig: dest,
-      piece: { color: moverColor, role: move.promotion, scale: 0.8 },
-      brush: 'green',
-    });
-  }
-  return shapes;
-}
-
-function analysisEngineShapes(): DrawShape[] {
-  if (!analysisMode || !position) return [];
-  const pvs = sortedAnalysisPvs();
-  const primary = pvs[0];
-  const bestMove = primary?.pv[0] ?? analysisBestMove;
-  if (!primary || !bestMove) return [];
-  const mover = position.turn;
-  const shapes = moveArrowShapes(mover, 'paleBlue', bestMove);
-  const primaryEval = analysisEvalScore(primary);
-  for (const pv of pvs.slice(1)) {
-    const first = pv.pv[0];
-    if (!first || first === bestMove) continue;
-    const shift = povDiff(mover, primaryEval, analysisEvalScore(pv));
-    if (shift >= 0 && shift < 0.2) {
-      shapes.push(
-        ...moveArrowShapes(mover, 'paleGrey', first, {
-          lineWidth: Math.round(12 - shift * 50),
-        }),
-      );
-    }
-  }
-  return shapes;
-}
-
-function refreshAnalysisBoardShapes(): void {
-  if (!ground || !analysisMode) return;
-  const shapes = [...boardGlyphShapes(boardGlyph ?? []), ...analysisEngineShapes()];
-  if (keyboardCursor && boardCanMove) {
-    shapes.push({
-      orig: keyboardCursor,
-      brush: keyboardSelected === keyboardCursor ? 'green' : 'blue',
-    });
-  }
-  ground.setAutoShapes(shapes);
-}
-
-function cancelScheduledAnalysisUiUpdate(): void {
-  if (analysisUiFrame === undefined) return;
-  cancelAnimationFrame(analysisUiFrame);
-  analysisUiFrame = undefined;
-}
-
-function scheduleAnalysisUiUpdate(): void {
-  if (analysisUiFrame !== undefined) return;
-  analysisUiFrame = requestAnimationFrame(() => {
-    analysisUiFrame = undefined;
-    updateAnalysisPanelDom();
-    refreshAnalysisBoardShapes();
-  });
-}
-
-function analysisCanDeepen(): boolean {
-  return (
-    analysisMode &&
-    position !== undefined &&
-    !position.isCheckmate() &&
-    !position.isStalemate() &&
-    !position.isInsufficientMaterial()
-  );
-}
-
-function deepenAnalysis(): void {
-  if (!analysisCanDeepen() || analysisSearching || !position || !analysisEngine) return;
-  const fen = makeFen(position.toSetup());
-  analysisSearching = true;
-  cancelScheduledAnalysisUiUpdate();
-  updateAnalysisPanelDom();
-  analysisEngine.analyze(fen, 'infinite');
-}
-
-function stopAnalysis(): void {
-  if (!analysisMode) return;
-  analysisSearching = false;
-  analysisEngine?.stop();
-  cancelScheduledAnalysisUiUpdate();
-  updateAnalysisPanelDom();
-}
-
-function requestAnalysis(): void {
-  if (!analysisMode || !position) return;
-  cancelScheduledAnalysisUiUpdate();
-  const fen = makeFen(position.toSetup());
-  analysisPositionFen = fen;
-  if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) {
-    analysisEngine?.stop();
-    analysisSearching = false;
-    analysisPvs = [];
-    analysisBestMove = undefined;
-    analysisOutcome = position.isCheckmate()
-      ? position.turn === 'white'
-        ? 'black'
-        : 'white'
-      : 'draw';
-    analysisStatus = position.isCheckmate()
-      ? 'Checkmate'
-      : position.isStalemate()
-        ? 'Stalemate'
-        : 'Insufficient material';
-    updateAnalysisPanelDom();
-    refreshAnalysisBoardShapes();
-    return;
-  }
-  if (!analysisEngine) {
-    analysisEngine = new StockfishAnalysis({
-      onStart: () => {
-        if (!analysisMode) return;
-        analysisSearching = true;
-        analysisStatus = '';
-        cancelScheduledAnalysisUiUpdate();
-        updateAnalysisPanelDom();
-      },
-      onInfo: (info) => {
-        if (!analysisMode || !position) return;
-        if (info.fen !== analysisPositionFen) return;
-        const index = info.multipv - 1;
-        if (index < 0 || index >= 3) return;
-        const existing = analysisPvs[index];
-        if (existing && existing.depth > info.depth) return;
-        const next = [...analysisPvs];
-        next[index] = info;
-        analysisPvs = next;
-        analysisBestMove = sortedAnalysisPvs()[0]?.pv[0];
-        scheduleAnalysisUiUpdate();
-      },
-      onDone: (doneFen, bestMove) => {
-        if (!analysisMode || !position) return;
-        if (doneFen !== analysisPositionFen) return;
-        analysisSearching = false;
-        if (bestMove) analysisBestMove = bestMove;
-        analysisStatus = '';
-        cancelScheduledAnalysisUiUpdate();
-        updateAnalysisPanelDom();
-        refreshAnalysisBoardShapes();
-      },
-      onError: (message) => {
-        if (!analysisMode) return;
-        analysisSearching = false;
-        analysisStatus = `Engine error: ${message}`;
-        cancelScheduledAnalysisUiUpdate();
-        updateAnalysisPanelDom();
-      },
-    });
-  }
-  analysisPvs = [];
-  analysisOutcome = undefined;
-  analysisBestMove = undefined;
-  analysisStatus = 'Loading engine…';
-  analysisSearching = true;
-  updateAnalysisPanelDom();
-  refreshAnalysisBoardShapes();
-  analysisEngine.analyze(fen, { movetimeMs: ANALYSIS_TIME_MS });
-}
-
-function analysisEntryFor(frame: MoveFrame, previousFen?: string): AnalysisEntry {
-  let notation: string | undefined;
-  if (frame.lastMove) {
-    if (previousFen) {
-      try {
-        notation = moveNotation(positionFromFen(previousFen), frame.lastMove);
-      } catch {
-        notation = frame.lastMove;
-      }
-    } else {
-      notation = frame.lastMove;
-    }
-  }
-  return {
-    fen: frame.fen,
-    ...(frame.lastMove ? { lastMove: frame.lastMove } : {}),
-    ...(notation ? { notation } : {}),
-    ...(frame.token ? { token: frame.token } : {}),
-  };
-}
-
-function analysisGlyphForEntry(entry: AnalysisEntry): BoardGlyph[] | undefined {
-  if (!entry.lastMove) return undefined;
-  const token = entry.token ?? entry.treeToken;
-  if (token?.kind === 'blunder') {
-    return glyphForMove(entry.lastMove, 'blunder', positionFromFen(entry.fen));
-  }
-  if (token?.kind === 'preventive') {
-    return glyphForMove(entry.lastMove, 'good', positionFromFen(entry.fen));
-  }
-  return undefined;
-}
-
-function buildAnalysisPath(historyFrames: MoveFrame[], suffix: MoveFrame[]): AnalysisEntry[] {
-  const sequence = [...historyFrames, ...suffix];
-  return sequence.map((frame, index) => analysisEntryFor(frame, sequence[index - 1]?.fen));
-}
-
-function buildAnalysisPaths(
-  selectedPuzzle: Puzzle,
-  currentSession: SessionState,
-): AnalysisEntry[][] {
-  const frames = moveHistory(selectedPuzzle, currentSession);
-  const blunderIndex = frames.findIndex((frame) => frame.token?.kind === 'blunder');
-  const blunderFrame = blunderIndex >= 0 ? frames[blunderIndex] : undefined;
-  const historyFrames = blunderIndex >= 0 ? frames.slice(0, blunderIndex) : [];
-  const preventiveFrame = frames.find((frame) => frame.token?.kind === 'preventive');
-  const paths: AnalysisEntry[][] = [];
-  for (const lineIndex of selectedPuzzle.tree.lines.keys()) {
-    if (!blunderFrame) break;
-    const lineFrames = frames
-      .filter(
-        (frame): frame is MoveFrame & {
-          token: { kind: 'line'; lineIndex: number; index: number };
-        } => frame.token?.kind === 'line' && frame.token.lineIndex === lineIndex,
-      )
-      .sort((left, right) => left.token.index - right.token.index);
-    if (lineFrames.length > 0) {
-      paths.push(buildAnalysisPath(historyFrames, [blunderFrame, ...lineFrames]));
-    }
-  }
-  if (preventiveFrame) {
-    paths.push(buildAnalysisPath(historyFrames, [preventiveFrame]));
-  }
-  return paths;
-}
-
-function analysisTokenForMove(beforeFen: string, moveUci: string): MoveTokenRef | undefined {
-  for (const path of analysisPaths) {
-    for (let index = 1; index < path.length; index++) {
-      const entry = path[index];
-      if (!entry?.token || entry.lastMove !== moveUci) continue;
-      if (path[index - 1]?.fen === beforeFen) return entry.token;
-    }
-  }
-  return undefined;
-}
-
-function jumpAnalysisToToken(token: MoveTokenRef): boolean {
-  if (!analysisMode) return false;
-  const path = analysisPaths.find((candidate) =>
-    candidate.some((entry) => entry.token && sameMoveToken(entry.token, token)),
-  );
-  if (!path) return false;
-  const index = path.findIndex(
-    (entry) => entry.token && sameMoveToken(entry.token, token),
-  );
-  if (index < 0) return false;
-  analysisHistory = path.slice();
-  analysisIndex = index;
-  const entry = analysisHistory[index];
-  if (!entry) return false;
-  position = positionFromFen(entry.fen);
-  lastMoveUci = entry.lastMove;
-  boardGlyph = analysisGlyphForEntry(entry);
-  pendingPromotion = undefined;
-  keyboardSelected = undefined;
-  render();
-  requestAnalysis();
-  return true;
-}
-
-function enterAnalysis(): void {
-  if (!puzzle || !session || (session.phase !== 'complete' && session.phase !== 'given-up')) return;
-  const paths = buildAnalysisPaths(puzzle, session);
-  if (paths.length === 0) return;
-  analysisMode = true;
-  analysisPaths = paths;
-  analysisHistory = paths[0]!.slice();
-  const blunderEntryIndex = analysisHistory.findIndex((entry) => entry.token?.kind === 'blunder');
-  analysisIndex =
-    blunderEntryIndex > 0 ? blunderEntryIndex - 1 : Math.max(0, analysisHistory.length - 1);
-  analysisPvs = [];
-  analysisOutcome = undefined;
-  analysisBestMove = undefined;
-  analysisStatus = 'Loading engine…';
-  analysisSearching = false;
-  const current = analysisHistory[analysisIndex];
-  if (!current) {
-    analysisMode = false;
-    return;
-  }
-  position = positionFromFen(current.fen);
-  lastMoveUci = current.lastMove;
-  boardGlyph = analysisGlyphForEntry(current);
-  failedMove = undefined;
-  hintEntries = [];
-  historyIndex = null;
-  treePreview = undefined;
-  nextMoveRevealed = false;
-  pendingPromotion = undefined;
-  keyboardSelected = undefined;
-  keyboardCursor = undefined;
-  render();
-  requestAnalysis();
-}
-
-function exitAnalysis(): void {
-  if (!analysisMode) return;
-  analysisMode = false;
-  analysisEngine?.stop();
-  analysisSearching = false;
-  cancelScheduledAnalysisUiUpdate();
-  analysisPvs = [];
-  analysisOutcome = undefined;
-  analysisBestMove = undefined;
-  analysisStatus = '';
-  analysisPaths = [];
-  analysisHistory = [];
-  analysisIndex = 0;
-  pendingPromotion = undefined;
-  historyIndex = null;
-  treePreview = undefined;
-  lastPlayedTreeToken = undefined;
-  nextMoveRevealed = false;
-  failedMove = undefined;
-  keyboardSelected = undefined;
-  keyboardCursor = undefined;
-  if (puzzle && session) {
-    position = resumedPosition(puzzle, session);
-    lastMoveUci = lastMoveForSession(puzzle, session);
-    boardGlyph = resumedGlyph(puzzle, session, position);
-  }
-  render();
-}
-
-function stepAnalysis(delta: number): void {
-  if (!analysisMode) return;
-  const nextIndex = analysisIndex + delta;
-  if (nextIndex < 0 || nextIndex >= analysisHistory.length) return;
-  analysisIndex = nextIndex;
-  const entry = analysisHistory[analysisIndex];
-  if (!entry) return;
-  position = positionFromFen(entry.fen);
-  lastMoveUci = entry.lastMove;
-  boardGlyph = analysisGlyphForEntry(entry);
-  pendingPromotion = undefined;
-  keyboardSelected = undefined;
-  render();
-  requestAnalysis();
 }
 
 async function persistProgress(): Promise<void> {
@@ -989,19 +498,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
     nextGlyph = resumedGlyph(selected, nextSession, nextPosition);
   }
 
-  if (analysisMode || analysisEngine) {
-    analysisEngine?.stop();
-    analysisMode = false;
-    analysisSearching = false;
-    cancelScheduledAnalysisUiUpdate();
-    analysisPaths = [];
-    analysisHistory = [];
-    analysisIndex = 0;
-    analysisPvs = [];
-    analysisOutcome = undefined;
-    analysisBestMove = undefined;
-    analysisStatus = '';
-  }
+  analysis.reset();
   lineTransitionToken++;
   lineTransitionInProgress = false;
   historyIndex = null;
@@ -1480,7 +977,7 @@ function render(): void {
   const currentIndex = safeHistoryIndex ?? frames.length - 1;
   const previewIndex = treePreview ? frameIndexForToken(frames, treePreview.token) : -1;
   const navigationIndex = previewIndex >= 0 ? previewIndex : currentIndex;
-  const reviewing = !analysisMode && safeHistoryIndex !== null;
+  const reviewing = !analysis.isActive() && safeHistoryIndex !== null;
   const frameToken = frames[currentIndex]?.token;
   const solutionToken =
     puzzle && session?.solutionRevealed ? nextTokenForSession(puzzle, session) : undefined;
@@ -1492,7 +989,7 @@ function render(): void {
         (session?.phase === 'tree' ? (lastPlayedTreeToken ?? frameToken) : frameToken);
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
   if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
-  const displayedPosition = analysisMode
+  const displayedPosition = analysis.isActive()
     ? position
     : treePreview
       ? positionFromFen(treePreview.fen)
@@ -1509,7 +1006,7 @@ function render(): void {
     : displayedFrame
       ? glyphForFrame(displayedFrame)
       : boardGlyph;
-  const canMove = analysisMode
+  const canMove = analysis.isActive()
     ? Boolean(position && !pendingPromotion)
     : Boolean(
         isActive &&
@@ -1527,10 +1024,10 @@ function render(): void {
     ground = undefined;
     boardConfigKey = undefined;
   }
-  const phaseTreeMarkup = analysisMode
-    ? renderAnalysisPanel()
+  const phaseTreeMarkup = analysis.isActive()
+    ? analysis.renderPanel()
     : renderPhaseTree(session, currentToken);
-  const phaseInstructionMarkup = analysisMode
+  const phaseInstructionMarkup = analysis.isActive()
     ? '<p>Free analysis. Play any legal moves to explore the position.</p>'
     : renderPhaseInstruction(session, currentToken);
 
@@ -1552,7 +1049,7 @@ function render(): void {
         <section class="workbench" aria-label="Puzzle session">
           <div class="board-column">
             <div class="board-frame">
-              ${analysisMode ? renderEvalGauge() : ''}
+              ${analysis.isActive() ? analysis.renderGauge() : ''}
               ${boardNotice ? `<div class="board-notice" role="status">${escapeHtml(boardNotice)}</div>` : ''}
               <div
                 id="board"
@@ -1572,7 +1069,7 @@ function render(): void {
                 ? renderPromotionChoice(pendingPromotion, solvingSide())
                 : ''}
             </div>
-            ${analysisMode
+            ${analysis.isActive()
               ? ''
               : `<section class="board-panel" aria-label="Puzzle controls">
                   ${renderPhaseSteps(session, puzzle)}
@@ -1609,7 +1106,7 @@ function render(): void {
             <aside class="session-card meta-card">
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
-            <section class="interaction-panel" aria-label="${analysisMode ? 'Engine analysis' : 'Move tree'}">
+            <section class="interaction-panel" aria-label="${analysis.isActive() ? 'Engine analysis' : 'Move tree'}">
               ${phaseTreeMarkup}
             </section>
           </div>
@@ -1663,9 +1160,9 @@ function render(): void {
       }
     }
   }
-  if (!analysisMode) autoShapes.push(...branchMoveArrows);
+  if (!analysis.isActive()) autoShapes.push(...branchMoveArrows);
   if (
-    !analysisMode &&
+    !analysis.isActive() &&
     puzzle &&
     session?.phase === 'prophylaxis' &&
     !session.solutionRevealed &&
@@ -1678,7 +1175,7 @@ function render(): void {
     if (blunderArrow) autoShapes.push(blunderArrow);
   }
   if (
-    !analysisMode &&
+    !analysis.isActive() &&
     puzzle &&
     session &&
     (session.solutionRevealed || nextMoveRevealed) &&
@@ -1697,7 +1194,7 @@ function render(): void {
       brush: keyboardSelected === keyboardCursor ? 'green' : 'blue',
     });
   }
-  if (analysisMode) autoShapes.push(...analysisEngineShapes());
+  if (analysis.isActive()) autoShapes.push(...analysis.engineShapes());
   ground?.setAutoShapes(autoShapes);
   bindEvents();
   const retryButton = document.querySelector<HTMLButtonElement>('#retry-move');
@@ -2068,8 +1565,8 @@ function bindEvents(): void {
       if (!puzzle) return;
       const token = parseMoveToken(tokenElement.dataset.moveToken);
       if (!token) return;
-      if (analysisMode) {
-        jumpAnalysisToToken(token);
+      if (analysis.isActive()) {
+        analysis.jumpToToken(token);
         return;
       }
       if (treePreview && sameMoveToken(treePreview.token, token)) {
@@ -2146,22 +1643,22 @@ function bindEvents(): void {
     );
   });
   document.querySelector<HTMLButtonElement>('#analyze-position')?.addEventListener('click', () => {
-    enterAnalysis();
+    analysis.enter();
   });
   document.querySelector<HTMLButtonElement>('#analysis-back')?.addEventListener('click', () => {
-    exitAnalysis();
+    analysis.exit();
   });
   document.querySelector<HTMLButtonElement>('#analysis-prev')?.addEventListener('click', () => {
-    stepAnalysis(-1);
+    analysis.step(-1);
   });
   document.querySelector<HTMLButtonElement>('#analysis-next')?.addEventListener('click', () => {
-    stepAnalysis(1);
+    analysis.step(1);
   });
   document.querySelector<HTMLButtonElement>('#analysis-deepen')?.addEventListener('click', () => {
-    deepenAnalysis();
+    analysis.deepen();
   });
   document.querySelector<HTMLButtonElement>('#analysis-stop')?.addEventListener('click', () => {
-    stopAnalysis();
+    analysis.stop();
   });
 }
 
@@ -2178,7 +1675,7 @@ function handleShowNextMove(): void {
   if (
     !puzzle ||
     !session ||
-    analysisMode ||
+    analysis.isActive() ||
     lineTransitionInProgress ||
     failedMove ||
     session.solutionRevealed ||
@@ -2619,33 +2116,13 @@ async function handleBoardMove(
   const moveUci = `${origin}${destination}${promotion ?? ''}`;
   const nextPosition = position.clone();
 
-  if (analysisMode) {
+  if (analysis.isActive()) {
     try {
       applyUci(nextPosition, moveUci);
     } catch {
       return;
     }
-    const before = position;
-    const beforeFen = analysisHistory[analysisIndex]?.fen ?? makeFen(before.toSetup());
-    const notation = moveNotation(before, moveUci);
-    const matchedTreeToken = analysisTokenForMove(beforeFen, moveUci);
-    const entry: AnalysisEntry = {
-      fen: makeFen(nextPosition.toSetup()),
-      lastMove: moveUci,
-      notation,
-      ...(matchedTreeToken ? { treeToken: matchedTreeToken } : {}),
-    };
-    analysisHistory = analysisHistory.slice(0, analysisIndex + 1);
-    analysisHistory.push(entry);
-    analysisIndex = analysisHistory.length - 1;
-    position = nextPosition;
-    lastMoveUci = moveUci;
-    boardGlyph = analysisGlyphForEntry(entry);
-    failedMove = undefined;
-    pendingPromotion = undefined;
-    keyboardSelected = undefined;
-    render();
-    requestAnalysis();
+    analysis.playMove(beforeMove, nextPosition, moveUci);
     return;
   }
 
