@@ -964,8 +964,14 @@ function analysisEntryFor(frame: MoveFrame, previousFen?: string): AnalysisEntry
 }
 
 function analysisGlyphForEntry(entry: AnalysisEntry): BoardGlyph[] | undefined {
-  if (entry.token?.kind !== 'blunder' || !entry.lastMove) return undefined;
-  return glyphForMove(entry.lastMove, 'blunder', positionFromFen(entry.fen));
+  if (!entry.lastMove) return undefined;
+  if (entry.token?.kind === 'blunder') {
+    return glyphForMove(entry.lastMove, 'blunder', positionFromFen(entry.fen));
+  }
+  if (entry.token?.kind === 'preventive') {
+    return glyphForMove(entry.lastMove, 'good', positionFromFen(entry.fen));
+  }
+  return undefined;
 }
 
 function buildAnalysisPath(historyFrames: MoveFrame[], suffix: MoveFrame[]): AnalysisEntry[] {

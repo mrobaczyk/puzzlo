@@ -325,6 +325,20 @@ describe('UI flows', () => {
     expect(document.querySelectorAll('[data-move-token^="history:"]')).toHaveLength(98);
   });
 
+  it('shows the good-move glyph on the board for the preventive move in analysis', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    document.querySelector<HTMLElement>('[data-move-token="preventive"]')!.click();
+    await waitFor(() =>
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('good', 0),
+      ),
+    );
+  });
+
   it('shows the blunder glyph on the board when analysis reaches the blunder move', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
