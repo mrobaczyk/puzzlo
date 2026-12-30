@@ -325,6 +325,32 @@ describe('UI flows', () => {
     expect(document.querySelectorAll('[data-move-token^="history:"]')).toHaveLength(98);
   });
 
+  it('loads hidden test puzzles only by URL path and renders a stalemate line', async () => {
+    await boot('http://localhost:3000/test1');
+    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 1/6');
+    expect(document.querySelector('#puzzle-jump')).toBeNull();
+    expect(window.location.pathname).toBe('/test1');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('e4', 'g6');
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Save draw',
+    );
+    const glyphHtmls = ground.autoShapes
+      .map((shape) => shape.customSvg?.html)
+      .filter((html): html is string => typeof html === 'string');
+    expect(glyphHtmls).toContain(boardGlyphSvg('correct', 0));
+    expect(glyphHtmls).toContain(boardGlyphSvg('stalemate', 0));
+    expect(document.querySelector('[data-move-token="line:0:0"] .move-glyph.is-stalemate')).toBeTruthy();
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    expect(await new IndexedDbProgressStore().getProgress('test1')).toBeUndefined();
+  });
+
   it('shows the good-move glyph on the board for the preventive move in analysis', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');

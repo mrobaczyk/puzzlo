@@ -10,6 +10,13 @@ import { makeFen } from 'chessops/fen';
 import { makeSquare, opposite, parseSquare, parseUci } from 'chessops/util';
 import { compat } from 'chessops';
 import { puzzles } from './data/puzzles';
+import {
+  isTestPuzzle,
+  testPuzzleForPath,
+  testPuzzleIndex,
+  testPuzzleUrlPath,
+  testPuzzles,
+} from './data/test-puzzles';
 import { chooseRandomPuzzle } from './data/filter-puzzles';
 import { hintScope, type Diagnosis, type HintType, type Puzzle } from './domain/puzzle';
 import { lichessLink } from './chess/lichess-link';
@@ -1110,7 +1117,7 @@ function stepAnalysis(delta: number): void {
 }
 
 async function persistProgress(): Promise<void> {
-  if (!puzzle || !session) return;
+  if (!puzzle || !session || isTestPuzzle(puzzle)) return;
   const previousStatus = progressMap.get(puzzle.id)?.status;
   const progress: PuzzleProgress = {
     puzzleId: puzzle.id,
@@ -1135,7 +1142,7 @@ async function recordAttempt(
   correct: boolean,
   moveUci?: string,
 ): Promise<void> {
-  if (!puzzle) return;
+  if (!puzzle || isTestPuzzle(puzzle)) return;
   await store.recordAttempt({
     puzzleId: puzzle.id,
     phase,
@@ -1372,11 +1379,22 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
       showTopbarNotice('Resumed your previous session.');
     }
   }
-  const puzzleNumber = puzzles.findIndex((item) => item.id === selected.id) + 1;
-  if (puzzleNumber > 0) {
+  const testIndex = testPuzzleIndex(selected);
+  if (testIndex >= 0) {
     const url = new URL(window.location.href);
-    url.searchParams.set('puzzle', selected.id);
+    url.pathname = testPuzzleUrlPath(testIndex);
+    url.search = '';
     window.history.replaceState(null, '', url);
+  } else {
+    const puzzleNumber = puzzles.findIndex((item) => item.id === selected.id) + 1;
+    if (puzzleNumber > 0) {
+      const url = new URL(window.location.href);
+      if (testPuzzleForPath(url.pathname)) {
+        url.pathname = import.meta.env.BASE_URL;
+      }
+      url.searchParams.set('puzzle', selected.id);
+      window.history.replaceState(null, '', url);
+    }
   }
   showFeedback('', 'neutral');
   render();
@@ -1941,12 +1959,17 @@ function renderSummaryActions(): string {
 
 function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
   const puzzleNumber = puzzles.findIndex((item) => item.id === selectedPuzzle.id) + 1;
+  const testIndex = testPuzzleIndex(selectedPuzzle);
   const sourceLink = lichessLink(selectedPuzzle);
+  const numberMarkup =
+    testIndex >= 0
+      ? `<span class="puzzle-number test-puzzle-label">Test ${testIndex + 1}/${testPuzzles.length}</span>`
+      : `<label class="puzzle-number" for="puzzle-jump">Puzzle
+        <input id="puzzle-jump" class="puzzle-jump-input" type="number" min="1" max="${puzzles.length}" value="${puzzleNumber}" inputmode="numeric" aria-label="Go to puzzle number" />/${puzzles.length}
+      </label>`;
   return `
     <div class="puzzle-meta">
-      <label class="puzzle-number" for="puzzle-jump">Puzzle
-        <input id="puzzle-jump" class="puzzle-jump-input" type="number" min="1" max="${puzzles.length}" value="${puzzleNumber}" inputmode="numeric" aria-label="Go to puzzle number" />/${puzzles.length}
-      </label>
+      ${numberMarkup}
       <span id="puzzle-rating" class="rating-pill">${selectedPuzzle.rating}</span>
       <a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>
     </div>
@@ -3233,12 +3256,19 @@ async function startApplication(): Promise<void> {
   progressMap = await store.getProgressMap();
   root.innerHTML = '<div class="loading-state">Loading Puzzlo…</div>';
 
+  const testPuzzle = testPuzzleForPath(window.location.pathname);
+  if (testPuzzle) {
+    setPuzzle(testPuzzle);
+    return;
+  }
+
   const requested = new URLSearchParams(window.location.search).get('puzzle');
   if (requested) {
     const requestedNumber = Number(requested);
     const selected = Number.isInteger(requestedNumber)
       ? puzzles[requestedNumber - 1]
-      : puzzles.find((item) => item.id === requested);
+      : (puzzles.find((item) => item.id === requested) ??
+        testPuzzles.find((item) => item.id === requested));
     if (selected) {
       setPuzzle(selected, progressMap.get(selected.id));
       if (!progressMap.has(selected.id)) await persistProgress();
