@@ -2206,7 +2206,7 @@ function render(): void {
             <aside class="session-card meta-card">
               ${puzzle ? renderPuzzleMeta(puzzle) : ''}
             </aside>
-            <section class="interaction-panel" aria-label="${analysisMode ? 'Engine analysis' : 'Move tree'}" ${reviewing ? 'inert' : ''}>
+            <section class="interaction-panel" aria-label="${analysisMode ? 'Engine analysis' : 'Move tree'}">
               ${phaseTreeMarkup}
             </section>
           </div>

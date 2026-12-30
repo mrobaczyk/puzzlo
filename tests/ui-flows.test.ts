@@ -220,12 +220,23 @@ describe('UI flows', () => {
     expect(lines.some((text) => text.includes('51... cxd5'))).toBe(false);
   });
 
+  it('lets tree moves be clicked while reviewing earlier game positions', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(document.querySelector('.history-notice')).toBeTruthy();
+    const before = currentFen();
+    document.querySelector<HTMLElement>('[data-move-token="line:0:0"]')!.click();
+    await waitFor(() => currentFen() !== before);
+    expect(document.querySelector('.history-notice')).toBeNull();
+  });
+
   it('keeps the tree interactive after answering while reviewing history', async () => {
     await boot('http://localhost:3000/?puzzle=I5OkL');
     document.querySelector<HTMLButtonElement>('#previous-move')!.click();
-    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    expect(document.querySelector('.history-notice')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
-    await waitFor(() => document.querySelector<HTMLElement>('.interaction-panel')!.inert === false);
+    await waitFor(() => document.querySelector('.history-notice') === null);
     const before = currentFen();
     document.querySelector<HTMLElement>('[data-move-token^="history:"]')!.click();
     await waitFor(() => currentFen() !== before);
@@ -253,14 +264,14 @@ describe('UI flows', () => {
     });
     await boot('http://localhost:3000/?puzzle=Rh3aa');
     document.querySelector<HTMLButtonElement>('#previous-move')!.click();
-    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    expect(document.querySelector('.history-notice')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('#use-hint')!.click();
-    await waitFor(() => document.querySelector<HTMLElement>('.interaction-panel')!.inert === false);
+    await waitFor(() => document.querySelector('.history-notice') === null);
     document.querySelector<HTMLButtonElement>('#previous-move')!.click();
-    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    expect(document.querySelector('.history-notice')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
     await waitFor(() => Boolean(document.querySelector('.preventive-button')));
-    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
+    expect(document.querySelector('.history-notice')).toBeNull();
     const before = currentFen();
     document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
     await waitFor(() => currentFen() !== before);
@@ -275,11 +286,30 @@ describe('UI flows', () => {
     await waitFor(() => document.querySelector('.analysis-panel') === null);
     expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
     const before = currentFen();
-    document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
+    const historyLength = puzzles.find((item) => item.id === 'Rh3aa')!.start.historyUci!.length;
+    document
+      .querySelector<HTMLElement>(`[data-move-token="history:${historyLength - 1}"]`)!
+      .click();
     await waitFor(() => currentFen() !== before);
-    const afterBlunder = currentFen();
+    const afterHistory = currentFen();
     document.querySelector<HTMLElement>('[data-move-token="line:0:0"]')!.click();
-    await waitFor(() => currentFen() !== afterBlunder);
+    await waitFor(() => currentFen() !== afterHistory);
+    const afterLine = currentFen();
+    document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
+    await waitFor(() => currentFen() !== afterLine);
+  });
+
+  it('keeps line moves clickable after stepping back to the last game move in analysis', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    document.querySelector<HTMLButtonElement>('#analysis-next')!.click();
+    await waitFor(() => Boolean(document.querySelector('#analysis-prev:not([disabled])')));
+    document.querySelector<HTMLButtonElement>('#analysis-prev')!.click();
+    const before = currentFen();
+    document.querySelector<HTMLElement>('[data-move-token="line:0:0"]')!.click();
+    await waitFor(() => currentFen() !== before);
   });
 
   it('expands hidden game moves when analysis navigates into the middle', async () => {
@@ -756,10 +786,10 @@ describe('UI flows', () => {
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('1/3');
     expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')[0]?.classList.contains('is-done')).toBe(true);
     document.querySelector<HTMLButtonElement>('#previous-move')!.click();
-    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    expect(document.querySelector('.history-notice')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
-    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
+    expect(document.querySelector('.history-notice')).toBeNull();
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
     expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
     const notice = document.querySelector('.board-notice')?.textContent ?? '';
