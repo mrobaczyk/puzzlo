@@ -63,60 +63,24 @@ import {
 import { moveHistory, type MoveFrame, type MoveTokenRef } from './session/move-history';
 import { progressStatusFor, puzzleFingerprint, resolveSavedSession } from './session/resume';
 import { buildVariationTree, type VariationTreeChild, type VariationTreeNode } from './session/variation-tree';
+import {
+  currentBoardSize,
+  restoreBoardSize,
+  saveBoardSize,
+} from './ui/board-size';
+import {
+  escapeHtml,
+  errorMessage,
+  reportError,
+  showFeedback,
+} from './ui/feedback';
 import './styles.css';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing #app element');
 const root: HTMLDivElement = app;
 
-const BOARD_SIZE_STORAGE_KEY = 'puzzlo.boardSize';
-const DEFAULT_BOARD_SIZE = 580;
-const MIN_BOARD_SIZE = 320;
-const MAX_BOARD_SIZE = 750;
-
-function clampBoardSize(width: number): number {
-  const shellWidth = Math.min(window.innerWidth - 40, 1200);
-  const availableMax = Math.max(
-    MIN_BOARD_SIZE,
-    shellWidth - 24 - 420,
-  );
-  const max = Math.min(MAX_BOARD_SIZE, availableMax);
-  return Math.max(MIN_BOARD_SIZE, Math.min(max, width));
-}
-
-function applyBoardSize(width: number): void {
-  root.style.setProperty('--board-size', `${Math.round(clampBoardSize(width))}px`);
-}
-
-function currentBoardSize(): number {
-  const value = Number.parseFloat(getComputedStyle(root).getPropertyValue('--board-size'));
-  return clampBoardSize(Number.isFinite(value) ? value : DEFAULT_BOARD_SIZE);
-}
-
-function saveBoardSize(width: number): void {
-  const clamped = clampBoardSize(width);
-  applyBoardSize(clamped);
-  try {
-    localStorage.setItem(BOARD_SIZE_STORAGE_KEY, String(clamped));
-  } catch {
-    // Ignore storage failures; resizing still works for the current session.
-  }
-}
-
-function restoreBoardSize(): void {
-  try {
-    const saved = Number(localStorage.getItem(BOARD_SIZE_STORAGE_KEY));
-    if (Number.isFinite(saved) && saved > 0) {
-      applyBoardSize(saved);
-      return;
-    }
-  } catch {
-    // Ignore storage failures.
-  }
-  applyBoardSize(DEFAULT_BOARD_SIZE);
-}
-
-restoreBoardSize();
+restoreBoardSize(root);
 
 const store = new ResilientProgressStore(
   new IndexedDbProgressStore(),
@@ -135,7 +99,6 @@ let puzzle: Puzzle | undefined;
 let session: SessionState | undefined;
 let position: ReturnType<typeof positionFromFen> | undefined;
 let progressMap = new Map<string, PuzzleProgress>();
-let lastError = '';
 let topbarNotice = '';
 let topbarNoticeTimer: ReturnType<typeof setTimeout> | undefined;
 let storageFallback = false;
@@ -268,53 +231,10 @@ function showBoardNotice(message: string, durationMs = 2400): void {
   }, durationMs);
 }
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => {
-    const entities: Record<string, string> = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;',
-    };
-    return entities[character] ?? character;
-  });
-}
-
-function showFeedback(
-  message: string,
-  tone: 'neutral' | 'error' | 'success' = 'neutral',
-): void {
-  lastError = tone === 'error' ? message : '';
-  const existing = document.querySelector<HTMLDivElement>('#error-toast');
-  if (!lastError) {
-    existing?.remove();
-    return;
-  }
-  if (existing) {
-    existing.textContent = lastError;
-    return;
-  }
-  const toast = document.createElement('div');
-  toast.id = 'error-toast';
-  toast.className = 'error-toast';
-  toast.setAttribute('role', 'alert');
-  toast.textContent = lastError;
-  document.body.appendChild(toast);
-}
-
 function clearLocalHintEntries(): void {
   hintEntries = hintEntries.filter(
     (entry) => entry.type !== undefined && hintScope(entry.type) === 'global',
   );
-}
-
-function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-function reportError(action: string, error: unknown): void {
-  showFeedback(`${action}: ${errorMessage(error)}`, 'error');
 }
 
 function solvingSide(): 'white' | 'black' {
@@ -2768,10 +2688,10 @@ function bindEvents(): void {
       if (event.button !== 0) return;
       event.preventDefault();
       const startX = event.clientX;
-      const startWidth = currentBoardSize();
+      const startWidth = currentBoardSize(root);
       resizeHandle.setPointerCapture(event.pointerId);
       const onMove = (moveEvent: PointerEvent) => {
-        saveBoardSize(startWidth + (moveEvent.clientX - startX));
+        saveBoardSize(root, startWidth + (moveEvent.clientX - startX));
       };
       const onEnd = (endEvent: PointerEvent) => {
         resizeHandle.removeEventListener('pointermove', onMove);
@@ -2788,10 +2708,10 @@ function bindEvents(): void {
     resizeHandle.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        saveBoardSize(currentBoardSize() - 20);
+        saveBoardSize(root, currentBoardSize(root) - 20);
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        saveBoardSize(currentBoardSize() + 20);
+        saveBoardSize(root, currentBoardSize(root) + 20);
       }
     });
   }
