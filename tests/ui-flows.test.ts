@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyUci, positionFromFen } from '../src/chess/position';
 import { boardGlyphSvg } from '../src/chess/board-glyph';
 import { puzzles } from '../src/data/puzzles';
+import { testPuzzles } from '../src/data/test-puzzles';
 import { answerDiagnosis, createSession, startTree } from '../src/session/session-machine';
 import { puzzleFingerprint } from '../src/session/resume';
 
@@ -1106,5 +1107,237 @@ describe('UI flows', () => {
           shape.label?.text === '1',
       ),
     ).toBe(true);
+  });
+
+  it('steps back through Solve history and returns to the live position with Escape', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    const currentTokens = () =>
+      [...document.querySelectorAll<HTMLElement>('.move-tree .move-token.is-current')].map(
+        (element) => element.dataset.moveToken,
+      );
+    ground.config.movable.events.after('c7', 'c6');
+    await waitFor(() => Boolean(document.querySelector('[data-move-token="line:0:1"]')));
+    const liveFen = currentFen();
+    expect(document.querySelector<HTMLButtonElement>('#previous-move')!.disabled).toBe(false);
+    expect(document.querySelector<HTMLButtonElement>('#next-move')!.disabled).toBe(true);
+
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(document.querySelector('.history-notice')).toBeTruthy();
+    await waitFor(() => currentFen() !== liveFen);
+    const afterSolverFen = currentFen();
+    expect(ground.config.movable.dests.size).toBe(0);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await waitFor(() => currentFen() !== afterSolverFen);
+    expect(currentTokens()).toEqual(['blunder']);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await waitFor(() => currentFen() === afterSolverFen);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await waitFor(() => document.querySelector('.history-notice') === null);
+    expect(currentFen()).toBe(liveFen);
+    expect(ground.config.movable.dests.size).toBeGreaterThan(0);
+    expect(currentTokens()).toEqual(['line:0:0']);
+
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(document.querySelector('.history-notice')).toBeTruthy();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await waitFor(() => document.querySelector('.history-notice') === null);
+    expect(currentFen()).toBe(liveFen);
+    expect(ground.config.movable.dests.size).toBeGreaterThan(0);
+  });
+
+  it('cancels and confirms a promotion choice in Solve', async () => {
+    await boot('http://localhost:3000/test4');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    const beforePromotionFen = currentFen();
+
+    ground.config.movable.events.after('b7', 'b8');
+    await waitFor(() => Boolean(document.querySelector('.promotion-choice')));
+    expect(document.querySelectorAll('[data-promotion]')).toHaveLength(4);
+    expect(document.activeElement).toBe(document.querySelector('[data-promotion="q"]'));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await waitFor(() => document.querySelector('.promotion-choice') === null);
+    expect(currentFen()).toBe(beforePromotionFen);
+    expect(ground.config.movable.dests.size).toBeGreaterThan(0);
+
+    ground.config.movable.events.after('b7', 'b8');
+    await waitFor(() => Boolean(document.querySelector('.promotion-choice')));
+    document.querySelector<HTMLElement>('.promotion-choice')!.click();
+    await waitFor(() => document.querySelector('.promotion-choice') === null);
+    expect(currentFen()).toBe(beforePromotionFen);
+
+    ground.config.movable.events.after('b7', 'b8');
+    await waitFor(() => Boolean(document.querySelector('.promotion-choice')));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'q', bubbles: true }));
+    await waitFor(
+      () =>
+        document.querySelector('[data-move-token="line:0:0"]')?.textContent?.includes('b8=Q') ===
+        true,
+    );
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Save draw',
+    );
+    expect(document.querySelector('.promotion-choice')).toBeNull();
+    const puzzle = testPuzzles.find((item) => item.id === 'test4')!;
+    const expected = positionFromFen(puzzle.start.fen);
+    applyUci(expected, puzzle.start.blunderUci);
+    applyUci(expected, 'b7b8q');
+    expect(currentFen()).toBe(makeFen(expected.toSetup()));
+  });
+
+  it('promotes a pawn during Prevent and completes the puzzle', async () => {
+    await boot('http://localhost:3000/test8');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+
+    ground.config.movable.events.after('e4', 'd5');
+    await waitFor(() => Boolean(document.querySelector('[data-move-token="line:0:1"]')));
+    ground.config.movable.events.after('a1', 'a2');
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Next line (2/2)');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+
+    ground.config.movable.events.after('a1', 'a2');
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Save draw',
+    );
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain(
+      'Find the move that saves the draw.',
+    );
+
+    ground.config.movable.events.after('c2', 'c1');
+    await waitFor(() => Boolean(document.querySelector('.promotion-choice')));
+    document.querySelector<HTMLButtonElement>('[data-promotion="q"]')!.click();
+    await waitFor(() => Boolean(document.querySelector('.summary-actions')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain(
+      'You solved every branch and found the move that saves the draw.',
+    );
+    expect(document.querySelector('[data-move-token="preventive"]')?.textContent).toContain(
+      'c1=Q',
+    );
+  });
+
+  it('lets the player give up in Assess, Solve, and Prevent', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'I5OkL')!;
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+
+    expect(document.querySelector('#give-up')).toBeTruthy();
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    expect(document.querySelector('#give-up')).toBeNull();
+
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-outcome="draw"]')));
+    document.querySelector<HTMLButtonElement>('[data-outcome="draw"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+
+    expect(document.querySelector('#give-up')).toBeTruthy();
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain('You now play');
+    expect(document.querySelector('.phase-content')?.textContent).toContain(
+      'the side that blundered with',
+    );
+    expect(document.querySelector('#give-up')).toBeTruthy();
+    expect(
+      document.querySelectorAll('.move-token[data-move-token^="line:"]').length,
+    ).toBeGreaterThan(0);
+    expect((await store.getProgress(puzzle.id))?.phase).toBe('prophylaxis');
+
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => Boolean(document.querySelector('.summary-actions')));
+    expect(document.querySelector('#give-up')).toBeNull();
+    expect(document.querySelector('#restart-puzzle')).toBeTruthy();
+    const expectedPosition = positionFromFen(puzzle.start.fen);
+    applyUci(expectedPosition, puzzle.prophylaxisUci);
+    expect(currentFen()).toBe(makeFen(expectedPosition.toSetup()));
+    const progress = await store.getProgress(puzzle.id);
+    expect(progress?.status).toBe('given-up');
+    expect(progress?.phase).toBe('given-up');
+  });
+
+  it('restarts a completed puzzle and lets the player complete it again', async () => {
+    await seedCompletedPuzzle('lichess-tactic-02');
+    const puzzle = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
+    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    expect(document.querySelector('.completed-count')?.textContent).toBe('1 completed');
+    expect(document.querySelector('#restart-puzzle')).toBeTruthy();
+    expect(document.querySelector('#give-up')).toBeNull();
+
+    document.querySelector<HTMLButtonElement>('#restart-puzzle')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-diagnosis="balanced"]')));
+    expect(document.querySelector('.summary-actions')).toBeNull();
+    expect(document.querySelector('#restart-puzzle')).toBeNull();
+    expect(document.querySelector('#give-up')).toBeTruthy();
+    expect(currentFen()).toBe(puzzle.start.fen);
+    expect(document.querySelector('.completed-count')?.textContent).toBe('1 completed');
+
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('d8', 'd1');
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Save draw',
+    );
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    ground.config.movable.events.after('d1', 'e3');
+    await waitFor(() => Boolean(document.querySelector('.summary-actions')));
+    expect(document.querySelector('.phase-content')?.textContent).toContain(
+      'You found the move that saves the draw.',
+    );
+    expect(document.querySelector('#give-up')).toBeNull();
+    expect(document.querySelector('.completed-count')?.textContent).toBe('1 completed');
+
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const progress = await new IndexedDbProgressStore().getProgress(puzzle.id);
+    expect(progress?.status).toBe('completed');
+    expect(progress?.phase).toBe('complete');
+    expect(progress?.session.solvedLines).toEqual([true]);
+    expect(progress?.session.activeLine).toBeNull();
   });
 });
