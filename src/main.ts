@@ -448,7 +448,7 @@ function arrowShapeForMove(
     orig,
     dest,
     brush,
-    ...(labelParts.length > 0 ? { label: { text: labelParts.join(' ') } } : {}),
+    ...(labelParts.length > 0 ? { label: { text: labelParts.join('') } } : {}),
   };
 }
 

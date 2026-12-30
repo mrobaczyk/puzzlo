@@ -464,7 +464,7 @@ describe('UI flows', () => {
       orig: 'c2',
       dest: 'c1',
       brush: 'blue',
-      label: { text: '2 =R' },
+      label: { text: '2=R' },
     });
   });
 
