@@ -55,6 +55,7 @@ export interface AnalysisController {
   isActive(): boolean;
   hasEngine(): boolean;
   renderGauge(): string;
+  renderControls(): string;
   renderPanel(): string;
   updatePanelDom(): void;
   refreshBoardShapes(): void;
@@ -211,6 +212,19 @@ export function createAnalysisController(host: AnalysisHost): AnalysisController
     );
   }
 
+  function renderControls(): string {
+    const canGoBack = index > 0;
+    const canGoForward = index < history.length - 1;
+    return `<div class="analysis-controls">
+      <div class="analysis-nav">
+        <button class="secondary-button" id="analysis-prev" aria-label="Previous move" ${canGoBack ? '' : 'disabled'}>◀</button>
+        <button class="secondary-button" id="analysis-next" aria-label="Next move" ${canGoForward ? '' : 'disabled'}>▶</button>
+      </div>
+      <button class="secondary-button" id="analysis-back">Back</button>
+      <button class="primary-button" id="next-puzzle">Next puzzle</button>
+    </div>`;
+  }
+
   function renderPanel(): string {
     const sorted = sortedPvs();
     const primary = sorted[0];
@@ -228,18 +242,8 @@ export function createAnalysisController(host: AnalysisHost): AnalysisController
             history: host.getHistoryState(),
           })
         : '';
-    const canGoBack = index > 0;
-    const canGoForward = index < history.length - 1;
     const deepenVisible = canDeepen();
     return `<section class="analysis-panel" aria-label="Engine analysis">
-    <div class="analysis-controls">
-      <div class="analysis-nav">
-        <button class="secondary-button" id="analysis-prev" aria-label="Previous move" ${canGoBack ? '' : 'disabled'}>◀</button>
-        <button class="secondary-button" id="analysis-next" aria-label="Next move" ${canGoForward ? '' : 'disabled'}>▶</button>
-      </div>
-      <button class="secondary-button" id="analysis-back">Back</button>
-      <button class="primary-button" id="next-puzzle">Next puzzle</button>
-    </div>
     <div class="analysis-eval-row">
       <span id="analysis-score" class="analysis-score">${escapeHtml(score)}</span>
       <span id="analysis-depth" class="analysis-depth">${escapeHtml(depth)}</span>
@@ -660,6 +664,7 @@ export function createAnalysisController(host: AnalysisHost): AnalysisController
     isActive: () => active,
     hasEngine: () => engine !== undefined,
     renderGauge,
+    renderControls,
     renderPanel,
     updatePanelDom,
     refreshBoardShapes,

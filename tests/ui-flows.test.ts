@@ -209,6 +209,8 @@ describe('UI flows', () => {
     const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
     expect(currentFen()).toBe(puzzle.start.fen);
     expect(document.querySelector<HTMLButtonElement>('#analysis-next')!.disabled).toBe(false);
+    expect(document.querySelector('#analysis-prev')?.closest('.board-panel')).toBeTruthy();
+    expect(document.querySelector('#analysis-back')?.closest('.analysis-panel')).toBeNull();
     const engine = harness.engines[harness.engines.length - 1]!;
     expect(engine.limit).toEqual({ movetimeMs: 3000 });
     engine.callbacks.onDone(engine.fen);

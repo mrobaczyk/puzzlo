@@ -648,7 +648,10 @@ function render(): void {
                 : ''}
             </div>
             ${analysis.isActive()
-              ? ''
+              ? `<section class="board-panel analysis-board-panel" aria-label="Puzzle controls">
+                  ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
+                  ${analysis.renderControls()}
+                </section>`
               : `<section class="board-panel" aria-label="Puzzle controls">
                   ${renderPhaseSteps(session, puzzle)}
                   ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
