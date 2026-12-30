@@ -50,5 +50,16 @@ describe('hidden test puzzles', () => {
     expect((oddHistory.start.historyUci?.length ?? 0) > 12).toBe(true);
     expect((oddHistory.start.historyUci?.length ?? 0) % 2).toBe(1);
     expect(oddHistory.tree.lines.length).toBeGreaterThan(1);
+
+    const saavedra = byId.get('test7')!;
+    expect(saavedra.tree.lines[0]?.moves[0]).toBe('c7c8r');
+    const afterBlunder = positionFromFen(saavedra.start.fen);
+    applyUci(afterBlunder, saavedra.start.blunderUci);
+    const queenLine = afterBlunder.clone();
+    applyUci(queenLine, 'c7c8q');
+    applyUci(queenLine, 'd4c4');
+    applyUci(queenLine, 'c8c4');
+    expect(queenLine.isStalemate()).toBe(true);
+    expect(testPuzzles.length).toBeGreaterThanOrEqual(7);
   });
 });

@@ -391,10 +391,10 @@ function glyphForMove(
   if (!destination) throw new Error(`Missing destination for move ${moveUci}`);
   const kinds = glyphKindsForMove(kind, positionAfterMove, extraKinds);
   return kinds.map((resolvedKind) => {
-    if (resolvedKind === 'stalemate') {
-      const stalematedKing = positionAfterMove.board.kingOf(positionAfterMove.turn);
-      if (stalematedKing !== undefined) {
-        return { square: makeSquare(stalematedKing), kind: resolvedKind };
+    if (resolvedKind === 'checkmate' || resolvedKind === 'stalemate') {
+      const king = positionAfterMove.board.kingOf(positionAfterMove.turn);
+      if (king !== undefined) {
+        return { square: makeSquare(king), kind: resolvedKind };
       }
     }
     return { square: destination, kind: resolvedKind };

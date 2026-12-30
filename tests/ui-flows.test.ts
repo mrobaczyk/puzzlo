@@ -327,7 +327,7 @@ describe('UI flows', () => {
 
   it('loads hidden test puzzles only by URL path and renders a stalemate line', async () => {
     await boot('http://localhost:3000/test1');
-    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 1/6');
+    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 1/7');
     expect(document.querySelector('#puzzle-jump')).toBeNull();
     expect(window.location.pathname).toBe('/test1');
     document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
@@ -347,10 +347,78 @@ describe('UI flows', () => {
     expect(glyphHtmls).toContain(boardGlyphSvg('correct', 0));
     expect(glyphHtmls).toContain(boardGlyphSvg('stalemate', 0));
     expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'h8' && shape.customSvg?.html === boardGlyphSvg('stalemate', 0),
+      ),
+    ).toBe(true);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'g6' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(true);
+    expect(
       document.querySelector('[data-move-token="line:0:0"] .move-glyph.is-stalemate')?.textContent,
     ).toBe('=');
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     expect(await new IndexedDbProgressStore().getProgress('test1')).toBeUndefined();
+  });
+
+  it('places the checkmate glyph on the mated king in the mate test puzzle', async () => {
+    await boot('http://localhost:3000/test2');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('d8', 'h4');
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Save draw',
+    );
+    expect(
+      ground.autoShapes.some(
+        (shape) =>
+          shape.orig === 'e1' && shape.customSvg?.html === boardGlyphSvg('checkmate', 0),
+      ),
+    ).toBe(true);
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'h4' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(true);
+  });
+
+  it('requires underpromotion to a rook in the Saavedra test puzzle', async () => {
+    await boot('http://localhost:3000/test7');
+    expect(document.querySelector('.test-puzzle-label')?.textContent).toBe('Test 7/7');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="black-advantage"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-outcome="win"]')));
+    document.querySelector<HTMLButtonElement>('[data-outcome="win"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('c7', 'c8');
+    await waitFor(() => Boolean(document.querySelector('[data-promotion="q"]')));
+    document.querySelector<HTMLButtonElement>('[data-promotion="q"]')!.click();
+    await waitFor(() => Boolean(document.querySelector('#retry-move')));
+    document.querySelector<HTMLButtonElement>('#retry-move')!.click();
+    await waitFor(() => document.querySelector('#retry-move') === null);
+    ground.config.movable.events.after('c7', 'c8');
+    await waitFor(() => Boolean(document.querySelector('[data-promotion="r"]')));
+    document.querySelector<HTMLButtonElement>('[data-promotion="r"]')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-move-token="line:0:1"]')));
+    expect(document.querySelector('[data-move-token="line:0:0"]')?.textContent).toContain('c8=R');
+    ground.config.movable.events.after('c2', 'b3');
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Keep advantage',
+    );
   });
 
   it('shows the good-move glyph on the board for the preventive move in analysis', async () => {
