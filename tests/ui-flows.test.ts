@@ -220,6 +220,52 @@ describe('UI flows', () => {
     expect(lines.some((text) => text.includes('51... cxd5'))).toBe(false);
   });
 
+  it('keeps the tree interactive after answering while reviewing history', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
+    await waitFor(() => document.querySelector<HTMLElement>('.interaction-panel')!.inert === false);
+    const before = currentFen();
+    document.querySelector<HTMLElement>('[data-move-token^="history:"]')!.click();
+    await waitFor(() => currentFen() !== before);
+  });
+
+  it('keeps the tree interactive after giving up or using a hint while reviewing', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    document.querySelector<HTMLButtonElement>('#use-hint')!.click();
+    await waitFor(() => document.querySelector<HTMLElement>('.interaction-panel')!.inert === false);
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
+    const before = currentFen();
+    document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
+    await waitFor(() => currentFen() !== before);
+  });
+
   it('keeps move tree tokens clickable after returning from analysis', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
@@ -564,8 +610,11 @@ describe('UI flows', () => {
     expect(nextButton.textContent).toBe('Next line (2/3)');
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('1/3');
     expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')[0]?.classList.contains('is-done')).toBe(true);
-    nextButton.click();
+    document.querySelector<HTMLButtonElement>('#previous-move')!.click();
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(true);
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
     expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
     const notice = document.querySelector('.board-notice')?.textContent ?? '';

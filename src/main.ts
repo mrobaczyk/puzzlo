@@ -2078,10 +2078,15 @@ function render(): void {
     session?.phase === 'prophylaxis' ||
     (session?.phase === 'tree' && session.activeLine !== null);
   const frames = puzzle && session ? moveHistory(puzzle, session) : [];
-  const currentIndex = historyIndex ?? frames.length - 1;
+  const safeHistoryIndex =
+    historyIndex !== null && historyIndex >= 0 && historyIndex < frames.length
+      ? historyIndex
+      : null;
+  if (historyIndex !== null && safeHistoryIndex === null) historyIndex = null;
+  const currentIndex = safeHistoryIndex ?? frames.length - 1;
   const previewIndex = treePreview ? frameIndexForToken(frames, treePreview.token) : -1;
   const navigationIndex = previewIndex >= 0 ? previewIndex : currentIndex;
-  const reviewing = !analysisMode && historyIndex !== null;
+  const reviewing = !analysisMode && safeHistoryIndex !== null;
   const currentToken = treePreview ? treePreview.token : frames[currentIndex]?.token;
   const displayedFrame = reviewing ? frames[currentIndex] : undefined;
   if (reviewing && !displayedFrame) throw new Error('Move history position was not found');
@@ -2666,6 +2671,7 @@ function bindEvents(): void {
     const retry = failedMove;
     failedMove = undefined;
     treePreview = undefined;
+    historyIndex = null;
     position = positionFromFen(retry.retryFen);
     lastMoveUci = retry.retryLastMove;
     boardGlyph = retry.retryGlyph;
@@ -2727,6 +2733,7 @@ function diagnosisLabel(diagnosis: Diagnosis): string {
 async function handleGiveUp(): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
   treePreview = undefined;
+  historyIndex = null;
   branchMoveArrows = [];
   if (session.phase === 'diagnosis') {
     if (session.diagnosisSolved) return;
@@ -2776,6 +2783,7 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
     session.diagnosisSolved
   ) return;
   treePreview = undefined;
+  historyIndex = null;
   const previousPhase = session.phase;
   const next = answerDiagnosis(session, answer, puzzle.diagnosis);
   const correct = Boolean(next.diagnosisSolved);
@@ -2799,6 +2807,7 @@ async function handleOutcome(answer: 'win' | 'draw'): Promise<void> {
     assessmentStage(session) !== 'outcome'
   ) return;
   treePreview = undefined;
+  historyIndex = null;
   const previousPhase = session.phase;
   const expected = puzzle.goal;
   const correct = answer === expected;
@@ -2821,6 +2830,7 @@ async function handleOutcome(answer: 'win' | 'draw'): Promise<void> {
 async function handleNextPhase(): Promise<void> {
   if (!puzzle || !session) return;
   treePreview = undefined;
+  historyIndex = null;
   if (session.phase === 'diagnosis') {
     const stage = assessmentStage(session);
     const afterBlunder = positionAfterBlunder();
@@ -2908,6 +2918,8 @@ async function handleNextPhase(): Promise<void> {
 
 async function startNextLine(nextLine: number): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
+  treePreview = undefined;
+  historyIndex = null;
   const selectedPuzzle = puzzle;
   const nextLineMoves = selectedPuzzle.tree.lines[nextLine]?.moves;
   if (!nextLineMoves) return;
@@ -2961,6 +2973,7 @@ async function startNextLine(nextLine: number): Promise<void> {
 async function handleSelectLine(index: number): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
   treePreview = undefined;
+  historyIndex = null;
   const nextSession = selectLine(session, index, puzzle);
   if (nextSession === session) return;
   session = nextSession;
@@ -2983,6 +2996,7 @@ async function handleSelectLine(index: number): Promise<void> {
 async function handleUseHint(): Promise<void> {
   if (!puzzle || !session || lineTransitionInProgress) return;
   treePreview = undefined;
+  historyIndex = null;
   const previousCount = usedHintCount(session, puzzle);
   const result = useHint(session, puzzle);
   const nextCount = usedHintCount(result.state, puzzle);
@@ -3051,6 +3065,7 @@ async function handleBoardMove(
     pendingPromotion
   ) return;
   treePreview = undefined;
+  historyIndex = null;
   keyboardSelected = undefined;
   branchMoveArrows = [];
   if (session.phase === 'prophylaxis') prophylaxisMoveAttempted = true;
