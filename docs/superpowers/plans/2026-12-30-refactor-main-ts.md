@@ -89,7 +89,19 @@
 - [ ] `npm run check` — PASS.
 - [ ] Commit.
 
+### Task 5b: Widoki faz i paneli
+**Pliki:**
+- Utwórz: `src/ui/phase-view.ts`
+- Zmodyfikuj: `src/main.ts`
+
+**Interfejsy:**
+- `AssessmentFeedback`, `diagnosisLabel`, `renderBoardAnswers`, `renderNextButton`, `renderBoardActions`, `renderPhaseInstruction`, `renderPhaseTree`, `renderSummaryActions`, `renderPuzzleMeta`, `renderPhaseSteps`.
+
+- [x] Przenieś renderery faz/odpowiedzi/przycisków do `phase-view.ts`; `main.ts` przekazuje aktualny stan jako parametry.
+- [x] `npm run check` — PASS.
+- [x] Commit.
+
 ### Task 6: Weryfikacja końcowa
-- [ ] Sprawdź rozmiar `src/main.ts` i brak pozostałości po przeniesionych funkcjach.
-- [ ] `npm run check` — PASS (min. 121 testów).
-- [ ] Commit podsumowujący.
+- [x] Sprawdź rozmiar `src/main.ts` i brak pozostałości po przeniesionych funkcjach (`src/main.ts`: 1876 linii z 3669; 7 modułów w `src/ui/`).
+- [x] `npm run check` — PASS (121 testów, 15 plików).
+- [x] Commit podsumowujący.

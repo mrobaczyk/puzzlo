@@ -5,9 +5,8 @@ import type { Dests, Key } from '@lichess-org/chessground/types';
 import '@lichess-org/chessground/assets/chessground.base.css';
 import '@lichess-org/chessground/assets/chessground.brown.css';
 import '@lichess-org/chessground/assets/chessground.cburnett.css';
-import { makeSan } from 'chessops/san';
 import { makeFen } from 'chessops/fen';
-import { makeSquare, opposite, parseSquare, parseUci } from 'chessops/util';
+import { parseSquare, parseUci } from 'chessops/util';
 import { compat } from 'chessops';
 import { puzzles } from './data/puzzles';
 import {
@@ -19,18 +18,8 @@ import {
 } from './data/test-puzzles';
 import { chooseRandomPuzzle } from './data/filter-puzzles';
 import { hintScope, type Diagnosis, type HintType, type Puzzle } from './domain/puzzle';
-import { lichessLink } from './chess/lichess-link';
-import {
-  boardGlyphPosition,
-  boardGlyphShapes,
-  boardGlyphSvg,
-  glyphKindForMove,
-  glyphKindsForMove,
-  notationForGlyph,
-  type BoardGlyph,
-  type BoardGlyphKind,
-} from './chess/board-glyph';
-import { applyUci, INITIAL_FEN, positionFromFen } from './chess/position';
+import { boardGlyphShapes, type BoardGlyph } from './chess/board-glyph';
+import { applyUci, positionFromFen } from './chess/position';
 import { validatePuzzleSet } from './chess/validate-puzzles';
 import {
   answerDiagnosis,
@@ -48,7 +37,6 @@ import {
   useHint,
   usedHintCount,
   availableHintCount,
-  type AssessmentStage,
   type SessionState,
 } from './session/session-machine';
 import {
@@ -57,7 +45,7 @@ import {
   ResilientProgressStore,
   type PuzzleProgress,
 } from './storage/progress-store';
-import { moveHistory, type MoveFrame, type MoveTokenRef } from './session/move-history';
+import { moveHistory, type MoveTokenRef } from './session/move-history';
 import { progressStatusFor, puzzleFingerprint, resolveSavedSession } from './session/resume';
 import {
   currentBoardSize,
@@ -94,13 +82,6 @@ import {
   commonPrefixLength,
 } from './ui/branch-arrows';
 import {
-  glyphMarkup,
-  renderBlunderMove,
-  renderFailedMove,
-  renderGameHistoryLine,
-  renderMoveTree,
-} from './ui/tree-render';
-import {
   arrowShapeForMove,
   assessmentStage,
   chessgroundLastMove,
@@ -108,7 +89,6 @@ import {
   glyphForFrame,
   glyphForMove,
   glyphForPlayedMove,
-  goalOutcomeText,
   lastMoveForSession,
   moveNotation,
   nextMoveForSession,
@@ -117,7 +97,6 @@ import {
   parseMoveToken,
   positionAfterBlunderFor,
   previewForToken,
-  prophylaxisPhaseLabel,
   resumedGlyph,
   resumedPosition,
   sameMoveToken,
@@ -579,7 +558,7 @@ function render(): void {
   const reviewing = !analysis.isActive() && safeHistoryIndex !== null;
   const frameToken = frames[currentIndex]?.token;
   const solutionToken =
-    puzzle && session?.solutionRevealed ? nextTokenForSession(puzzle, session) : undefined;
+    puzzle && session?.solutionRevealed ? nextTokenForSession(session) : undefined;
   const currentToken = treePreview
     ? treePreview.token
     : reviewing

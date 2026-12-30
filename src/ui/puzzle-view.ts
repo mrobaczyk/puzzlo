@@ -55,7 +55,7 @@ export function nextMoveForSession(selected: Puzzle, state: SessionState): strin
   return selected.tree.lines[state.activeLine]?.moves[state.nextPly];
 }
 
-export function nextTokenForSession(selected: Puzzle, state: SessionState): MoveTokenRef | undefined {
+export function nextTokenForSession(state: SessionState): MoveTokenRef | undefined {
   if (state.phase === 'prophylaxis') return { kind: 'preventive' };
   if (state.phase !== 'tree' || state.activeLine === null) return undefined;
   return { kind: 'line', lineIndex: state.activeLine, index: state.nextPly };
