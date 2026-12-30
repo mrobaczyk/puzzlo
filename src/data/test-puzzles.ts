@@ -112,7 +112,7 @@ const saavedraPuzzle: Puzzle = {
   tree: {
     lines: [{ id: 'saavedra', moves: ['c7c8r', 'd4a4', 'c2b3'] }],
   },
-  prophylaxisUci: 'd5d8',
+  prophylaxisUci: 'd5c5',
   hints: standardHints,
   prophylaxisHints: standardProphylaxisHints,
 };
