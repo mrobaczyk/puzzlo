@@ -371,6 +371,7 @@ describe('UI flows', () => {
     });
     await boot('http://localhost:3000/?puzzle=I5OkL');
     expect(document.querySelector('.phase-content')?.textContent).toContain('keeps the advantage');
+    expect(document.querySelector('.phase-content')?.textContent).toContain('blundered with');
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/2');
     const assessLines = [...document.querySelectorAll('.phase-step:nth-child(1) .phase-step-line')];
     expect(assessLines).toHaveLength(3);
@@ -392,6 +393,10 @@ describe('UI flows', () => {
     ground.config.movable.events.after('e2', 'f2');
     await waitFor(
       () => !ground.autoShapes.some((shape) => shape.brush === 'red'),
+    );
+    document.querySelector<HTMLButtonElement>('#retry-move')!.click();
+    await waitFor(
+      () => ground.autoShapes.some((shape) => shape.brush === 'red'),
     );
   });
 

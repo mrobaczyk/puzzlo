@@ -1858,7 +1858,12 @@ function renderPhaseInstruction(
   }
 
   if (currentSession.phase === 'prophylaxis') {
-    const blundererSide = positionFromFen(selectedPuzzle.start.fen).turn;
+    const before = positionFromFen(selectedPuzzle.start.fen);
+    const blunderMove = parseUci(selectedPuzzle.start.blunderUci);
+    const blunderSan = blunderMove
+      ? makeSan(before, blunderMove)
+      : selectedPuzzle.start.blunderUci;
+    const blundererSide = before.turn;
     const opponentColor = blundererSide === 'white' ? 'White' : 'Black';
     const blundererAdvantage =
       blundererSide === 'white' ? 'white-advantage' : 'black-advantage';
@@ -1869,7 +1874,7 @@ function renderPhaseInstruction(
           ? 'Find the move that keeps the advantage.'
           : 'Find the best move.';
     return `
-      <p>You now play <strong>${opponentColor}</strong> — the side that blundered. ${prophylaxisPrompt}</p>
+      <p>You now play <strong>${opponentColor}</strong> - the side that blundered with <strong>${escapeHtml(blunderSan)}</strong>. ${prophylaxisPrompt}</p>
     `;
   }
 
@@ -2659,6 +2664,7 @@ function bindEvents(): void {
     position = positionFromFen(retry.retryFen);
     lastMoveUci = retry.retryLastMove;
     boardGlyph = retry.retryGlyph;
+    if (retry.phase === 'prophylaxis') prophylaxisMoveAttempted = false;
     showFeedback('Try again.', 'neutral');
     render();
   });
