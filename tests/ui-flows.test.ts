@@ -862,6 +862,28 @@ describe('UI flows', () => {
     expect(winAfter.classList.contains('is-correct')).toBe(false);
   });
 
+  it('shows Show answer for the second Assess outcome question', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Blunder');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-outcome="draw"]')));
+    expect(document.querySelector('#give-up')?.textContent).toBe('Show answer');
+
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    expect(document.querySelector('#give-up')).toBeNull();
+    const win = document.querySelector<HTMLButtonElement>('[data-outcome="win"]')!;
+    const draw = document.querySelector<HTMLButtonElement>('[data-outcome="draw"]')!;
+    expect(win.disabled).toBe(true);
+    expect(draw.disabled).toBe(true);
+    expect(draw.classList.contains('is-correct')).toBe(true);
+    expect(win.classList.contains('is-correct')).toBe(false);
+    expect(document.querySelector('.phase-content')?.textContent).toContain('You can now draw');
+  });
+
   it('shows Retry after a wrong Solve move and restores the position after clicking it', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();

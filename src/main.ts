@@ -1990,7 +1990,10 @@ function renderBoardActions(): string {
   const giveUpLabel = session.phase === 'diagnosis' ? 'Show answer' : 'Show solution';
   const giveUpButton = `<button class="secondary-button" id="give-up">${giveUpLabel}</button>`;
   if (session.phase === 'diagnosis') {
-    if (!session.diagnosisSolved) actions.push(giveUpButton);
+    const stage = assessmentStage(session);
+    if ((stage === 'before' && !session.diagnosisSolved) || stage === 'outcome') {
+      actions.push(giveUpButton);
+    }
   } else if (session.phase === 'tree') {
     const allSolved = session.solvedLines.every((solved) => solved);
     if (!allSolved && session.activeLine !== null) {
@@ -3010,6 +3013,14 @@ async function handleGiveUp(): Promise<void> {
   lastPlayedTreeToken = undefined;
   branchMoveArrows = [];
   if (session.phase === 'diagnosis') {
+    const stage = assessmentStage(session);
+    if (stage === 'outcome') {
+      session = { ...session, assessmentStage: 'outcome-done' };
+      diagnosisFeedback = undefined;
+      await persistProgress();
+      render();
+      return;
+    }
     if (session.diagnosisSolved) return;
     session = { ...session, diagnosisSolved: true };
     diagnosisFeedback = undefined;
