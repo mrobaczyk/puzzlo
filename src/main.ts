@@ -1074,6 +1074,11 @@ function exitAnalysis(): void {
   analysisHistory = [];
   analysisIndex = 0;
   pendingPromotion = undefined;
+  historyIndex = null;
+  treePreview = undefined;
+  failedMove = undefined;
+  keyboardSelected = undefined;
+  keyboardCursor = undefined;
   if (puzzle && session) {
     position = resumedPosition(puzzle, session);
     lastMoveUci = lastMoveForSession(puzzle, session);

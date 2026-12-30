@@ -220,6 +220,22 @@ describe('UI flows', () => {
     expect(lines.some((text) => text.includes('51... cxd5'))).toBe(false);
   });
 
+  it('keeps move tree tokens clickable after returning from analysis', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    document.querySelector<HTMLButtonElement>('#analysis-back')!.click();
+    await waitFor(() => document.querySelector('.analysis-panel') === null);
+    expect(document.querySelector<HTMLElement>('.interaction-panel')!.inert).toBe(false);
+    const before = currentFen();
+    document.querySelector<HTMLElement>('[data-move-token="blunder"]')!.click();
+    await waitFor(() => currentFen() !== before);
+    const afterBlunder = currentFen();
+    document.querySelector<HTMLElement>('[data-move-token="line:0:0"]')!.click();
+    await waitFor(() => currentFen() !== afterBlunder);
+  });
+
   it('expands hidden game moves when analysis navigates into the middle', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');
