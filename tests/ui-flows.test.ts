@@ -211,7 +211,9 @@ describe('UI flows', () => {
     expect(document.querySelector<HTMLButtonElement>('#analysis-next')!.disabled).toBe(false);
     expect(document.querySelector('#analysis-prev')?.closest('.board-panel')).toBeTruthy();
     expect(document.querySelector('#analysis-back')?.closest('.analysis-panel')).toBeNull();
-    expect(document.querySelector('#phase-content')).toBeNull();
+    expect(document.querySelector('#phase-content')?.textContent).toBe(
+      'Play any legal moves to explore the position.',
+    );
     const engine = harness.engines[harness.engines.length - 1]!;
     expect(engine.limit).toEqual({ movetimeMs: 3000 });
     engine.callbacks.onDone(engine.fen);
