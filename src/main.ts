@@ -578,7 +578,7 @@ async function animateLineTransition(
 
 function glyphMarkup(kind: BoardGlyphKind): string {
   if (kind === 'stalemate') {
-    return `<span class="move-glyph is-stalemate" aria-label="Stalemate"><svg viewBox="0 0 100 100" aria-hidden="true">${boardGlyphSvg('stalemate', 0)}</svg></span>`;
+    return '<span class="move-glyph is-stalemate" aria-label="Stalemate">=</span>';
   }
   if (kind === 'good') {
     return '<span class="move-glyph is-good" aria-label="Good move">!</span>';

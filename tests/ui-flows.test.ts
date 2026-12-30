@@ -346,7 +346,9 @@ describe('UI flows', () => {
       .filter((html): html is string => typeof html === 'string');
     expect(glyphHtmls).toContain(boardGlyphSvg('correct', 0));
     expect(glyphHtmls).toContain(boardGlyphSvg('stalemate', 0));
-    expect(document.querySelector('[data-move-token="line:0:0"] .move-glyph.is-stalemate')).toBeTruthy();
+    expect(
+      document.querySelector('[data-move-token="line:0:0"] .move-glyph.is-stalemate')?.textContent,
+    ).toBe('=');
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     expect(await new IndexedDbProgressStore().getProgress('test1')).toBeUndefined();
   });
