@@ -876,7 +876,8 @@ describe('UI flows', () => {
     expect(draw.disabled).toBe(true);
     expect(draw.classList.contains('is-correct')).toBe(true);
     expect(win.classList.contains('is-correct')).toBe(false);
-    expect(document.querySelector('.phase-content')?.textContent).toContain('You can now draw');
+    expect(document.querySelector('.phase-content')?.textContent).toContain('What can you get now?');
+    expect(document.querySelector('.phase-content')?.textContent).not.toContain('You can now draw');
   });
 
   it('shows Retry after a wrong Solve move and restores the position after clicking it', async () => {

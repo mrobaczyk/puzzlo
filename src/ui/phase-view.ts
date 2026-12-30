@@ -211,6 +211,7 @@ export function renderBoardActions(
 export function renderPhaseInstruction(
   selectedPuzzle: Puzzle | undefined,
   currentSession: SessionState | undefined,
+  diagnosisFeedback?: AssessmentFeedback,
 ): string {
   if (!selectedPuzzle || !currentSession) return '<p>Select a puzzle to begin.</p>';
 
@@ -233,7 +234,10 @@ export function renderPhaseInstruction(
     if (stage === 'outcome') {
       return `<p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder. What can you get now?</p>`;
     }
-    return `<p>${goalOutcomeText(selectedPuzzle)}</p>`;
+    if (diagnosisFeedback?.kind === 'outcome') {
+      return `<p>${goalOutcomeText(selectedPuzzle)}</p>`;
+    }
+    return `<p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder. What can you get now?</p>`;
   }
 
   if (currentSession.phase === 'tree') {
