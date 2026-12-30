@@ -2280,7 +2280,6 @@ function render(): void {
         <div class="topbar-meta">
           ${storageFallback ? '<span class="topbar-notice topbar-notice-warning" role="status" title="IndexedDB is unavailable. Progress and attempts are kept only in this tab until you close it.">Progress not saved</span>' : ''}
           ${topbarNotice ? `<span class="topbar-notice" role="status">${escapeHtml(topbarNotice)}</span>` : ''}
-          <span class="demo-badge">DEMO PUZZLES</span>
           <span class="completed-count">${completedCount} completed</span>
         </div>
       </header>

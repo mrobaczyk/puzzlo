@@ -88,7 +88,6 @@ button:disabled {
   gap: 10px;
 }
 
-.demo-badge,
 .phase-kicker,
 .eyebrow {
   font-family: Consolas, monospace;
@@ -111,13 +110,6 @@ button:disabled {
   border-color: #6b4b24;
   background: #2a2117;
   color: #f0d7b0;
-}
-
-.demo-badge {
-  padding: 4px 6px;
-  border: 1px solid #55633b;
-  border-radius: 5px;
-  color: var(--green);
 }
 
 .completed-count,
@@ -1317,10 +1309,6 @@ h2 {
 
   .topbar {
     min-height: 40px;
-  }
-
-  .demo-badge {
-    display: none;
   }
 
   .topbar-meta {
