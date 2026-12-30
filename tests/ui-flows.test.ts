@@ -183,6 +183,7 @@ describe('UI flows', () => {
     expect(visibleTokens).toHaveLength(12);
     const expand = historyBox.querySelector<HTMLButtonElement>('.game-history-expand')!;
     expect(expand).toBeTruthy();
+    expect(expand.textContent).toBe('4 - 46');
     expect(historyBox.contains(expand)).toBe(true);
     expect(
       historyBox.contains(document.querySelector(`[data-move-token="history:${historyLength - 1}"]`)),

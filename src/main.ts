@@ -1493,14 +1493,23 @@ function renderGameHistoryLine(
       `<span class="move-token${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="history:${index}">${escapeHtml(notation)}</span>`,
     );
   }
+  const tailPlies =
+    history.length % 2 === 1
+      ? GAME_HISTORY_COLLAPSED_TAIL - 1
+      : GAME_HISTORY_COLLAPSED_TAIL;
+  const hiddenStartMove = Math.floor(GAME_HISTORY_COLLAPSED_HEAD / 2) + 1;
+  const hiddenEndMove = Math.floor((history.length - tailPlies - 1) / 2) + 1;
+  const hiddenRange =
+    hiddenStartMove === hiddenEndMove
+      ? `${hiddenStartMove}`
+      : `${hiddenStartMove} - ${hiddenEndMove}`;
   const visibleTokens =
-    gameHistoryExpanded ||
-    history.length <= GAME_HISTORY_COLLAPSED_HEAD + GAME_HISTORY_COLLAPSED_TAIL
+    gameHistoryExpanded || history.length <= GAME_HISTORY_COLLAPSED_HEAD + tailPlies
       ? tokens
       : [
           ...tokens.slice(0, GAME_HISTORY_COLLAPSED_HEAD),
-          `<button type="button" class="game-history-expand" data-expand-history aria-label="Show all ${history.length} game moves" title="Show all game moves">… ${history.length - GAME_HISTORY_COLLAPSED_HEAD - GAME_HISTORY_COLLAPSED_TAIL}</button>`,
-          ...tokens.slice(-GAME_HISTORY_COLLAPSED_TAIL),
+          `<button type="button" class="game-history-expand" data-expand-history aria-label="Show moves ${hiddenRange}" title="Show moves ${hiddenRange}">${hiddenRange}</button>`,
+          ...tokens.slice(-tailPlies),
         ];
   return `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${visibleTokens.join('')}</span></div>`;
 }
