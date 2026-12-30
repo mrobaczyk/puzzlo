@@ -220,6 +220,19 @@ describe('UI flows', () => {
     expect(lines.some((text) => text.includes('51... cxd5'))).toBe(false);
   });
 
+  it('expands hidden game moves when analysis navigates into the middle', async () => {
+    await seedCompletedPuzzle('Rh3aa');
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    document.querySelector<HTMLButtonElement>('#analyze-position')!.click();
+    await waitFor(() => Boolean(document.querySelector('.analysis-panel')));
+    expect(document.querySelector('.game-history-expand')).toBeTruthy();
+    for (let step = 0; step < 6; step++) {
+      document.querySelector<HTMLButtonElement>('#analysis-prev')!.click();
+    }
+    await waitFor(() => document.querySelector('.game-history-expand') === null);
+    expect(document.querySelectorAll('[data-move-token^="history:"]')).toHaveLength(98);
+  });
+
   it('shows the blunder glyph on the board when analysis reaches the blunder move', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');

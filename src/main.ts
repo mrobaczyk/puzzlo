@@ -1497,8 +1497,18 @@ function renderGameHistoryLine(
     history.length % 2 === 1
       ? GAME_HISTORY_COLLAPSED_TAIL - 1
       : GAME_HISTORY_COLLAPSED_TAIL;
+  const hiddenStartIndex = GAME_HISTORY_COLLAPSED_HEAD;
+  const hiddenEndIndex = history.length - tailPlies - 1;
+  if (
+    !gameHistoryExpanded &&
+    currentToken?.kind === 'history' &&
+    currentToken.index >= hiddenStartIndex &&
+    currentToken.index <= hiddenEndIndex
+  ) {
+    gameHistoryExpanded = true;
+  }
   const hiddenStartMove = Math.floor(GAME_HISTORY_COLLAPSED_HEAD / 2) + 1;
-  const hiddenEndMove = Math.floor((history.length - tailPlies - 1) / 2) + 1;
+  const hiddenEndMove = Math.floor(hiddenEndIndex / 2) + 1;
   const hiddenRange =
     hiddenStartMove === hiddenEndMove
       ? `${hiddenStartMove}`
