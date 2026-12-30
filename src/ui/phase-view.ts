@@ -119,12 +119,8 @@ export function renderNextButton(
   if (!selectedPuzzle || !currentSession) return '';
   if (currentSession.phase === 'diagnosis') {
     const stage = assessmentStage(currentSession);
-    if (stage === 'before') {
-      return currentSession.diagnosisSolved
-        ? '<button class="primary-button" id="next-phase">Continue to Blunder</button>'
-        : '';
-    }
-    if (stage === 'blunder') {
+    if (stage === 'before' || stage === 'blunder') {
+      if (stage === 'before' && !currentSession.diagnosisSolved) return '';
       const label = solverWasLosingBeforeBlunder(selectedPuzzle)
         ? 'Continue to Assess'
         : 'Continue to Solve';
@@ -245,7 +241,17 @@ export function renderPhaseInstruction(
       selectedPuzzle.tree.lines.length > 1
         ? 'Find the best move and explore every branch.'
         : 'Find the best move.';
-    return `<p>${goalOutcomeText(selectedPuzzle)} ${solvePrompt}</p>`;
+    const blunderExplanation = !solverWasLosingBeforeBlunder(selectedPuzzle)
+      ? (() => {
+          const before = positionFromFen(selectedPuzzle.start.fen);
+          const blunderMove = parseUci(selectedPuzzle.start.blunderUci);
+          const blunderSan = blunderMove
+            ? makeSan(before, blunderMove)
+            : selectedPuzzle.start.blunderUci;
+          return `<p>Your opponent played <strong>${escapeHtml(blunderSan)}</strong> which is a blunder.</p>`;
+        })()
+      : '';
+    return `${blunderExplanation}<p>${goalOutcomeText(selectedPuzzle)} ${solvePrompt}</p>`;
   }
 
   if (currentSession.phase === 'prophylaxis') {
@@ -404,8 +410,8 @@ export function renderPhaseSteps(
   const assessStepCount =
     selectedPuzzle
       ? solverWasLosingBeforeBlunder(selectedPuzzle)
-        ? 3
-        : 2
+        ? 2
+        : 1
       : 0;
   const assessStage = assessmentStage(currentSession);
   const activeAssessSubstep =
@@ -413,11 +419,9 @@ export function renderPhaseSteps(
       ? assessStepCount
       : assessStage === 'before'
         ? 0
-        : assessStage === 'blunder'
+        : assessStage === 'outcome'
           ? 1
-          : assessStage === 'outcome'
-            ? 2
-            : assessStepCount;
+          : assessStepCount;
   const revealAssessSubsteps =
     currentSession.phase !== 'diagnosis' || Boolean(currentSession.diagnosisSolved);
   const evaluateSubsteps =

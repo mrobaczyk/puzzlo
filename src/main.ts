@@ -1419,28 +1419,17 @@ async function handleNextPhase(): Promise<void> {
       }
       render();
     };
-    if (stage === 'before') {
+    if (stage === 'before' || stage === 'blunder') {
       if (!session.diagnosisSolved) return;
-      session = { ...session, assessmentStage: 'blunder' };
-      position = afterBlunder;
-      lastMoveUci = puzzle.start.blunderUci;
-      failedMove = undefined;
-      boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
-      diagnosisFeedback = undefined;
-      hintEntries = [];
-      showFeedback('', 'neutral');
-      try {
-        await persistProgress();
-      } catch (error) {
-        reportError('Could not save progress', error);
-      }
-      render();
-      return;
-    }
-    if (stage === 'blunder') {
       if (solverWasLosingBeforeBlunder(puzzle)) {
         session = { ...session, assessmentStage: 'outcome' };
+        position = afterBlunder;
+        lastMoveUci = puzzle.start.blunderUci;
+        failedMove = undefined;
+        boardGlyph = glyphForMove(puzzle.start.blunderUci, 'blunder', afterBlunder);
         diagnosisFeedback = undefined;
+        hintEntries = [];
+        showFeedback('', 'neutral');
         try {
           await persistProgress();
         } catch (error) {
