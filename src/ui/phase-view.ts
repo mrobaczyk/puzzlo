@@ -177,20 +177,22 @@ export function renderBoardActions(
     }
   } else if (currentSession.phase === 'tree') {
     const allSolved = currentSession.solvedLines.every((solved) => solved);
-    if (!allSolved && currentSession.activeLine !== null) {
-      const usedHints = usedHintCount(currentSession, selectedPuzzle);
-      const totalHints = availableHintCount(selectedPuzzle, currentSession);
-      if (usedHints >= totalHints) {
-        actions.push(
-          `<button class="secondary-button" id="show-next-move" ${failedMove ? 'disabled' : ''}>Show correct move</button>`,
-        );
-      } else {
-        actions.push(`<button class="secondary-button" id="use-hint">
-          Hint (${usedHints}/${totalHints})
-        </button>`);
+    if (!allSolved) {
+      if (currentSession.activeLine !== null) {
+        const usedHints = usedHintCount(currentSession, selectedPuzzle);
+        const totalHints = availableHintCount(selectedPuzzle, currentSession);
+        if (usedHints >= totalHints) {
+          actions.push(
+            `<button class="secondary-button" id="show-next-move" ${failedMove ? 'disabled' : ''}>Show correct move</button>`,
+          );
+        } else {
+          actions.push(`<button class="secondary-button" id="use-hint">
+            Hint (${usedHints}/${totalHints})
+          </button>`);
+        }
       }
+      actions.push(giveUpButton);
     }
-    actions.push(giveUpButton);
   } else if (currentSession.phase === 'prophylaxis') {
     const usedHints = usedHintCount(currentSession, selectedPuzzle);
     const totalHints = availableHintCount(selectedPuzzle, currentSession);

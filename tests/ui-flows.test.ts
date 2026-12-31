@@ -359,6 +359,7 @@ describe('UI flows', () => {
     await waitFor(
       () => document.querySelector('#next-phase')?.textContent === 'Continue to Save draw',
     );
+    expect(document.querySelector('#give-up')).toBeNull();
     const glyphHtmls = ground.autoShapes
       .map((shape) => shape.customSvg?.html)
       .filter((html): html is string => typeof html === 'string');
