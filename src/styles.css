@@ -728,6 +728,14 @@ h2 {
   content: '';
 }
 
+.branch-list > .branch-button:last-child::before {
+  height: 50%;
+}
+
+.branch-list > .branch-button::after {
+  top: 50%;
+}
+
 .game-history {
   display: flex;
   gap: 6px;
