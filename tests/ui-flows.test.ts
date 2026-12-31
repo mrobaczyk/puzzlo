@@ -224,6 +224,19 @@ describe('UI flows', () => {
     expect(engine.limit).toBe('infinite');
   });
 
+  it('keeps the first solver move inline with the blunder and connects the single line frame', async () => {
+    await seedCompletedPuzzle('0FAkv');
+    await boot('http://localhost:3000/?puzzle=0FAkv');
+    const blunderLine = document.querySelector<HTMLElement>('.blunder-line')!;
+    expect(blunderLine.querySelector('[data-move-token="line:0:0"]')).toBeTruthy();
+    const branchList = blunderLine.nextElementSibling as HTMLElement | null;
+    expect(branchList?.classList.contains('branch-list')).toBe(true);
+    const lineFrame = branchList?.querySelector<HTMLElement>('.branch-button[data-line="0"]');
+    expect(lineFrame).toBeTruthy();
+    expect(lineFrame?.querySelector('[data-move-token="line:0:0"]')).toBeNull();
+    expect(lineFrame?.querySelector('[data-move-token="line:0:1"]')).toBeTruthy();
+  });
+
   it('omits move numbers and ellipses for black moves following white moves in the tree', async () => {
     await seedCompletedPuzzle('Rh3aa');
     await boot('http://localhost:3000/?puzzle=Rh3aa');

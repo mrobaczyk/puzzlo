@@ -340,14 +340,25 @@ export function renderMoveTree(
     return `${prefix}<div class="branch-list">${children}</div>`;
   }
 
+  let node = tree;
+  let depth = 0;
+  const prefixTokens: string[] = [];
+
+  // The unique first solver move is always shown inline with the blunder.
+  if (node.children.length === 1) {
+    const firstChild = node.children[0]!;
+    prefixTokens.push(edgeToken(firstChild, 0));
+    node = firstChild.node;
+    depth = 1;
+  }
+
   let treeMarkup = '';
-  let prefixMarkup = '';
   if (lines.length === 1) {
-    treeMarkup = leafButton(0, 0);
+    const line = lines[0]!;
+    if (depth < line.moves.length) {
+      treeMarkup = `<div class="branch-list">${leafButton(0, depth)}</div>`;
+    }
   } else {
-    let node = tree;
-    let depth = 0;
-    const prefixTokens: string[] = [];
     while (node.children.length === 1) {
       const child = node.children[0]!;
       if (child.node.lineIndices.length === 1) break;
@@ -355,9 +366,12 @@ export function renderMoveTree(
       node = child.node;
       depth += 1;
     }
-    prefixMarkup = prefixTokens.join('');
-    treeMarkup += renderSubtree(node, depth);
+    treeMarkup = renderSubtree(node, depth);
+    if (treeMarkup && !treeMarkup.trimStart().startsWith('<div class="branch-list"')) {
+      treeMarkup = `<div class="branch-list">${treeMarkup}</div>`;
+    }
   }
+  const prefixMarkup = prefixTokens.join('');
 
   const showPreventiveSolution =
     currentSession.phase === 'complete' ||
@@ -368,9 +382,6 @@ export function renderMoveTree(
     : currentSession.phase === 'prophylaxis'
       ? `<div class="branch-fork"><div class="branch-button is-active preventive-button" role="group" aria-label="Preventive move"><span class="branch-moves"><span class="move-token move-slot" aria-label="Unplayed preventive move"></span></span></div></div>`
       : '';
-  const blunderTree = treeMarkup.startsWith('<button')
-    ? `<div class="branch-list">${treeMarkup}</div>`
-    : treeMarkup;
 
   return `
     <section class="move-tree" aria-label="Move tree">
@@ -378,7 +389,7 @@ export function renderMoveTree(
       <div class="branch-list move-tree-root-list">
         <div class="branch-fork">
           <div class="branch-line blunder-line">${renderBlunderMove(selectedPuzzle, currentToken)}${prefixMarkup}</div>
-          ${blunderTree}
+          ${treeMarkup}
         </div>
         ${preventiveLine}
       </div>
