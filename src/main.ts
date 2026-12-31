@@ -102,6 +102,7 @@ import {
   sameMoveToken,
   solverWasLosingBeforeBlunder,
   solvingSideFor,
+  tokenWasPlayedByUser,
   type FailedMove,
 } from './ui/puzzle-view';
 import './styles.css';
@@ -1156,7 +1157,11 @@ function bindEvents(): void {
         render();
         return;
       }
-      const preview = previewForToken(puzzle, token);
+      const preview = previewForToken(
+        puzzle,
+        token,
+        session ? tokenWasPlayedByUser(session, token) : true,
+      );
       if (!preview) return;
       treePreview =
         preview.lastMove !== undefined
@@ -1299,10 +1304,19 @@ async function handleGiveUp(): Promise<void> {
     return;
   }
   if (session.phase === 'tree') {
+    const failedTreeMove = failedMove?.phase === 'tree' ? failedMove : undefined;
+    if (failedTreeMove) {
+      position = positionFromFen(failedTreeMove.retryFen);
+      lastMoveUci = failedTreeMove.retryLastMove;
+      boardGlyph = failedTreeMove.retryGlyph;
+    }
+    const preservedGlyph = boardGlyph?.some((glyph) => glyph.kind === 'correct')
+      ? boardGlyph
+      : undefined;
     session = giveUpTree(session);
     failedMove = undefined;
     hintEntries = [];
-    boardGlyph = undefined;
+    boardGlyph = preservedGlyph;
     await persistProgress();
     render();
     return;

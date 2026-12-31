@@ -251,9 +251,26 @@ export function frameIndexForToken(frames: MoveFrame[], token: MoveTokenRef): nu
   return frames.findIndex((frame) => frame.token && sameMoveToken(frame.token, token));
 }
 
+export function tokenWasPlayedByUser(
+  state: SessionState,
+  token: MoveTokenRef,
+): boolean {
+  if (token.kind === 'line') {
+    if (state.solvedLines[token.lineIndex]) return true;
+    return (
+      state.phase === 'tree' &&
+      state.activeLine === token.lineIndex &&
+      token.index < state.nextPly
+    );
+  }
+  if (token.kind === 'preventive') return state.phase === 'complete';
+  return true;
+}
+
 export function previewForToken(
   selectedPuzzle: Puzzle,
   token: MoveTokenRef,
+  includeCorrectGlyph = true,
 ): { fen: string; lastMove?: string; glyph?: BoardGlyph[] } | undefined {
   const history = selectedPuzzle.start.historyUci ?? [];
   if (token.kind === 'history') {
@@ -280,7 +297,9 @@ export function previewForToken(
     return {
       fen: makeFen(pos.toSetup()),
       lastMove: selectedPuzzle.prophylaxisUci,
-      glyph: glyphForMove(selectedPuzzle.prophylaxisUci, 'correct', pos),
+      ...(includeCorrectGlyph
+        ? { glyph: glyphForMove(selectedPuzzle.prophylaxisUci, 'correct', pos) }
+        : {}),
     };
   }
   const line = selectedPuzzle.tree.lines[token.lineIndex];
@@ -293,7 +312,7 @@ export function previewForToken(
   }
   const glyph =
     token.index % 2 === 0
-      ? glyphForMove(lastMove, 'correct', pos)
+      ? glyphForPlayedMove(lastMove, pos, !includeCorrectGlyph)
       : pos.isCheckmate()
         ? glyphForMove(lastMove, 'checkmate', pos)
         : pos.isStalemate()

@@ -116,7 +116,7 @@ function renderLineMoves(
       ? notationForGlyph(notation, notationKind)
       : notation;
     const isCurrent = highlightIndex === index;
-    const moveClass = index % 2 === 0 ? ' is-solver' : '';
+    const moveClass = index % 2 === 0 && index < playedCount ? ' is-solver' : '';
     tokens.push(
       `<span class="move-token${moveClass}${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-move-token="line:${lineIndex}:${index}">${escapeHtml(displayNotation)}${glyph}</span>`,
     );

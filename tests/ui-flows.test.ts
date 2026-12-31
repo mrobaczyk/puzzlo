@@ -1711,6 +1711,64 @@ describe('UI flows', () => {
     ]);
   });
 
+  it('keeps checkmarks and solver colors only for moves played before Show solution', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('c7', 'c6');
+    await waitFor(() => Boolean(document.querySelector('[data-move-token="line:0:1"]')));
+    document.querySelector<HTMLButtonElement>('#give-up')!.click();
+    await waitFor(
+      () => document.querySelector('#next-phase')?.textContent === 'Continue to Keep advantage',
+    );
+
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'c6' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(true);
+    expect(
+      document.querySelector('[data-move-token="line:0:0"]')?.classList.contains('is-solver'),
+    ).toBe(true);
+    expect(
+      document.querySelector('[data-move-token="line:0:2"]')?.classList.contains('is-solver'),
+    ).toBe(false);
+    expect(
+      document.querySelector('[data-move-token="line:2:2"]')?.classList.contains('is-solver'),
+    ).toBe(false);
+
+    document.querySelector<HTMLElement>('[data-move-token="line:0:0"]')!.click();
+    await waitFor(() =>
+      ground.autoShapes.some(
+        (shape) => shape.orig === 'c6' && shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    );
+    document.querySelector<HTMLElement>('[data-move-token="line:0:2"]')!.click();
+    await waitFor(() =>
+      !ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    );
+  });
+
   it('restarts a completed puzzle and lets the player complete it again', async () => {
     await seedCompletedPuzzle('lichess-tactic-02');
     const puzzle = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
