@@ -20,6 +20,7 @@ export interface SessionState {
   prophylaxisHintsUsed: number[];
   hintVersion?: 5;
   solutionRevealed?: boolean;
+  playedLinePlies?: number[];
 }
 
 export type TreeMoveResult =
@@ -56,9 +57,20 @@ export function giveUp(state: SessionState): SessionState {
   return { ...state, phase: 'given-up', solutionRevealed: false };
 }
 
-export function giveUpTree(state: SessionState): SessionState {
+export function giveUpTree(
+  state: SessionState,
+  puzzle: Puzzle,
+): SessionState {
   if (state.phase !== 'tree' || state.solutionRevealed) return state;
-  return { ...state, solutionRevealed: true };
+  return {
+    ...state,
+    solutionRevealed: true,
+    playedLinePlies: puzzle.tree.lines.map((line, index) => {
+      if (state.solvedLines[index]) return line.moves.length;
+      if (state.activeLine === index) return Math.min(state.nextPly, line.moves.length);
+      return 0;
+    }),
+  };
 }
 
 export function revealProphylaxisSolution(state: SessionState): SessionState {
@@ -196,6 +208,21 @@ export function revealedMoveCount(
   if (state.solvedLines[lineIndex]) return lineLength;
   if (state.phase !== 'tree' || state.activeLine !== lineIndex) return 0;
   return Math.min(state.nextPly, lineLength);
+}
+
+export function movesPlayedByUser(
+  state: SessionState,
+  lineIndex: number,
+  lineLength: number,
+): number {
+  if (state.playedLinePlies) {
+    return Math.min(state.playedLinePlies[lineIndex] ?? 0, lineLength);
+  }
+  if (state.solvedLines[lineIndex]) return lineLength;
+  if (state.phase === 'tree' && state.activeLine === lineIndex) {
+    return Math.min(state.nextPly, lineLength);
+  }
+  return 0;
 }
 
 export function submitTreeMove(

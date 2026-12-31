@@ -1313,7 +1313,7 @@ async function handleGiveUp(): Promise<void> {
     const preservedGlyph = boardGlyph?.some((glyph) => glyph.kind === 'correct')
       ? boardGlyph
       : undefined;
-    session = giveUpTree(session);
+    session = giveUpTree(session, puzzle);
     failedMove = undefined;
     hintEntries = [];
     boardGlyph = preservedGlyph;

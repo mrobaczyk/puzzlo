@@ -1767,6 +1767,18 @@ describe('UI flows', () => {
         (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
       ),
     );
+
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.preventive-button')));
+    expect(
+      document.querySelector('[data-move-token="line:0:0"]')?.classList.contains('is-solver'),
+    ).toBe(true);
+    expect(
+      document.querySelector('[data-move-token="line:0:2"]')?.classList.contains('is-solver'),
+    ).toBe(false);
+    expect(
+      document.querySelector('[data-move-token="line:2:2"]')?.classList.contains('is-solver'),
+    ).toBe(false);
   });
 
   it('restarts a completed puzzle and lets the player complete it again', async () => {

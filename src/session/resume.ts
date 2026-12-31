@@ -101,6 +101,20 @@ export function sessionIsCompatible(puzzle: Puzzle, state: SessionState): boolea
   if (state.solutionRevealed !== undefined && typeof state.solutionRevealed !== 'boolean') {
     return false;
   }
+  if (state.playedLinePlies !== undefined) {
+    if (
+      !Array.isArray(state.playedLinePlies) ||
+      state.playedLinePlies.length !== puzzle.tree.lines.length ||
+      !state.playedLinePlies.every(
+        (count, index) =>
+          isInteger(count) &&
+          count >= 0 &&
+          count <= (puzzle.tree.lines[index]?.moves.length ?? 0),
+      )
+    ) {
+      return false;
+    }
+  }
   if (!Array.isArray(state.solvedLines) || state.solvedLines.length !== puzzle.tree.lines.length) {
     return false;
   }

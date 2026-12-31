@@ -40,13 +40,14 @@ describe('extended session', () => {
       activeLine: 0,
       nextPly: 2,
     };
-    const revealed = giveUpTree(state);
+    const revealed = giveUpTree(state, puzzle);
     expect(revealed.phase).toBe('tree');
     expect(revealed.solutionRevealed).toBe(true);
     expect(revealed.activeLine).toBe(0);
     expect(revealed.nextPly).toBe(2);
     expect(revealed.solvedLines).toEqual(state.solvedLines);
-    expect(giveUpTree(revealed)).toBe(revealed);
+    expect(revealed.playedLinePlies?.[0]).toBe(2);
+    expect(giveUpTree(revealed, puzzle)).toBe(revealed);
   });
 
   it('reveals the prophylaxis solution before ending a given-up session', () => {

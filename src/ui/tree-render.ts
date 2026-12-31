@@ -10,7 +10,11 @@ import {
 import { applyUci, INITIAL_FEN, positionFromFen } from '../chess/position';
 import type { Puzzle } from '../domain/puzzle';
 import type { MoveTokenRef } from '../session/move-history';
-import { revealedMoveCount, type SessionState } from '../session/session-machine';
+import {
+  movesPlayedByUser,
+  revealedMoveCount,
+  type SessionState,
+} from '../session/session-machine';
 import {
   buildVariationTree,
   type VariationTreeChild,
@@ -75,8 +79,10 @@ function renderLineMoves(
     if (!moveUci) break;
     applyUci(cursor, moveUci);
   }
-  const playedCount = revealedMoveCount(currentSession, lineIndex, line.moves.length);
-  const revealedCount = revealAll ? line.moves.length : playedCount;
+  const playedCount = movesPlayedByUser(currentSession, lineIndex, line.moves.length);
+  const revealedCount = revealAll
+    ? line.moves.length
+    : revealedMoveCount(currentSession, lineIndex, line.moves.length);
   const tokens: string[] = [];
 
   for (let index = fromIndex; index < Math.min(toIndex, line.moves.length); index++) {

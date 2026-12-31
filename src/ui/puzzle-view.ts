@@ -256,6 +256,9 @@ export function tokenWasPlayedByUser(
   token: MoveTokenRef,
 ): boolean {
   if (token.kind === 'line') {
+    if (state.playedLinePlies) {
+      return token.index < (state.playedLinePlies[token.lineIndex] ?? 0);
+    }
     if (state.solvedLines[token.lineIndex]) return true;
     return (
       state.phase === 'tree' &&
