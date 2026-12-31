@@ -359,7 +359,11 @@ export function renderMoveTree(
     treeMarkup += renderSubtree(node, depth);
   }
 
-  const preventiveLine = revealAll
+  const showPreventiveSolution =
+    currentSession.phase === 'complete' ||
+    currentSession.phase === 'given-up' ||
+    (currentSession.phase === 'prophylaxis' && revealAll);
+  const preventiveLine = showPreventiveSolution
     ? `<div class="branch-fork"><div class="branch-line preventive-line">${renderPreventiveMoveLine(selectedPuzzle, currentToken)}</div></div>`
     : currentSession.phase === 'prophylaxis'
       ? `<div class="branch-fork"><div class="branch-button is-active preventive-button" role="group" aria-label="Preventive move"><span class="branch-moves"><span class="move-token move-slot" aria-label="Unplayed preventive move"></span></span></div></div>`

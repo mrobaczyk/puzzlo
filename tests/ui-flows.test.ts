@@ -1581,6 +1581,8 @@ describe('UI flows', () => {
         ?.classList.contains('is-current'),
     ).toBe(true);
     expect(document.querySelector('[data-move-token="line:1:2"]')).toBeTruthy();
+    expect(document.querySelector('[data-move-token="preventive"]')).toBeNull();
+    expect(document.querySelector('.preventive-line')).toBeNull();
     expect((await store.getProgress(puzzle.id))?.phase).toBe('tree');
     expect((await store.getProgress(puzzle.id))?.session.solutionRevealed).toBe(true);
 
@@ -1594,6 +1596,8 @@ describe('UI flows', () => {
     expect((await store.getProgress(puzzle.id))?.session.solutionRevealed).toBe(false);
 
     const preventFen = currentFen();
+    expect(document.querySelector('.preventive-button')).toBeTruthy();
+    expect(document.querySelector('[data-move-token="preventive"]')).toBeNull();
     expect(document.querySelector('#give-up')?.textContent).toBe('Show solution');
     document.querySelector<HTMLButtonElement>('#give-up')!.click();
     await waitFor(() => Boolean(document.querySelector('#finish-puzzle')));
@@ -1679,6 +1683,8 @@ describe('UI flows', () => {
         ?.classList.contains('is-current'),
     ).toBe(true);
     expect(document.querySelector('[data-move-token="line:2:6"]')).toBeTruthy();
+    expect(document.querySelector('[data-move-token="preventive"]')).toBeNull();
+    expect(document.querySelector('.preventive-line')).toBeNull();
     expect(document.querySelector('#next-phase')?.textContent).toBe('Continue to Keep advantage');
 
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
