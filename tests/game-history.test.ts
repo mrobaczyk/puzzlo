@@ -26,7 +26,8 @@ describe('game history collapsing', () => {
     for (const length of [15, 16]) {
       const markup = historyMarkup(length);
       expect(markup).toContain('game-history-expand');
-      expect(markup).toContain('>4 - 5</button>');
+      expect(markup).toContain('aria-label="Show hidden moves 4 - 5"');
+      expect(markup).toContain('>⋯</button>');
     }
   });
 });
