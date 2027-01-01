@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Rozszerzyć lokalny zbiór z 176 do co najmniej 1000 zadań (stretch 1500) pokrywających wszystkie 73 tagi motywów Lichess, z w pełni zweryfikowanymi liniami głównymi, profilaktyką i dopisanymi liniami bocznymi.
+**Goal:** Rozszerzyć lokalny zbiór z 176 do **3000** zadań łącznie (twarde minimum 1000, stretch 5000) pokrywających wszystkie 73 tagi motywów Lichess, z w pełni zweryfikowanymi liniami głównymi, profilaktyką i dopisanymi liniami bocznymi.
 
 **Architecture:** Nowy, wznawialny pipeline w `scripts/puzzle-expansion/` czyta całą bazę Lichess strumieniowo (zstd + CSV), wybiera kandydatów z kwotami na wszystkie motywy (w tym pool generic-only), filtruje ich Stockfishem `go depth 16` (`MultiPV=2`), twardo weryfikuje tym samym `go depth 16` (`MultiPV=2`), a po akceptacji generuje i weryfikuje linie boczne (`go depth 16`, `MultiPV=3` dla obron), pobiera historię PGN z cache i scala wynik z istniejącym zbiorem. Logika weryfikacji i generowania linii jest czysta i testowana z wstrzykiwanym silnikiem; CLI obsługuje checkpointy, równoległość i limit czasu. Opcjonalny audyt `movetime 3000` może służyć wyłącznie do wyrywkowej kontroli przyjętych zadań.
 
@@ -47,7 +47,7 @@
 - Consumes: brak.
 - Produces: `type EngineLimit = { kind: 'depth'; depth: number } | { kind: 'movetime'; movetimeMs: number }`; `ExpansionConfig { stockfishPath: string; dbPath: string; workDir: string; quickLimit: EngineLimit; verifyLimit: EngineLimit; branchLimit: EngineLimit; auditMovetimeMs?: number; branchMultiPv: number; targetCount: number; deadline?: string; concurrency: number }`; `readConfig(env: NodeJS.ProcessEnv): ExpansionConfig`; `candidatePath(config)`, `quickPassPath(config)`, `verifiedPath(config)`, `withLinesPath(config)`, `reportPath(config)`; CLI `scripts/expand-puzzles.ts` z komendą `npm run expand:puzzles -- <stage>`.
 
-- [ ] **Step 1:** Napisz test `tests/puzzle-expansion/config.test.ts` sprawdzający domyślne wartości (`quickLimit: { kind: 'depth', depth: 16 }`, `verifyLimit: { kind: 'depth', depth: 16 }`, `branchLimit: { kind: 'depth', depth: 16 }`, `branchMultiPv: 3`, `targetCount: 1000`) oraz błąd przy braku `STOCKFISH_PATH`.
+- [ ] **Step 1:** Napisz test `tests/puzzle-expansion/config.test.ts` sprawdzający domyślne wartości (`quickLimit: { kind: 'depth', depth: 16 }`, `verifyLimit: { kind: 'depth', depth: 16 }`, `branchLimit: { kind: 'depth', depth: 16 }`, `branchMultiPv: 3`, `targetCount: 3000`) oraz błąd przy braku `STOCKFISH_PATH`.
 - [ ] **Step 2:** Uruchom `npx vitest run tests/puzzle-expansion/config.test.ts` — ma się wywalić na braku modułu.
 - [ ] **Step 3:** Zaimplementuj `types.ts`, `config.ts` (`readConfig` waliduje liczby całkowite i ścieżki), `paths.ts` (wszystko pod `build-data/expansion/`) oraz `scripts/expand-puzzles.ts` (dispatch etapów, na razie `throw new Error('not implemented')`); dodaj skrypt `"expand:puzzles": "tsx scripts/expand-puzzles.ts"`.
 - [ ] **Step 4:** Uruchom test i `npx tsc --noEmit` — PASS.
@@ -206,9 +206,9 @@
 - Create: `docs/superpowers/plans/2027-01-01-expansion-report.md` (wynik końcowy, liczby)
 
 - [ ] **Step 1:** Uruchom `npm run expand:puzzles -- candidates` (pełna baza, wszystkie 73 motywy + generic-only) i sprawdź `theme-counts.json` — każdy tag ma >= 1 kandydata.
-- [ ] **Step 2:** Uruchom `npm run expand:puzzles -- quick`, potem `verify`, potem `lines` (`depth 16`, `MultiPV=2`, linie `MultiPV=3`) z równoległością 12 i limitem czasu; monitoruj raport, doładowuj kolejne porcje kandydatów dla motywów poniżej minimum i dla ogólnego celu 1000/1500.
+- [ ] **Step 2:** Uruchom `npm run expand:puzzles -- quick`, potem `verify`, potem `lines` (`depth 16`, `MultiPV=2`, linie `MultiPV=3`) z równoległością 12 i limitem czasu; monitoruj raport, doładowuj kolejne porcje kandydatów dla motywów poniżej minimum i dla ogólnego celu **3000** (min. 1000, stretch 5000).
 - [ ] **Step 3:** Uruchom `history` dla przyjętych zadań; sprawdź liczbę kwarantanny (powinna być mała; ponów nieudane). Opcjonalnie zrób wyrywkowy audyt 20–50 przyjętych zadań `movetime 3000` i zapisz rozbieżności w raporcie.
-- [ ] **Step 4:** Zweryfikuj raport: >= 1000 zadań, wszystkie 73 tagi pokryte, >= 1 `genericOnlyAccepted`, >= 40% zadań ma >= 2 linie, brak duplikatów ID/linii, wszystkie linie <= 15 półruchów; raport zawiera wersję Stockfisha i `depth 16`/`MultiPV=2`.
+- [ ] **Step 4:** Zweryfikuj raport: >= 1000 (cel 3000, stretch 5000) zadań, wszystkie 73 tagi pokryte, >= 1 `genericOnlyAccepted`, >= 40% zadań ma >= 2 linie, brak duplikatów ID/linii, wszystkie linie <= 15 półruchów; raport zawiera wersję Stockfisha i `depth 16`/`MultiPV=2`.
 - [ ] **Step 5:** Zapisz tabelę wyników w `docs/superpowers/plans/2027-01-01-expansion-report.md`, z podziałem na goal/diagnosis/motywy/linie i listą odrzuceń.
 
 ### Task 12: Scalanie ze zbiorem, testy niezmienników i dokumentacja
@@ -226,7 +226,7 @@
 
 - [ ] **Step 1:** Testy `mergePuzzleSets`: istniejące 176 zostaje na początku z tymi samymi numerami; nowe ID unikalne; duplikat ID odrzucony; sortowanie nowych; wszystkie nowe mają `hints` i `prophylaxisHints`.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja merge, wygenerowanie nowego `src/data/puzzles.ts`; w `tests/puzzles.test.ts` zamień sztywne `176/171/98/78/56/242` na niezmienniki: `puzzles.length >= 1000`, wszystkie ID unikalne, każdy z 73 tagów Lichess obecny wśród `themes`, co najmniej 40% multi-line, każda linia legalna, wszystkie `validatePuzzleSet`, brak zmian w `test-puzzles.ts`; zaktualizuj README z nowymi liczbami i opisem pipeline'u.
+- [ ] **Step 3:** Implementacja merge, wygenerowanie nowego `src/data/puzzles.ts`; w `tests/puzzles.test.ts` zamień sztywne `176/171/98/78/56/242` na niezmienniki: `puzzles.length >= 1000` (cel 3000), wszystkie ID unikalne, każdy z 73 tagów Lichess obecny wśród `themes`, co najmniej 40% multi-line, każda linia legalna, wszystkie `validatePuzzleSet`, brak zmian w `test-puzzles.ts`; zaktualizuj README z nowymi liczbami i opisem pipeline'u.
 - [ ] **Step 4:** Uruchom `npm run check` — wszystkie testy PASS; sprawdź losowo 5 nowych zadań w UI (lub testach UI) w tym co najmniej jedno z linią boczną.
 - [ ] **Step 5:** Commit: `feat: merge expanded verified puzzle corpus`.
 

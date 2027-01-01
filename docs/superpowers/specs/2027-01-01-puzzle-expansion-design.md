@@ -2,7 +2,7 @@
 
 ## Cel
 
-Zwiększyć lokalny zbiór z **176** zadań do co najmniej **1000** zadań (cel rozciągnięty: **1500**) przez pełny skan bazy Lichess (`data/lichess_db_puzzle.csv.zst`, **6 217 718** wierszy, **73** tagi motywów) bez zawężania do `mateIn5`/`veryLong`.
+Zwiększyć lokalny zbiór z **176** zadań do **3000** zadań łącznie (twarde minimum: **1000**, cel rozciągnięty: **5000**, jeśli PGN i scalenie pójdą gładko) przez pełny skan bazy Lichess (`data/lichess_db_puzzle.csv.zst`, **6 217 718** wierszy, **73** tagi motywów) bez zawężania do `mateIn5`/`veryLong`.
 
 Każde nowe zadanie musi przejść:
 
@@ -57,7 +57,7 @@ Odrzucone: nie gwarantuje pokrycia wszystkich motywów, a rzadkie motywy (`under
 - **Bilans pokrycia:** raport końcowy podaje osobno liczbę zadań z oryginalnym tagiem motywu (wszystkie 73 tagi) i liczbę z tagami wyliczonymi; próg jakości zadania nie zależy od źródła tagu.
 - **Tryb silnika:** domyślny i wiążący jest `go depth 16` z `MultiPV = 2` (linie boczne: `depth 16`, `MultiPV = 3`). Na tej maszynie benchmark 406 pozycji dał średnio ~58 ms na analizę `depth 16` vs 3 s dla `movetime 3000` (~50× szybciej), więc noc wystarcza na wielokrotnie szerszą pulę kandydatów. Wersję Stockfisha i ustawienia (`Threads=1`, `Hash=128`, `MultiPV`) zapisujemy w raporcie, żeby wyniki były odtwarzalne. Opcjonalny audyt `movetime 3000` służy tylko do wyrywkowej kontroli przyjętych zadań.
 - **Etapy z checkpointami:** `candidates.jsonl` → `quick-pass.jsonl` → `verified.jsonl` → `with-lines.jsonl` → `merged.json`; każdy etap można wznowić po przerwaniu i ponowić dla brakujących ID.
-- **Dobór celu:** najpierw minimum 1 zadanie na każdy z 73 motywów (docelowo 3+ dla motywów z co najmniej 30 kandydatami), potem dobijanie do 1000/1500 z stałym limitem czasu `EXPANSION_DEADLINE` i adaptacyjnym doładowywaniem kolejnych porcji kandydatów.
+- **Dobór celu:** najpierw minimum 1 zadanie na każdy z 73 motywów (docelowo 3+ dla motywów z co najmniej 30 kandydatami), potem dobijanie do **3000** zadań łącznie (~2824 nowych), z twardym minimum **1000** i rozciągnięciem do **5000**, jeśli PGN i scalenie pójdą gładko; stały limit czasu `EXPANSION_DEADLINE` i adaptacyjne doładowywanie kolejnych porcji kandydatów.
 - **Historia partii:** pobierana dopiero dla zadań przyjętych po weryfikacji (oszczędność limitów API), cache PGN w `build-data/expansion/games/`; jeśli PGN nie odtworzy `start.fen`, zadanie trafia do kwarantanny, a nie do zbioru.
 - **Linie boczne:** generowane po twardej weryfikacji linii głównej; nieudana gałąź odrzuca tylko gałąź, nigdy całego zadania. Każda gałąź ma własną weryfikację unikalności ruchów rozwiązującego i warunków celu.
 - **Scalanie:** istniejące 176 zadań zostaje na początku w dotychczasowej kolejności (numery i linki się nie zmieniają); nowe zadania są dopisywane na końcu, sortowane po `rating` i `id`. Testy zbioru przechodzą z dokładnych liczności na niezmienniki + minimalne progi pokrycia.
