@@ -159,9 +159,9 @@
 - Consumes: `positionFromFen`, `applyUci`, `parseUci`, `chessops` ataków.
 - Produces: `function deriveThemes(puzzle: { startFen: string; blunderUci: string; lines: PuzzleLine[]; goal: PuzzleGoal }): string[]`; `function mergeThemes(original: readonly string[], derived: readonly string[]): string[]`.
 
-- [ ] **Step 1:** Testy: promocja i underpromotion, roszada, en passant, podwójny szach, odkryty szach, cichy ruch, ofiara, widełki, pin/skewer, mat na ostatniej linii; brak duplikatów po `mergeThemes`; tagi generyczne nie są usuwane.
+- [ ] **Step 1:** Testy: promocja i underpromotion, roszada, en passant, podwójny szach, odkryty szach, cichy ruch, ofiara, widełki, pin/skewer, mat na ostatniej linii; brak duplikatów po `mergeThemes`; oryginalne tagi Lichess mają pierwszeństwo i nie są usuwane ani nadpisywane (np. `promotion` z bazy nie jest duplikowane); tagi generyczne zostają.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja deterministyczna na pozycjach i ruchach linii (bez Stockfisha), z komentarzami po angielsku; wynikowe etykiety w formacie istniejących `themes` (np. `underpromotion`, `castling`, `en passant`, `double check`, `discovered check`, `quiet move`, `sacrifice`, `fork`, `pin`, `skewer`, `back rank mate`). Nie dodawaj tagów, których nie da się pewnie stwierdzić.
+- [ ] **Step 3:** Implementacja deterministyczna na pozycjach i ruchach linii (bez Stockfisha), z komentarzami po angielsku; wynikowe etykiety w formacie istniejących `themes` (np. `underpromotion`, `castling`, `en passant`, `double check`, `discovered check`, `quiet move`, `sacrifice`, `fork`, `pin`, `skewer`, `back rank mate`). `mergeThemes(original, derived)` zachowuje wszystkie oryginalne tagi Lichess i dodaje wyłącznie brakujące wyliczone; nie dodawaj tagów, których nie da się pewnie stwierdzić.
 - [ ] **Step 4:** Uruchom testy — PASS.
 - [ ] **Step 5:** Commit: `feat: derive structural puzzle themes`.
 
