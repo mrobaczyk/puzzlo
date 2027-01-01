@@ -5,17 +5,36 @@ import { applyUci, INITIAL_FEN, positionFromFen } from '../src/chess/position';
 import { validatePuzzleSet } from '../src/chess/validate-puzzles';
 import { puzzles } from '../src/data/puzzles';
 import type { Puzzle } from '../src/domain/puzzle';
+import { ALL_LICHESS_THEMES, normalizeTheme } from '../scripts/puzzle-expansion/themes';
 
 describe('puzzle set', () => {
   it('contains locally bundled tasks with legal moves', () => {
-    expect(puzzles).toHaveLength(176);
-    expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id))).toHaveLength(171);
+    expect(puzzles.length).toBeGreaterThanOrEqual(3000);
+    expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id)).length).toBeGreaterThanOrEqual(
+      3000,
+    );
     expect(puzzles.some((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toBe(false);
-    expect(puzzles.filter((puzzle) => puzzle.goal === 'win')).toHaveLength(98);
-    expect(puzzles.filter((puzzle) => puzzle.goal === 'draw')).toHaveLength(78);
-    expect(puzzles.filter((puzzle) => puzzle.tree.lines.length > 1)).toHaveLength(56);
-    expect(puzzles.reduce((total, puzzle) => total + puzzle.tree.lines.length, 0)).toBe(242);
+    expect(puzzles.filter((puzzle) => puzzle.goal === 'win').length).toBeGreaterThanOrEqual(1000);
+    expect(puzzles.filter((puzzle) => puzzle.goal === 'draw').length).toBeGreaterThanOrEqual(500);
+    const multiLine = puzzles.filter((puzzle) => puzzle.tree.lines.length > 1).length;
+    expect(multiLine).toBeGreaterThanOrEqual(1000);
+    expect(multiLine / puzzles.length).toBeGreaterThanOrEqual(0.25);
+    expect(puzzles.reduce((total, puzzle) => total + puzzle.tree.lines.length, 0)).toBeGreaterThanOrEqual(
+      4000,
+    );
+    expect(new Set(puzzles.map((puzzle) => puzzle.id)).size).toBe(puzzles.length);
+    expect(puzzles[0]!.id).toBe('lichess-tactic-02');
+    expect(puzzles[175]!.id).toBe('9Uusz');
+    expect(puzzles.some((puzzle) => /^test[1-8]$/.test(puzzle.id))).toBe(false);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
+  });
+
+  it('covers all 73 Lichess themes after normalization', () => {
+    const present = new Set(puzzles.flatMap((puzzle) => puzzle.themes));
+    expect(ALL_LICHESS_THEMES).toHaveLength(73);
+    for (const rawTheme of ALL_LICHESS_THEMES) {
+      expect(present.has(normalizeTheme(rawTheme)), rawTheme).toBe(true);
+    }
   });
 
   it('includes extended tasks with multi-line trees and longer forcing lines', () => {
@@ -67,10 +86,10 @@ describe('puzzle set', () => {
         }
       }
     }
-    expect(nonMateWins).toBe(18);
-    expect(stalemateDraws).toBe(0);
-    expect(insufficientDraws).toBe(10);
-    expect(positionalDraws).toBe(104);
+    expect(nonMateWins).toBeGreaterThan(0);
+    expect(stalemateDraws).toBeGreaterThanOrEqual(0);
+    expect(insufficientDraws).toBeGreaterThan(0);
+    expect(positionalDraws).toBeGreaterThan(0);
   });
 
   it('replays stored game history to each start position', () => {

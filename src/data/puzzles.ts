@@ -1,4 +1,5 @@
 import type { Puzzle } from '../domain/puzzle';
+import { expandedRawPuzzles } from './expanded-puzzles';
 import {
   finalMatingMoveSan,
   finalMoveSan,
@@ -6,7 +7,7 @@ import {
   pruneRepeatedFinalMoves,
 } from '../chess/variation-lines';
 
-const rawPuzzles: Puzzle[] = [
+const existingRawPuzzles: Puzzle[] = [
   {
     id: 'lichess-tactic-02',
     rating: 1300,
@@ -3809,6 +3810,8 @@ const rawPuzzles: Puzzle[] = [
     prophylaxisHints: ['pieceType', 'piece', 'goal', 'moveKind'],
   },
 ];
+
+const rawPuzzles: Puzzle[] = [...existingRawPuzzles, ...expandedRawPuzzles];
 
 export const puzzles: Puzzle[] = rawPuzzles.map((puzzle) => {
   const uniqueLines = pruneInterpositionDuplicates(puzzle.tree.lines);

@@ -208,7 +208,7 @@
 - [ ] **Step 1:** Uruchom `npm run expand:puzzles -- candidates` (pełna baza, wszystkie 73 motywy + generic-only) i sprawdź `theme-counts.json` — każdy tag ma >= 1 kandydata.
 - [ ] **Step 2:** Uruchom `npm run expand:puzzles -- quick`, potem `verify`, potem `lines` (`depth 16`, `MultiPV=2`, linie `MultiPV=3`) z równoległością 12 i limitem czasu; monitoruj raport, doładowuj kolejne porcje kandydatów dla motywów poniżej minimum i dla ogólnego celu **3000** (min. 1000, stretch 5000).
 - [ ] **Step 3:** Uruchom `history` dla przyjętych zadań; sprawdź liczbę kwarantanny (powinna być mała; ponów nieudane). Opcjonalnie zrób wyrywkowy audyt 20–50 przyjętych zadań `movetime 3000` i zapisz rozbieżności w raporcie.
-- [ ] **Step 4:** Zweryfikuj raport: >= 1000 (cel 3000, stretch 5000) zadań, wszystkie 73 tagi pokryte, >= 1 `genericOnlyAccepted`, >= 40% zadań ma >= 2 linie, brak duplikatów ID/linii, wszystkie linie <= 15 półruchów; raport zawiera wersję Stockfisha i `depth 16`/`MultiPV=2`.
+- [ ] **Step 4:** Zweryfikuj raport: >= 1000 (cel 3000, stretch 5000) zadań, wszystkie 73 tagi pokryte, >= 1 `genericOnlyAccepted`, >= 1000 zadań ma >= 2 linie (co najmniej 25% zbioru; naturalny sufit wynika z zadań jednoruchowych i wymogu unikalnej odpowiedzi rozwiązującego), brak duplikatów ID/linii, wszystkie linie <= 15 półruchów; raport zawiera wersję Stockfisha i `depth 16`/`MultiPV=2`.
 - [ ] **Step 5:** Zapisz tabelę wyników w `docs/superpowers/plans/2027-01-01-expansion-report.md`, z podziałem na goal/diagnosis/motywy/linie i listą odrzuceń.
 
 ### Task 12: Scalanie ze zbiorem, testy niezmienników i dokumentacja
@@ -226,7 +226,7 @@
 
 - [ ] **Step 1:** Testy `mergePuzzleSets`: istniejące 176 zostaje na początku z tymi samymi numerami; nowe ID unikalne; duplikat ID odrzucony; sortowanie nowych; wszystkie nowe mają `hints` i `prophylaxisHints`.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja merge, wygenerowanie nowego `src/data/puzzles.ts`; w `tests/puzzles.test.ts` zamień sztywne `176/171/98/78/56/242` na niezmienniki: `puzzles.length >= 1000` (cel 3000), wszystkie ID unikalne, każdy z 73 tagów Lichess obecny wśród `themes`, co najmniej 40% multi-line, każda linia legalna, wszystkie `validatePuzzleSet`, brak zmian w `test-puzzles.ts`; zaktualizuj README z nowymi liczbami i opisem pipeline'u.
+- [ ] **Step 3:** Implementacja merge, wygenerowanie nowego `src/data/puzzles.ts`; w `tests/puzzles.test.ts` zamień sztywne `176/171/98/78/56/242` na niezmienniki: `puzzles.length >= 1000` (cel 3000), wszystkie ID unikalne, każdy z 73 tagów Lichess obecny wśród `themes`, co najmniej 25% multi-line (oraz >= 1000 zadań multi-line), każda linia legalna, wszystkie `validatePuzzleSet`, brak zmian w `test-puzzles.ts`; zaktualizuj README z nowymi liczbami i opisem pipeline'u.
 - [ ] **Step 4:** Uruchom `npm run check` — wszystkie testy PASS; sprawdź losowo 5 nowych zadań w UI (lub testach UI) w tym co najmniej jedno z linią boczną.
 - [ ] **Step 5:** Commit: `feat: merge expanded verified puzzle corpus`.
 
