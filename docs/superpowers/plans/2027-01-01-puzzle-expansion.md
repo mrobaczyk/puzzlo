@@ -149,21 +149,21 @@
 - [ ] **Step 4:** Uruchom testy — PASS.
 - [ ] **Step 5:** Commit: `feat: resolve Lichess game history from cached PGN`.
 
-### Task 8: `derive-themes` — wyliczanie brakujących tagów z linii
+### Task 8: `derive-themes` — tylko pewne tagi mechaniczne (opcjonalnie)
 
 **Files:**
 - Create: `scripts/puzzle-expansion/derive-themes.ts`
 - Test: `tests/puzzle-expansion/derive-themes.test.ts`
 
 **Interfaces:**
-- Consumes: `positionFromFen`, `applyUci`, `parseUci`, `chessops` ataków.
-- Produces: `function deriveThemes(puzzle: { startFen: string; blunderUci: string; lines: PuzzleLine[]; goal: PuzzleGoal }): string[]`; `function mergeThemes(original: readonly string[], derived: readonly string[]): string[]`.
+- Consumes: `positionFromFen`, `applyUci`, `parseUci`, `chessops`.
+- Produces: `type DerivedTheme = 'promotion' | 'underPromotion' | 'castling' | 'enPassant' | 'doubleCheck' | 'discoveredCheck' | 'quietMove'`; `function deriveThemes(puzzle: { startFen: string; blunderUci: string; lines: PuzzleLine[]; goal: PuzzleGoal }): DerivedTheme[]`; `function mergeThemes(original: readonly string[], derived: readonly DerivedTheme[]): string[]`.
 
-- [ ] **Step 1:** Testy: promocja i underpromotion, roszada, en passant, podwójny szach, odkryty szach, cichy ruch, ofiara, widełki, pin/skewer, mat na ostatniej linii; brak duplikatów po `mergeThemes`; oryginalne tagi Lichess mają pierwszeństwo i nie są usuwane ani nadpisywane (np. `promotion` z bazy nie jest duplikowane); tagi generyczne zostają.
+- [ ] **Step 1:** Testy: promocja i underpromotion, roszada, en passant, podwójny szach, odkryty szach, cichy ruch; brak duplikatów po `mergeThemes`; oryginalne tagi Lichess mają pierwszeństwo i nie są usuwane ani nadpisywane (np. `promotion` z bazy nie jest duplikowane); tagi generyczne zostają; żaden tag taktyczny (`fork`, `pin`, `skewer`, `sacrifice`, `backRankMate`) nie jest generowany.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja deterministyczna na pozycjach i ruchach linii (bez Stockfisha), z komentarzami po angielsku; wynikowe etykiety w formacie istniejących `themes` (np. `underpromotion`, `castling`, `en passant`, `double check`, `discovered check`, `quiet move`, `sacrifice`, `fork`, `pin`, `skewer`, `back rank mate`). `mergeThemes(original, derived)` zachowuje wszystkie oryginalne tagi Lichess i dodaje wyłącznie brakujące wyliczone; nie dodawaj tagów, których nie da się pewnie stwierdzić.
+- [ ] **Step 3:** Implementacja wyłącznie dla pewników mechanicznych: promocja/flaga promocji, roszada (ruch króla o dwa pola), bicie w przelocie (pion bije na pole `epSquare`), podwójny szach (po ruchu szachują co najmniej dwie figury), odkryty szach (figura, która nie wykonała ruchu, szachuje po odsłonięciu linii), cichy ruch (brak bicia, promocji i szacha po ruchu). `mergeThemes` zachowuje oryginalne tagi i dodaje tylko brakujące. Nie implementuj `fork`, `pin`, `skewer`, `sacrifice`, `backRankMate` — zostają odłożone.
 - [ ] **Step 4:** Uruchom testy — PASS.
-- [ ] **Step 5:** Commit: `feat: derive structural puzzle themes`.
+- [ ] **Step 5:** Commit: `feat: derive only exact structural puzzle themes`.
 
 ### Task 9: Orkiestrator etapów, checkpointy, równoległość i raport
 
@@ -233,6 +233,6 @@
 
 ## Self-review checklist
 
-- **Spec coverage:** wszystkie 73 motywy + generic-only (Task 2–3, 11), weryfikacja movetime (Task 4–5, 10), linie boczne (Task 6, 11), własne tagi (Task 8), historia/PGN (Task 7), scalenie/testy (Task 12).
+- **Spec coverage:** wszystkie 73 motywy + generic-only (Task 2–3, 11), weryfikacja movetime (Task 4–5, 10), linie boczne (Task 6, 11), opcjonalne pewne tagi mechaniczne (Task 8), historia/PGN (Task 7), scalenie/testy (Task 12).
 - **Typy:** `AnalysisProvider`, `MultiPvAnalysis`, `PvLine`, `CandidateRow`, `SideLineResult`, `ExpansionConfig` są zdefiniowane w Tasks 1–6 i używane spójnie w Tasks 7–12.
 - **Review focus:** pokryte testami w Taskach 5, 6, 7, 10 i 12.
