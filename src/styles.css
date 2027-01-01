@@ -763,7 +763,7 @@ h2 {
 
 .game-history-expand {
   min-height: 0;
-  padding: 0 5px;
+  padding: 0 8px;
   border: 1px dashed #4b5d4c;
   border-radius: 4px;
   background: #1a231d;

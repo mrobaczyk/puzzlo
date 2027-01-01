@@ -212,7 +212,7 @@ export function renderGameHistoryLine(
       ? tokens
       : [
           ...tokens.slice(0, GAME_HISTORY_COLLAPSED_HEAD),
-          `<button type="button" class="game-history-expand" data-expand-history aria-label="Show hidden moves ${hiddenRange}" title="Show hidden moves ${hiddenRange}">⋯</button>`,
+          `<button type="button" class="game-history-expand" data-expand-history aria-label="Show hidden moves ${hiddenRange}" title="Show hidden moves ${hiddenRange}">…</button>`,
           ...tokens.slice(-tailPlies),
         ];
   return `<div class="game-history" aria-label="Game moves"><span class="game-history-moves">${visibleTokens.join('')}</span></div>`;

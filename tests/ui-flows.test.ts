@@ -186,7 +186,7 @@ describe('UI flows', () => {
     expect(visibleTokens).toHaveLength(12);
     const expand = historyBox.querySelector<HTMLButtonElement>('.game-history-expand')!;
     expect(expand).toBeTruthy();
-    expect(expand.textContent).toBe('⋯');
+    expect(expand.textContent).toBe('…');
     expect(expand.getAttribute('aria-label')).toBe('Show hidden moves 4 - 46');
     expect(historyBox.contains(expand)).toBe(true);
     expect(
