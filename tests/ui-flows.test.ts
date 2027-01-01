@@ -275,6 +275,31 @@ describe('UI flows', () => {
     await waitFor(() => currentFen() !== before);
   });
 
+  it('keeps Assess history highlight aligned with the board after stepping back and forward', async () => {
+    await boot('http://localhost:3000/?puzzle=I5OkL');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Assess');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('[data-outcome="draw"]')));
+    const blunderFen = currentFen();
+    const currentTokens = () =>
+      [...document.querySelectorAll<HTMLElement>('.move-tree .move-token.is-current')].map(
+        (element) => element.dataset.moveToken,
+      );
+    expect(currentTokens()).toEqual(['blunder']);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await waitFor(() => currentFen() !== blunderFen);
+    expect(document.querySelector('.history-notice')).toBeTruthy();
+    expect(currentTokens()).toEqual(['history:105']);
+    expect(currentFen()).not.toBe(blunderFen);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await waitFor(() => document.querySelector('.history-notice') === null);
+    expect(currentFen()).toBe(blunderFen);
+    expect(currentTokens()).toEqual(['blunder']);
+  });
+
   it('keeps the tree interactive after giving up or using a hint while reviewing', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();

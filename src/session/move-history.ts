@@ -34,7 +34,19 @@ export function moveHistory(puzzle: Puzzle, session: SessionState): MoveFrame[] 
   } else {
     frames.push({ fen: puzzle.start.fen });
   }
-  if (session.phase === 'diagnosis') return frames;
+  if (session.phase === 'diagnosis') {
+    if ((session.assessmentStage ?? 'before') !== 'before') {
+      const position = positionFromFen(puzzle.start.fen);
+      applyUci(position, puzzle.start.blunderUci);
+      frames.push({
+        fen: makeFen(position.toSetup()),
+        lastMove: puzzle.start.blunderUci,
+        glyph: glyphKindForMove('blunder', position),
+        token: { kind: 'blunder' },
+      });
+    }
+    return frames;
+  }
 
   const addLine = (moves: string[], lineIndex?: number) => {
     const position = positionFromFen(puzzle.start.fen);

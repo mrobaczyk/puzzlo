@@ -54,6 +54,24 @@ describe('move history', () => {
     expect(frames.at(-1)?.fen).toBe(withHistory.start.fen);
   });
 
+  it('includes the blunder frame in Assess once the opponent has blundered', () => {
+    const withHistory: Puzzle = {
+      ...puzzle,
+      start: {
+        fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
+        blunderUci: 'g1f3',
+        historyUci: ['e2e4', 'e7e5'],
+      },
+    };
+    const outcome = {
+      ...answerDiagnosis(createSession(withHistory), withHistory.diagnosis, withHistory.diagnosis),
+      assessmentStage: 'outcome' as const,
+    };
+    const frames = moveHistory(withHistory, outcome);
+    expect(frames.map((frame) => frame.lastMove)).toEqual([undefined, 'e2e4', 'e7e5', 'g1f3']);
+    expect(frames.at(-1)?.token).toEqual({ kind: 'blunder' });
+  });
+
   it('only exposes the blunder and played moves, including the opponent reply', () => {
     const started = startTreeSession();
     expect(moveHistory(puzzle, started).map((frame) => frame.lastMove))
