@@ -25,6 +25,7 @@ import { moveNotation, type FailedMove } from './puzzle-view';
 
 const GAME_HISTORY_COLLAPSED_HEAD = 6;
 const GAME_HISTORY_COLLAPSED_TAIL = 6;
+const MIN_HIDDEN_GAME_HISTORY_PLIES = 4;
 
 export interface TreeHistoryState {
   expanded: boolean;
@@ -192,7 +193,10 @@ export function renderGameHistoryLine(
       : GAME_HISTORY_COLLAPSED_TAIL;
   const hiddenStartIndex = GAME_HISTORY_COLLAPSED_HEAD;
   const hiddenEndIndex = history.length - tailPlies - 1;
+  const hiddenPlies = history.length - tailPlies - GAME_HISTORY_COLLAPSED_HEAD;
+  const shouldCollapse = hiddenPlies >= MIN_HIDDEN_GAME_HISTORY_PLIES;
   if (
+    shouldCollapse &&
     !historyState.expanded &&
     currentToken?.kind === 'history' &&
     currentToken.index >= hiddenStartIndex &&
@@ -202,12 +206,9 @@ export function renderGameHistoryLine(
   }
   const hiddenStartMove = Math.floor(GAME_HISTORY_COLLAPSED_HEAD / 2) + 1;
   const hiddenEndMove = Math.floor(hiddenEndIndex / 2) + 1;
-  const hiddenRange =
-    hiddenStartMove === hiddenEndMove
-      ? `${hiddenStartMove}`
-      : `${hiddenStartMove} - ${hiddenEndMove}`;
+  const hiddenRange = `${hiddenStartMove} - ${hiddenEndMove}`;
   const visibleTokens =
-    historyState.expanded || history.length <= GAME_HISTORY_COLLAPSED_HEAD + tailPlies
+    historyState.expanded || !shouldCollapse
       ? tokens
       : [
           ...tokens.slice(0, GAME_HISTORY_COLLAPSED_HEAD),
