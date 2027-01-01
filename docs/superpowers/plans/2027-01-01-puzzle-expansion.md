@@ -4,7 +4,7 @@
 
 **Goal:** Rozszerzyć lokalny zbiór z 176 do co najmniej 1000 zadań (stretch 1500) pokrywających wszystkie 73 tagi motywów Lichess, z w pełni zweryfikowanymi liniami głównymi, profilaktyką i dopisanymi liniami bocznymi.
 
-**Architecture:** Nowy, wznawialny pipeline w `scripts/puzzle-expansion/` czyta całą bazę Lichess strumieniowo (zstd + CSV), wybiera kandydatów z kwotami na wszystkie motywy (w tym pool generic-only), filtruje ich szybkim Stockfishem `movetime 300`, twardo weryfikuje `movetime 3000` (`MultiPV=2`), a po akceptacji generuje i weryfikuje linie boczne (`MultiPV=3`), pobiera historię PGN z cache i scala wynik z istniejącym zbiorem. Logika weryfikacji i generowania linii jest czysta i testowana z wstrzykiwanym silnikiem; CLI obsługuje checkpointy, równoległość i limit czasu.
+**Architecture:** Nowy, wznawialny pipeline w `scripts/puzzle-expansion/` czyta całą bazę Lichess strumieniowo (zstd + CSV), wybiera kandydatów z kwotami na wszystkie motywy (w tym pool generic-only), filtruje ich Stockfishem `go depth 16` (`MultiPV=2`), twardo weryfikuje tym samym `go depth 16` (`MultiPV=2`), a po akceptacji generuje i weryfikuje linie boczne (`go depth 16`, `MultiPV=3` dla obron), pobiera historię PGN z cache i scala wynik z istniejącym zbiorem. Logika weryfikacji i generowania linii jest czysta i testowana z wstrzykiwanym silnikiem; CLI obsługuje checkpointy, równoległość i limit czasu. Opcjonalny audyt `movetime 3000` może służyć wyłącznie do wyrywkowej kontroli przyjętych zadań.
 
 **Tech Stack:** TypeScript (Node 26, `tsx`), `chessops`, `node:zlib` (zstd), istniejący `UciEngine`/nowy MultiPV wrapper, Vitest, lokalny Stockfish przez `STOCKFISH_PATH`.
 
@@ -13,7 +13,8 @@
 ## Global Constraints
 
 - Kontrakt `Puzzle` z `src/domain/puzzle.ts` bez zmian; linie główne i boczne zaczynają się po `start.blunderUci`.
-- Weryfikacja twarda: `movetime 3000`, `MultiPV = 2`; szybki filtr: `movetime 300`, `MultiPV = 2`; linie boczne: `movetime 3000`, `MultiPV = 3`.
+- Weryfikacja: `go depth 16`, `MultiPV = 2` (szybki filtr i twarda weryfikacja); linie boczne: `go depth 16`, `MultiPV = 3` dla obron i `MultiPV = 2` dla kontynuacji rozwiązującego. Opcjonalny audyt `go movetime 3000` nie jest wymagany do przyjęcia zadania.
+- Silnik: jeden wątek, `Hash 128`, wersja Stockfisha i ustawienia zapisywane w raporcie; domyślny limit w konfiguracji to `{ kind: 'depth', depth: 16 }`.
 - Progi: diagnoza `±150 cp`; wygrana pozycyjna `PV1 >= +300 cp` i `PV2 <= 0`; mat `PV1` mate i `PV2 <= 0`; remis `|score| <= 50 cp` i `PV1 - PV2 >= 250 cp`; profilaktyka wg diagnozy (`balanced`: `PV1-PV2 >= 250`; przewaga: `PV2 <= 0`); spadek oceny strony blunderu co najmniej `150 cp`.
 - Limity: linia `<= 15` półruchów; `<= 4` linie na zadanie (`main` + max 3 `branch-N`); max 2 alternatywne obrony na węzeł; wszystkie ruchy unikalne dla rozwiązującego wg reguł celu.
 - Nie używamy filtra `mateIn5`/`veryLong`; pokrywamy wszystkie 73 tagi Lichess i osobny pool generic-only (2 458 416 wierszy).
@@ -24,7 +25,7 @@
 
 ## Review Focus
 
-- **Remisy przy `movetime`:** pozycje blisko progu `±50 cp` lub `PV1-PV2 = 250 cp` mogą wahać się między uruchomieniami; weryfikator musi odrzucać niepewne wyniki albo wymagać powtórki, nie zaokrąglać na korzyść.
+- **Remisy przy `depth 16`:** stała głębokość jest odtwarzalna tylko dla tej samej wersji Stockfisha i ustawień; pozycje blisko progu `±50 cp` lub `PV1-PV2 = 250 cp` na horyzoncie 16 mogą być niepewne, więc weryfikator odrzuca wyniki zbyt blisko progów zamiast zaokrąglać na korzyść, a raport zapisuje wersję silnika i ustawienia.
 - **Mat vs wygrana pozycyjna:** linia kończąca się matem musi mieć wymuszony mat i brak drugiego mata/wygrywającego ruchu (`PV2 <= 0`); linia nie-matowa nie może kończyć się patem/niewystarczającym materiałem przy `goal: win`.
 - **Boczne linie:** alternatywna obrona nie może wprowadzić pozycji, w której ruch rozwiązującego nie jest unikalny; taka gałąź jest odrzucana, a linia główna zostaje.
 - **Historia PGN:** PGN z Lichess musi po odtworzeniu dawać dokładnie `start.fen`; inaczej zadanie do kwarantanny.
@@ -44,9 +45,9 @@
 
 **Interfaces:**
 - Consumes: brak.
-- Produces: `ExpansionConfig { stockfishPath: string; dbPath: string; workDir: string; quickMovetimeMs: number; verifyMovetimeMs: number; branchMovetimeMs: number; targetCount: number; deadline?: string; concurrency: number }`; `readConfig(env: NodeJS.ProcessEnv): ExpansionConfig`; `candidatePath(config)`, `quickPassPath(config)`, `verifiedPath(config)`, `withLinesPath(config)`, `reportPath(config)`; CLI `scripts/expand-puzzles.ts` z komendą `npm run expand:puzzles -- <stage>`.
+- Produces: `type EngineLimit = { kind: 'depth'; depth: number } | { kind: 'movetime'; movetimeMs: number }`; `ExpansionConfig { stockfishPath: string; dbPath: string; workDir: string; quickLimit: EngineLimit; verifyLimit: EngineLimit; branchLimit: EngineLimit; auditMovetimeMs?: number; branchMultiPv: number; targetCount: number; deadline?: string; concurrency: number }`; `readConfig(env: NodeJS.ProcessEnv): ExpansionConfig`; `candidatePath(config)`, `quickPassPath(config)`, `verifiedPath(config)`, `withLinesPath(config)`, `reportPath(config)`; CLI `scripts/expand-puzzles.ts` z komendą `npm run expand:puzzles -- <stage>`.
 
-- [ ] **Step 1:** Napisz test `tests/puzzle-expansion/config.test.ts` sprawdzający domyślne wartości (`quickMovetimeMs: 300`, `verifyMovetimeMs: 3000`, `branchMovetimeMs: 3000`, `targetCount: 1000`) oraz błąd przy braku `STOCKFISH_PATH`.
+- [ ] **Step 1:** Napisz test `tests/puzzle-expansion/config.test.ts` sprawdzający domyślne wartości (`quickLimit: { kind: 'depth', depth: 16 }`, `verifyLimit: { kind: 'depth', depth: 16 }`, `branchLimit: { kind: 'depth', depth: 16 }`, `branchMultiPv: 3`, `targetCount: 1000`) oraz błąd przy braku `STOCKFISH_PATH`.
 - [ ] **Step 2:** Uruchom `npx vitest run tests/puzzle-expansion/config.test.ts` — ma się wywalić na braku modułu.
 - [ ] **Step 3:** Zaimplementuj `types.ts`, `config.ts` (`readConfig` waliduje liczby całkowite i ścieżki), `paths.ts` (wszystko pod `build-data/expansion/`) oraz `scripts/expand-puzzles.ts` (dispatch etapów, na razie `throw new Error('not implemented')`); dodaj skrypt `"expand:puzzles": "tsx scripts/expand-puzzles.ts"`.
 - [ ] **Step 4:** Uruchom test i `npx tsc --noEmit` — PASS.
@@ -93,11 +94,11 @@
 
 **Interfaces:**
 - Consumes: `spawn` (Node), `parseUci`/FEN z `chessops`.
-- Produces: `interface PvLine { move: string; scoreForMoverCp: number; mateIn?: number; pv: string[] }`; `interface MultiPvAnalysis { fen: string; depth: number; pvs: PvLine[] }`; `interface MultiPvEngineOptions { path: string; threads?: number; hashMb?: number; movetimeMs: number; multipv: number }`; `class MultiPvEngine { constructor(options); analyze(fen: string): Promise<MultiPvAnalysis>; analyzeCached(fen: string, cache: Map<string, Promise<MultiPvAnalysis>>): Promise<MultiPvAnalysis>; close(): Promise<void> }`; funkcja czysta `parseMultiPvInfo(lines: string[], fen: string): PvLine[]`.
+- Produces: `interface PvLine { move: string; scoreForMoverCp: number; mateIn?: number; pv: string[] }`; `interface MultiPvAnalysis { fen: string; depth: number; pvs: PvLine[] }`; `interface MultiPvEngineOptions { path: string; threads?: number; hashMb?: number; limit: EngineLimit; multipv: number }`; `class MultiPvEngine { constructor(options); analyze(fen: string): Promise<MultiPvAnalysis>; describeEngine(): Promise<{ name: string; options: { threads: number; hashMb: number; multipv: number; limit: EngineLimit } }>; analyzeCached(fen: string, cache: Map<string, Promise<MultiPvAnalysis>>): Promise<MultiPvAnalysis>; close(): Promise<void> }`; funkcja czysta `parseMultiPvInfo(lines: string[], fen: string): PvLine[]`.
 
-- [ ] **Step 1:** Testy parsera: dwa `multipv`, oba `score cp` i `score mate`, znak oceny z perspektywy strony na posunięciu (`score` z UCI jest z perspektywy strony na posunięciu), odrzucenie `lowerbound`/`upperbound`, wybór najgłębszej oceny per `multipv`, poprawny `bestmove`.
+- [ ] **Step 1:** Testy parsera: dwa `multipv`, oba `score cp` i `score mate`, znak oceny z perspektywy strony na posunięciu (`score` z UCI jest z perspektywy strony na posunięciu), odrzucenie `lowerbound`/`upperbound`, wybór najgłębszej oceny per `multipv`, poprawny `bestmove`; test komendy limitu: `depth 16` daje `go depth 16`, opcjonalny `movetime 3000` daje `go movetime 3000`.
 - [ ] **Step 2:** Test `MultiPvEngine` z podstawionym skryptem/fejkowym procesem (lub sam parser + test integracyjny pomijany bez `STOCKFISH_PATH`) — FAIL.
-- [ ] **Step 3:** Implementacja: start procesu, `uci`, `setoption name MultiPV value N`, `Threads`, `Hash`, `ucinewgame/isready`, `go movetime X`, zbieranie linii `info`, `bestmove`, timeout 60 s, `close()` z `quit`; cache po kluczu `${fen}|${multipv}|${movetimeMs}`.
+- [ ] **Step 3:** Implementacja: start procesu, `uci`, `setoption name MultiPV value N`, `Threads`, `Hash`, `ucinewgame/isready`, `go depth 16` dla `limit.kind === 'depth'` lub `go movetime X` dla audytu, zbieranie linii `info`, `bestmove`, timeout 90 s (dla `depth 16` zwykle <1 s, ale zostaw zapas na ciężkie pozycje), `close()` z `quit`, `describeEngine()` zwraca `id name` z UCI; cache po kluczu `${fen}|${multipv}|${JSON.stringify(limit)}`.
 - [ ] **Step 4:** Uruchom testy — PASS.
 - [ ] **Step 5:** Commit: `feat: add MultiPV Stockfish client for expansion`.
 
@@ -113,9 +114,9 @@
 
 - [ ] **Step 1:** Testy z fejkowym `analyze` (mapa FEN → `MultiPvAnalysis`): akceptacja wygranej matowej, wygranej pozycyjnej, remisu przez niewystarczający materiał/pat, odrzucenie drugiego dobrego ruchu (`PV2 > 0` lub za mały zapas w remisie), odrzucenie przewagi rozwiązującego przed błędem, odrzucenie profilaktyki nieunikalnej, odrzucenie zbyt małego spadku oceny po błędzie (<150 cp), odrzucenie linii dłuższej niż 15, odrzucenie niepewnych progów remisowych.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja reguł wg spec §2: analiza pozycji przed błędem (`MultiPV=2`) daje diagnozę i `prophylaxisUci = PV1`; analiza po błędzie daje `goal` i pierwszy ruch; pętla po wszystkich ruchach rozwiązującego w linii (co drugi indeks) sprawdza unikalność i próg; sprawdzenie terminalne na końcu linii; spadek oceny strony blunderu; `quick` sprawdza tylko pozycję przed błędem, po błędzie i pierwszy ruch rozwiązującego, `full` sprawdza całą linię.
+- [ ] **Step 3:** Implementacja reguł wg spec §2: analiza pozycji przed błędem (`depth 16`, `MultiPV=2`) daje diagnozę i `prophylaxisUci = PV1`; analiza po błędzie (`depth 16`, `MultiPV=2`) daje `goal` i pierwszy ruch; pętla po wszystkich ruchach rozwiązującego w linii (co drugi indeks) sprawdza unikalność i próg; sprawdzenie terminalne na końcu linii; spadek oceny strony blunderu; `quick` sprawdza tylko pozycję przed błędem, po błędzie i pierwszy ruch rozwiązującego, `full` sprawdza całą linię. Wszystkie analizy pochodzą z providera skonfigurowanego na `depth 16`, `MultiPV=2`.
 - [ ] **Step 4:** Uruchom testy — PASS.
-- [ ] **Step 5:** Commit: `feat: verify candidate puzzles with movetime rules`.
+- [ ] **Step 5:** Commit: `feat: verify candidate puzzles at depth 16`.
 
 ### Task 6: Generator i weryfikacja linii bocznych
 
@@ -124,12 +125,12 @@
 - Test: `tests/puzzle-expansion/side-lines.test.ts`
 
 **Interfaces:**
-- Consumes: `AnalysisProvider`, `MultiPvAnalysis` (`MultiPV=3` dla obron), reguły z `verify.ts`.
+- Consumes: `AnalysisProvider` skonfigurowany na `depth 16` (`MultiPV=3` dla obron, `MultiPV=2` dla kontynuacji), reguły z `verify.ts`.
 - Produces: `interface SideLineResult { lines: PuzzleLine[]; rejected: Array<{ lineId: string; reason: string }> }`; `async function buildSideLines(puzzle: { startFen: string; blunderUci: string; goal: PuzzleGoal; mainLine: string[]; existingLines?: PuzzleLine[] }, analyze: AnalysisProvider): Promise<SideLineResult>`; czyste helpery `alternativeDefenses(analysis, usedMove): string[]`, `lineKey(moves: readonly string[]): string`, `dedupeLines(lines, goal, startFen, blunderUci)`.
 
 - [ ] **Step 1:** Testy z fejkowym silnikiem: generuje `branch-2` dla alternatywnej obrony, kontynuuje najlepszymi ruchami do końca wg celu, odrzuca gałąź gdy ruch rozwiązującego nie jest unikalny, odrzuca duplikat sekwencji, deduplikuje maty po pozycji końcowej zachowując dłuższą linię, respektuje max 4 linie i max 15 półruchów, nie dodaje gałęzi dla pozycji zakończonej, akceptuje min. 1 alternatywną obronę na węzeł (max 2).
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja: chodzenie po węzłach przeciwnika w linii głównej (po ruchach rozwiązującego) i już zaakceptowanych gałęziach; analiza pozycji obrony `MultiPV=3`, wybór do 2 obron różnych od użytej; dla każdej obrony pętla: ruch rozwiązującego z `MultiPV=2` i test unikalności, warunek stopu celu (mat/pat/niewystarczający materiał lub próg oceny po ruchu rozwiązującego), w przeciwnym razie najlepsza obrona z `PV1`; ID `branch-N` z wolnym numerem; limity i deduplikacja.
+- [ ] **Step 3:** Implementacja: chodzenie po węzłach przeciwnika w linii głównej (po ruchach rozwiązującego) i już zaakceptowanych gałęziach; analiza pozycji obrony `depth 16`, `MultiPV=3`, wybór do 2 obron różnych od użytej; dla każdej obrony pętla: ruch rozwiązującego z `depth 16`, `MultiPV=2` i test unikalności, warunek stopu celu (mat/pat/niewystarczający materiał lub próg oceny po ruchu rozwiązującego), w przeciwnym razie najlepsza obrona z `PV1`; ID `branch-N` z wolnym numerem; limity i deduplikacja.
 - [ ] **Step 4:** Uruchom testy — PASS.
 - [ ] **Step 5:** Commit: `feat: enrich verified puzzles with side lines`.
 
@@ -174,29 +175,29 @@
 
 **Interfaces:**
 - Consumes: wszystkie moduły zadań 2–8.
-- Produces: `async function runCandidates(config)`, `runQuickPass(config)`, `runVerify(config)`, `runSideLines(config)`, `runHistory(config)`, `runAll(config)`; formaty JSONL z polami `id`, `status`, `reason`, `puzzle?`; `interface ExpansionReport { generatedAt: string; targetCount: number; counts: {...}; themesCovered: string[]; genericOnlyAccepted: number; multiLinePuzzles: number; rejectedByReason: Record<string, number>; quarantined: string[] }`.
+- Produces: `async function runCandidates(config)`, `runQuickPass(config)`, `runVerify(config)`, `runSideLines(config)`, `runHistory(config)`, `runAll(config)`; formaty JSONL z polami `id`, `status`, `reason`, `puzzle?`; `interface ExpansionReport { generatedAt: string; targetCount: number; engine: { name: string; threads: number; hashMb: number; multipv: number; limit: EngineLimit }; counts: {...}; themesCovered: string[]; genericOnlyAccepted: number; multiLinePuzzles: number; rejectedByReason: Record<string, number>; quarantined: string[] }`.
 
 - [ ] **Step 1:** Testy integracyjne na małym fixture DB i fejkowym silniku: `runQuickPass` pomija już przetworzone ID, `runVerify` czyta tylko pass, zapisuje wyniki atomowo (tmp + rename), `runSideLines` dopisuje linie, `runHistory` pomija nieudane do kwarantanny, raport zawiera liczności i motywy; test limitu czasu kończy po deadline bez utraty checkpointów.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja orkiestracji z pulą workerów (`concurrency`), cache analiz dzielonym per worker, throttle dla Lichess, wznawianiem i CLI `npm run expand:puzzles -- candidates|quick|verify|lines|history|all|report`.
+- [ ] **Step 3:** Implementacja orkiestracji z pulą workerów (`concurrency`), cache analiz dzielonym per worker, throttle dla Lichess, wznawianiem, zapisem `engine.name` i ustawień w raporcie oraz CLI `npm run expand:puzzles -- candidates|quick|verify|lines|history|all|report`. Domyślne limity z `config` to `depth 16`, `MultiPV=2` (linie: `MultiPV=3`).
 - [ ] **Step 4:** Uruchom testy — PASS.
 - [ ] **Step 5:** Commit: `feat: orchestrate resumable puzzle expansion pipeline`.
 
-### Task 10: Audyt istniejących 176 zadań z `movetime 3000`
+### Task 10: Audyt istniejących 176 zadań przy `depth 16` (`MultiPV = 2`)
 
 **Files:**
 - Create: `scripts/puzzle-expansion/audit-existing.ts`
 - Test: `tests/puzzle-expansion/audit-existing.test.ts`
 
 **Interfaces:**
-- Consumes: `puzzles` z `src/data/puzzles`, `verifyCandidate`/reguły.
-- Produces: `buildCandidateFromExisting(puzzle: Puzzle): CandidateRow`; CLI `stage=audit` zapisuje `existing-audit.json` z listą PASS/FAIL i powodami; nie modyfikuje `src/data/puzzles.ts`.
+- Consumes: `puzzles` z `src/data/puzzles`, `verifyCandidate`/reguły, `MultiPvEngine` z `{ kind: 'depth', depth: 16 }`, `MultiPV=2`.
+- Produces: `buildCandidateFromExisting(puzzle: Puzzle): CandidateRow`; CLI `stage=audit` zapisuje `existing-audit.json` z listą PASS/FAIL, powodami i wersją silnika; opcjonalny `--timed-audit` używa `{ kind: 'movetime', movetimeMs: 3000 }` tylko do porównawczej próbki; nie modyfikuje `src/data/puzzles.ts`.
 
 - [ ] **Step 1:** Test buduje `CandidateRow` z istniejącego zadania (blunder, linia główna, profilaktyka) i sprawdza, że funkcja nie traci pól `themes`/`rating`/`id`.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja + uruchomienie audytu `movetime 3000` (równolegle na 12 workerach) na istniejącym zbiorze; wynik zapisz w raporcie jako listę ostrzeżeń do decyzji człowieka, bez automatycznego usuwania.
+- [ ] **Step 3:** Implementacja + uruchomienie audytu `depth 16`, `MultiPV=2` (równolegle na 12 workerach) na istniejącym zbiorze; wynik zapisz w raporcie jako listę ostrzeżeń do decyzji człowieka, bez automatycznego usuwania. Opcjonalnie uruchom próbkę `movetime 3000` na 20 zadaniach i dopisz różnice do raportu.
 - [ ] **Step 4:** Uruchom test — PASS; zapisz raport audytu w `build-data/expansion/existing-audit.json`.
-- [ ] **Step 5:** Commit: `feat: audit existing puzzles with timed Stockfish verification`.
+- [ ] **Step 5:** Commit: `feat: audit existing puzzles at depth 16`.
 
 ### Task 11: Nocny pełny skan, uzupełnianie kwot i linie boczne
 
@@ -205,9 +206,9 @@
 - Create: `docs/superpowers/plans/2027-01-01-expansion-report.md` (wynik końcowy, liczby)
 
 - [ ] **Step 1:** Uruchom `npm run expand:puzzles -- candidates` (pełna baza, wszystkie 73 motywy + generic-only) i sprawdź `theme-counts.json` — każdy tag ma >= 1 kandydata.
-- [ ] **Step 2:** Uruchom `npm run expand:puzzles -- quick`, potem `verify`, potem `lines` z równoległością 12 i limitem czasu; monitoruj raport, doładowuj kolejne porcje kandydatów dla motywów poniżej minimum i dla ogólnego celu 1000/1500.
-- [ ] **Step 3:** Uruchom `history` dla przyjętych zadań; sprawdź liczbę kwarantanny (powinna być mała; ponów nieudane).
-- [ ] **Step 4:** Zweryfikuj raport: >= 1000 zadań, wszystkie 73 tagi pokryte, >= 1 `genericOnlyAccepted`, >= 40% zadań ma >= 2 linie, brak duplikatów ID/linii, wszystkie linie <= 15 półruchów.
+- [ ] **Step 2:** Uruchom `npm run expand:puzzles -- quick`, potem `verify`, potem `lines` (`depth 16`, `MultiPV=2`, linie `MultiPV=3`) z równoległością 12 i limitem czasu; monitoruj raport, doładowuj kolejne porcje kandydatów dla motywów poniżej minimum i dla ogólnego celu 1000/1500.
+- [ ] **Step 3:** Uruchom `history` dla przyjętych zadań; sprawdź liczbę kwarantanny (powinna być mała; ponów nieudane). Opcjonalnie zrób wyrywkowy audyt 20–50 przyjętych zadań `movetime 3000` i zapisz rozbieżności w raporcie.
+- [ ] **Step 4:** Zweryfikuj raport: >= 1000 zadań, wszystkie 73 tagi pokryte, >= 1 `genericOnlyAccepted`, >= 40% zadań ma >= 2 linie, brak duplikatów ID/linii, wszystkie linie <= 15 półruchów; raport zawiera wersję Stockfisha i `depth 16`/`MultiPV=2`.
 - [ ] **Step 5:** Zapisz tabelę wyników w `docs/superpowers/plans/2027-01-01-expansion-report.md`, z podziałem na goal/diagnosis/motywy/linie i listą odrzuceń.
 
 ### Task 12: Scalanie ze zbiorem, testy niezmienników i dokumentacja
@@ -233,6 +234,6 @@
 
 ## Self-review checklist
 
-- **Spec coverage:** wszystkie 73 motywy + generic-only (Task 2–3, 11), weryfikacja movetime (Task 4–5, 10), linie boczne (Task 6, 11), opcjonalne pewne tagi mechaniczne (Task 8), historia/PGN (Task 7), scalenie/testy (Task 12).
+- **Spec coverage:** wszystkie 73 motywy + generic-only (Task 2–3, 11), weryfikacja `depth 16`/`MultiPV=2` (Task 4–5, 10), linie boczne (Task 6, 11), opcjonalne pewne tagi mechaniczne (Task 8), historia/PGN (Task 7), scalenie/testy (Task 12).
 - **Typy:** `AnalysisProvider`, `MultiPvAnalysis`, `PvLine`, `CandidateRow`, `SideLineResult`, `ExpansionConfig` są zdefiniowane w Tasks 1–6 i używane spójnie w Tasks 7–12.
 - **Review focus:** pokryte testami w Taskach 5, 6, 7, 10 i 12.

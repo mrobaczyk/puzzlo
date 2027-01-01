@@ -7,7 +7,7 @@ Zwiększyć lokalny zbiór z **176** zadań do co najmniej **1000** zadań (cel 
 Każde nowe zadanie musi przejść:
 
 1. taną selekcję kandydatów z pełnej bazy (wszystkie motywy, z kwotami pokrycia),
-2. dwustopniową weryfikację Stockfishem z `MultiPV = 2` (szybki filtr + twarda weryfikacja `movetime 3000`),
+2. dwustopniową weryfikację Stockfishem z `MultiPV = 2` (`go depth 16`: szybki filtr + twarda weryfikacja),
 3. dopisanie zweryfikowanych **bocznych linii** (alternatywne obrony przeciwnika) po wyborze zadania,
 4. odtworzenie historii partii z PGN Lichess,
 5. scalenie z istniejącym zbiorem bez psucia zapisu postępu i ukrytych testów `/test1`–`/test8`.
@@ -26,7 +26,7 @@ Każde nowe zadanie musi przejść:
 - `start.fen` to pozycja **przed** błędem, `start.blunderUci` to pierwszy ruch z wiersza Lichess, linie drzewka zaczynają się od ruchu rozwiązującego.
 - Nie używamy filtra tematycznego typu `mateIn5`; pokrywamy wszystkie 73 tagi Lichess (rdzenne `mate` mapujemy na `checkmate` w etykietach, ale tag `mate` liczy się do pokrycia).
 - W pełnej bazie **0** wierszy ma puste `Themes`, ale **2 458 416** (39,5%) ma wyłącznie tagi generyczne/fazowe/długościowe (`endgame`, `middlegame`, `opening`, `short`, `long`, `veryLong`, `oneMove`, `mate`, `mateIn1`–`mateIn5`, `crushing`, `advantage`, `equality`, `defensiveMove`, `master`, `masterVsMaster`, `superGM`, końcówki materiałowe) bez konkretnego motywu taktycznego. Dlatego osobny pool „generic-only” wchodzi do selekcji, a brakujące tagi wyliczamy deterministycznie skryptem `derive-themes` z pozycji i linii (bez zgadywania niepewnych motywów).
-- Weryfikacja silnikiem: szybki filtr `movetime 300` z `MultiPV = 2`; twarda weryfikacja `movetime 3000` z `MultiPV = 2`; analiza obron do linii bocznych `movetime 3000` z `MultiPV = 3`.
+- Weryfikacja silnikiem: `go depth 16` z `MultiPV = 2` zarówno dla szybkiego filtru, jak i twardej weryfikacji; analiza obron do linii bocznych `go depth 16` z `MultiPV = 3` (kontynuacja ruchów rozwiązującego nadal `depth 16`, `MultiPV = 2`). Opcjonalny audyt końcowy może użyć `go movetime 3000`, ale nie jest wymagany do przyjęcia zadania.
 - Progi produktowe pozostają z istniejącej specyfikacji (`docs/superpowers/plans/specyfikacja-i-plan-wdrożenia-puzzlo.md` §2): diagnoza `±150 cp`, wygrana pozycyjna `PV1 >= +300 cp` i `PV2 <= 0`, maty `PV1` wymuszony mat i `PV2 <= 0`, remis `|score| <= 50 cp` i `PV1 - PV2 >= 250 cp`, profilaktyka zależna od diagnozy.
 - Maksymalna długość linii: **15 półruchów**; maksymalnie **4 linie** na zadanie (`main` + do 3 gałęzi); maksymalnie 2 alternatywne obrony na węzeł przeciwnika.
 - Duplikaty linii: odrzucamy identyczne sekwencje ruchów; linie kończące się matem/patem/niewystarczającym materiałem deduplikujemy po pozycji końcowej, zachowując najdłuższą. Nie deduplikujemy tylko dlatego, że gałęzie mają ten sam pierwszy ruch.
@@ -38,7 +38,7 @@ Każde nowe zadanie musi przejść:
 
 ### A. Weryfikacja silnikiem wszystkich 6,2 mln wierszy
 
-Odrzucone: nawet `movetime 100` na 5,4 mln pozycji w ratingu 800–2600 to wiele dni pracy; brak możliwości pokrycia nocy.
+Odrzucone: silnik na wszystkich 5,4 mln pozycji w ratingu 800–2600 to wiele godzin/dni pracy mimo szybkości `depth 16`; brak możliwości pokrycia nocy.
 
 ### B. Kwoty na wszystkie motywy + dwustopniowy silnik + linie boczne (wybrane)
 
@@ -55,6 +55,7 @@ Odrzucone: nie gwarantuje pokrycia wszystkich motywów, a rzadkie motywy (`under
 - **Własne tagi (`derive-themes`):** dopiero gdy zadanie nie ma danego tagu w `Themes`, skrypt może dodać wyłącznie **pewniaki mechaniczne** wyliczone wprost z ruchu/pozycji: `promotion`, `underPromotion` (promocja inna niż hetman), `castling`, `enPassant`, `doubleCheck`, `discoveredCheck`, `quietMove` (ruch bez bicia, szacha i promocji). Oryginalnych tagów nigdy nie nadpisujemy ani nie usuwamy; funkcja jest czysta i testowana na przygotowanych pozycjach.
 - **Tagi odłożone na później:** `fork`, `pin`, `skewer`, `sacrifice`, `backRankMate` i inne motywy taktyczne wymagają heurystyk, które łatwo błędnie otagować — nie wchodzą do automatycznego tagowania w tej ekspansji. `derive-themes` jest etapem opcjonalnym i nie blokuje selekcji, weryfikacji ani scalenia zbioru.
 - **Bilans pokrycia:** raport końcowy podaje osobno liczbę zadań z oryginalnym tagiem motywu (wszystkie 73 tagi) i liczbę z tagami wyliczonymi; próg jakości zadania nie zależy od źródła tagu.
+- **Tryb silnika:** domyślny i wiążący jest `go depth 16` z `MultiPV = 2` (linie boczne: `depth 16`, `MultiPV = 3`). Na tej maszynie benchmark 406 pozycji dał średnio ~58 ms na analizę `depth 16` vs 3 s dla `movetime 3000` (~50× szybciej), więc noc wystarcza na wielokrotnie szerszą pulę kandydatów. Wersję Stockfisha i ustawienia (`Threads=1`, `Hash=128`, `MultiPV`) zapisujemy w raporcie, żeby wyniki były odtwarzalne. Opcjonalny audyt `movetime 3000` służy tylko do wyrywkowej kontroli przyjętych zadań.
 - **Etapy z checkpointami:** `candidates.jsonl` → `quick-pass.jsonl` → `verified.jsonl` → `with-lines.jsonl` → `merged.json`; każdy etap można wznowić po przerwaniu i ponowić dla brakujących ID.
 - **Dobór celu:** najpierw minimum 1 zadanie na każdy z 73 motywów (docelowo 3+ dla motywów z co najmniej 30 kandydatami), potem dobijanie do 1000/1500 z stałym limitem czasu `EXPANSION_DEADLINE` i adaptacyjnym doładowywaniem kolejnych porcji kandydatów.
 - **Historia partii:** pobierana dopiero dla zadań przyjętych po weryfikacji (oszczędność limitów API), cache PGN w `build-data/expansion/games/`; jeśli PGN nie odtworzy `start.fen`, zadanie trafia do kwarantanny, a nie do zbioru.
@@ -65,4 +66,4 @@ Odrzucone: nie gwarantuje pokrycia wszystkich motywów, a rzadkie motywy (`under
 
 - Dokładny próg „istotności błędu” dla diagnozy `balanced` i remisów: przyjąć spadek oceny strony popełniającej błąd o co najmniej 150 cp między pozycją przed błędem (najlepszy ruch) a pozycją po błędzie; zapisać w raporcie liczbę odrzuceń.
 - Dopuszczenie remisów przez pat: produkt je obsługuje, więc nowa partia może je przyjąć, o ile spełniają progi remisowe i testy końcowe.
-- Ewentualne odrzucenia istniejących 176 zadań przy audycie `movetime 3000`: nie usuwać automatycznie; zapisać listę w raporcie do decyzji człowieka.
+- Ewentualne odrzucenia istniejących 176 zadań przy audycie `depth 16` / opcjonalnym `movetime 3000`: nie usuwać automatycznie; zapisać listę w raporcie do decyzji człowieka.
