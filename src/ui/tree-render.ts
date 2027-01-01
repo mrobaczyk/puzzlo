@@ -266,8 +266,10 @@ export function renderMoveTree(
     const line = lines[lineIndex];
     if (!line) return '';
     const solved = currentSession.solvedLines[lineIndex];
-    const active = currentSession.activeLine === lineIndex;
-    const locked = currentSession.activeLine !== null && !active;
+    const isActiveLine = currentSession.activeLine === lineIndex;
+    const showFailed = isActiveLine && failedMove?.phase === 'tree';
+    const active = isActiveLine && (currentSession.nextPly > 0 || showFailed);
+    const locked = currentSession.activeLine !== null && !isActiveLine;
     const highlightIndex =
       currentToken?.kind === 'line' && currentToken.lineIndex === lineIndex
         ? currentToken.index
@@ -283,13 +285,12 @@ export function renderMoveTree(
       line.moves.length,
       highlightIndex,
     );
-    const failed =
-      active && failedMove?.phase === 'tree'
-        ? `<span class="move-token is-wrong">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
-        : '';
+    const failed = showFailed
+      ? `<span class="move-token is-wrong">${escapeHtml(notationForGlyph(failedMove.notation, failedMove.kind))}${glyphMarkup(failedMove.kind)}</span>`
+      : '';
     const body = `${suffixMoves}${failed}` ||
       '<span class="move-token move-slot" aria-label="Unplayed line"></span>';
-    const selectable = interactive && !solved && !active && !locked;
+    const selectable = interactive && !solved && !isActiveLine && !locked;
     return `
       <div
         class="branch-button${active ? ' is-active' : ''}${solved ? ' is-solved' : ''}"

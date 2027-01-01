@@ -1291,9 +1291,11 @@ describe('UI flows', () => {
         (element) => element.dataset.moveToken,
       );
     expect(currentTokens()).toEqual(['blunder']);
+    expect(document.querySelector('[data-line="0"]')?.classList.contains('is-active')).toBe(false);
     const ground = harness.grounds[harness.grounds.length - 1]!;
     ground.config.movable.events.after('c7', 'c6');
     await waitFor(() => currentTokens()[0] === 'line:0:0');
+    expect(document.querySelector('[data-line="0"]')?.classList.contains('is-active')).toBe(true);
     ground.config.movable.events.after('c6', 'd5');
     await waitFor(() => currentTokens()[0] === 'line:0:2');
   });
