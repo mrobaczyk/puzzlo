@@ -32,7 +32,9 @@
 | `final-eval-too-low` | 3 |
 | `final-eval-out-of-range` | 3 |
 
-## Uwagi
+## Czyszczenie po audycie
 
-- Nic nie zostało automatycznie usunięte; lista ID i powodów znajduje się w raporcie JSON.
-- Kolejny krok do decyzji: głębsza weryfikacja (np. `depth 22`/`24`) 169 nieprzechodzących zadań, odrzucenie trwałych błędów i ewentualne uzupełnienie zamiennikami — analogicznie do poprzedniej rundy.
+- Usunięto **167 zadań** (169 FAIL minus 2 zadania z problemem wyłącznie w linii bocznej).
+- Dla `dzDPL` i `ilmxl` usunięto tylko wadliwą gałąź `branch-2`; linie główne zostały.
+- Stan po czyszczeniu: **4200 zadań** (3599 win / 601 draw), **793 multi-line**, **5139 linii**, wszystkie 73 motywy pokryte.
+- Lista ID i powodów pozostaje w `build-data/expansion/movetime-mpv3-audit/report.json`.
