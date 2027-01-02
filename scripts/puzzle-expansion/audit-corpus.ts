@@ -6,7 +6,7 @@ import { applyUci, positionFromFen } from '../../src/chess/position';
 import { classifyWhiteScore } from '../../src/engine/evaluation';
 import type { Puzzle } from '../../src/domain/puzzle';
 import { MultiPvEngine } from './multipv-engine';
-import { isDrawAnalysis, isWinningAnalysis } from './verify';
+import { isDrawAnalysis, isWinningAnalysis, worstAlternativeScore } from './verify';
 import type { EngineLimit, MultiPvAnalysis, PvLine } from './types';
 
 const DIAGNOSIS_THRESHOLD_CP = 150;
@@ -29,9 +29,7 @@ export function corpusAuditPaths(workDir = 'build-data/expansion/movetime-audit'
   };
 }
 
-function secondScore(pvs: readonly PvLine[]): number {
-  return pvs[1]?.scoreForMoverCp ?? Number.NEGATIVE_INFINITY;
-}
+
 
 function collectAuditFens(puzzleList: readonly Puzzle[]): string[] {
   const fens = new Set<string>();
@@ -94,6 +92,7 @@ export async function runCorpusAudit(options: {
   limit?: EngineLimit;
   onlyIds?: readonly string[];
   timeoutMs?: number;
+  multipv?: number;
   deadline?: string;
 }): Promise<void> {
   const stockfishPath = options.stockfishPath ?? process.env.STOCKFISH_PATH;
@@ -102,6 +101,7 @@ export async function runCorpusAudit(options: {
   await mkdir(paths.dir, { recursive: true });
   const limit: EngineLimit =
     options.limit ?? { kind: 'movetime', movetimeMs: options.movetimeMs ?? 3000 };
+  const multipv = options.multipv ?? 2;
   const concurrency = options.concurrency ?? 12;
   const onlySet = options.onlyIds ? new Set(options.onlyIds) : undefined;
   const puzzleList = onlySet ? puzzles.filter((puzzle) => onlySet.has(puzzle.id)) : puzzles;
@@ -109,7 +109,7 @@ export async function runCorpusAudit(options: {
   const existing = await readAnalyses(paths.analysesPath);
   const pending = fens.filter((fen) => !existing.has(fen));
   console.log(
-    `[audit-corpus] puzzles=${puzzleList.length} uniqueFens=${fens.length} cached=${existing.size} pending=${pending.length} limit=${JSON.stringify(limit)} workers=${concurrency}`,
+    `[audit-corpus] puzzles=${puzzleList.length} uniqueFens=${fens.length} cached=${existing.size} pending=${pending.length} limit=${JSON.stringify(limit)} multipv=${multipv} workers=${concurrency}`,
   );
 
   if (pending.length > 0) {
@@ -131,7 +131,7 @@ export async function runCorpusAudit(options: {
           threads: 1,
           hashMb: 128,
           limit,
-          multipv: 2,
+          multipv,
           ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}),
         });
         try {
@@ -200,7 +200,7 @@ export async function runCorpusAudit(options: {
       if (startFirst.move !== puzzle.prophylaxisUci) {
         reasons.push(`prophylaxis-mismatch:${puzzle.prophylaxisUci}->${startFirst.move}`);
       }
-      const second = secondScore(start.pvs);
+      const second = worstAlternativeScore(start.pvs);
       if (diagnosis === 'balanced') {
         if (startFirst.scoreForMoverCp < -DIAGNOSIS_THRESHOLD_CP) {
           reasons.push('prophylaxis-below-threshold');
@@ -336,7 +336,7 @@ export async function runCorpusAudit(options: {
     engine: {
       name: 'Stockfish (STOCKFISH_PATH)',
       limit,
-      multipv: 2,
+      multipv,
       threads: 1,
       hashMb: 128,
     },

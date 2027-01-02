@@ -66,6 +66,7 @@ async function main(): Promise<void> {
         stockfishPath: config.stockfishPath,
         concurrency: Number(process.env.PUZZLO_AUDIT_CONCURRENCY ?? 12),
         limit,
+        multipv: Number(process.env.PUZZLO_AUDIT_MULTIPV ?? 2),
         ...(onlyIds ? { onlyIds } : {}),
         ...(process.env.PUZZLO_AUDIT_WORKDIR
           ? { workDir: process.env.PUZZLO_AUDIT_WORKDIR }

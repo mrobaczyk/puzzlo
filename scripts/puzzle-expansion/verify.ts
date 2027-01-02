@@ -16,22 +16,24 @@ const DRAW_THRESHOLD_CP = 50;
 const UNIQUE_GAP_CP = 250;
 const BLUNDER_DROP_CP = 150;
 
-function secondScore(pvs: readonly PvLine[]): number {
-  return pvs[1]?.scoreForMoverCp ?? Number.NEGATIVE_INFINITY;
+export function worstAlternativeScore(pvs: readonly PvLine[]): number {
+  if (pvs.length <= 1) return Number.NEGATIVE_INFINITY;
+  return Math.max(...pvs.slice(1).map((pv) => pv.scoreForMoverCp));
 }
 
 export function isWinningAnalysis(analysis: MultiPvAnalysis): boolean {
   const first = analysis.pvs[0];
   if (!first) return false;
-  if (first.mateIn !== undefined) return first.mateIn > 0 && secondScore(analysis.pvs) <= 0;
-  return first.scoreForMoverCp >= WIN_THRESHOLD_CP && secondScore(analysis.pvs) <= 0;
+  const alternatives = worstAlternativeScore(analysis.pvs);
+  if (first.mateIn !== undefined) return first.mateIn > 0 && alternatives <= 0;
+  return first.scoreForMoverCp >= WIN_THRESHOLD_CP && alternatives <= 0;
 }
 
 export function isDrawAnalysis(analysis: MultiPvAnalysis): boolean {
   const first = analysis.pvs[0];
   if (!first) return false;
   if (Math.abs(first.scoreForMoverCp) > DRAW_THRESHOLD_CP) return false;
-  return first.scoreForMoverCp - secondScore(analysis.pvs) >= UNIQUE_GAP_CP;
+  return first.scoreForMoverCp - worstAlternativeScore(analysis.pvs) >= UNIQUE_GAP_CP;
 }
 
 function isMateScore(analysis: MultiPvAnalysis): boolean {
@@ -45,7 +47,7 @@ function isUniqueProphylaxis(
 ): { ok: boolean; reason: string } {
   const first = analysis.pvs[0];
   if (!first) return { ok: false, reason: 'missing-before-pv' };
-  const second = secondScore(analysis.pvs);
+  const second = worstAlternativeScore(analysis.pvs);
   if (diagnosis === 'balanced') {
     if (first.scoreForMoverCp < -DIAGNOSIS_THRESHOLD_CP) {
       return { ok: false, reason: 'prophylaxis-below-diagnosis-threshold' };
