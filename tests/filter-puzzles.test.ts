@@ -7,17 +7,17 @@ describe('filterPuzzles', () => {
     const result = filterPuzzles(
       puzzles,
       {
-        ratingMin: 1300,
-        ratingMax: 1300,
+        ratingMin: 842,
+        ratingMax: 842,
         goal: 'win',
-        themes: ['checkmate', 'back rank mate'],
+        themes: ['checkmate', 'boden mate'],
         themeMode: 'and',
         excludeCompleted: false,
       },
       new Set(),
     );
 
-    expect(result.map((puzzle) => puzzle.id)).toEqual(['lichess-tactic-02']);
+    expect(result.map((puzzle) => puzzle.id)).toEqual(['VGmF0']);
   });
 
   it('supports OR theme matching and excludes completed IDs', () => {
@@ -27,14 +27,14 @@ describe('filterPuzzles', () => {
         ratingMin: 0,
         ratingMax: 3000,
         goal: 'all',
-        themes: ['king attack', 'check'],
+        themes: ['checkmate', 'fork'],
         themeMode: 'or',
         excludeCompleted: true,
       },
-      new Set(['lichess-tactic-02']),
+      new Set(['VGmF0']),
     );
 
-    expect(result.some((puzzle) => puzzle.id === 'lichess-tactic-02')).toBe(false);
+    expect(result.some((puzzle) => puzzle.id === 'VGmF0')).toBe(false);
     expect(result.length).toBeGreaterThan(0);
   });
 });

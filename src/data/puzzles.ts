@@ -3811,7 +3811,17 @@ const existingRawPuzzles: Puzzle[] = [
   },
 ];
 
-const rejectedExistingPuzzleIds = new Set(['IzAUb', '11fKP', '00BCa', '00MQl']);
+const rejectedExistingPuzzleIds = new Set([
+  'IzAUb',
+  '11fKP',
+  '00BCa',
+  '00MQl',
+  'lichess-tactic-02',
+  'lichess-tactic-03',
+  'lichess-tactic-04',
+  'lichess-tactic-06',
+  'lichess-tactic-07',
+]);
 const rejectedLineIdsByPuzzle = new Map<string, ReadonlySet<string>>([
   ['W5ezP', new Set(['branch-2'])],
 ]);

@@ -10,9 +10,11 @@ import { ALL_LICHESS_THEMES, normalizeTheme } from '../scripts/puzzle-expansion/
 describe('puzzle set', () => {
   it('contains locally bundled tasks with legal moves', () => {
     expect(puzzles.length).toBeGreaterThanOrEqual(3000);
-    expect(puzzles.filter((puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id)).length).toBeGreaterThanOrEqual(
-      3000,
-    );
+    expect(
+      puzzles.every(
+        (puzzle) => /^[A-Za-z0-9]{5}$/.test(puzzle.id) && puzzle.source === 'lichess-game',
+      ),
+    ).toBe(true);
     expect(puzzles.some((puzzle) => puzzle.id.startsWith('handcrafted-stalemate-'))).toBe(false);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'win').length).toBeGreaterThanOrEqual(1000);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'draw').length).toBeGreaterThanOrEqual(500);
@@ -23,8 +25,9 @@ describe('puzzle set', () => {
       4000,
     );
     expect(new Set(puzzles.map((puzzle) => puzzle.id)).size).toBe(puzzles.length);
-    expect(puzzles[0]!.id).toBe('lichess-tactic-02');
+    expect(puzzles[0]!.id).toBe('0FAkv');
     expect(puzzles.some((puzzle) => puzzle.id === '9Uusz')).toBe(true);
+    expect(puzzles.some((puzzle) => puzzle.id.startsWith('lichess-tactic-'))).toBe(false);
     expect(
       puzzles.some((puzzle) => ['IzAUb', '11fKP', '00BCa', '00MQl'].includes(puzzle.id)),
     ).toBe(false);
@@ -131,21 +134,13 @@ describe('puzzle set', () => {
   });
 
   it('links Lichess-derived puzzles to their Lichess puzzle page', () => {
-    const lichessPuzzles = puzzles.filter(
-      (item) => item.source === 'lichess-game' && /^[A-Za-z0-9]{5}$/.test(item.id),
-    );
-    expect(lichessPuzzles.length).toBeGreaterThanOrEqual(139);
-    for (const puzzle of lichessPuzzles) {
+    expect(puzzles.length).toBeGreaterThanOrEqual(139);
+    for (const puzzle of puzzles) {
       expect(lichessLink(puzzle)).toEqual({
         href: `https://lichess.org/training/${puzzle.id}`,
         label: 'View puzzle on Lichess',
       });
     }
-    const custom = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
-    expect(lichessLink(custom)).toMatchObject({
-      label: 'Analyze position on Lichess',
-    });
-    expect(lichessLink(custom).href).toContain('https://lichess.org/analysis/pgn/');
     const extended = puzzles.find((item) => item.id === '0FAkv')!;
     expect(lichessLink(extended).href).toBe('https://lichess.org/training/0FAkv');
   });

@@ -22,9 +22,11 @@ import {
   type SessionState,
 } from '../src/session/session-machine';
 
+const simplePuzzle = puzzles.find((item) => item.id === 'VGmF0')!;
+
 describe('extended session', () => {
   it('ends a session on giving up without marking its lines solved', () => {
-    const state = { ...createSession(puzzles[0]!), phase: 'tree' as const };
+    const state = { ...createSession(simplePuzzle), phase: 'tree' as const };
     const surrendered = giveUp(state);
     expect(surrendered.phase).toBe('given-up');
     expect(surrendered.solvedLines).toEqual(state.solvedLines);
@@ -70,7 +72,7 @@ describe('extended session', () => {
   });
 
   it('resets hint indices from older saved sessions after hint types change', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     const { hintVersion: _, positionHintsUsed: __, ...legacyState } = {
       ...createSession(puzzle),
       hintsUsed: [0, 1],
@@ -86,28 +88,28 @@ describe('extended session', () => {
   });
 
   it('gives non-spoiling hints about goal, themes, move type, and piece', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     const treeState = { ...createSession(puzzle), phase: 'tree' as const };
 
     expect(createHint(puzzle, treeState, 'goal').text).toBe('You are winning now.');
     expect(createHint({ ...puzzle, goal: 'draw' }, treeState, 'goal').text).toBe(
       'You have a chance to draw now.',
     );
-    expect(createHint(puzzle, treeState, 'themes').text).toContain('back rank mate');
+    expect(createHint(puzzle, treeState, 'themes').text).toContain('boden mate');
     expect(createHint(puzzle, treeState, 'moveKind').text).toContain('gives check');
-    expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('d8');
-    expect(createHint(puzzle, treeState, 'piece').text).toContain('queen on d8');
-    expect(createHint(puzzle, treeState, 'piece').text).not.toContain('d1');
-    expect(createHint(puzzle, treeState, 'piece').highlightedSquare).toBe('d8');
+    expect(createHint(puzzle, treeState, 'moveKind').text).not.toContain('e7');
+    expect(createHint(puzzle, treeState, 'piece').text).toContain('black bishop on e7');
+    expect(createHint(puzzle, treeState, 'piece').text).not.toContain('b4');
+    expect(createHint(puzzle, treeState, 'piece').highlightedSquare).toBe('e7');
 
     const defenseState = { ...treeState, phase: 'prophylaxis' as const };
-    expect(createHint(puzzle, defenseState, 'piece').text).toContain('knight on d1');
+    expect(createHint(puzzle, defenseState, 'piece').text).toContain('white bishop on f1');
     expect(createHint(puzzle, defenseState, 'moveKind').text).toContain('quiet');
-    expect(createHint(puzzle, defenseState, 'piece').text).not.toContain('e3');
+    expect(createHint(puzzle, defenseState, 'piece').text).not.toContain('b5');
   });
 
   it('reveals only moves already played in each variation', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     const extendedPuzzle = {
       ...puzzle,
       tree: {
@@ -129,7 +131,7 @@ describe('extended session', () => {
   });
 
   it('runs diagnosis, blunder, tree, and prophylaxis in order', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     let state = createSession(puzzle);
 
     state = answerDiagnosis(state, 'black-advantage', puzzle.diagnosis);
@@ -157,7 +159,7 @@ describe('extended session', () => {
   });
 
   it('requires every stored branch before opening prophylaxis', () => {
-    const original = puzzles[0]!;
+    const original = simplePuzzle;
     const puzzle = {
       ...original,
       tree: {
@@ -211,7 +213,7 @@ describe('extended session', () => {
   });
 
   it('starts a new branch after the shared solver move and differing reply', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     const branching = {
       ...puzzle,
       tree: {
@@ -232,7 +234,7 @@ describe('extended session', () => {
 
   it('picks the next unsolved line that needs the fewest moves to rewind', () => {
     const puzzle = {
-      ...puzzles[0]!,
+      ...simplePuzzle,
       tree: {
         lines: [
           { id: 'current', moves: ['a2a3', 'a7a6', 'b2b3'] },
@@ -267,7 +269,7 @@ describe('extended session', () => {
   });
 
   it('starts a branch right at the shared position when the fork is on a solver move', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     const branching = {
       ...puzzle,
       tree: {
@@ -295,7 +297,7 @@ describe('extended session', () => {
   });
 
   it('gives the piece hint only after all other hints are used', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     let state: SessionState = {
       ...createSession(puzzle),
       phase: 'tree',
@@ -373,7 +375,7 @@ describe('extended session', () => {
     expect(types).toContain('pieceType');
     expect(types.indexOf('pieceType')).toBeLessThan(types.indexOf('piece'));
 
-    const singlePiece = puzzles[0]!;
+    const singlePiece = puzzles.find((item) => item.id === 'bFV4j')!;
     const singleState: SessionState = {
       ...createSession(singlePiece),
       phase: 'tree',
@@ -385,7 +387,7 @@ describe('extended session', () => {
   });
 
   it('does not offer the goal hint during prophylaxis because the prompt already states it', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     const state: SessionState = {
       ...createSession(puzzle),
       phase: 'prophylaxis',
@@ -393,7 +395,7 @@ describe('extended session', () => {
       activeLine: null,
       nextPly: 0,
     };
-    expect(availableHintCount(puzzle, state)).toBe(puzzle.prophylaxisHints.length - 1);
+    expect(availableHintCount(puzzle, state)).toBe(puzzle.prophylaxisHints.length - 2);
     let run = state;
     const types: Array<string | undefined> = [];
     for (;;) {
@@ -403,10 +405,11 @@ describe('extended session', () => {
       run = result.state;
     }
     expect(types).not.toContain('goal');
+    expect(types).not.toContain('pieceType');
   });
 
   it('returns distinct hints without repeating them', () => {
-    const puzzle = puzzles[0]!;
+    const puzzle = simplePuzzle;
     let state: SessionState = {
       ...createSession(puzzle),
       phase: 'tree',

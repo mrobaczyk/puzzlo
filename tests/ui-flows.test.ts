@@ -154,7 +154,7 @@ describe('UI flows', () => {
   });
 
   it('navigates from a selected tree-history preview with both buttons and keyboard arrows', async () => {
-    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    await boot('http://localhost:3000/?puzzle=VGmF0');
     const historyTokens = [...document.querySelectorAll<HTMLElement>('[data-move-token^="history:"]')];
     expect(historyTokens.length).toBeGreaterThan(3);
     const token = historyTokens[2]!;
@@ -632,7 +632,7 @@ describe('UI flows', () => {
       },
     });
     try {
-      await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+      await boot('http://localhost:3000/?puzzle=VGmF0');
       expect(document.querySelector('.fatal-error')).toBeNull();
       expect(document.querySelector('.topbar-notice-warning')?.textContent).toBe(
         'Progress not saved',
@@ -651,7 +651,7 @@ describe('UI flows', () => {
   it('resets an incompatible saved session instead of showing a fatal error', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
-    const puzzle = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
+    const puzzle = puzzles.find((item) => item.id === 'VGmF0')!;
     const session = { ...createSession(puzzle), phase: 'tree' as const, activeLine: 99, nextPly: 0 };
     await store.upsertProgress({
       puzzleId: puzzle.id,
@@ -664,7 +664,7 @@ describe('UI flows', () => {
       session,
       puzzleFingerprint: 'stale',
     });
-    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    await boot('http://localhost:3000/?puzzle=VGmF0');
     expect(document.querySelector('.fatal-error')).toBeNull();
     expect(document.querySelector('[data-diagnosis="balanced"]')).toBeTruthy();
     expect(document.querySelector('.topbar-notice')?.textContent).toContain('restarted');
@@ -673,7 +673,7 @@ describe('UI flows', () => {
   it('resumes a compatible saved tree session at the right board position', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();
-    const puzzle = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
+    const puzzle = puzzles.find((item) => item.id === 'VGmF0')!;
     const session = startTree(
       answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis),
     );
@@ -688,7 +688,7 @@ describe('UI flows', () => {
       session,
       puzzleFingerprint: puzzleFingerprint(puzzle),
     });
-    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    await boot('http://localhost:3000/?puzzle=VGmF0');
     expect(document.querySelector('.topbar-notice')?.textContent).toContain('Resumed');
     expect(document.querySelector('[data-diagnosis="balanced"]')).toBeNull();
     const afterBlunder = positionFromFen(puzzle.start.fen);
@@ -1810,9 +1810,9 @@ describe('UI flows', () => {
   });
 
   it('restarts a completed puzzle and lets the player complete it again', async () => {
-    await seedCompletedPuzzle('lichess-tactic-02');
-    const puzzle = puzzles.find((item) => item.id === 'lichess-tactic-02')!;
-    await boot('http://localhost:3000/?puzzle=lichess-tactic-02');
+    await seedCompletedPuzzle('VGmF0');
+    const puzzle = puzzles.find((item) => item.id === 'VGmF0')!;
+    await boot('http://localhost:3000/?puzzle=VGmF0');
     expect(document.querySelector('.completed-count')?.textContent).toBe('1 completed');
     expect(document.querySelector('#restart-puzzle')).toBeTruthy();
     expect(document.querySelector('#give-up')).toBeNull();
@@ -1830,13 +1830,13 @@ describe('UI flows', () => {
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
     const ground = harness.grounds[harness.grounds.length - 1]!;
-    ground.config.movable.events.after('d8', 'd1');
+    ground.config.movable.events.after('e7', 'b4');
     await waitFor(
       () => document.querySelector('#next-phase')?.textContent === 'Continue to Save draw',
     );
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
     await waitFor(() => Boolean(document.querySelector('.preventive-button')));
-    ground.config.movable.events.after('d1', 'e3');
+    ground.config.movable.events.after('f1', 'b5');
     await waitFor(() => Boolean(document.querySelector('.summary-actions')));
     expect(document.querySelector('.phase-content')?.textContent).toContain(
       'You found the move that saves the draw.',

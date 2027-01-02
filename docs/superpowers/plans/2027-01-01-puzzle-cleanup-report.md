@@ -18,5 +18,5 @@
   - `movetime 3000`: **429 / 456** PASS,
   - `depth 22`: **428 / 456** PASS,
   - łącznie odrzucono **32** zamienniki, przyjęto **421**.
-- Wynik końcowy: **4372 zadań** (3730 win / 642 draw), **1287 multi-line** (29,4%), **6209 linii**, wszystkie 73 motywy pokryte.
+- Wynik końcowy po usunięciu 5 starych ręcznych `lichess-tactic-*`: **4367 zadań** (3725 win / 642 draw), **1287 multi-line** (29,5%), **6204 linii**, wszystkie 73 motywy pokryte; wszystkie zadania mają 5-znakowe ID Lichess i `source: 'lichess-game'`.
 - 4 istniejące odrzucone zadania są wykluczone w `src/data/puzzles.ts`; gałąź `W5ezP/branch-2` jest usunięta.
