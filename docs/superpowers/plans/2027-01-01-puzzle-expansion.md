@@ -158,11 +158,11 @@
 
 **Interfaces:**
 - Consumes: `positionFromFen`, `applyUci`, `parseUci`, `chessops`.
-- Produces: `type DerivedTheme = 'promotion' | 'underPromotion' | 'castling' | 'enPassant' | 'doubleCheck' | 'discoveredCheck' | 'quietMove'`; `function deriveThemes(puzzle: { startFen: string; blunderUci: string; lines: PuzzleLine[]; goal: PuzzleGoal }): DerivedTheme[]`; `function mergeThemes(original: readonly string[], derived: readonly DerivedTheme[]): string[]`.
+- Produces: `type DerivedTheme = 'promotion' | 'underpromotion' | 'castling' | 'en passant' | 'double check'`; `function deriveThemes(puzzle: { startFen: string; blunderUci: string; lines: PuzzleLine[]; goal: PuzzleGoal }): DerivedTheme[]`; `function mergeThemes(original: readonly string[], derived: readonly DerivedTheme[]): string[]`.
 
-- [ ] **Step 1:** Testy: promocja i underpromotion, roszada, en passant, podwójny szach, odkryty szach, cichy ruch; brak duplikatów po `mergeThemes`; oryginalne tagi Lichess mają pierwszeństwo i nie są usuwane ani nadpisywane (np. `promotion` z bazy nie jest duplikowane); tagi generyczne zostają; żaden tag taktyczny (`fork`, `pin`, `skewer`, `sacrifice`, `backRankMate`) nie jest generowany.
+- [ ] **Step 1:** Testy: promocja i underpromotion, roszada, en passant, podwójny szach; brak duplikatów po `mergeThemes`; oryginalne tagi Lichess mają pierwszeństwo i nie są usuwane ani nadpisywane (np. `promotion` z bazy nie jest duplikowane); tagi generyczne zostają; żaden tag taktyczny (`fork`, `pin`, `skewer`, `sacrifice`, `backRankMate`, `discoveredCheck`, `quietMove`) nie jest generowany.
 - [ ] **Step 2:** Uruchom test — FAIL.
-- [ ] **Step 3:** Implementacja wyłącznie dla pewników mechanicznych: promocja/flaga promocji, roszada (ruch króla o dwa pola), bicie w przelocie (pion bije na pole `epSquare`), podwójny szach (po ruchu szachują co najmniej dwie figury), odkryty szach (figura, która nie wykonała ruchu, szachuje po odsłonięciu linii), cichy ruch (brak bicia, promocji i szacha po ruchu). `mergeThemes` zachowuje oryginalne tagi i dodaje tylko brakujące. Nie implementuj `fork`, `pin`, `skewer`, `sacrifice`, `backRankMate` — zostają odłożone.
+- [ ] **Step 3:** Implementacja wyłącznie dla pewników mechanicznych i tylko dla ruchów rozwiązującego: promocja/flaga promocji, roszada (ruch króla o dwa pola), bicie w przelocie (pion bije na pole `epSquare`), podwójny szach (po ruchu szachują co najmniej dwie figury). `mergeThemes` zachowuje oryginalne tagi i dodaje tylko brakujące. Nie implementuj `fork`, `pin`, `skewer`, `sacrifice`, `backRankMate`, `discoveredCheck`, `quietMove` — zostają odłożone.
 - [ ] **Step 4:** Uruchom testy — PASS.
 - [ ] **Step 5:** Commit: `feat: derive only exact structural puzzle themes`.
 

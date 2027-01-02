@@ -3,6 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { puzzles as existingPuzzles } from '../../src/data/puzzles';
 import type { Puzzle } from '../../src/domain/puzzle';
 import { existingHintDefaults } from './audit-existing';
+import { deriveThemes, mergeThemes } from './derive-themes';
+import { normalizeTheme } from './themes';
 import type { ExpandedPuzzleDraft } from './types';
 
 export interface MergeOptions {
@@ -98,10 +100,17 @@ export function sortLinesForVariationTree<T extends { moves: string[] }>(lines: 
 
 export function draftToPuzzle(draft: MergedDraft): Puzzle {
   const hintDefaults = existingHintDefaults();
+  const normalizedThemes = [...new Set(draft.rawThemes.map((theme) => normalizeTheme(theme)))];
+  const derivedThemes = deriveThemes({
+    startFen: draft.startFen,
+    blunderUci: draft.blunderUci,
+    lines: draft.lines,
+    goal: draft.goal,
+  });
   return {
     id: draft.id,
     rating: draft.rating,
-    themes: [...draft.themes],
+    themes: mergeThemes(normalizedThemes, derivedThemes),
     source: 'lichess-game',
     sourceGameUrl: draft.sourceGameUrl,
     goal: draft.goal,

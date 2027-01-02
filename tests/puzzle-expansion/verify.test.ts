@@ -105,6 +105,8 @@ describe('side lines and derived themes', () => {
       goal: puzzle.goal,
     });
     expect(derived).toContain('promotion');
+    expect(derived).not.toContain('quiet move' as never);
+    expect(derived).not.toContain('discovered check' as never);
     const merged = mergeThemes(['defensive move', 'promotion'], derived);
     expect(merged.filter((theme) => theme === 'promotion')).toHaveLength(1);
     expect(merged).toContain('defensive move');

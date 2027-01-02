@@ -8,9 +8,7 @@ export type DerivedTheme =
   | 'underpromotion'
   | 'castling'
   | 'en passant'
-  | 'double check'
-  | 'discovered check'
-  | 'quiet move';
+  | 'double check';
 
 export function deriveThemes(puzzle: {
   startFen: string;
@@ -18,11 +16,12 @@ export function deriveThemes(puzzle: {
   lines: PuzzleLine[];
   goal: PuzzleGoal;
 }): DerivedTheme[] {
+  void puzzle.goal;
   const found = new Set<DerivedTheme>();
   for (const line of puzzle.lines) {
     const position = positionFromFen(puzzle.startFen);
     applyUci(position, puzzle.blunderUci);
-    for (const uci of line.moves) {
+    for (const [index, uci] of line.moves.entries()) {
       const move = parseUci(uci);
       if (!move || !('from' in move) || !('to' in move)) break;
       const moving = position.board.get(move.from);
@@ -36,27 +35,20 @@ export function deriveThemes(puzzle: {
         fromFile !== toFile &&
         target === undefined &&
         position.epSquare === move.to;
-      const isCastling =
-        moving.role === 'king' && Math.abs(toFile - fromFile) === 2;
-      const isCapture = target !== undefined || isEnPassant;
+      const isCastling = moving.role === 'king' && Math.abs(toFile - fromFile) === 2;
 
       position.play(move);
 
+      // Only solver moves describe the puzzle solution theme.
+      if (index % 2 !== 0) continue;
       if (promotion !== undefined) {
         found.add('promotion');
         if (promotion !== 'queen') found.add('underpromotion');
       }
       if (isCastling) found.add('castling');
       if (isEnPassant) found.add('en passant');
-      if (position.isCheck()) {
-        const checkers = position.ctx().checkers;
-        if (checkers.size() >= 2) found.add('double check');
-        if (checkers.diff(SquareSet.fromSquare(move.to)).nonEmpty()) {
-          found.add('discovered check');
-        }
-      }
-      if (!isCapture && promotion === undefined && !position.isCheck()) {
-        found.add('quiet move');
+      if (position.isCheck() && position.ctx().checkers.size() >= 2) {
+        found.add('double check');
       }
     }
   }
@@ -66,8 +58,6 @@ export function deriveThemes(puzzle: {
     'castling',
     'en passant',
     'double check',
-    'discovered check',
-    'quiet move',
   ];
   return order.filter((theme) => found.has(theme));
 }
@@ -81,8 +71,6 @@ export function mergeThemes(
   for (const theme of derived) {
     const key = theme.toLowerCase();
     if (seen.has(key)) continue;
-    if (theme === 'underpromotion' && seen.has('under promotion')) continue;
-    if (theme === 'underpromotion' && seen.has('underpromotion')) continue;
     seen.add(key);
     result.push(theme);
   }

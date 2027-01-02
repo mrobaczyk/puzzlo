@@ -162,8 +162,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8NLXrjPk#70",
@@ -368,8 +367,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/l5HbWs9y#116",
@@ -543,8 +541,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "promotion",
       "super gm",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Z3GF44Ys#108",
@@ -734,8 +731,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hCzyijou#46",
@@ -833,8 +829,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8JDFyIwk#79",
@@ -970,8 +965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zGW3Qg1O#83",
@@ -1249,8 +1243,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mFZgbRpo#67",
@@ -1475,8 +1468,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L3JXyXcm#63",
@@ -1730,8 +1722,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0ebDhZD2#58",
@@ -1846,8 +1837,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3zZVD0UQ#106",
@@ -2001,8 +1991,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wQvFlzcG#117",
@@ -2178,8 +2167,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "rook endgame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BfgzCmxg#72",
@@ -2311,8 +2299,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bbTEI3mN#65",
@@ -2512,8 +2499,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/99331shM#44",
@@ -2676,8 +2662,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/orvvvedU#23",
@@ -2749,8 +2734,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2gJRneUu#83",
@@ -2887,8 +2871,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tv5bu4ne#41",
@@ -3163,8 +3146,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "capturing defender",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XaKdQZad#47",
@@ -3392,8 +3374,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MUiJ3zWt#78",
@@ -3595,8 +3576,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dLDHfzbq#48",
@@ -3691,8 +3671,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/823A4N6L#92",
@@ -3831,8 +3810,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1HFBJegO#110",
@@ -3989,8 +3967,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/z1uV4RJS#61",
@@ -4501,8 +4478,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QuyBL0Ex#74",
@@ -4640,8 +4616,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xuKSGVmi#38",
@@ -4726,8 +4701,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2RMzY4es#54",
@@ -4828,8 +4802,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TsB2PR0s#24",
@@ -4995,8 +4968,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Mt1rD8zA#58",
@@ -5131,8 +5103,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xs8Qaf1x#73",
@@ -5428,8 +5399,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F7VTafrR#116",
@@ -5592,8 +5562,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/r1LLivKg#73",
@@ -5713,8 +5682,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KFxV2DKc#82",
@@ -5842,8 +5810,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oHhgVMJI#71",
@@ -6230,8 +6197,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OCofnxLm#83",
@@ -6443,8 +6409,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lcutW9w6#60",
@@ -6552,8 +6517,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sFWD2HaA#93",
@@ -6704,8 +6668,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "short",
       "underpromotion",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x7YOE4ya#60",
@@ -6821,8 +6784,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uHZFCNYR#76",
@@ -7147,8 +7109,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1pf4cvsG#86",
@@ -7281,8 +7242,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Aed3KQGK#15",
@@ -7466,8 +7426,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8Cp2zL8x#99",
@@ -7711,8 +7670,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IEGwj21P#82",
@@ -8273,8 +8231,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Aj3MDG66#87",
@@ -8416,8 +8373,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/93vBHQOE#66",
@@ -8776,8 +8732,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4y2bGfLU#76",
@@ -9037,8 +8992,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X0iMyqK6#71",
@@ -9158,8 +9112,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "rook endgame",
       "short",
       "skewer",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RiPFGS9y#67",
@@ -9631,8 +9584,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dy4WsnO2#61",
@@ -9854,8 +9806,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1QoiEZ0Z#28",
@@ -9930,8 +9881,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iKwJqRpW#92",
@@ -10165,8 +10115,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0MBRXFz9#77",
@@ -10978,8 +10927,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pTeymx06#60",
@@ -11086,8 +11034,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EGE54n04#69",
@@ -11203,8 +11150,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/m4NA1dA1#54",
@@ -11304,8 +11250,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jyKrhS6V#107",
@@ -11459,8 +11404,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PMUPM9pj#104",
@@ -11613,8 +11557,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "short",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EGOw2FiL#96",
@@ -11881,8 +11824,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IMR12zcr#61",
@@ -11992,8 +11934,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/722mficg#110",
@@ -12396,8 +12337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LcqTZDwW#57",
@@ -12501,8 +12441,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c3pKCpt4#33",
@@ -12665,8 +12604,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/s83QL6aA#66",
@@ -12846,8 +12784,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "interference",
       "intermezzo",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/K0cJySSB#51",
@@ -13150,8 +13087,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/w8iBY5wb#50",
@@ -13266,8 +13202,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MfPx1h49#45",
@@ -13359,9 +13294,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QhAemcK6#63",
@@ -13479,8 +13412,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XPps9WlI#97",
@@ -13975,8 +13907,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jRjniUnc#87",
@@ -14119,8 +14050,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y2OgVvt1#45",
@@ -14214,8 +14144,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lscuCe2G#96",
@@ -14447,8 +14376,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dFjiEDCy#83",
@@ -14578,8 +14506,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/O36A2y6H#88",
@@ -14908,8 +14835,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3aZPQtuj#65",
@@ -15263,8 +15189,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IQr0ZtTa#61",
@@ -15701,8 +15626,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opera mate",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Kn5KxWAE#45",
@@ -16087,8 +16011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "knight endgame",
       "master",
-      "short",
-      "promotion"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Oucs887i#93",
@@ -16228,8 +16151,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/heYHA43X#21",
@@ -16297,8 +16219,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 1",
-      "one move",
-      "discovered check"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IQyuaX4L#51",
@@ -16595,8 +16516,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fsntd6We#80",
@@ -16836,8 +16756,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Z4cl4yMU#53",
@@ -16938,8 +16857,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/u5iYh0FY#59",
@@ -17136,8 +17054,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7gq5O4TX#85",
@@ -17270,8 +17187,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "super gm",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CgC6Z237#83",
@@ -17422,8 +17338,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VEvVzOph#32",
@@ -17513,9 +17428,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eeaEL5j6#50",
@@ -17899,8 +17812,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Fqq4J1ye#99",
@@ -18053,8 +17965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ATC98iBt#63",
@@ -18858,8 +18769,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qyWN3MSZ#57",
@@ -18963,8 +18873,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PrjpPYDU#102",
@@ -19112,8 +19021,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qhnpPgQo#61",
@@ -19295,8 +19203,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mAfJlIpb#76",
@@ -19419,8 +19326,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KQxcQMcM#106",
@@ -19754,8 +19660,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FRFmXMOd#87",
@@ -19890,8 +19795,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lhRma617#100",
@@ -20256,8 +20160,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/utnpZQt1#73",
@@ -20492,9 +20395,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "promotion",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iUNwpmC7#100",
@@ -21126,8 +21027,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G8Iuc6K6#58",
@@ -21952,8 +21852,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RcMRelbC#28",
@@ -22028,8 +21927,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "rook endgame",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kisZ0Vfr#76",
@@ -22170,10 +22068,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "queen rook endgame",
-      "very long",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gF99DqV4#95",
@@ -22541,9 +22436,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "promotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2tyZtspU#106",
@@ -22915,8 +22808,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zsd5MdhS#86",
@@ -23048,8 +22940,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YqMggmou#84",
@@ -23185,8 +23076,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OpUrusMY#29",
@@ -23425,8 +23315,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G3YT7Jro#101",
@@ -23669,8 +23558,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "intermezzo",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/C9ycFXWt#14",
@@ -23731,8 +23619,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DeZqewdu#70",
@@ -23850,8 +23737,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q2l0rAyp#117",
@@ -24026,8 +23912,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "master",
       "short",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GtlOzwla#86",
@@ -24321,8 +24206,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "pawn endgame",
       "zugzwang",
-      "en passant",
-      "quiet move"
+      "en passant"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qv7U2233#80",
@@ -24640,8 +24524,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HS3cHGj1#57",
@@ -24871,8 +24754,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/odxtnJjs#37",
@@ -25083,8 +24965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DwzNonbu#83",
@@ -25231,8 +25112,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "rook endgame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SiQ4YTAn#105",
@@ -25391,8 +25271,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zzKovTiD#103",
@@ -25861,8 +25740,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tiuyBc7J#62",
@@ -25970,8 +25848,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vTjI9hHq#48",
@@ -26194,8 +26071,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TU6anWom#47",
@@ -26311,8 +26187,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5zhuIYRU#59",
@@ -26417,8 +26292,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "fork",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B0tmCXEs#15",
@@ -26553,8 +26427,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "interference",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2srmNfr3#90",
@@ -26802,9 +26675,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BD3pVeFf#35",
@@ -26887,9 +26758,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pawn endgame",
-      "short",
-      "promotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X1IAINpm#95",
@@ -27039,8 +26908,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c3NHLgnl#84",
@@ -27313,8 +27181,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/b6rGlbVp#55",
@@ -27419,8 +27286,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bjcQQQkm#71",
@@ -28000,8 +27866,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/61y7gJoH#103",
@@ -28716,9 +28581,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "knight endgame",
       "long",
-      "quiet move",
-      "promotion",
-      "underpromotion"
+      "quiet move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/J3Mb021F#95",
@@ -28871,8 +28734,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "middlegame",
       "short",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/H46mG1jZ#35",
@@ -28962,8 +28824,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "intermezzo",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qnfMkmBB#86",
@@ -29350,8 +29211,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tIZVhtid#89",
@@ -29492,8 +29352,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SJiIpjom#55",
@@ -29595,8 +29454,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QgOZ1Msz#74",
@@ -29746,8 +29604,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OOLBoI4D#29",
@@ -29823,8 +29680,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XvOxpcaM#85",
@@ -30194,8 +30050,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9Bxzpthg#61",
@@ -30360,8 +30215,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0UWBLbpJ#63",
@@ -30479,8 +30333,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ATO6KeQD#82",
@@ -30785,8 +30638,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JwWZ2V3h#23",
@@ -30857,8 +30709,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ybR2f8XI#100",
@@ -31037,8 +30888,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ttwZcxxB#103",
@@ -31671,8 +31521,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/h1S7THxt#61",
@@ -31912,9 +31761,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "castling",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yx4q5zXb#45",
@@ -32384,8 +32231,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SpKR7TjT#94",
@@ -32527,8 +32373,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mDu5M6QG#94",
@@ -32669,8 +32514,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YH1ZwOq9#46",
@@ -32958,8 +32802,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "knight endgame",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9HOeKCIT#94",
@@ -33885,8 +33728,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QnsAZG6d#86",
@@ -34022,8 +33864,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EwnQcbXK#105",
@@ -34175,9 +34016,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "fork",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AoYM2wew#32",
@@ -34359,8 +34198,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FVViAk5r#66",
@@ -34472,8 +34310,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XoG8l6Fn#76",
@@ -34699,8 +34536,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1NsBaYdo#90",
@@ -35051,8 +34887,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HC6EKCdL#62",
@@ -35165,8 +35000,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/62wWPKXx#43",
@@ -35261,8 +35095,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vOzsOWKw#59",
@@ -35367,8 +35200,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gEMISZJW#73",
@@ -35495,8 +35327,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Hhhy1SAJ#189",
@@ -35741,8 +35572,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EcbiavOh#51",
@@ -35919,8 +35749,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9CZFyk62#65",
@@ -36031,8 +35860,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EHo7aie5#41",
@@ -36123,8 +35951,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OzP0rDl4#140",
@@ -36312,8 +36139,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4IpVoZGk#67",
@@ -36528,8 +36354,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LXBWjlZC#102",
@@ -36694,8 +36519,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lORbYI6U#84",
@@ -36835,8 +36659,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P4fYSbhG#115",
@@ -37000,8 +36823,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/35fHodWp#115",
@@ -37162,10 +36984,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nu6TBH5Q#84",
@@ -37523,8 +37342,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DwDgOjTX#89",
@@ -37690,8 +37508,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mkyP7sVi#112",
@@ -37983,8 +37800,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VLHQPjSY#76",
@@ -38107,8 +37923,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EAj5SZ3H#99",
@@ -38255,8 +38070,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xIesEijz#103",
@@ -38414,9 +38228,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "middlegame",
       "short",
-      "x-ray attack",
-      "promotion",
-      "underpromotion"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N7CJUJzU#50",
@@ -38521,8 +38333,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KGHUXTli#84",
@@ -38653,8 +38464,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CG8eemhZ#70",
@@ -38770,8 +38580,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3TBT7RcK#35",
@@ -38854,8 +38663,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/b9M6NV0n#84",
@@ -39001,8 +38809,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9fZW8lp2#62",
@@ -39139,8 +38946,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/u0OScJSS#65",
@@ -39251,8 +39057,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tOCujxp2#64",
@@ -39364,8 +39169,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YHKII5nF#38",
@@ -39532,8 +39336,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zl9Ru9AP#51",
@@ -39633,8 +39436,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yB7MhH5O#44",
@@ -39725,8 +39527,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zaJo6uV6#69",
@@ -39844,8 +39645,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zbqevHB3#37",
@@ -40044,8 +39844,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1zx82mpc#56",
@@ -40153,8 +39952,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2LnB27nE#73",
@@ -40283,8 +40081,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dYykoPQg#62",
@@ -40392,8 +40189,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9vqsHRCD#61",
@@ -40504,8 +40300,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/raKSltH8#111",
@@ -40676,8 +40471,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UqAW0f2w#41",
@@ -40764,8 +40558,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "exposed king",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RWXeADdE#30",
@@ -41072,8 +40865,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5H9Nq1cO#159",
@@ -41507,8 +41299,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/d2BiloJV#40",
@@ -41616,8 +41407,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SRmVGCIL#38",
@@ -41702,8 +41492,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uAjaSpoh#70",
@@ -41840,8 +41629,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QBle930d#40",
@@ -41929,8 +41717,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "master",
       "master vs master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TnYOwoCD#90",
@@ -42084,10 +41871,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "pawn endgame",
-      "short",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mMhmPjD4#129",
@@ -42432,8 +42216,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QEFCXY4n#77",
@@ -42681,8 +42464,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "discovered attack",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rhFVfIDI#43",
@@ -42784,8 +42566,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Uu83pptb#73",
@@ -42910,8 +42691,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HcPJbZ4C#68",
@@ -43069,8 +42849,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jR98omyK#55",
@@ -43189,8 +42968,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jvPK5I96#59",
@@ -43394,8 +43172,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vuwAAOrZ#45",
@@ -43487,8 +43264,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o7TgFxLg#67",
@@ -43604,8 +43380,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UKRB77Mg#73",
@@ -43725,8 +43500,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t4ZwrmRy#45",
@@ -43817,8 +43591,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qYUNLkRp#59",
@@ -43942,8 +43715,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YjZpYVCG#59",
@@ -44060,8 +43832,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BhOFbVwy#44",
@@ -44151,8 +43922,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iQvlx6la#43",
@@ -44241,8 +44011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nX0pPRyb#52",
@@ -44341,8 +44110,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6eSxeJPR#102",
@@ -44778,8 +44546,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "queen endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MaLZoGqS#85",
@@ -44928,8 +44695,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/C8KRc4nn#44",
@@ -45105,8 +44871,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0SMEEULH#50",
@@ -45203,8 +44968,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QdSeaFsH#70",
@@ -45478,8 +45242,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BY0AAbrn#21",
@@ -45559,8 +45322,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xsAwdPKu#86",
@@ -45693,8 +45455,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8zYrLa7q#105",
@@ -45855,8 +45616,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UQ81eeLa#50",
@@ -45954,8 +45714,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OQlbaMeU#58",
@@ -46059,8 +45818,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/17sv9YAz#61",
@@ -46168,8 +45926,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7sMJrx5l#82",
@@ -46297,8 +46054,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PnqlFvom#50",
@@ -46681,8 +46437,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Kx2i4HCa#57",
@@ -46786,8 +46541,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wZdMAnPq#94",
@@ -47016,8 +46770,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LoooCrZn#66",
@@ -47132,8 +46885,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "short",
       "underpromotion",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/k2ruF7Uu#63",
@@ -47336,8 +47088,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6FZuO3QO#45",
@@ -47446,8 +47197,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "master",
-      "quiet move"
+      "master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/E08gMpnY#71",
@@ -47584,8 +47334,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vcNco53o#73",
@@ -47703,8 +47452,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/btNq690w#38",
@@ -48016,8 +47764,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dTjf2TSj#88",
@@ -48269,8 +48016,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j2NDo4G5#116",
@@ -48662,8 +48408,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "long",
       "middlegame",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PZL9r2ih#38",
@@ -48892,8 +48637,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bjyHWdhn#81",
@@ -49152,8 +48896,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nSnwJr2C#72",
@@ -49280,8 +49023,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qKy5oNnn#66",
@@ -49584,8 +49326,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "discovered attack",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1MIdkWaC#59",
@@ -49701,8 +49442,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hWOm9xIz#75",
@@ -49847,8 +49587,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "intermezzo",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3l5q2J9W#83",
@@ -50141,8 +49880,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rSrqLW4A#48",
@@ -50253,8 +49991,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4PDqlldi#75",
@@ -50376,8 +50113,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9kV34mcS#81",
@@ -50504,10 +50240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queen endgame",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nJnh2mS7#99",
@@ -50674,8 +50407,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/knW4hDhs#45",
@@ -50987,8 +50719,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fLYLuLmq#85",
@@ -51137,8 +50868,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0Bvdjuwf#34",
@@ -51219,8 +50949,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/b99mCszy#61",
@@ -51522,8 +51251,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dixmCpLI#145",
@@ -51727,8 +51455,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "opera mate",
-      "quiet move"
+      "opera mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qv8DZPBS#71",
@@ -51951,8 +51678,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nN6tCOYA#69",
@@ -52068,8 +51794,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Z3YGAZbT#89",
@@ -52213,8 +51938,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qjwwnhsX#47",
@@ -52413,8 +52137,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qA8XGUTT#46",
@@ -52833,8 +52556,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RSFuP6nx#84",
@@ -53053,8 +52775,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4PW9WPk9#88",
@@ -53188,8 +52909,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pLvqP1aw#36",
@@ -53437,8 +53157,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YXC9bYAX#127",
@@ -53721,8 +53440,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yCs7GN5E#74",
@@ -53842,8 +53560,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VwGvyu9f#76",
@@ -53975,8 +53692,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "interference",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mm8jjW2h#56",
@@ -54081,8 +53797,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xE6f3pTX#111",
@@ -54420,8 +54135,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4MkujIZ4#51",
@@ -54545,8 +54259,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/e0jvXfPP#59",
@@ -54758,9 +54471,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wbd5EGau#63",
@@ -54969,8 +54680,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IJkj0vG0#51",
@@ -55067,8 +54777,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NJDFoTpp#80",
@@ -55203,8 +54912,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eclUagVf#64",
@@ -55327,8 +55035,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "queen endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9U1fxzGh#95",
@@ -55487,8 +55194,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/stPpL1Nw#116",
@@ -55659,8 +55365,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4ur8TVj7#80",
@@ -55787,8 +55492,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 5",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1p8j1r9z#46",
@@ -55921,8 +55625,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HkhWQZQa#107",
@@ -56084,8 +55787,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DNdzSsdv#53",
@@ -56184,8 +55886,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VopE3BQH#51",
@@ -56471,8 +56172,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RKId3lrA#74",
@@ -56591,8 +56291,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6X5VPcxG#49",
@@ -56811,8 +56510,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PJ7e3Mlp#77",
@@ -57080,8 +56778,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lsS8XKuq#65",
@@ -57192,8 +56889,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "fork",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B6mMDmn2#19",
@@ -57260,8 +56956,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y25wmglb#63",
@@ -57816,8 +57511,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hddxYG8Y#79",
@@ -58086,8 +57780,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZWgzxJXk#78",
@@ -58215,8 +57908,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4vAiSVC7#70",
@@ -58340,8 +58032,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xXDL31UC#45",
@@ -58432,8 +58123,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GtEHtF6s#83",
@@ -58562,8 +58252,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/okYU0a2l#87",
@@ -59004,8 +58693,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/njHrVWjl#70",
@@ -59124,8 +58812,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/efMrSxMR#77",
@@ -59269,8 +58956,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c7dp75al#60",
@@ -59377,8 +59063,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X5EIJH76#78",
@@ -59659,8 +59344,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TVCCsz6l#72",
@@ -59890,8 +59574,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4dwLJUDM#67",
@@ -60009,8 +59692,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j4mSsYQk#38",
@@ -60359,8 +60041,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IQH3xLaV#43",
@@ -60724,8 +60405,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CsEW8dVc#62",
@@ -60956,8 +60636,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QZRwi2uc#108",
@@ -61123,8 +60802,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "checkmate",
       "mate in 5",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/J4xmE4ir#61",
@@ -61503,8 +61181,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U4aEv8Y5#78",
@@ -61772,8 +61449,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gLfevVO2#40",
@@ -61869,8 +61545,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wocFs59C#36",
@@ -62043,8 +61718,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "master",
-      "quiet move"
+      "master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G29Owmhr#90",
@@ -62182,8 +61856,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9iebEn8E#93",
@@ -62398,8 +62071,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hdEUZyPv#70",
@@ -62550,8 +62222,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qd04z7fm#41",
@@ -62981,8 +62652,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KzMBccRQ#67",
@@ -63096,8 +62766,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p2iF0mdp#55",
@@ -63201,8 +62870,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sWO4Wub4#52",
@@ -63478,8 +63146,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Aw3qjxca#92",
@@ -63676,8 +63343,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MEVBYoED#86",
@@ -63819,8 +63485,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dbB9lY4x#92",
@@ -63960,8 +63625,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4Y6eSvM5#77",
@@ -64093,8 +63757,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QTcXSTin#69",
@@ -64484,8 +64147,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TVpDMtPX#114",
@@ -65043,8 +64705,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BSINmixS#87",
@@ -65214,8 +64875,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qhrhqX3F#71",
@@ -65404,8 +65064,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AEaDjum1#49",
@@ -65503,8 +65162,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KWmz9y1B#75",
@@ -65642,8 +65300,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eNVPMPRp#54",
@@ -66073,8 +65730,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9krl4zVj#45",
@@ -66173,8 +65829,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/A1Ryi7k1#22",
@@ -66251,8 +65906,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0LxkRoWc#181",
@@ -66579,8 +66233,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Thqnab0A#65",
@@ -66912,8 +66565,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ADz4NWFX#96",
@@ -67057,8 +66709,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yLsE7wUV#73",
@@ -67179,8 +66830,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GMgIzH9K#61",
@@ -67287,8 +66937,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8n5gz3Ph#80",
@@ -67415,8 +67064,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N6Skl7j4#75",
@@ -67539,8 +67187,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jnogj0Jg#69",
@@ -67657,8 +67304,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bx4BgYGd#81",
@@ -67987,8 +67633,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BDXDdTYN#98",
@@ -68239,8 +67884,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xRTB3dXL#47",
@@ -68356,8 +68000,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tYk2h7sw#55",
@@ -68458,8 +68101,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RpbyfXZf#70",
@@ -68592,8 +68234,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/M8R3p38p#89",
@@ -68730,8 +68371,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "queen rook endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o9kq8Tw0#121",
@@ -69538,8 +69178,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/n2850G1a#17",
@@ -69913,8 +69552,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0230Afok#71",
@@ -70032,8 +69670,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qOtSLCM4#62",
@@ -70143,8 +69780,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LKNDn379#75",
@@ -70267,8 +69903,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mRiBciyd#116",
@@ -70457,8 +70092,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QvI42b8W#96",
@@ -70841,8 +70475,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fSAL372V#63",
@@ -70952,8 +70585,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4Z0zFQMK#61",
@@ -71470,8 +71102,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XpOEstiR#47",
@@ -71566,8 +71197,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1eKm6UHF#53",
@@ -71686,8 +71316,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uaQmn6i3#116",
@@ -71850,8 +71479,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "queen rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nDZke8P9#148",
@@ -72149,8 +71777,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "knight endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5yc1dsfU#80",
@@ -72891,8 +72518,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8YnPu79c#16",
@@ -72954,8 +72580,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SqbWsjAs#77",
@@ -73079,8 +72704,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XxVYLmVj#53",
@@ -73179,8 +72803,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hXjeaqLE#57",
@@ -73284,8 +72907,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fBe0kK2o#64",
@@ -73395,8 +73017,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "interference",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ap2Jq6OG#68",
@@ -73511,8 +73132,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lDq57UqN#54",
@@ -73717,8 +73337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/S4VWzn2C#102",
@@ -73876,8 +73495,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/D8EfI2cX#99",
@@ -74024,8 +73642,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o4M45dfJ#56",
@@ -74127,8 +73744,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/seVOfWAC#64",
@@ -74343,8 +73959,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/58ZVaB1o#47",
@@ -74437,8 +74052,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XdM46gcA#80",
@@ -74677,8 +74291,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "pin",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lSmjOx2J#85",
@@ -74809,8 +74422,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f0dbtxf9#76",
@@ -74934,8 +74546,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j9ZXMCQN#67",
@@ -75060,8 +74671,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Bu6ZCgZV#48",
@@ -75157,8 +74767,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rfr984PK#31",
@@ -75235,8 +74844,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2xblxGWf#64",
@@ -75346,8 +74954,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x9lR0Yvf#46",
@@ -75440,8 +75047,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Dff311T2#67",
@@ -75554,8 +75160,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MTTJFkAj#125",
@@ -75983,8 +75588,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YxwoK1oK#105",
@@ -76134,8 +75738,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0SIbYWpG#27",
@@ -76211,8 +75814,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HKtl8AsI#84",
@@ -76372,8 +75974,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WfMCGbaN#91",
@@ -76511,8 +76112,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GRyJQuqV#86",
@@ -76771,8 +76371,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EQLdgHKQ#53",
@@ -76963,8 +76562,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gIFbBC6P#37",
@@ -77519,8 +77117,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N12WboJw#117",
@@ -77684,8 +77281,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/977Wi4N8#48",
@@ -77783,8 +77379,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 5",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kxn8W1Rh#70",
@@ -77946,8 +77541,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qbw3ZUCE#98",
@@ -78118,8 +77712,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "interference",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/s68yFMiT#76",
@@ -78241,8 +77834,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZD1H4qQl#76",
@@ -78501,8 +78093,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qe3NhAxV#73",
@@ -78859,8 +78450,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o6Wh663q#78",
@@ -78985,8 +78575,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p1tz5Y4r#56",
@@ -79090,8 +78679,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wptqIWFY#65",
@@ -79204,8 +78792,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VdD9PLeC#52",
@@ -79319,8 +78906,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cf3n0UNK#37",
@@ -79403,8 +78989,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CB16CEP5#67",
@@ -79518,8 +79103,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9SVv5ean#87",
@@ -79656,8 +79240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tGQzQ7DT#96",
@@ -79817,8 +79400,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7bsIziZY#89",
@@ -80079,8 +79661,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QYJeEPeW#117",
@@ -80243,8 +79824,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 5",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nbjBjRTS#73",
@@ -80395,10 +79975,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/O0B37dnF#76",
@@ -80624,8 +80201,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/26yfrH4N#77",
@@ -81079,8 +80655,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FLmCKfVI#69",
@@ -81196,8 +80771,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tNflx6jA#84",
@@ -81347,8 +80921,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j8mP7kxk#133",
@@ -81527,8 +81100,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GN34MxkI#108",
@@ -81682,8 +81254,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VEq6YpPq#41",
@@ -81790,8 +81361,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/K4kVPL6o#75",
@@ -81972,8 +81542,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wsuCLnnS#45",
@@ -82374,8 +81943,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eHiViZMh#54",
@@ -82478,8 +82046,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "long",
       "middlegame",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SMEy6Exi#35",
@@ -82708,8 +82275,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "deflection",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OFapL8U0#51",
@@ -82811,9 +82377,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "master",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5JVqdM7M#66",
@@ -82944,8 +82508,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sv5nK3Pz#102",
@@ -83128,8 +82691,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KdHmr3Pw#76",
@@ -83346,8 +82908,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/g4NWmkf5#56",
@@ -83827,8 +83388,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/K5OTykgt#85",
@@ -83963,8 +83523,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eLCgjXH4#60",
@@ -84189,8 +83748,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GiXTBeI8#48",
@@ -84382,8 +83940,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PqHxt9pu#31",
@@ -84602,8 +84159,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vhNGyvdA#58",
@@ -84707,8 +84263,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/S58XvpG2#58",
@@ -84959,8 +84514,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pplUOBEe#64",
@@ -85148,8 +84702,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c86Kbc2B#43",
@@ -85241,8 +84794,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ySmketGI#129",
@@ -85518,8 +85070,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7na29z1f#50",
@@ -85695,8 +85246,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "swallowstail mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FNxcPBkl#38",
@@ -85882,8 +85432,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2nAggDRG#103",
@@ -86036,8 +85585,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XFWVfjJZ#77",
@@ -86189,8 +85737,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QxSPPA6m#54",
@@ -86364,8 +85911,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CgqgP415#45",
@@ -86462,8 +86008,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xdo1gpOP#49",
@@ -86567,8 +86112,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XzhZquUG#69",
@@ -86684,8 +86228,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "discovered attack",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9QyqzWEM#78",
@@ -86818,10 +86361,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/y3zEExUo#88",
@@ -86981,8 +86521,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GgrYPULt#75",
@@ -87276,8 +86815,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CoUl2R3h#62",
@@ -87511,8 +87049,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UV4QAiVY#32",
@@ -87905,8 +87442,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vydVXSZ5#51",
@@ -88005,8 +87541,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f1psSt0t#89",
@@ -88295,8 +87830,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Isz5Oykx#78",
@@ -88428,8 +87962,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HDn3H5jP#60",
@@ -88635,8 +88168,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4jEIMFi5#63",
@@ -88755,8 +88287,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OrKfKOP2#93",
@@ -88912,8 +88443,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4Lg2GZJy#47",
@@ -89080,9 +88610,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "promotion",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5WijdmYh#61",
@@ -89293,9 +88821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WU1CUa8N#44",
@@ -89385,8 +88911,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PiIYPzNk#71",
@@ -89599,8 +89124,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/l7seVuBD#96",
@@ -89741,8 +89265,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1L6QezrO#87",
@@ -89910,9 +89433,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "queen endgame",
-      "skewer",
-      "promotion",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YGv9UACJ#109",
@@ -90095,8 +89616,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fUpfZfcO#114",
@@ -90282,8 +89802,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xrByQE87#76",
@@ -90406,8 +89925,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pg14myG0#96",
@@ -90550,8 +90068,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "queen rook endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L7QAPSh8#119",
@@ -91005,8 +90522,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XSEbjjV1#46",
@@ -91297,8 +90813,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eUJ49zuL#51",
@@ -91402,8 +90917,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/K5UgRBly#71",
@@ -91520,8 +91034,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LeAYq4RY#60",
@@ -91627,8 +91140,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0NAweLha#49",
@@ -91724,8 +91236,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DGUrxxF4#32",
@@ -91811,8 +91322,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YzfoFqh8#86",
@@ -91943,8 +91453,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G5FSyqZx#32",
@@ -92187,8 +91696,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/frY8uR2l#61",
@@ -92295,8 +91803,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TL4iD8ug#90",
@@ -92435,8 +91942,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qUtohNR3#81",
@@ -92586,8 +92092,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IUJKe4Vb#50",
@@ -92685,8 +92190,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZujcmnAA#43",
@@ -92777,8 +92281,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xu5qAkQY#133",
@@ -93052,8 +92555,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hO1sicly#84",
@@ -93509,8 +93011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a3d6nujz#65",
@@ -93723,8 +93224,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hi5NfjOF#90",
@@ -93863,8 +93363,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pXwJwYD6#66",
@@ -93977,8 +93476,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xrxvoFVG#59",
@@ -94234,8 +93732,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HQWHZM14#90",
@@ -94373,8 +93870,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WcCnGHSa#82",
@@ -94759,8 +94255,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U7nbR6jy#66",
@@ -94877,8 +94372,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QArEjifA#96",
@@ -95020,8 +94514,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6jf6Iuvq#74",
@@ -95142,8 +94635,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attraction",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bxRgGueX#70",
@@ -95281,8 +94773,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "opening",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xJV2CuFX#16",
@@ -95353,8 +94844,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CaGeETns#76",
@@ -95487,8 +94977,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4Gub7j0G#65",
@@ -95715,8 +95204,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 5",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zz2c0opO#75",
@@ -95866,8 +95354,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "capturing defender",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G7cufpf0#47",
@@ -96053,9 +95540,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9Ry22xwN#71",
@@ -96173,8 +95658,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GQ3A5U9l#69",
@@ -96441,8 +95925,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L1eLps6X#59",
@@ -96680,8 +96163,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6NkYUi6T#103",
@@ -96838,8 +96320,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "exposed king",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/V6wuX1cO#27",
@@ -96914,8 +96395,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OeMSnrzZ#65",
@@ -97026,8 +96506,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ta7nCtmo#67",
@@ -97147,8 +96626,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8d3QxMj9#65",
@@ -97366,8 +96844,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G3vb5vph#44",
@@ -97458,8 +96935,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "queen endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dmjGOxcA#143",
@@ -97665,8 +97141,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IBEdZnfM#67",
@@ -97787,8 +97262,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "short",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gNBBycyk#88",
@@ -97932,8 +97406,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fGekFjxZ#95",
@@ -98095,8 +97568,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mLzfNjMC#78",
@@ -98228,8 +97700,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "interference",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/M3HyINf8#63",
@@ -98339,8 +97810,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/waDvCwBq#70",
@@ -98645,8 +98115,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OauR8iIG#51",
@@ -98839,8 +98308,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F2HcOoJf#65",
@@ -98954,8 +98422,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8S4THBbi#104",
@@ -99336,8 +98803,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ynU2Ze74#102",
@@ -99619,8 +99085,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pK8ckx4t#80",
@@ -99876,8 +99341,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TQRft80s#129",
@@ -100219,8 +99683,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/krqiWIDr#48",
@@ -100316,8 +99779,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BhWmflFS#64",
@@ -100430,8 +99892,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4N8TbLqd#51",
@@ -100532,8 +99993,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mlJG8bWd#104",
@@ -100683,8 +100143,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/O8XcsykJ#53",
@@ -100860,8 +100319,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Wd2KEr7B#83",
@@ -100991,8 +100449,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YCVeLn1P#61",
@@ -101108,8 +100565,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1KaA8wo9#54",
@@ -101212,8 +100668,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pqUR7BUN#65",
@@ -101452,8 +100907,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YUy0plD7#74",
@@ -101576,8 +101030,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VUKjEYFD#76",
@@ -101938,8 +101391,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vwfjTALh#73",
@@ -102207,8 +101659,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EzX55qSd#77",
@@ -102430,8 +101881,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rd2Fcoom#57",
@@ -102676,8 +102126,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cLkrY4si#85",
@@ -102810,8 +102259,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wDTBCqd8#79",
@@ -103065,8 +102513,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iUrTfbJQ#98",
@@ -103349,8 +102796,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HKiWuCFb#38",
@@ -103436,8 +102882,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/M6NMDu9y#30",
@@ -103864,8 +103309,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fWpPqja1#56",
@@ -103967,8 +103411,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SwB3YHdf#78",
@@ -104111,8 +103554,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G3mE6hGU#103",
@@ -104462,8 +103904,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AkLp0VDG#56",
@@ -104567,8 +104008,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5lUCxwqd#53",
@@ -104841,8 +104281,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "discovered attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qOwdOwjR#52",
@@ -105197,8 +104636,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 1",
       "one move",
-      "queen rook endgame",
-      "discovered check"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zqvTTM54#96",
@@ -105339,8 +104777,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lfBFgD0R#62",
@@ -105739,8 +105176,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0jfeZPyz#53",
@@ -105841,8 +105277,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "capturing defender",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o4m8OQLG#33",
@@ -106311,8 +105746,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VdX3oKVR#35",
@@ -106705,8 +106139,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SRLhz83v#57",
@@ -106809,8 +106242,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mYHv36Um#52",
@@ -106925,8 +106357,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/h5oYkXzb#42",
@@ -107120,8 +106551,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "pin",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/l67btakf#107",
@@ -107276,8 +106706,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nj0zc4HV#82",
@@ -107405,8 +106834,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Vd1V1Cld#19",
@@ -107474,8 +106902,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dlYtBVyE#85",
@@ -107717,8 +107144,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X56LBVcB#72",
@@ -108086,8 +107512,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FI58x7A7#53",
@@ -108187,8 +107612,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yMkj9nYI#67",
@@ -108304,8 +107728,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/grllSXK5#118",
@@ -108469,8 +107892,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AjQm82Ym#81",
@@ -108608,8 +108030,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/embbczgY#93",
@@ -108779,8 +108200,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gde2h1Sd#108",
@@ -108945,8 +108365,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lniVbxAe#50",
@@ -109044,8 +108463,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uo4sY78f#71",
@@ -109174,8 +108592,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XN39f0VA#133",
@@ -109356,8 +108773,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TGWWD2qG#48",
@@ -109534,8 +108950,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xuebeLqA#90",
@@ -109681,8 +109096,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "hanging piece",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JxGPjSIn#49",
@@ -109781,8 +109195,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LPy15Sgg#79",
@@ -109915,8 +109328,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5MLXc8sJ#83",
@@ -110048,8 +109460,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bKrl67nP#98",
@@ -110195,8 +109606,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pJF2Ordb#62",
@@ -110325,8 +109735,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mtbtUKJB#83",
@@ -110564,8 +109973,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1stdN5pi#103",
@@ -110717,8 +110125,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vURrTovI#75",
@@ -110841,8 +110248,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZlFJ4FxU#47",
@@ -110954,8 +110360,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/u1HtTDl9#76",
@@ -111216,8 +110621,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attraction",
       "fork",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bH25aBvI#15",
@@ -111300,8 +110704,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DHQeN5X9#41",
@@ -111493,8 +110896,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "queen rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XEG7nBnL#107",
@@ -111872,8 +111274,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ictH5NlR#96",
@@ -112016,8 +111417,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "queen rook endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4p2eC4Nn#112",
@@ -112184,8 +111584,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i8GO9TQH#112",
@@ -112461,8 +111860,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rhavvlYC#53",
@@ -112561,8 +111959,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fxpIrmBF#45",
@@ -112657,8 +112054,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/K4YIuhod#69",
@@ -112774,8 +112170,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ueH4Frdp#97",
@@ -112919,8 +112314,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "discovered attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P0oNLJWJ#34",
@@ -113017,8 +112411,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0zWvBYPK#71",
@@ -113243,8 +112636,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EpvwIA14#64",
@@ -113487,8 +112879,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "master",
-      "quiet move"
+      "master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LnBIYda5#75",
@@ -113622,8 +113013,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZujwHGF7#51",
@@ -113722,8 +113112,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MVrmiyv1#156",
@@ -113928,8 +113317,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Hc2nnDzv#84",
@@ -114083,8 +113471,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X47vCJZM#74",
@@ -114215,8 +113602,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q7Ue2Zmm#58",
@@ -114321,8 +113707,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mbKaKv1S#66",
@@ -114435,8 +113820,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rnHm1IUx#79",
@@ -114564,8 +113948,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IoF9pFmN#43",
@@ -114654,8 +114037,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mO5S0mu6#72",
@@ -114773,8 +114155,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4gcLuuj3#119",
@@ -114956,8 +114337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SjcK9U2D#59",
@@ -115157,8 +114537,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9mSHGQwt#71",
@@ -115276,8 +114655,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gwkkR05b#33",
@@ -115357,8 +114735,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/n28wbUxx#71",
@@ -115488,8 +114865,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TM8kGcey#94",
@@ -115630,8 +115006,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3oA1VWpe#112",
@@ -115911,8 +115286,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zsej0fz8#58",
@@ -116137,8 +115511,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/I84OioQA#113",
@@ -116298,8 +115671,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/thlByAP7#102",
@@ -116545,8 +115917,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/e6CUrLjq#76",
@@ -116668,8 +116039,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LxOm0jUV#73",
@@ -116789,8 +116159,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bkjumB1v#40",
@@ -116953,8 +116322,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lvxq1f1A#47",
@@ -117170,8 +116538,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3Fsb60Hu#48",
@@ -117269,8 +116636,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PjyOoCqs#67",
@@ -117480,8 +116846,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zaCSkiai#73",
@@ -117604,8 +116969,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/T47c7gN7#47",
@@ -117798,8 +117162,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gJzyaMya#53",
@@ -118041,8 +117404,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FMwdCHpZ#62",
@@ -118181,8 +117543,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IQGo5R4o#56",
@@ -118498,8 +117859,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ycxkSrp3#25",
@@ -118690,8 +118050,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3Ic6vFa6#49",
@@ -118788,8 +118147,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "master vs master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gbGdXUa5#57",
@@ -119023,8 +118381,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SDKTAPO6#118",
@@ -119188,8 +118545,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TD85bR9f#64",
@@ -119449,8 +118805,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/n3R9TbZs#84",
@@ -119651,8 +119006,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GZqxWtNU#79",
@@ -119921,8 +119275,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j3fAbqAS#64",
@@ -120033,10 +119386,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "opening",
       "pin",
-      "sacrifice",
-      "double check",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7XikTp8a#27",
@@ -120138,8 +119488,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AXFouZ1p#79",
@@ -120284,8 +119633,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JwAn2Lox#68",
@@ -120477,8 +119825,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AUQC2YK9#41",
@@ -120892,8 +120239,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "opening",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qs1FayQ9#17",
@@ -121216,8 +120562,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "master",
       "master vs master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/s5mlIzEx#127",
@@ -121549,8 +120894,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9MVIFbdb#52",
@@ -121648,8 +120992,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/13v2jDho#58",
@@ -121754,8 +121097,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kjQW1fDG#109",
@@ -121921,8 +121263,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Dvjozns5#113",
@@ -122099,8 +121440,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5cbJ6825#55",
@@ -122293,8 +121633,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "discovered attack",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NrAHryBo#82",
@@ -122507,8 +121846,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "queenside attack",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L0YRkLY2#35",
@@ -122748,8 +122086,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EjpvHTjQ#73",
@@ -122876,8 +122213,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zOgBnSad#63",
@@ -123064,9 +122400,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "endgame",
       "master",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Dtk4XnDS#76",
@@ -123189,8 +122523,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rCk8trHb#74",
@@ -123323,8 +122656,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cL9rnqQ8#68",
@@ -123438,8 +122770,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wtQEkQAv#73",
@@ -123628,8 +122959,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TN8KvjjX#51",
@@ -123859,9 +123189,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "promotion",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P3cq7oHu#118",
@@ -124056,8 +123384,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5BP6QFYs#99",
@@ -124427,8 +123754,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/it5pK7Bq#75",
@@ -124562,8 +123888,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zk6LYtr6#102",
@@ -124742,8 +124067,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pillsbury's mate",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/h9JAIPKW#38",
@@ -124839,8 +124163,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "capturing defender",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uFTs0fgy#50",
@@ -124938,8 +124261,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wkBtT7dD#30",
@@ -125033,8 +124355,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0aNbQ8DU#59",
@@ -125264,8 +124585,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QVpeIIpE#39",
@@ -125353,8 +124673,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/98bhke8U#61",
@@ -125462,8 +124781,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Nh5t4mx6#83",
@@ -125619,8 +124937,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zoEqK9Ru#81",
@@ -125762,9 +125079,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yKKcobwx#66",
@@ -125879,8 +125194,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RRbKetmD#121",
@@ -126167,8 +125481,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fuu5d84P#77",
@@ -126291,8 +125604,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/otx0FNwq#86",
@@ -126542,8 +125854,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xMFnpxjS#52",
@@ -126859,8 +126170,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x35p7woF#51",
@@ -126958,8 +126268,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UA8uU7IL#108",
@@ -127123,8 +126432,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sqX34Mzv#78",
@@ -127274,8 +126582,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UsnwLiZ4#65",
@@ -127505,8 +126812,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iOXSuLJW#63",
@@ -127716,8 +127022,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pRoRKCkk#81",
@@ -127988,9 +127293,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "double check",
-      "discovered check",
-      "quiet move"
+      "double check"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LFlI3zep#72",
@@ -128259,9 +127562,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gSJhrVHq#50",
@@ -128361,8 +127662,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "exposed king",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dTnemB3D#48",
@@ -128459,8 +127759,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/h1NEiaJK#59",
@@ -128786,8 +128085,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wOOnQcXR#103",
@@ -129081,8 +128379,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RS0YhK4E#64",
@@ -129197,8 +128494,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1LyniB1r#43",
@@ -129367,8 +128663,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EYvoT6Lt#89",
@@ -129504,8 +128799,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4mKWFTkV#72",
@@ -129982,9 +129276,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0nTLfiol#56",
@@ -130371,8 +129663,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fKjNuCsb#57",
@@ -130633,8 +129924,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LFEiSnUa#105",
@@ -130786,8 +130076,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "knight endgame",
-      "one move",
-      "quiet move"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2Wm4CCke#60",
@@ -131014,8 +130303,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "interference",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jF2AD65y#63",
@@ -131228,8 +130516,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YgNS5tEE#93",
@@ -131485,8 +130772,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hbGWorZV#79",
@@ -131615,8 +130901,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DBOYXxr7#63",
@@ -131728,8 +131013,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rR2oGzIY#102",
@@ -131969,8 +131253,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UHtCOhdj#47",
@@ -132075,8 +131358,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VWTbxqvn#108",
@@ -132512,8 +131794,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f0wQwqBf#71",
@@ -132739,8 +132020,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/poTwCoki#91",
@@ -133369,8 +132649,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8FEf7kES#56",
@@ -133478,8 +132757,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Uey5dsSq#83",
@@ -133608,8 +132886,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/agnWwIsJ#64",
@@ -133719,8 +132996,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/37NGvF5l#38",
@@ -133807,8 +133083,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5Lzgeo0B#43",
@@ -133898,8 +133173,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DgHCTa4F#75",
@@ -134090,8 +133364,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/E3kmyor8#41",
@@ -134179,8 +133452,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lHk9LFU0#75",
@@ -134302,8 +133574,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1ICybqc2#74",
@@ -134505,8 +133776,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/e573x5rC#65",
@@ -134619,8 +133889,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xrbU9itI#89",
@@ -135303,8 +134572,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cRsySpdc#52",
@@ -135516,8 +134784,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xRAzfq86#87",
@@ -135659,8 +134926,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rY5lIzzT#43",
@@ -135750,8 +135016,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attraction",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lHHMz5kI#41",
@@ -135852,8 +135117,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0kEdYUQN#18",
@@ -135917,8 +135181,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8pObZulo#41",
@@ -136114,8 +135377,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pBKoSZra#75",
@@ -136236,8 +135498,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "middlegame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fo5oPVEa#91",
@@ -136374,8 +135635,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wQtApIth#75",
@@ -136532,8 +135792,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zEnzwvJj#102",
@@ -136684,8 +135943,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "queenside attack",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BgmMRopQ#40",
@@ -136774,8 +136032,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rvixghKG#45",
@@ -136894,8 +136151,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o6UGcM0q#63",
@@ -137006,8 +136262,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dzGQNWHg#56",
@@ -137112,8 +136367,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5jpaqX42#32",
@@ -137194,8 +136448,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/niUuHiop#93",
@@ -137496,8 +136749,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/im8wQO9L#76",
@@ -137636,8 +136888,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/puVjyYdh#14",
@@ -137776,8 +137027,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N0PkiklF#27",
@@ -137953,8 +137203,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DLrK0BKR#93",
@@ -138163,9 +137412,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "kingside attack",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BPPiwPiJ#36",
@@ -138367,8 +137614,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dn5CXW0v#54",
@@ -138469,8 +137715,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wbMAZIEi#69",
@@ -138609,8 +137854,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XLvhhcSB#113",
@@ -138769,8 +138013,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c4oYLZ65#60",
@@ -139053,8 +138296,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xRNDUiQe#103",
@@ -139345,8 +138587,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/v79mJJc1#101",
@@ -139666,8 +138907,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MweGruY5#61",
@@ -139782,8 +139022,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6cHIBE3c#84",
@@ -139928,8 +139167,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0llMubMj#65",
@@ -140059,9 +139297,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/e5A1SKhf#56",
@@ -140169,9 +139405,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "queenside attack",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P3TMd8wQ#50",
@@ -140279,8 +139513,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ilv64smZ#61",
@@ -140388,8 +139621,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/r7FHJ76d#52",
@@ -140489,8 +139721,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4g5Khp87#67",
@@ -140604,8 +139835,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WHwOE6S8#45",
@@ -140706,8 +139936,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/odImkNRN#50",
@@ -140807,8 +140036,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9F73FeUO#58",
@@ -140915,8 +140143,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UJg3dkL9#82",
@@ -141052,8 +140279,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OogTE4Xp#30",
@@ -141254,8 +140480,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QJYBZc9N#24",
@@ -141326,8 +140551,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wMk4BAng#27",
@@ -141403,8 +140627,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TAcfb012#81",
@@ -141553,8 +140776,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Wy8W7fJR#71",
@@ -141672,8 +140894,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nRgLhtfI#116",
@@ -141907,8 +141128,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/adzbr456#98",
@@ -142123,8 +141343,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IzoArR3C#52",
@@ -142224,8 +141443,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i0RmTmNX#92",
@@ -142366,8 +141584,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c9B0BXpT#55",
@@ -142478,8 +141695,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FjIt8jiL#108",
@@ -142632,8 +141848,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/slosOVso#50",
@@ -142731,8 +141946,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wX5bw16H#54",
@@ -142833,8 +142047,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KfZbuWeN#71",
@@ -142984,8 +142197,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X62s81lt#55",
@@ -143088,8 +142300,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L6MM8E9W#55",
@@ -143199,8 +142410,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fYc5YClP#62",
@@ -143311,9 +142521,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Mka8wbGK#66",
@@ -143428,8 +142636,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rSHngcxZ#57",
@@ -143930,8 +143137,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HigV0yxW#51",
@@ -144029,8 +143235,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nqvAspRY#21",
@@ -144097,8 +143302,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ggepDEm2#104",
@@ -144250,8 +143454,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hOAwAg7E#53",
@@ -144457,8 +143660,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HUTXVnhD#50",
@@ -144763,8 +143965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j11BNzo3#68",
@@ -145115,8 +144316,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B7upz84Y#34",
@@ -145223,8 +144423,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AwYIzQUs#53",
@@ -145322,8 +144521,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "discovered check"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/49xeklc6#31",
@@ -145749,8 +144947,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jKPLMvNZ#77",
@@ -145876,8 +145073,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8gwQeInd#102",
@@ -146351,8 +145547,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GJGIEX1F#65",
@@ -146469,9 +145664,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xw0PU6Cs#40",
@@ -146560,8 +145753,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CS4TUCYQ#137",
@@ -146765,8 +145957,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/26Tv3K42#57",
@@ -146898,8 +146089,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "long",
       "promotion",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vtVN1Ify#119",
@@ -147093,8 +146283,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jmRPbvgw#38",
@@ -147179,8 +146368,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Eij01cVn#94",
@@ -147482,8 +146670,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0v7zrwvt#101",
@@ -147649,8 +146836,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opera mate",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G7o4VPgb#71",
@@ -147893,8 +147079,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bWXepejH#75",
@@ -148017,8 +147202,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "queen rook endgame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ewkPT903#96",
@@ -148160,8 +147344,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IVOoU2ij#53",
@@ -148264,8 +147447,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UPuvWO5X#60",
@@ -148373,8 +147555,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F6vkm66t#51",
@@ -148470,8 +147651,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5BTVV2jr#44",
@@ -148562,8 +147742,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Rv0XQZX2#93",
@@ -148864,9 +148043,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W8Rhhh9H#30",
@@ -148945,8 +148122,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iWs8aro4#47",
@@ -149041,8 +148217,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jyLSlA0Z#124",
@@ -149291,8 +148466,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QjeJozK0#61",
@@ -149402,8 +148576,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FcQHV0Ko#13",
@@ -149464,8 +148637,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WRhyOY6J#47",
@@ -149568,8 +148740,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qXENfWsV#185",
@@ -149802,8 +148973,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6K7lxRqx#47",
@@ -149900,9 +149070,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uQQlHAmk#37",
@@ -149988,8 +149156,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/euTXIEsk#59",
@@ -150096,8 +149263,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eye7f6hJ#51",
@@ -150589,8 +149755,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iIxZrC3E#88",
@@ -150779,8 +149944,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pIl8YjpU#51",
@@ -150886,8 +150050,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BGfqNvx2#95",
@@ -151057,8 +150220,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pkeT2Y6v#52",
@@ -151162,9 +150324,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JBUeoKZh#52",
@@ -151265,8 +150425,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JovBNWUC#109",
@@ -151422,8 +150581,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QIISYanf#77",
@@ -151569,8 +150727,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0Ae6kQ1G#53",
@@ -151677,8 +150834,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZeIfsBH9#59",
@@ -151868,8 +151024,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q8llYh4w#74",
@@ -152093,8 +151248,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FzPctbtH#38",
@@ -152186,8 +151340,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0OtRTXwr#75",
@@ -152310,8 +151463,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ybR7EgJ1#97",
@@ -152454,8 +151606,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ugz7gvP6#40",
@@ -152545,8 +151696,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "master",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6fKhqRL0#46",
@@ -152638,8 +151788,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2DTM6e8X#94",
@@ -153121,8 +152270,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vuA2F4no#94",
@@ -153438,8 +152586,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "queenside attack",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HTPdYp9P#45",
@@ -153552,9 +152699,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sAPUXB7e#37",
@@ -153640,8 +152785,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zLCA7z6p#82",
@@ -154264,9 +153408,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i5r5Zmi4#62",
@@ -154377,8 +153519,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GFSnWbT3#48",
@@ -154494,8 +153635,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c6nPObaX#64",
@@ -154609,8 +153749,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qgVSDXFc#53",
@@ -154861,8 +154000,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qd9PLm8N#85",
@@ -155002,8 +154140,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p3272Eh8#54",
@@ -155106,8 +154243,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jU9K1mgI#69",
@@ -155222,8 +154358,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ar0n1B0W#55",
@@ -155334,8 +154469,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UNRXMAY8#61",
@@ -155542,8 +154676,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/laW6J7MM#70",
@@ -155659,8 +154792,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sSILQpqW#38",
@@ -155907,8 +155039,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kD89Pgdh#103",
@@ -156452,8 +155583,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/935CK2ch#78",
@@ -156589,8 +155719,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FRoaYSN2#55",
@@ -156696,8 +155825,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UBCvHEu2#73",
@@ -156903,8 +156031,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3ZCvdcBq#43",
@@ -156994,8 +156121,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ltxs5JZr#38",
@@ -157207,8 +156333,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0AO0OSQD#85",
@@ -157344,8 +156469,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/m2nSKdzi#63",
@@ -157455,8 +156579,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/esOvYHsF#53",
@@ -157559,8 +156682,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MatiaPgj#65",
@@ -157676,8 +156798,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4kMyqy2n#54",
@@ -158096,8 +157217,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NIm9kYwz#45",
@@ -158200,8 +157320,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AyVrSRMb#106",
@@ -158354,8 +157473,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xiJbQPej#92",
@@ -158503,8 +157621,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B9Q8tu8l#128",
@@ -158712,8 +157829,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lrJRpmz1#79",
@@ -158847,8 +157963,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/byf4Txwy#71",
@@ -158978,8 +158093,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZN2jR7ZN#88",
@@ -159478,8 +158592,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/45QDBnyf#46",
@@ -159579,8 +158692,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2XDiJR2o#88",
@@ -159716,8 +158828,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GvNpLxS1#75",
@@ -159843,8 +158954,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o1JkEyap#61",
@@ -159954,8 +159064,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GJmPZLua#21",
@@ -160023,8 +159132,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cyI3yRDg#53",
@@ -160126,8 +159234,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/79saceko#76",
@@ -160249,8 +159356,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/khWo7Tkx#104",
@@ -160405,8 +159511,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qL6o8Kuh#93",
@@ -160881,8 +159986,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "short",
       "underpromotion",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FBP85QAv#108",
@@ -161112,8 +160216,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "queen endgame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OQja8k9y#76",
@@ -161240,8 +160343,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "middlegame",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SqUsmF0G#48",
@@ -161459,8 +160561,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ynxnOavs#94",
@@ -161625,9 +160726,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PKtwEmnf#72",
@@ -161746,8 +160845,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uEUADNQl#102",
@@ -161915,9 +161013,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pbQVnVYy#39",
@@ -162006,8 +161102,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "middlegame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8oL6Arkz#33",
@@ -162089,8 +161184,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bisTVWOY#103",
@@ -162241,8 +161335,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/et2KzvPG#133",
@@ -162595,8 +161688,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6IMJ3qCw#64",
@@ -162714,8 +161806,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XdLl3TGF#45",
@@ -162808,8 +161899,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hLLrDiQh#108",
@@ -162970,8 +162060,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "master",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q531AOvH#112",
@@ -163167,8 +162256,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zpPOS9sJ#93",
@@ -163327,8 +162415,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vUHdOoey#158",
@@ -163611,8 +162698,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eLUuwQgk#83",
@@ -163757,8 +162843,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "one move",
       "opening",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kb4HaPi6#16",
@@ -164057,8 +163142,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dZtrTbd8#49",
@@ -164156,8 +163240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NpKxqrBE#68",
@@ -164275,9 +163358,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2Wh2cYt9#37",
@@ -164477,8 +163558,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "interference",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/REfICvdF#52",
@@ -164580,8 +163660,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NYYOPyuJ#53",
@@ -164689,8 +163768,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gijlGxBJ#82",
@@ -164821,8 +163899,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5pzS0hEQ#60",
@@ -164947,8 +164024,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pin",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jEBxlo5z#80",
@@ -165076,8 +164152,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5Y56HfxK#46",
@@ -165172,8 +164247,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XA5TOg1d#65",
@@ -165287,9 +164361,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IosQ1Alz#57",
@@ -165394,8 +164466,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c9w073Ln#98",
@@ -165543,9 +164614,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qQfWBT0M#58",
@@ -165655,9 +164724,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/62OJh2V2#32",
@@ -165738,8 +164805,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OMKUIaWk#81",
@@ -165869,8 +164935,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JEEUPCux#64",
@@ -166002,8 +165067,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/toDhcV6u#91",
@@ -166279,8 +165343,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1jP8ovC5#82",
@@ -166486,8 +165549,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/92wDD6dY#51",
@@ -166756,8 +165818,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y4SLfRAo#42",
@@ -166861,8 +165922,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/A8RFcJx4#62",
@@ -166988,8 +166048,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qPVrqevl#75",
@@ -167119,8 +166178,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "long",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/51drr3P0#58",
@@ -167243,8 +166301,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DgyskNBu#83",
@@ -167376,8 +166433,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OoVB1zCE#72",
@@ -167499,8 +166555,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "sacrifice",
-      "short",
-      "discovered check"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vg99rN7n#35",
@@ -167590,8 +166645,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XaPSEkwj#65",
@@ -167703,8 +166757,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/15DobscR#78",
@@ -167839,8 +166892,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8SypHDQw#115",
@@ -168128,8 +167180,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WGbgwSsQ#63",
@@ -168339,8 +167390,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/w0azpbwn#54",
@@ -168459,8 +167509,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0EWu6xE4#59",
@@ -168565,8 +167614,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yBYsgyCb#95",
@@ -168852,8 +167900,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/96A5XcGj#56",
@@ -168956,8 +168003,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OacuJtkn#78",
@@ -169095,8 +168141,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6aSnV2qL#115",
@@ -169286,8 +168331,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "endgame",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sfNaFqSk#77",
@@ -169513,8 +168557,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OxTt3Kxh#73",
@@ -169634,8 +168677,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/S0IeWpMY#31",
@@ -169713,8 +168755,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TYBN7eId#37",
@@ -169920,8 +168961,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iaB99Lhb#62",
@@ -170104,8 +169144,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BcpWknHi#47",
@@ -170312,8 +169351,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cU7nBPWI#80",
@@ -170447,8 +169485,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FNeywkOr#64",
@@ -171288,8 +170325,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/J7JByihS#86",
@@ -171660,8 +170696,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "interference",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sVnPGKYf#71",
@@ -171904,8 +170939,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rNNuUIup#70",
@@ -172103,8 +171137,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PRwTPjrb#54",
@@ -172208,8 +171241,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KVHMvzUE#61",
@@ -172318,8 +171350,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a7sQbmnp#45",
@@ -172571,8 +171602,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YbOqZVmb#64",
@@ -172683,8 +171713,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jbQtvWdO#126",
@@ -172858,8 +171887,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qA6i5qzA#28",
@@ -173043,8 +172071,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GWI0ELUo#79",
@@ -173181,8 +172208,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YHcR4elx#62",
@@ -173636,8 +172662,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hXNqQDtB#85",
@@ -173779,8 +172804,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/d1mI56Cp#77",
@@ -173904,8 +172928,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t0TkHEUh#111",
@@ -174076,8 +173099,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QT4Q29TD#32",
@@ -174155,8 +173177,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tzhzvaNi#107",
@@ -174312,8 +173333,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DxnPysGm#35",
@@ -174398,8 +173418,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4Ik0Cbjp#45",
@@ -174491,8 +173510,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7T3sZiRv#51",
@@ -174598,8 +173616,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OWjmxwkI#134",
@@ -174781,8 +173798,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/49X38wzO#69",
@@ -174899,8 +173915,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j4zri3MT#80",
@@ -175045,8 +174060,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G2st775I#85",
@@ -175176,8 +174190,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "master",
-      "master vs master",
-      "quiet move"
+      "master vs master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yRDJdt7A#83",
@@ -175305,8 +174318,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/51OMJN9L#56",
@@ -175409,8 +174421,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kWMDa7XM#47",
@@ -175622,8 +174633,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JNIN28hF#73",
@@ -175941,8 +174951,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nz4U44WB#60",
@@ -176067,8 +175076,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mrHNFyun#74",
@@ -176192,8 +175200,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Hh3dpsvh#35",
@@ -176277,8 +175284,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B2NDsjsF#31",
@@ -176358,8 +175364,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/28B3gup2#47",
@@ -176555,8 +175560,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4JqM7aBp#123",
@@ -176735,8 +175739,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7w83Y3gm#44",
@@ -176925,8 +175928,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iLoEsGaH#66",
@@ -177038,8 +176040,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0nO2IGxb#60",
@@ -177182,8 +176183,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pkOVzPLh#55",
@@ -177312,8 +176312,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QOlsoTlA#102",
@@ -177541,8 +176540,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CBLcARlP#67",
@@ -177658,8 +176656,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xLBg6kfJ#83",
@@ -177879,8 +176876,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/heYUasrF#114",
@@ -178058,8 +177054,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ptyu8toR#104",
@@ -178215,8 +177210,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4XMWc6ba#54",
@@ -178319,8 +177313,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tsBeFSSV#137",
@@ -178526,8 +177519,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/08y3C8cL#63",
@@ -178655,9 +177647,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eU598hzU#45",
@@ -178939,8 +177929,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/adpjbzNi#97",
@@ -179112,8 +178101,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mdhVsIsx#61",
@@ -179370,8 +178358,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "pin",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/h8OFEYhB#99",
@@ -179607,8 +178594,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zowPbQ5k#68",
@@ -179811,8 +178797,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c65IK2nk#78",
@@ -179941,8 +178926,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MCpCOAb7#123",
@@ -180207,8 +179191,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 1",
       "middlegame",
-      "one move",
-      "discovered check"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HUXnCN18#40",
@@ -180422,8 +179405,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OGU2Y6il#92",
@@ -180791,9 +179773,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/M21r4iV5#55",
@@ -180983,8 +179963,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "castling",
       "crushing",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nShVaFHK#24",
@@ -181054,8 +180033,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kaiSxe7Y#39",
@@ -181246,8 +180224,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LsUA0zv8#65",
@@ -181461,8 +180438,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TmRHDj71#70",
@@ -181595,8 +180571,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hKP2WpPi#62",
@@ -181934,8 +180909,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Kv9TgmqQ#62",
@@ -182044,8 +181018,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/71y0OBuD#99",
@@ -182202,8 +181175,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qL4nKVqi#44",
@@ -182293,8 +181265,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WCsvastu#93",
@@ -182564,8 +181535,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F1kc7S0q#63",
@@ -182837,8 +181807,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rKqvuGnV#98",
@@ -183002,8 +181971,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "interference",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zoRIfFlt#66",
@@ -183218,8 +182186,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5bNALTqk#59",
@@ -183326,8 +182293,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TnyrkyOk#37",
@@ -183412,8 +182378,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vr6ePYuZ#55",
@@ -183629,8 +182594,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xmyLXsXL#78",
@@ -183763,8 +182727,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EGwhVCJf#63",
@@ -183902,8 +182865,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AMkqrnu1#46",
@@ -183996,8 +182958,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EZqAWKIX#70",
@@ -184116,8 +183077,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GWXH1tyn#50",
@@ -184318,8 +183278,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QU3dnSY6#62",
@@ -184722,8 +183681,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nX6fz8M0#45",
@@ -184822,8 +183780,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0HhzkPN0#108",
@@ -184979,8 +183936,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ickhrXWV#55",
@@ -185080,8 +184036,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p4Xpqgpr#56",
@@ -185187,8 +184142,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DmBgfeU1#55",
@@ -185388,8 +184342,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "fork",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UUMqFb4b#23",
@@ -185739,8 +184692,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B5p21YzO#55",
@@ -185845,8 +184797,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xFLlIO6L#49",
@@ -185941,8 +184892,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WLszziO2#58",
@@ -186067,9 +185017,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qnw7VpTr#39",
@@ -186157,8 +185105,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zWUjb6MR#79",
@@ -186464,9 +185411,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4WzFmiY0#39",
@@ -186776,8 +185721,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sBRpyYgg#130",
@@ -186961,8 +185905,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BVEqcsVa#90",
@@ -187107,8 +186050,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nMyhDb49#89",
@@ -187246,8 +186188,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5i31Bj9n#68",
@@ -187362,8 +186303,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "interference",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IB5gUKKY#55",
@@ -187532,8 +186472,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/39driAZ5#121",
@@ -187806,8 +186745,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qcWVgd0x#67",
@@ -187919,8 +186857,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CcrkBwPh#57",
@@ -188024,8 +186961,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "queen rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VqAJQ7WM#105",
@@ -188272,8 +187208,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "discovered attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QqFfkt41#60",
@@ -188396,8 +187331,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "opening",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YFhsQkLJ#23",
@@ -188544,8 +187478,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MF0eZqUH#54",
@@ -188736,8 +187669,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "long",
       "middlegame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mpqH3NOn#51",
@@ -188839,8 +187771,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UJ31f2aw#185",
@@ -189074,8 +188005,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sEccIlKS#87",
@@ -189213,8 +188143,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qwhA7uFk#100",
@@ -189453,8 +188382,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dACXTzSK#62",
@@ -189563,8 +188491,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5OTZmd9k#38",
@@ -189657,8 +188584,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a6K0UxSp#77",
@@ -189780,8 +188706,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NRUnw0J8#107",
@@ -189935,8 +188860,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Pud0aO80#104",
@@ -190169,8 +189093,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UkPHQRV7#64",
@@ -190287,8 +189210,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U2MOInaO#59",
@@ -190392,9 +189314,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "opening",
-      "short",
-      "castling",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/s1Ze45x3#15",
@@ -190610,8 +189530,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hVMMxMXD#45",
@@ -190884,8 +189803,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Tb6t0CQA#68",
@@ -191003,8 +189921,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DG2JNoQe#155",
@@ -191232,8 +190149,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "long",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/b64Q5OfZ#67",
@@ -191557,8 +190473,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "en passant",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SAS0L2Bb#31",
@@ -191656,8 +190571,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FTmPJAl1#81",
@@ -191926,8 +190840,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/I9n28zzw#29",
@@ -192019,8 +190932,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zzAlmze1#73",
@@ -192140,8 +191052,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t30rWm2O#52",
@@ -192238,8 +191149,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5hleGzcZ#78",
@@ -192658,8 +191568,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fhpzQzLT#69",
@@ -192777,8 +191686,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dHXX2u4Y#53",
@@ -192879,8 +191787,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TZHuqPlL#124",
@@ -193064,8 +191971,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RrFnBoaJ#105",
@@ -193235,8 +192141,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tjTJ8MsH#81",
@@ -193365,8 +192270,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CYp1zOtC#30",
@@ -193442,8 +192346,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "opening",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8FtAtQSH#28",
@@ -193519,8 +192422,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tvuJAD9n#56",
@@ -193624,8 +192526,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xOnudb1I#59",
@@ -193760,8 +192661,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "middlegame",
       "short",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/32yItMwn#41",
@@ -193857,8 +192757,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y6zz61rk#67",
@@ -193979,8 +192878,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fEB5f9h7#24",
@@ -194580,8 +193478,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GwTEDXnq#57",
@@ -194685,8 +193582,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GNhHvcLa#72",
@@ -194805,8 +193701,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "castling",
       "defensive move",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3iXxH8fQ#26",
@@ -194880,8 +193775,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hDF5abVf#87",
@@ -195108,8 +194002,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/J7M59DOU#63",
@@ -195334,8 +194227,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NrZLOduk#57",
@@ -195440,8 +194332,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gxpl4r1r#95",
@@ -195584,8 +194475,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/61Md2TB4#83",
@@ -195792,8 +194682,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IbIbwGv3#70",
@@ -195913,8 +194802,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "pawn endgame",
       "promotion",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/l0RipkYe#101",
@@ -196068,8 +194956,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1ADnvQnm#42",
@@ -196170,8 +195057,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YG0MC5Kt#41",
@@ -196381,8 +195267,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sLz5hfbl#42",
@@ -196471,8 +195356,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oEIDeAKd#111",
@@ -196795,8 +195679,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "en passant",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fwXEmb2T#25",
@@ -196868,8 +195751,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EQEVDERW#41",
@@ -196955,8 +195837,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XZ9cgZVF#126",
@@ -197131,8 +196012,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attraction",
       "endgame",
       "fork",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t9xZegC4#55",
@@ -197264,8 +196144,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8ZdDR0mY#78",
@@ -197408,8 +196287,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mWa2HMNA#98",
@@ -197583,8 +196461,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lqx5QV2M#125",
@@ -197764,8 +196641,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PaxtoLJ4#57",
@@ -197875,8 +196751,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "super gm",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yRtKlPI3#157",
@@ -198090,8 +196965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wR8Owbov#48",
@@ -198186,8 +197060,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/w0dJidkL#117",
@@ -198349,8 +197222,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8v6Twp1e#77",
@@ -198573,8 +197445,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "bishop endgame",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RiVmIzBI#104",
@@ -198752,8 +197623,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GTXIHHul#96",
@@ -198899,8 +197769,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f9GFXZjx#44",
@@ -199122,8 +197991,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tZrhwTbu#77",
@@ -199261,8 +198129,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "master vs master",
-      "quiet move"
+      "master vs master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XeXqxk3e#80",
@@ -199401,8 +198268,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qywZKpXK#63",
@@ -199522,8 +198388,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YxTeumre#51",
@@ -199638,8 +198503,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8dxrSTpo#148",
@@ -199854,8 +198718,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yRpIf9XY#82",
@@ -200009,8 +198872,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "long",
       "middlegame",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7PbfG4Yo#20",
@@ -200079,9 +198941,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/068661D7#51",
@@ -200303,8 +199163,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "kingside attack",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SABATXnl#36",
@@ -200487,9 +199346,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "very long",
-      "promotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qf7QDvXt#79",
@@ -200619,8 +199476,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wnolbFZ0#98",
@@ -200772,8 +199628,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/D5ERtAJL#48",
@@ -200867,8 +199722,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qtB5slep#83",
@@ -201188,8 +200042,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FJHBBUld#65",
@@ -201300,8 +200153,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EJY5KUD3#81",
@@ -201631,8 +200483,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qSE3wXmj#52",
@@ -201830,8 +200681,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ERwwkKUb#80",
@@ -202156,8 +201006,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RT9A70Kw#46",
@@ -202258,8 +201107,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "promotion",
       "queen rook endgame",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U0pmVcQU#73",
@@ -202406,8 +201254,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SwDS79iK#26",
@@ -202490,8 +201337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rnbnB5eF#74",
@@ -202611,8 +201457,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ft2Lqkd2#90",
@@ -202748,8 +201593,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pgu7Edgk#21",
@@ -202817,8 +201661,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cJLkeX73#80",
@@ -202946,8 +201789,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZtYHAxdZ#46",
@@ -203043,8 +201885,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AolJh7Z0#62",
@@ -203153,8 +201994,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dPeDc4N8#89",
@@ -203289,8 +202129,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HRJ1nNdl#85",
@@ -203425,8 +202264,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hmTf7fB4#120",
@@ -203778,9 +202616,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/55DUu5kY#45",
@@ -204098,8 +202934,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IWBQwhCt#81",
@@ -204229,8 +203064,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Lhbt4GBY#123",
@@ -204412,8 +203246,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0PpwyJe4#89",
@@ -204551,8 +203384,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IvTAFoFy#102",
@@ -204702,8 +203534,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ncxLH7Gb#75",
@@ -204836,8 +203667,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qP1OLOCm#42",
@@ -204930,8 +203760,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 3",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tWBosVPB#69",
@@ -205168,8 +203997,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mw2wgtEa#95",
@@ -205337,8 +204165,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "one move",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Yu8uh32f#76",
@@ -205459,8 +204286,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eTcM0GwH#93",
@@ -205599,8 +204425,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/z1RbfW1A#135",
@@ -205790,8 +204615,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "long",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/creMQupT#52",
@@ -205917,8 +204741,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DCHqg24n#62",
@@ -206043,8 +204866,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7VSgZAGv#42",
@@ -206144,8 +204966,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RIv5BFTy#121",
@@ -206323,8 +205144,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UbBKd5hd#33",
@@ -206406,8 +205226,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Eg3xhhYS#92",
@@ -206548,9 +205367,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "pin",
-      "discovered check",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/55XqQzfg#71",
@@ -206670,8 +205487,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "intermezzo",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rNogYczv#56",
@@ -207008,8 +205824,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L6iSgoXj#63",
@@ -207121,8 +205936,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8SdKz6Xq#106",
@@ -207305,8 +206119,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Jrz3cGsS#135",
@@ -207503,8 +206316,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kxDVXvrO#107",
@@ -207748,8 +206560,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fEAma9Zs#46",
@@ -207846,9 +206657,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "promotion",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7O4BIyYY#55",
@@ -208107,8 +206916,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sfV1sHKW#70",
@@ -208317,8 +207125,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TDG8C1lX#83",
@@ -208458,8 +207265,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q29OWz7n#45",
@@ -208550,9 +207356,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c7zKf0YB#63",
@@ -208744,8 +207548,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yuZeLlWJ#79",
@@ -209297,8 +208100,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ArJ0B9aU#15",
@@ -209359,8 +208161,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "crushing",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/n4jHLX1X#43",
@@ -209452,8 +208253,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rHER83GK#90",
@@ -209808,8 +208608,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UmklQCX0#105",
@@ -210069,8 +208868,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/I6rL4dh4#82",
@@ -210376,8 +209174,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xwVdgRHi#58",
@@ -210656,8 +209453,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QZ2xToKH#73",
@@ -210779,8 +209575,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/roHYXgin#76",
@@ -210903,8 +209698,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5J4fDfmB#100",
@@ -211067,8 +209861,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7krawZXo#31",
@@ -211272,9 +210065,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "fork",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/99h1PlO9#39",
@@ -211364,8 +210155,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KhrHHPUw#63",
@@ -211485,8 +210275,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Z7Q7HKjK#45",
@@ -211581,8 +210370,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iTbnqSZh#48",
@@ -211977,9 +210765,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6pPqbRtx#86",
@@ -212129,8 +210915,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XrOKDsOH#73",
@@ -212262,8 +211047,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/T5xaksIl#46",
@@ -212358,8 +211142,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ezol7EBe#35",
@@ -212441,8 +211224,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7J3D3sfL#44",
@@ -212532,8 +211314,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7VXsHOkM#22",
@@ -212618,8 +211399,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1XAJub1e#98",
@@ -212783,8 +211563,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KdI9rJIS#29",
@@ -212860,8 +211639,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4iAjaupj#86",
@@ -212994,8 +211772,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xbzKstek#49",
@@ -213093,8 +211870,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0Q6n02SW#62",
@@ -213228,8 +212004,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wR2Xmy3h#71",
@@ -213350,8 +212125,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "queen endgame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/egChUSUc#92",
@@ -213491,8 +212265,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Wqg0hmy1#103",
@@ -213645,10 +212418,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oQoHD9zG#108",
@@ -213848,8 +212618,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rpxrE6R0#94",
@@ -214008,8 +212777,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XJ35pvXD#131",
@@ -214186,8 +212954,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Bg3opb1P#51",
@@ -214358,8 +213125,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c73MIEiM#69",
@@ -214772,8 +213538,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "rook endgame",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y1xkO9Ic#135",
@@ -215348,8 +214113,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qGq9xomF#32",
@@ -215433,8 +214197,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gzGnNVWq#110",
@@ -215619,8 +214382,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0wpExTFp#91",
@@ -215759,8 +214521,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mMGmbjxZ#94",
@@ -216004,8 +214765,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "swallowstail mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0ga3ZaTU#53",
@@ -216108,8 +214868,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0M7cQ8dh#104",
@@ -216346,8 +215105,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/is3bh25B#52",
@@ -216449,8 +215207,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xdpiiGwg#121",
@@ -216713,8 +215470,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Navj1rc4#70",
@@ -216942,8 +215698,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yOgAUIJ7#21",
@@ -217102,8 +215857,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cSIbp14u#73",
@@ -217245,8 +215999,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q2VdyDa9#93",
@@ -217386,8 +216139,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t7HA59DA#55",
@@ -217488,8 +216240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PC3phed7#56",
@@ -217596,8 +216347,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/363f6N4Y#73",
@@ -217719,8 +216469,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ibwH8zJh#83",
@@ -217852,9 +216601,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "kingside attack",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SItyLcnB#55",
@@ -218038,8 +216785,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mWfdTEzw#134",
@@ -218218,8 +216964,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CAY3uiz7#64",
@@ -218523,8 +217268,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "rook endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aeXiFHCk#107",
@@ -218687,8 +217431,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xmMUnhM1#58",
@@ -218794,8 +217537,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eK6nEnp0#66",
@@ -218906,8 +217648,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ntEKzcZf#38",
@@ -218993,8 +217734,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Jd0zKf0E#54",
@@ -219097,8 +217837,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OpZ5Pufv#62",
@@ -219211,8 +217950,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SqCcoy9O#35",
@@ -219477,8 +218215,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/30xq0Ax3#41",
@@ -219566,8 +218303,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/S6l57qCf#58",
@@ -219700,8 +218436,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aqaJEUPd#53",
@@ -219900,8 +218635,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gekT3d5h#71",
@@ -220027,8 +218761,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8pztoBCH#83",
@@ -220171,8 +218904,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QomEXfh6#67",
@@ -220285,8 +219017,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j1bK2tvo#51",
@@ -220579,8 +219310,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vxGLEvD6#92",
@@ -220838,9 +219568,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "long",
-      "rook endgame",
-      "promotion",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wzb3MvCd#96",
@@ -221002,8 +219730,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qW5GmADf#65",
@@ -221119,8 +219846,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "pillsbury's mate",
-      "quiet move"
+      "pillsbury's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1u6g2HPL#62",
@@ -221242,8 +219968,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uECPKYhF#74",
@@ -221383,8 +220108,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q3EavVtm#37",
@@ -221574,8 +220298,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gXu7EayV#71",
@@ -221784,8 +220507,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/22NsyIxr#183",
@@ -222016,8 +220738,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "exposed king",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WK5COwsx#66",
@@ -222149,8 +220870,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GrydJixa#104",
@@ -222311,8 +221031,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xpcLPQph#63",
@@ -222520,8 +221239,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8TTejfAn#65",
@@ -222728,8 +221446,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W3gn62o6#57",
@@ -222968,8 +221685,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GjTwBQ4r#18",
@@ -223034,8 +221750,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1XwACqZE#82",
@@ -223184,8 +221899,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XwJnpFN0#13",
@@ -223261,8 +221975,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UzPWKPet#71",
@@ -223619,8 +222332,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B9i340oU#78",
@@ -223834,8 +222546,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RTekOVkD#65",
@@ -223951,8 +222662,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opening",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Sa66qv6Q#32",
@@ -224034,8 +222744,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t7eA6OyN#50",
@@ -224232,8 +222941,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VoduPMaP#61",
@@ -224353,9 +223061,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "skewer",
-      "very long",
-      "promotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YZePb9OM#90",
@@ -224527,8 +223233,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/58bJ3iVs#69",
@@ -224647,8 +223352,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ap0DSzNX#106",
@@ -224962,8 +223666,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AMWJQA3r#47",
@@ -225180,8 +223883,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8HRCGhmc#68",
@@ -225384,8 +224086,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NrPwI28s#60",
@@ -225492,8 +224193,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QcXAS9Dq#73",
@@ -225613,8 +224313,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/keAtirEB#65",
@@ -225742,8 +224441,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cQUb33He#77",
@@ -225973,8 +224671,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iCYuUylm#66",
@@ -226090,8 +224787,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LrOYrc1V#41",
@@ -226181,8 +224877,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NTspIPuu#46",
@@ -226276,8 +224971,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0VV6c4EW#67",
@@ -226395,8 +225089,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pYwXRza3#57",
@@ -226501,8 +225194,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DZCw7j2A#99",
@@ -226813,8 +225505,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/azNTJbFj#76",
@@ -227033,8 +225724,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XBAR5djC#54",
@@ -227139,8 +225829,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eYQqS7kI#129",
@@ -227355,8 +226044,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "long",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lUvtK5mQ#21",
@@ -227426,8 +226114,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ym9L3y3L#96",
@@ -227574,8 +226261,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pc94qqdJ#95",
@@ -227740,8 +226426,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "knight endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OXhHHN4P#91",
@@ -227881,8 +226566,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3mqkr5Eq#48",
@@ -227994,8 +226678,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3bJN3t4o#69",
@@ -228112,8 +226795,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FfPXD9q3#52",
@@ -228221,10 +226903,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/r6sdy5RE#85",
@@ -228374,9 +227053,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "long",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1AHQW4Wu#56",
@@ -228492,8 +227169,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t3M6g1Tx#119",
@@ -228658,8 +227334,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IqYIu7Sj#31",
@@ -228821,8 +227496,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dhMK2TVK#79",
@@ -228949,8 +227623,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/voTvQOJG#35",
@@ -229065,8 +227738,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BxQOh54k#42",
@@ -229154,8 +227826,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OfJVz2U3#44",
@@ -229276,8 +227947,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "promotion",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3cCOzgwP#70",
@@ -229479,8 +228149,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vQqxIwQ8#71",
@@ -229604,8 +228273,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iAatPy9a#72",
@@ -229724,8 +228392,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aYmFKm23#72",
@@ -229922,8 +228589,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mHoTV5hS#49",
@@ -230022,8 +228688,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Tmaqb5Zi#60",
@@ -230133,8 +228798,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "pawn endgame",
       "very long",
       "zugzwang",
-      "en passant",
-      "quiet move"
+      "en passant"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i1kuaTjF#107",
@@ -230319,8 +228983,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "pillsbury's mate",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8S9o6vMl#67",
@@ -230441,8 +229104,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0wqsbZZo#45",
@@ -230537,8 +229199,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B4Jr0vG3#81",
@@ -230668,8 +229329,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9Ks2OWkX#52",
@@ -230913,8 +229573,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ibp229lg#67",
@@ -231028,8 +229687,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rtXl4p9g#66",
@@ -231141,8 +229799,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jlyYdOIC#64",
@@ -231281,8 +229938,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tNHuZ2om#61",
@@ -231390,8 +230046,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Av6rmVuo#104",
@@ -231675,8 +230330,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SXrUvYIY#82",
@@ -231881,8 +230535,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FTJGUn5w#59",
@@ -232001,8 +230654,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jgPGzcdo#109",
@@ -232179,8 +230831,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/I3DfkRaK#40",
@@ -232269,8 +230920,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X4CP3crJ#39",
@@ -232384,8 +231034,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oCekhn8W#47",
@@ -232480,8 +231129,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NR9AXopR#54",
@@ -232681,8 +231329,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7xVqc21c#57",
@@ -233122,8 +231769,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3dEJne5A#28",
@@ -233226,8 +231872,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HSwjivjD#26",
@@ -233301,8 +231946,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6sX9qKzi#76",
@@ -233433,8 +232077,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eJQVFVwL#60",
@@ -233539,8 +232182,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p8mPMgFc#49",
@@ -233717,8 +232359,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "opera mate",
-      "quiet move"
+      "opera mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/M9fmybsH#44",
@@ -233820,8 +232461,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FCsbMLiu#67",
@@ -233937,8 +232577,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rNufUMXg#46",
@@ -234142,8 +232781,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AIt1YhPC#90",
@@ -234288,8 +232926,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1EVRiPkk#140",
@@ -234492,8 +233129,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jD8KGUrQ#63",
@@ -234605,8 +233241,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tPfpQ0Fi#100",
@@ -234764,9 +233399,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "promotion",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/myTLnqA1#71",
@@ -234907,8 +233540,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kuHz362t#35",
@@ -234993,8 +233625,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fHUjZs6i#57",
@@ -235202,8 +233833,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jtmsw1nF#33",
@@ -235284,9 +233914,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "promotion",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/emjoR32w#124",
@@ -235573,8 +234201,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HHIsDEPQ#35",
@@ -235811,8 +234438,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZEKWpqK0#71",
@@ -235931,8 +234557,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WGoOApBP#61",
@@ -236042,8 +234667,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/voiqalmh#93",
@@ -236271,8 +234895,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "queen endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6QyBF6Nt#73",
@@ -236405,8 +235028,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4etrc8Zf#115",
@@ -236569,8 +235191,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U5VDwhAi#86",
@@ -236712,8 +235333,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/recTvQrs#63",
@@ -236822,8 +235442,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hLmHP4qA#89",
@@ -236960,8 +235579,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "middlegame",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qephxs4p#49",
@@ -237154,8 +235772,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bGgFkUpM#88",
@@ -237302,8 +235919,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VImPiTU5#63",
@@ -237414,8 +236030,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Yl5FEFPf#62",
@@ -237525,8 +236140,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RnGCFgTB#54",
@@ -237630,8 +236244,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CbWo3Nn5#65",
@@ -237744,8 +236357,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OeFfp4pr#40",
@@ -237831,8 +236443,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KLhInhG3#96",
@@ -237991,8 +236602,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YzxgnLW4#55",
@@ -238093,8 +236703,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cIXIL4Tu#88",
@@ -238227,8 +236836,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TfpYxxjS#40",
@@ -238318,8 +236926,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a3WnItT1#90",
@@ -238533,8 +237140,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cvBMpuc9#65",
@@ -238662,9 +237268,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "castling",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0YzAPRMv#56",
@@ -238767,8 +237371,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/z5l71M7J#99",
@@ -238914,8 +237517,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8R2xddZi#48",
@@ -239008,8 +237610,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zyvs9kzO#27",
@@ -239085,8 +237686,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "promotion",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2lsfDsTL#139",
@@ -239484,8 +238084,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q76tLeaH#49",
@@ -239665,8 +238264,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/52TU9SV4#49",
@@ -239761,8 +238359,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "hanging piece",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1QIgUEGl#72",
@@ -239884,9 +238481,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "quiet move",
-      "very long",
-      "promotion",
-      "underpromotion"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LbRhGkD1#101",
@@ -240214,8 +238809,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/caQ9O6JM#54",
@@ -240335,8 +238929,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pBZFRniS#35",
@@ -240497,8 +239090,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fpb9jJZc#78",
@@ -240623,8 +239215,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GWgQPtIJ#77",
@@ -240768,8 +239359,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LMoM16IM#59",
@@ -240965,8 +239555,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2i9B5vLu#43",
@@ -241071,8 +239660,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/r5IL25Ht#22",
@@ -241140,8 +239728,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Frll7Ff3#81",
@@ -241271,8 +239858,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lp1F29xD#71",
@@ -241391,8 +239977,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ntwu7njZ#27",
@@ -241473,8 +240058,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TrF7NUDm#115",
@@ -241634,8 +240218,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6TuaK6FQ#34",
@@ -241718,8 +240301,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VIPMjcSZ#50",
@@ -241821,9 +240403,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L0phea6L#36",
@@ -241909,8 +240489,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QbQT7A7F#67",
@@ -242040,8 +240619,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3NK15LTg#69",
@@ -242349,8 +240927,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qnz8pVDh#61",
@@ -242459,8 +241036,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uUYpjI1D#85",
@@ -242602,8 +241178,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fylRd4dj#53",
@@ -243088,8 +241663,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fIyLDa9z#115",
@@ -243370,8 +241944,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WsyJaLNj#83",
@@ -243610,10 +242183,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "master",
-      "queen rook endgame",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/04ZnSw2W#73",
@@ -243753,8 +242323,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cz9BOvdA#63",
@@ -243868,8 +242437,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xJalEoj7#75",
@@ -243999,8 +242567,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LixuQUOl#82",
@@ -244130,8 +242697,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ttr3dEA9#67",
@@ -244247,8 +242813,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ij2tseIf#68",
@@ -244365,9 +242930,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HdKJIaJO#52",
@@ -244625,8 +243188,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zp8IVkPm#71",
@@ -244925,8 +243487,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fuiqEqHC#58",
@@ -245035,8 +243596,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rBmBczWP#47",
@@ -245132,8 +243692,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5wuHhzJr#50",
@@ -245233,8 +243792,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8cZ2ywVr#94",
@@ -245527,8 +244085,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "kingside attack",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XiHixJrQ#64",
@@ -245641,8 +244198,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/m4eW4RRZ#51",
@@ -245740,8 +244296,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4dWYsA4M#55",
@@ -245853,8 +244408,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hRN2Zbl8#57",
@@ -245965,8 +244519,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qWWKJRiS#76",
@@ -246099,8 +244652,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/enWTFzq9#43",
@@ -246327,8 +244879,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "middlegame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uyW45cuu#49",
@@ -246427,8 +244978,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MtWRb49j#74",
@@ -246548,8 +245098,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hKLorU50#190",
@@ -246814,9 +245363,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "opening",
       "short",
-      "skewer",
-      "discovered check",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/S1D0BQMR#30",
@@ -246991,8 +245538,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Z1qAS9iP#121",
@@ -247185,8 +245731,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0BBi179G#83",
@@ -247318,8 +245863,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OYpVpBr1#53",
@@ -247640,8 +246184,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sLimz4ze#62",
@@ -247870,8 +246413,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3k18fcS2#50",
@@ -248182,8 +246724,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mllAFSPc#98",
@@ -248329,8 +246870,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dNCIvheF#99",
@@ -248498,8 +247038,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1qV5TBRy#44",
@@ -248593,8 +247132,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/k6xOa2Hr#117",
@@ -248760,8 +247298,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 1",
-      "one move",
-      "discovered check"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6O9inAnI#87",
@@ -248894,8 +247431,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ejvGa4Gf#75",
@@ -249054,8 +247590,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a9smM7UL#87",
@@ -249419,8 +247954,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bPtviSCY#60",
@@ -249534,8 +248068,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qygTXtFV#33",
@@ -249693,8 +248226,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TFx9zE7j#44",
@@ -249786,8 +248318,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "master",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wE7TayPA#88",
@@ -249922,8 +248453,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2wzRzlnh#47",
@@ -250019,8 +248549,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6TelQm6y#83",
@@ -250158,8 +248687,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "interference",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/97R3DZCP#88",
@@ -250313,8 +248841,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LacoabuI#62",
@@ -250422,8 +248949,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F9iHB102#52",
@@ -250528,8 +249054,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zso3PTaY#34",
@@ -250726,8 +249251,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fAukGDjW#29",
@@ -250803,8 +249327,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dN3p6Bww#76",
@@ -250927,8 +249450,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cuFVPJCu#57",
@@ -251033,8 +249555,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "queen endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GY4tRUWm#111",
@@ -251205,8 +249726,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eEPLqto3#49",
@@ -251350,8 +249870,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yXBy488S#59",
@@ -251460,8 +249979,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/55hTTimk#35",
@@ -251560,8 +250078,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/R0YDd407#69",
@@ -251687,8 +250204,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ECEMfTP8#40",
@@ -251782,8 +250298,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N1niiLlH#63",
@@ -251916,8 +250431,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yPoaZ32Q#53",
@@ -252020,8 +250534,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "pin",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TBUuqM7O#75",
@@ -252147,8 +250660,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opera mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UOFVJs9v#47",
@@ -252244,8 +250756,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/R3vz5YKU#36",
@@ -252327,8 +250838,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OkxwZBFV#78",
@@ -252459,8 +250969,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rpDjH0um#30",
@@ -252539,8 +251048,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xCeklipJ#74",
@@ -252663,8 +251171,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/96g92axg#75",
@@ -252789,8 +251296,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B89NsaIB#49",
@@ -252908,8 +251414,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/58Cn3lMa#59",
@@ -253101,8 +251606,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lsRzf7z1#117",
@@ -253295,8 +251799,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/axjNUnhT#59",
@@ -253402,8 +251905,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MycJWRem#115",
@@ -253582,8 +252084,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5xcohd9Q#83",
@@ -253713,8 +252214,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/06e72OLG#76",
@@ -253837,8 +252337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "fork",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P7oZ5j4D#16",
@@ -253910,8 +252409,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lJBdExE6#87",
@@ -254046,8 +252544,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8RBdyBRu#63",
@@ -254189,8 +252686,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FMTfJzoZ#65",
@@ -254305,8 +252801,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4YFG4CFi#32",
@@ -254385,8 +252880,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3X0UalTw#71",
@@ -254522,8 +253016,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XVEQ8prn#61",
@@ -254633,8 +253126,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZiVDfIQL#76",
@@ -254760,8 +253252,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rqkFZQQR#54",
@@ -254975,8 +253466,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "queen endgame",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uRF9EfZ0#68",
@@ -255092,8 +253582,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bBw49MAW#74",
@@ -255217,8 +253706,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DQyQBQVh#54",
@@ -255381,8 +253869,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G9eRCIoP#60",
@@ -255497,8 +253984,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/843LByqt#73",
@@ -255626,8 +254112,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jAIe1gOt#42",
@@ -255917,8 +254402,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aESqdmJp#80",
@@ -256054,8 +254538,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "interference",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/e8FpwlnH#47",
@@ -256465,8 +254948,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BygDPJxr#21",
@@ -256634,8 +255116,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nKrJtcVt#94",
@@ -256777,8 +255258,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BEr434IH#63",
@@ -256887,8 +255367,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/raMkqfrS#61",
@@ -257001,9 +255480,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q4pzeuVV#63",
@@ -257124,8 +255601,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xX5Dvo2Y#56",
@@ -257240,8 +255716,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Oz1L5EEt#77",
@@ -257371,10 +255846,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "double check",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x7V6MijG#24",
@@ -257535,8 +256007,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TbM8Bzph#70",
@@ -257654,8 +256125,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yrohB8rB#67",
@@ -257770,8 +256240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fkscD9iq#72",
@@ -258082,8 +256551,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Hnci6s06#139",
@@ -258441,8 +256909,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zvhjg4hY#55",
@@ -258545,8 +257012,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gOewfgc8#85",
@@ -258933,9 +257399,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "opening",
       "pin",
-      "very long",
-      "castling",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TN7wMnqV#15",
@@ -259127,8 +257591,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UPlRct3e#72",
@@ -259312,8 +257775,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DwCjSh7A#133",
@@ -259560,8 +258022,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gwPrXCKx#26",
@@ -259635,8 +258096,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/l10pPB9K#46",
@@ -259728,8 +258188,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "interference",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/d0Srm3R6#39",
@@ -259831,8 +258290,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "sacrifice",
       "super gm",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xg8DyzA8#85",
@@ -259980,8 +258438,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SZ5ko8Nn#60",
@@ -260185,8 +258642,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "middlegame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cmhpgzPN#48",
@@ -260392,8 +258848,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Umr7h29h#54",
@@ -260496,8 +258951,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FOBoicBq#87",
@@ -260649,8 +259103,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PniIdFQP#79",
@@ -260946,9 +259399,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queen endgame",
-      "promotion",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iat2icDE#144",
@@ -261165,8 +259616,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VTj6zNw0#69",
@@ -261284,8 +259734,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sNl9zJeg#92",
@@ -261426,8 +259875,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IV8e4T9V#45",
@@ -261676,8 +260124,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pin",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q0ciDgGr#87",
@@ -261811,8 +260258,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0DtGbWVE#86",
@@ -262152,8 +260598,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "castling",
       "clearance",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7B8oFeXN#27",
@@ -262231,9 +260676,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XjbIuRtJ#61",
@@ -262352,8 +260795,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zBk7QVSs#189",
@@ -262590,8 +261032,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xr0MKIdp#85",
@@ -262724,8 +261165,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "pillsbury's mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xEQxOL1q#79",
@@ -262853,8 +261293,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1MrlwVey#83",
@@ -262999,8 +261438,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "deflection",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CMBE6Fpm#43",
@@ -263115,8 +261553,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/v2eAzqre#85",
@@ -263263,8 +261700,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zgw0YxP0#58",
@@ -263562,8 +261998,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/clZ60sEC#35",
@@ -263669,8 +262104,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AjcLrsw5#92",
@@ -264259,8 +262693,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SUSkyF5P#40",
@@ -264348,8 +262781,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o7o9ByIB#70",
@@ -264468,8 +262900,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CWiFOu1J#90",
@@ -264608,8 +263039,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i5nCRKXn#64",
@@ -264720,8 +263150,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "pillsbury's mate",
-      "quiet move"
+      "pillsbury's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/O3zcXIrs#100",
@@ -264874,8 +263303,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/okDLoABw#57",
@@ -264981,8 +263409,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xa9l8lfE#90",
@@ -265127,8 +263554,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WyHO7KCm#65",
@@ -265261,8 +263687,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opening",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GwQ5xvnP#27",
@@ -265338,8 +263763,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4JhoXyBf#80",
@@ -265498,8 +263922,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/am1VUcHI#24",
@@ -265572,9 +263995,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "skewer",
-      "discovered check",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eBdgXyiS#64",
@@ -265949,8 +264370,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cVFijYrw#65",
@@ -266283,8 +264703,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OzntafuD#75",
@@ -266416,8 +264835,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WQ7O0CUX#70",
@@ -266534,8 +264952,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QGjAjjMZ#56",
@@ -266739,8 +265156,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mgl4uBmI#91",
@@ -266985,8 +265401,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3NxVlcOD#84",
@@ -267119,9 +265534,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4uJxj3o8#59",
@@ -267226,8 +265639,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/icj1xh9f#50",
@@ -267326,8 +265738,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6i15KUD1#29",
@@ -267401,8 +265812,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G1XY6N4D#59",
@@ -267615,8 +266025,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jagHabwn#45",
@@ -267802,8 +266211,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uJRnkdqn#60",
@@ -267921,8 +266329,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FXlspf3a#52",
@@ -268025,8 +266432,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/z6Z3FUvt#96",
@@ -268422,8 +266828,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rwnwxf8x#59",
@@ -268531,8 +266936,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1AOc9vcb#63",
@@ -268643,8 +267047,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZRmeNYrA#110",
@@ -268802,8 +267205,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2K6CzrgN#63",
@@ -269058,8 +267460,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Tk7UuMzx#76",
@@ -269208,8 +267609,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bVbW8K1U#45",
@@ -269382,9 +267782,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "promotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5nrC3PAf#109",
@@ -269622,8 +268020,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NKQzx37h#87",
@@ -269764,8 +268161,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zLnP0pes#56",
@@ -269869,8 +268265,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ooLpf7Hq#101",
@@ -270047,8 +268442,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7tN87yHZ#43",
@@ -270228,8 +268622,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LNEQTF3o#71",
@@ -270349,8 +268742,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VjEDwSm6#59",
@@ -270474,8 +268866,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bUCsDVNN#69",
@@ -270669,8 +269060,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/COZnSbNo#48",
@@ -270767,8 +269157,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iYoBzrBv#60",
@@ -271083,8 +269472,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5ze9F56O#120",
@@ -271267,8 +269655,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/esfhwjWI#69",
@@ -271552,8 +269939,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W81LrStP#66",
@@ -271678,8 +270064,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/J2Uf10Rs#58",
@@ -271795,8 +270180,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YDbRMKJi#47",
@@ -271890,8 +270274,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qvjHO5oY#92",
@@ -272029,8 +270412,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FmPVyFxi#49",
@@ -272253,8 +270635,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "queen rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qttDA4Ay#110",
@@ -272538,8 +270919,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U50lKyBc#89",
@@ -272675,8 +271055,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "endgame",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WdStAmG0#100",
@@ -273225,8 +271604,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F6a5xFkW#51",
@@ -273333,8 +271711,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ouaJvUyl#54",
@@ -273436,8 +271813,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BAxJLlAh#11",
@@ -273612,8 +271988,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RgAwSPOa#46",
@@ -273709,8 +272084,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bAavgAdb#76",
@@ -273837,8 +272211,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6B7IEGN0#56",
@@ -274060,8 +272433,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3fzJWB9L#30",
@@ -274214,8 +272586,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bwm9zDoG#62",
@@ -274336,8 +272707,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tHqgaSdv#106",
@@ -274497,8 +272867,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G9gXEeGq#51",
@@ -274601,8 +272970,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "middlegame",
       "sacrifice",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kUuNjcm8#52",
@@ -274722,8 +273090,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dh1trmvB#64",
@@ -274847,8 +273214,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2lUB24Op#76",
@@ -275139,8 +273505,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/S12dExnP#92",
@@ -275307,8 +273672,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SvsuQWzS#25",
@@ -275568,8 +273932,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SPXPuuI0#113",
@@ -275744,8 +274107,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/k8X7FhhA#62",
@@ -275853,8 +274215,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/E5k2uFB3#72",
@@ -275973,8 +274334,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IEplzeEj#47",
@@ -276087,8 +274447,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "pin",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6usoB40B#97",
@@ -276232,8 +274591,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "castling",
       "defensive move",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5MIapBia#25",
@@ -276584,8 +274942,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y2HJWy3E#41",
@@ -276685,8 +275042,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Jy7ftgUH#93",
@@ -276843,8 +275199,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3n8EUwJ7#98",
@@ -276992,8 +275347,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/41RGbb4B#70",
@@ -277116,8 +275470,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PguJBQ4u#55",
@@ -277491,8 +275844,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tJH1NvGW#49",
@@ -277593,9 +275945,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/z2vq1tDV#42",
@@ -277696,8 +276046,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oJM4Fkpk#42",
@@ -277855,8 +276204,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/COI4edjW#49",
@@ -277951,8 +276299,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SDbLieQ4#79",
@@ -278079,8 +276426,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opera mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IxxeLN3m#59",
@@ -278187,8 +276533,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/em9sRiXb#56",
@@ -278390,8 +276735,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PIPrapsP#36",
@@ -278474,8 +276818,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "knight endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/inhLEUY9#103",
@@ -278758,8 +277101,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BJCi0biv#54",
@@ -278860,8 +277202,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "very long",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/saPUnnKS#46",
@@ -279078,8 +277419,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/r5PISbOe#73",
@@ -279337,8 +277677,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f2vTizYC#60",
@@ -279448,8 +277787,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RVaYPyC5#61",
@@ -279569,8 +277907,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JznYgAK4#45",
@@ -279665,8 +278002,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "super gm",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sRIU2OqX#101",
@@ -279839,8 +278175,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HPvqlpnQ#60",
@@ -279957,8 +278292,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BCF5ZmPI#89",
@@ -280096,8 +278430,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "opera mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U35UhaWc#72",
@@ -280219,8 +278552,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "opera mate",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oMbb1Vrv#65",
@@ -280334,8 +278666,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Hq99t838#50",
@@ -280935,8 +279266,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "interference",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QGEdf6uD#58",
@@ -281173,8 +279503,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KQsniG0q#36",
@@ -281478,8 +279807,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bkg4Cog7#115",
@@ -281643,8 +279971,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N5zKdCWf#51",
@@ -281937,8 +280264,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FU6m18WC#79",
@@ -282072,8 +280398,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mHNyz5lb#101",
@@ -282231,8 +280556,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EMGtit0O#55",
@@ -282333,8 +280657,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tezPtxWj#56",
@@ -282440,9 +280763,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opening",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3nwzd1eg#26",
@@ -282518,8 +280839,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XKQ4YE2h#59",
@@ -282735,8 +281055,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1IGjrA67#83",
@@ -282864,8 +281183,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qlr0UfCK#91",
@@ -283013,8 +281331,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jP3lmCYr#65",
@@ -283224,8 +281541,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PCYqML7r#81",
@@ -283371,8 +281687,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t1WDTgra#55",
@@ -283477,8 +281792,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QSR6biLh#43",
@@ -283568,8 +281882,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YWu4fKrE#59",
@@ -283675,8 +281988,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "rook endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3PJce4qV#67",
@@ -283887,8 +282199,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uo6cO9XY#72",
@@ -284011,8 +282322,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "pin",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/12H1XFfk#48",
@@ -284124,8 +282434,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "castling",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WZ8gWIlM#21",
@@ -284201,8 +282510,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6GP4n09J#30",
@@ -284279,8 +282587,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vZvvsmkL#129",
@@ -284491,8 +282798,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7icQZR7j#48",
@@ -284782,8 +283088,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5KUe20eo#88",
@@ -285183,8 +283488,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JwiIR5zN#54",
@@ -285288,8 +283592,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "promotion",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KFn4UkNe#74",
@@ -285410,8 +283713,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cPviCzvJ#34",
@@ -285501,8 +283803,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0XFech05#78",
@@ -285627,8 +283928,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yVtex4Gy#47",
@@ -285725,8 +284025,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "interference",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oIZAuTSF#95",
@@ -285869,8 +284168,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mjPErnq7#63",
@@ -286008,8 +284306,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AXWJqHhm#54",
@@ -286222,8 +284519,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/d4rkBAR8#45",
@@ -286317,8 +284613,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ow9d3wzG#84",
@@ -286462,8 +284757,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QQwUNjln#58",
@@ -286572,8 +284866,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/R2DHTeFF#53",
@@ -286859,8 +285152,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VKQmH4G2#68",
@@ -286992,8 +285284,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "middlegame",
       "short",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CFIYbYSE#46",
@@ -287096,8 +285387,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/emV8WN3G#126",
@@ -287269,8 +285559,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eLraYgWq#78",
@@ -287413,9 +285702,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "x-ray attack",
-      "promotion",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ab3oOHI6#83",
@@ -287731,8 +286018,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "sacrifice",
-      "short",
-      "discovered check"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kOT8ciOl#47",
@@ -287825,8 +286111,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j8PIhwsJ#65",
@@ -288098,8 +286383,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GdKaAGuC#64",
@@ -288349,8 +286633,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jWJoVRkM#68",
@@ -288485,8 +286768,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pillsbury's mate",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CNkAnsbc#46",
@@ -288585,8 +286867,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "pawn endgame",
       "promotion",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/I6tk5Yua#93",
@@ -288752,8 +287033,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "sacrifice",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SE8CRs9K#61",
@@ -288960,8 +287240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1s806pYg#44",
@@ -289050,8 +287329,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oITL7mbM#84",
@@ -289182,8 +287460,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xo9KRNFI#91",
@@ -289320,8 +287597,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9efykkXT#64",
@@ -289444,8 +287720,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eL3xcare#53",
@@ -289546,8 +287821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/g39UWHGv#50",
@@ -289644,8 +287918,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i3sEPYU2#123",
@@ -289837,8 +288110,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/joZ10VE8#98",
@@ -289983,8 +288255,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "opera mate",
-      "quiet move"
+      "opera mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FMtVLEyE#39",
@@ -290082,8 +288353,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pUQZYp84#56",
@@ -290189,8 +288459,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j7Qltegp#72",
@@ -290310,8 +288579,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nnb678JK#64",
@@ -290421,8 +288689,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xy0kPONy#47",
@@ -290533,8 +288800,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 1",
       "middlegame",
-      "one move",
-      "discovered check"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3lhBN20m#32",
@@ -290612,8 +288878,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W1tCL0yZ#76",
@@ -290736,8 +289001,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YbHwl3t2#57",
@@ -290842,8 +289106,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yaKzIKNd#45",
@@ -291264,8 +289527,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YH2kKdpD#62",
@@ -291469,8 +289731,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/egmz1cIu#29",
@@ -291554,8 +289815,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opera mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/icBt8QlP#64",
@@ -291666,8 +289926,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UzXHPbcd#83",
@@ -291815,8 +290074,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B3FNmqqi#91",
@@ -291978,8 +290236,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7XlQ7cVu#115",
@@ -292140,8 +290397,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aZGTHjuB#56",
@@ -292244,8 +290500,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CGO93qLj#88",
@@ -292400,8 +290655,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/obHwcoks#82",
@@ -292530,8 +290784,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pxaysSP7#100",
@@ -292757,8 +291010,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LIIzCh5z#93",
@@ -293055,8 +291307,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2ng7ajum#76",
@@ -293179,8 +291430,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ac7zHzNs#83",
@@ -293310,8 +291560,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2EaOfSWa#103",
@@ -293562,8 +291811,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/31eom8TQ#110",
@@ -293914,8 +292162,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "exposed king",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2GWz1mOa#77",
@@ -294040,8 +292287,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fuT5OiH0#74",
@@ -294173,8 +292419,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oNOviPvR#79",
@@ -294395,8 +292640,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nw7g2VgY#103",
@@ -294625,8 +292869,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MDuuo6Bl#27",
@@ -294702,8 +292945,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Fsjjwu9N#117",
@@ -294887,8 +293129,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gPwcUlbP#70",
@@ -295186,8 +293427,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hfhylh6i#53",
@@ -295285,8 +293525,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zq1Yf0v7#85",
@@ -295418,8 +293657,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F24Tj7uM#58",
@@ -295778,8 +294016,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VqS7XYQb#47",
@@ -295884,8 +294121,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G6k46tmg#134",
@@ -296064,8 +294300,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vqmnB4lU#26",
@@ -296241,8 +294476,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/V9Hp6HwH#43",
@@ -296334,8 +294568,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gjVuLvDe#33",
@@ -296416,9 +294649,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pAXZ0qg8#29",
@@ -296570,8 +294801,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fZRhYbgv#88",
@@ -296816,8 +295046,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZoP6lHBF#65",
@@ -296931,8 +295160,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KJ83jRcB#58",
@@ -297062,8 +295290,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "promotion",
       "rook endgame",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/v0rdGg2V#87",
@@ -297203,9 +295430,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "middlegame",
       "skewer",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jIf0bS2F#41",
@@ -297297,8 +295522,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "checkmate",
       "mate in 5",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/b1OZ0G1t#97",
@@ -297449,8 +295673,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZHmFRvl2#57",
@@ -297555,8 +295778,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "interference",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3Tt4XW6U#50",
@@ -297787,8 +296009,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1Um2SCoZ#52",
@@ -297988,8 +296209,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ljcpIgXA#84",
@@ -298120,8 +296340,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "rook endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Tl739VoW#132",
@@ -298322,8 +296541,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8KAI29GL#68",
@@ -298440,8 +296658,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uG3lzuQY#55",
@@ -298553,8 +296770,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wlF05efc#30",
@@ -298750,8 +296966,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SJwm3FeO#70",
@@ -298872,8 +297087,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0MwgUUgm#42",
@@ -299085,8 +297299,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3QncKEdC#85",
@@ -299222,8 +297435,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eD9W4ka3#43",
@@ -299402,8 +297614,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ELetSY1n#73",
@@ -299633,8 +297844,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "interference",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DbsUtfGa#70",
@@ -299781,8 +297991,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "promotion",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FJiTMz6f#93",
@@ -299933,8 +298142,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SWfAQBnY#65",
@@ -300055,8 +298263,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ohZl76cZ#111",
@@ -300226,9 +298433,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "sacrifice",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lIDOGbSw#62",
@@ -300342,8 +298547,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/okIx6J6L#105",
@@ -300502,8 +298706,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "long",
       "middlegame",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j7dazA92#56",
@@ -300626,10 +298829,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "hanging piece",
       "long",
-      "opening",
-      "promotion",
-      "discovered check",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qp6dZgwg#26",
@@ -300896,8 +299096,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "interference",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WOLaNf54#57",
@@ -301002,8 +299201,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "interference",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ytIzcmc5#44",
@@ -301097,9 +299295,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lg3NB2Vm#34",
@@ -301181,8 +299377,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/K7legzc2#112",
@@ -301368,8 +299563,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iaBv5QmX#74",
@@ -301491,8 +299685,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "interference",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UOF1osSC#63",
@@ -301602,8 +299795,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AZnHXToD#67",
@@ -301732,8 +299924,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/foQybhRH#72",
@@ -301863,8 +300054,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KDveJIC5#68",
@@ -301979,9 +300169,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "capturing defender",
       "endgame",
       "hanging piece",
-      "short",
-      "promotion",
-      "underpromotion"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uuzwtiiB#75",
@@ -302248,8 +300436,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EhRXgMVe#37",
@@ -302352,8 +300539,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t8z9gkSW#95",
@@ -302495,8 +300681,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/izoBR3iM#51",
@@ -302808,8 +300993,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8UocugsL#31",
@@ -302889,8 +301073,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EjXpAwSq#83",
@@ -303020,8 +301203,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SVLs60rF#47",
@@ -303118,8 +301300,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "queenside attack",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4lPI4xYQ#60",
@@ -303255,8 +301436,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XMtnXvEE#59",
@@ -303362,8 +301542,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GTEEpwEV#61",
@@ -303490,8 +301669,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lcLgB9OT#67",
@@ -303605,8 +301783,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DG01wQFd#58",
@@ -303848,8 +302025,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uY6i5lbJ#77",
@@ -304091,8 +302267,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2DBnY96L#32",
@@ -304176,8 +302351,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uBoFFiTa#101",
@@ -304336,8 +302510,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wbaR5P7z#97",
@@ -304493,8 +302666,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/d5cJcHFq#86",
@@ -304812,8 +302984,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nRRkkQbf#33",
@@ -304891,8 +303062,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BM8bz3ED#48",
@@ -304991,8 +303161,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "queenside attack",
       "sacrifice",
       "smothered mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0OtgMxQf#33",
@@ -305077,8 +303246,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Yidw2WFN#34",
@@ -305161,8 +303329,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P78psX4l#84",
@@ -305293,8 +303460,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "castling",
       "defensive move",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IR0KCupP#28",
@@ -305371,8 +303537,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5tFrWyUF#51",
@@ -305483,8 +303648,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "opening",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ozcHsqev#23",
@@ -305555,8 +303719,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0g3jRrvO#32",
@@ -305659,8 +303822,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PRbGrOqJ#84",
@@ -305897,8 +304059,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/r1cnn4wb#87",
@@ -306194,8 +304355,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wD4iAAqL#135",
@@ -306386,8 +304546,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "middlegame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eTt1pTwe#54",
@@ -306506,8 +304665,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "skewer",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PA6JprD3#45",
@@ -306629,8 +304787,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/A9yCsLKl#31",
@@ -306924,8 +305081,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IlaQMGF0#54",
@@ -307027,8 +305183,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q8v7Rphl#28",
@@ -307108,8 +305263,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iZPdXXWZ#38",
@@ -307197,8 +305351,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nbfy869Z#63",
@@ -307310,8 +305463,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gif1CdNI#81",
@@ -307447,8 +305599,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fXZ2qwoc#43",
@@ -307538,9 +305689,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/grUkVhqm#76",
@@ -307679,8 +305828,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IfPfZZnF#63",
@@ -307902,8 +306050,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cOh7M4mw#94",
@@ -308292,8 +306439,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eXHDdcWi#128",
@@ -308548,8 +306694,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0kcnRRDL#43",
@@ -308638,8 +306783,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pXU3LTu3#30",
@@ -308715,8 +306859,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LyErivlE#79",
@@ -308959,8 +307102,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uPosvqZg#83",
@@ -309091,8 +307233,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xrTHxDaY#109",
@@ -309260,8 +307401,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vkrszltH#56",
@@ -309460,8 +307600,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tEsyjr9T#51",
@@ -309562,8 +307701,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/izlRUWs6#79",
@@ -309709,8 +307847,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GyMBblFV#57",
@@ -309831,8 +307968,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HTrecEMD#103",
@@ -310173,8 +308309,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WIJ271ZM#54",
@@ -310276,8 +308411,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OC6CmHu2#49",
@@ -310386,8 +308520,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mcmgzVBZ#89",
@@ -310629,8 +308762,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kATtYxue#87",
@@ -310860,8 +308992,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sphRQD7i#32",
@@ -310939,8 +309070,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/z4gb6rVS#77",
@@ -311064,8 +309194,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f2JVftah#66",
@@ -311179,8 +309308,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PvsZ5IAu#73",
@@ -311299,8 +309427,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/v9WzHvI8#50",
@@ -311397,8 +309524,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bRalY1Rd#84",
@@ -311528,9 +309654,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "double check",
       "endgame",
-      "long",
-      "discovered check",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/35s0YvF3#54",
@@ -311632,8 +309756,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "interference",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FPF4D5wq#67",
@@ -311745,8 +309868,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IKiAqfrI#41",
@@ -311836,8 +309958,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "castling",
       "long",
       "middlegame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/E0TECDqy#18",
@@ -311903,8 +310024,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vc2HpFbV#43",
@@ -312013,8 +310133,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4sscTcLE#39",
@@ -312106,8 +310225,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QwwgT2GL#76",
@@ -312228,8 +310346,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "one move",
-      "quiet move"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VhjhUTHc#72",
@@ -312459,8 +310576,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vgBU97Ub#106",
@@ -312632,8 +310748,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/saZ2FTzv#75",
@@ -312755,8 +310870,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qAiEVhvV#95",
@@ -312908,8 +311022,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "pin",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/T605ctmE#81",
@@ -313042,8 +311155,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "sacrifice",
-      "short",
-      "discovered check"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G6iE2Sej#45",
@@ -313364,9 +311476,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "quiet move",
-      "very long",
-      "promotion",
-      "underpromotion"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8SAwap9A#93",
@@ -313747,8 +311857,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uNpxRlU6#57",
@@ -313854,8 +311963,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "intermezzo",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GdIww7tP#84",
@@ -313993,8 +312101,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W1fn3C8G#118",
@@ -314176,8 +312283,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "master",
-      "quiet move"
+      "master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fLz3aOK1#81",
@@ -314317,8 +312423,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IG0ZA0pU#60",
@@ -314427,8 +312532,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L0fTo4fD#94",
@@ -314597,8 +312701,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/S3AnaKuC#84",
@@ -314734,8 +312837,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f5cmYKC9#55",
@@ -314837,8 +312939,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RfojsTcu#22",
@@ -314910,8 +313011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UIrXksmm#56",
@@ -315017,8 +313117,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/prKTGD9m#104",
@@ -315178,8 +313277,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "queenside attack",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iDmR2U22#69",
@@ -315361,8 +313459,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iioSVr4w#64",
@@ -315472,8 +313569,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/n7ZWMq6Y#78",
@@ -315611,8 +313707,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5himFKIV#55",
@@ -315813,8 +313908,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RfRl0c13#67",
@@ -316016,8 +314110,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UNZops3F#83",
@@ -316170,8 +314263,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6dF8bzAO#92",
@@ -316311,8 +314403,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2J1DlNIc#49",
@@ -316592,8 +314683,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "pin",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/h6DPTkP6#69",
@@ -316731,8 +314821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y2pYTCt4#72",
@@ -316853,8 +314942,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VLKrZ0Wy#71",
@@ -316978,8 +315066,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "pawn endgame",
       "short",
       "super gm",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MpDSkJbw#115",
@@ -317140,8 +315227,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0VmdUwm3#115",
@@ -317373,8 +315459,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/keiH1EIk#36",
@@ -317535,8 +315620,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UamtL8qc#111",
@@ -317704,8 +315788,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/w1SOuOT0#44",
@@ -317797,8 +315880,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qabxzlLO#81",
@@ -317935,8 +316017,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Gm7oVLig#56",
@@ -318049,8 +316130,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KukBv1n0#43",
@@ -318142,8 +316222,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "master",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PunGgMpC#86",
@@ -318310,8 +316389,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TVWSw8Xg#61",
@@ -318532,8 +316610,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qWOOuKAy#49",
@@ -318782,8 +316859,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9CR8VKqo#106",
@@ -318956,8 +317032,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VPgAGaZb#38",
@@ -319042,8 +317117,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wdst3w2Y#61",
@@ -319150,8 +317224,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "master",
-      "quiet move"
+      "master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xVSyzHNe#43",
@@ -319387,8 +317460,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "middlegame",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FAaf251w#62",
@@ -319603,8 +317675,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FDpHUaNw#45",
@@ -319700,8 +317771,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CnH5yjfG#147",
@@ -319923,8 +317993,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RmJ2p1oA#86",
@@ -320089,8 +318158,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RH69TzBf#62",
@@ -320206,8 +318274,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QLuCVfw3#23",
@@ -320284,8 +318351,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o6LAGTC6#51",
@@ -320390,8 +318456,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/39VkmFmD#100",
@@ -320654,8 +318719,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1K2c3FjS#40",
@@ -320746,8 +318810,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mrA5ttU7#64",
@@ -320865,9 +318928,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "short",
-      "x-ray attack",
-      "promotion",
-      "underpromotion"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6iW6v0gi#73",
@@ -321003,8 +319064,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/D4Zbttie#110",
@@ -321193,8 +319253,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EKfhyeVo#52",
@@ -321296,8 +319355,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "interference",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bQHIWWsh#52",
@@ -321401,8 +319459,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "opera mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dW6THyiN#67",
@@ -321521,9 +319578,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U0VK0KP0#42",
@@ -321850,8 +319905,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vjczkaiK#45",
@@ -321949,8 +320003,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ogR1jcrO#48",
@@ -322065,8 +320118,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/my1juSiG#48",
@@ -322159,8 +320211,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DVZuTKr9#58",
@@ -322263,8 +320314,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eyvmaGJJ#53",
@@ -322365,8 +320415,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "kingside attack",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RF8B8afT#61",
@@ -322499,8 +320548,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "kingside attack",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/903dt7M5#46",
@@ -322595,8 +320643,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/feq3Rt4k#87",
@@ -322731,8 +320778,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ituvak8J#54",
@@ -322848,8 +320894,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eqTK1J77#97",
@@ -323004,8 +321049,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zZClT6py#104",
@@ -323157,8 +321201,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7wxFEDMP#43",
@@ -323360,8 +321403,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cle0aiyu#60",
@@ -323472,8 +321514,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oWe9pVto#83",
@@ -323755,8 +321796,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/E5SByclM#98",
@@ -324042,8 +322082,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qOXFlDnY#38",
@@ -324136,8 +322175,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uy2vYk70#49",
@@ -324237,8 +322275,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9BNOOMFq#90",
@@ -324377,8 +322414,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2Hw4LRxl#39",
@@ -324569,8 +322605,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "queen endgame",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UhuMUsez#116",
@@ -324740,8 +322775,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Aue5dcib#87",
@@ -324885,8 +322919,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/L2X3xhSv#74",
@@ -325008,8 +323041,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IEQCz2tC#104",
@@ -325160,8 +323192,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "master",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SgUY9S0K#27",
@@ -325233,8 +323264,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KARoM90b#29",
@@ -325417,8 +323447,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/T6esQmdN#89",
@@ -325558,8 +323587,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RTJBAxHn#67",
@@ -325834,8 +323862,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xFZ4Brcd#99",
@@ -326010,8 +324037,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "crushing",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P15MhMlH#55",
@@ -326120,8 +324146,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yTOb9auR#52",
@@ -326223,8 +324248,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LzcACoNO#55",
@@ -326472,9 +324496,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "long",
-      "queenside attack",
-      "discovered check",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cyi90Cjr#40",
@@ -326562,8 +324584,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Aw6ZLJru#39",
@@ -326760,8 +324781,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JIquAZeO#32",
@@ -326842,8 +324862,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "hanging piece",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WKWssjoa#62",
@@ -326957,8 +324976,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Tt3zdmEA#42",
@@ -327062,8 +325080,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "very long",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7XLoMQ9S#71",
@@ -327184,8 +325201,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xRqVNcuK#104",
@@ -327338,8 +325354,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hR8wkR0W#69",
@@ -327461,8 +325476,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "sacrifice",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NnMXHMnK#97",
@@ -327629,8 +325643,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VCYWyoMS#42",
@@ -327738,8 +325751,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "interference",
       "long",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RJ1Ww7lm#67",
@@ -328023,8 +326035,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nEe51btr#79",
@@ -328154,8 +326165,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PkJPREkZ#44",
@@ -328248,8 +326258,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "interference",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WhKGRDip#63",
@@ -328482,8 +326491,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QQjsLUU4#156",
@@ -328700,8 +326708,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ohtadfp1#29",
@@ -328775,8 +326782,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/u5eN6ox3#53",
@@ -328885,8 +326891,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Fies4eIV#116",
@@ -329151,8 +327156,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OK3O2b5z#49",
@@ -329249,8 +327253,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sZBElWSI#55",
@@ -329353,8 +327356,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XN1WVyTS#77",
@@ -329491,10 +327493,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "rook endgame",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AJ0erNDp#101",
@@ -329760,8 +327759,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NhkWwVKL#55",
@@ -329863,8 +327861,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IwdwRSwe#24",
@@ -329936,8 +327933,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "deflection",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jkNGACKN#46",
@@ -330134,8 +328130,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zZMPur8Q#79",
@@ -330259,8 +328254,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Nn3zMfw3#15",
@@ -330324,8 +328318,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MBgYFlGc#82",
@@ -330463,8 +328456,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2T2GGN97#56",
@@ -330575,8 +328567,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/onkQnCaI#81",
@@ -331042,8 +329033,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "promotion",
       "rook endgame",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jxCDr21H#76",
@@ -331181,8 +329171,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "skewer",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0Q6IUvrd#77",
@@ -331337,8 +329326,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PHxL8Bx1#43",
@@ -331429,9 +329417,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "exposed king",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QwubEUNv#29",
@@ -331837,8 +329823,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "castling",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eiNRDczX#25",
@@ -331910,8 +329895,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ahYLm6oH#38",
@@ -331997,8 +329981,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hFxnoTOe#37",
@@ -332106,8 +330089,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dI9X1IYj#114",
@@ -332362,8 +330344,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TWrl2csW#52",
@@ -332548,8 +330529,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rv0WPRhf#42",
@@ -332648,9 +330628,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "promotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bUFfg588#71",
@@ -332775,8 +330753,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4dynrmVw#76",
@@ -332903,8 +330880,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ButtLEQC#48",
@@ -333002,8 +330978,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/T1M1GbLX#100",
@@ -333169,8 +331144,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zStpUHBL#88",
@@ -333307,8 +331281,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NBADQOCH#37",
@@ -333671,8 +331644,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "intermezzo",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kA307iow#88",
@@ -333908,8 +331880,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zOcmqMcr#40",
@@ -333995,8 +331966,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/baaeBGHG#69",
@@ -334129,8 +332099,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2HsalYpA#120",
@@ -334295,8 +332264,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6JwcCMqS#40",
@@ -334383,8 +332351,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1lGd45P5#62",
@@ -334491,8 +332458,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hZuEuLCb#31",
@@ -334571,8 +332537,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PHpO7FSL#63",
@@ -334684,8 +332649,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yM87UL1G#73",
@@ -334933,8 +332897,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "super gm",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zgjEKxYx#94",
@@ -335093,8 +333056,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0bFFZq3l#105",
@@ -335260,8 +333222,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f5m8rn1J#80",
@@ -335400,8 +333361,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wTlcPwiD#106",
@@ -335681,8 +333641,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ibLMUFCM#111",
@@ -335841,8 +333800,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xWyZzp1A#76",
@@ -336072,8 +334030,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p27dPeYy#16",
@@ -336157,8 +334114,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EaUQkWHF#90",
@@ -336301,8 +334257,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N6YHVTWb#39",
@@ -336392,8 +334347,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qKDBQILF#34",
@@ -336478,9 +334432,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/geL4kvfk#56",
@@ -336697,8 +334649,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "middlegame",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9ClGloxA#56",
@@ -336828,8 +334779,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mhMgZXjN#19",
@@ -337013,8 +334963,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RIzxw4bH#79",
@@ -337533,8 +335482,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VJHrNde1#61",
@@ -337762,8 +335710,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BvnGUUio#41",
@@ -337862,8 +335809,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0b2rfRQR#97",
@@ -338008,8 +335954,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/78pmtdMR#43",
@@ -338116,8 +336061,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qKjRs07I#45",
@@ -338227,8 +336171,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/woq95RLa#110",
@@ -338391,8 +336334,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0hLk5KsR#46",
@@ -338601,9 +336543,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5aKWJ76e#51",
@@ -338712,8 +336652,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y7J9Qmvg#64",
@@ -338851,8 +336790,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "collinear move",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FFJK9gUs#50",
@@ -338981,8 +336919,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Gl8rDS32#68",
@@ -339122,8 +337059,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3tXY6hT0#58",
@@ -339255,8 +337191,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KxiSpW8y#65",
@@ -339370,8 +337305,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qr0splTE#127",
@@ -339642,8 +337576,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sSV7pacL#101",
@@ -339790,8 +337723,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hrrQB0bu#50",
@@ -339889,8 +337821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "collinear move",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JhB8Hku3#67",
@@ -340031,8 +337962,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "capturing defender",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YOjzAajA#74",
@@ -340156,8 +338086,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LS139inx#102",
@@ -340312,8 +338241,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KLYq5Ara#80",
@@ -340440,8 +338368,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bNFduM3L#58",
@@ -340547,8 +338474,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0wXMl0ed#62",
@@ -340770,8 +338696,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i4cRKBqf#51",
@@ -340877,8 +338802,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kBzSTBFE#129",
@@ -341179,8 +339103,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xFCZC6py#55",
@@ -341283,8 +339206,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3Wh5RcHL#78",
@@ -341417,8 +339339,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f1qm7vXL#35",
@@ -341500,8 +339421,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3vou9oTT#66",
@@ -341617,8 +339537,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zlSs7M5j#132",
@@ -341799,8 +339718,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ihrVgtLq#47",
@@ -341896,8 +339814,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "pillsbury's mate",
-      "quiet move"
+      "pillsbury's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4z2A1NjD#36",
@@ -341981,8 +339898,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mfcFnrn7#78",
@@ -342108,8 +340024,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tgfQEc9R#109",
@@ -342275,8 +340190,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "opera mate",
-      "quiet move"
+      "opera mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DzfJeKvT#83",
@@ -342542,8 +340456,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QkoXwRGc#59",
@@ -342657,8 +340570,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Qwoylc8U#46",
@@ -342767,8 +340679,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KazYJSUt#74",
@@ -342890,8 +340801,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VpG4woCt#82",
@@ -343331,8 +341241,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dDBvCQmA#131",
@@ -343522,8 +341431,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YIFKinYj#69",
@@ -343665,8 +341573,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y08XA80n#58",
@@ -343786,8 +341693,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yEFQyrM9#81",
@@ -343997,11 +341903,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "promotion",
-      "double check",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/l1jA2FD2#86",
@@ -344132,8 +342034,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W5hTeejN#29",
@@ -344227,8 +342128,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EqwpuIJ9#71",
@@ -344348,8 +342248,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rD2dO1Jx#39",
@@ -344437,8 +342336,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2tWGGaQn#64",
@@ -344657,8 +342555,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "very long",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pzyv6mq9#69",
@@ -344958,8 +342855,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wMs6k7ut#59",
@@ -345067,8 +342963,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "opening",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xsow1kNQ#39",
@@ -345167,8 +343062,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X7dcvcj2#57",
@@ -345274,8 +343168,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2TJxHFMS#75",
@@ -345403,8 +343296,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OWRICvxU#53",
@@ -345510,8 +343402,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6jIXNChH#135",
@@ -345693,8 +343584,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SK4cc8fE#41",
@@ -345785,8 +343675,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/X8EUuVDS#82",
@@ -345914,8 +343803,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Id6qRPjT#70",
@@ -346036,9 +343924,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "pawn endgame",
-      "promotion",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GwWApdWf#101",
@@ -346213,8 +344099,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0ylfEdRh#116",
@@ -346403,8 +344288,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yypqIUg7#73",
@@ -346528,8 +344412,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8Rz16XCN#71",
@@ -346673,8 +344556,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lFI38x3a#53",
@@ -346788,8 +344670,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/db76XbaF#84",
@@ -346930,8 +344811,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ipxdYCDo#45",
@@ -347025,8 +344905,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XYxfc0VO#65",
@@ -347239,8 +345118,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "queen endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LZYoHDEI#106",
@@ -347431,8 +345309,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RtVLP0Gz#97",
@@ -347592,8 +345469,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6IZohhqF#31",
@@ -347690,8 +345566,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P5A5e8iJ#53",
@@ -347926,8 +345801,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3KzXf7WN#57",
@@ -348034,8 +345908,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/poLrvqub#47",
@@ -348229,8 +346102,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vEH100VG#53",
@@ -348331,8 +346203,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZrByVdFA#63",
@@ -348448,8 +346319,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ciUyOn14#58",
@@ -348572,8 +346442,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0HKw2llR#92",
@@ -348722,8 +346591,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bXgtIZif#80",
@@ -348857,8 +346725,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "master vs master",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ItXgEch6#109",
@@ -349043,8 +346910,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MaObRgUp#43",
@@ -349239,8 +347105,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UkOpKiY0#99",
@@ -349412,8 +347277,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YaumOseQ#55",
@@ -349536,8 +347400,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "middlegame",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Hvg6tE6n#36",
@@ -349620,8 +347483,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mnhkupHz#68",
@@ -349736,8 +347598,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "interference",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tfxh4S7R#14",
@@ -349799,8 +347660,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cTCr2ShS#90",
@@ -349939,8 +347799,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CH1WZ3WO#92",
@@ -350106,8 +347965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5f5bjwwU#97",
@@ -350264,8 +348122,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IPsZxE3V#99",
@@ -350432,8 +348289,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/H59fFQT1#54",
@@ -350536,8 +348392,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U0ADGh20#89",
@@ -350672,8 +348527,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/d9GCkysi#85",
@@ -350914,8 +348768,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IfoyFYab#31",
@@ -350992,9 +348845,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "discovered attack",
       "endgame",
-      "long",
-      "discovered check",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Apm5QdYS#52",
@@ -351094,8 +348945,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/33yXwtmS#68",
@@ -351211,10 +349061,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ab4rbkca#99",
@@ -351482,8 +349329,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/poxpz3EY#81",
@@ -351697,8 +349543,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lo6TXK8N#86",
@@ -351832,9 +349677,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "kingside attack",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4IbhQ7Rc#51",
@@ -351955,8 +349798,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/acGemwV8#86",
@@ -352104,8 +349946,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JWeTC8t8#32",
@@ -352210,8 +350051,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eTLnICQx#89",
@@ -352372,8 +350212,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lIGSWTJN#71",
@@ -352495,8 +350334,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8BnDP6FC#84",
@@ -352645,8 +350483,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fkbbeE72#54",
@@ -352774,8 +350611,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "hanging piece",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MypSc3nH#102",
@@ -352927,8 +350763,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JE7GzBmI#88",
@@ -353071,8 +350906,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dn5ke4a3#49",
@@ -353169,8 +351003,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ikSx8rsh#27",
@@ -353245,8 +351078,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CnbwzDkz#55",
@@ -353364,8 +351196,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XEiUaZra#49",
@@ -353463,8 +351294,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OjNOB1U1#59",
@@ -353575,8 +351405,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WTtJyiuG#143",
@@ -353886,8 +351715,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eX50xtgG#54",
@@ -354241,8 +352069,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jLkMil8Z#68",
@@ -354360,8 +352187,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KX9Oqvog#68",
@@ -354487,8 +352313,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "intermezzo",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VlW37UFY#50",
@@ -354685,8 +352510,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "castling",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fCvigiWD#22",
@@ -354761,8 +352585,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0DGaOI06#36",
@@ -354995,9 +352818,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6CIziS5c#35",
@@ -355081,8 +352902,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/byN50UjS#33",
@@ -355174,8 +352994,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fXhoHAuX#37",
@@ -355267,8 +353086,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UcMlq4i3#110",
@@ -355550,8 +353368,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "interference",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8PMqCUvJ#45",
@@ -355646,9 +353463,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1yNdAAZi#80",
@@ -355796,8 +353611,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "short",
       "super gm",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gCLIvTmB#70",
@@ -355915,8 +353729,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vwpPXs0D#81",
@@ -356140,8 +353953,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6JSZEnr2#118",
@@ -356329,9 +354141,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opera mate",
-      "quiet move",
-      "promotion",
-      "underpromotion"
+      "quiet move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y6u995Kx#114",
@@ -356670,8 +354480,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SnPCZi0o#78",
@@ -356812,8 +354621,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "master",
       "master vs master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NFmMC32B#63",
@@ -356935,8 +354743,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uGCjfpae#33",
@@ -357018,8 +354825,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zacnxbi4#92",
@@ -357159,8 +354965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DA6eSEbP#74",
@@ -357281,8 +355086,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nnOXOO7u#44",
@@ -357372,8 +355176,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "deflection",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SHiEhItb#49",
@@ -357472,8 +355275,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sQ612Me1#96",
@@ -357738,8 +355540,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LJF4fFp5#104",
@@ -357892,8 +355693,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/y2cdZ1lO#86",
@@ -358199,8 +355999,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "attacking f2 f7",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/R6fQuGBx#43",
@@ -358293,8 +356092,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1jWGTS95#72",
@@ -358425,8 +356223,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eK7Afcqq#50",
@@ -358529,8 +356326,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "morphy's mate",
       "opening",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HNKqwrHS#27",
@@ -358748,8 +356544,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "hanging piece",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZbB4lZ83#55",
@@ -358852,8 +356647,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/05jVOQnr#91",
@@ -359142,8 +356936,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wYnKIfRE#30",
@@ -359220,8 +357013,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mBZmr50m#93",
@@ -359493,8 +357285,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MoN017nN#117",
@@ -359664,8 +357455,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/acPYQhYe#94",
@@ -359812,8 +357602,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zOTIG7Ok#57",
@@ -359919,8 +357708,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opera mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CsTHY6vo#71",
@@ -360040,8 +357828,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/REUXfq6X#75",
@@ -360178,8 +357965,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cBt2lttv#54",
@@ -360292,9 +358078,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yZBkFOTX#62",
@@ -360408,8 +358192,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "pin",
       "queenside attack",
       "sacrifice",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Df1AnOQ3#56",
@@ -360514,8 +358297,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EdP9LRNP#113",
@@ -360683,8 +358465,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uKQ6ogG4#59",
@@ -360790,8 +358571,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EiqhCMNs#50",
@@ -360886,8 +358666,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pMaTOCBP#63",
@@ -361098,8 +358877,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1SSQvACx#59",
@@ -361225,8 +359003,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Vw1misK9#79",
@@ -361505,8 +359282,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZZy6Ghek#53",
@@ -361614,8 +359390,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DkvB4kpc#95",
@@ -361775,9 +359550,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "long",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XkEfjQXI#85",
@@ -361922,8 +359695,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4wkqgeq5#44",
@@ -362390,8 +360162,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "exposed king",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gzLyXLgd#84",
@@ -362523,8 +360294,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jzioHJLZ#84",
@@ -362674,8 +360444,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "promotion",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YSP5HgjH#111",
@@ -362829,8 +360598,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "id": "EhaS3",
     "rating": 2031,
     "themes": [
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Zr0KaGHX#35",
@@ -362938,8 +360706,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3XrMPwVW#49",
@@ -363040,8 +360807,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JxVLeFf9#107",
@@ -363196,8 +360962,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GUvChHeY#118",
@@ -363362,8 +361127,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oS3GG9jG#68",
@@ -363478,8 +361242,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vadwCGcJ#100",
@@ -363643,8 +361406,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HW7GjwXf#73",
@@ -363847,8 +361609,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fMrEBXGW#21",
@@ -364081,8 +361842,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pin",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BG5l6jcD#58",
@@ -364190,10 +361950,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lmoPVPoz#117",
@@ -364392,8 +362149,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mD805QVV#63",
@@ -364515,9 +362271,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "fork",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QlvfVn8a#48",
@@ -364639,8 +362393,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p63ORsxS#71",
@@ -364779,8 +362532,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XHSVYKZN#55",
@@ -364890,8 +362642,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JyHFD170#67",
@@ -365217,8 +362968,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "fork",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/V5csbmw3#19",
@@ -365301,8 +363051,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cAKX4CI3#92",
@@ -365468,8 +363217,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xIsH38HW#81",
@@ -365597,8 +363345,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lFi0VnfM#60",
@@ -365704,8 +363451,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BfJ5CAI4#68",
@@ -365852,8 +363598,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MgMGY6qs#38",
@@ -365939,8 +363684,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/b5ECniZ4#90",
@@ -366077,8 +363821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZBy3ywM3#65",
@@ -366191,8 +363934,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jVPaVEAc#69",
@@ -366307,9 +364049,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "discovered attack",
       "endgame",
-      "long",
-      "discovered check",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fhuVM0nm#38",
@@ -366397,8 +364137,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qDHocJ9b#55",
@@ -366502,8 +364241,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DUiqvhiy#101",
@@ -366673,8 +364411,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NDSWDErG#76",
@@ -366799,8 +364536,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WNpzh8ee#72",
@@ -366928,8 +364664,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UUWqltxq#88",
@@ -367065,8 +364800,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Xe0nisNB#105",
@@ -367242,9 +364976,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7Y22KGMu#53",
@@ -367358,8 +365090,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Gqq5iU1W#60",
@@ -367490,8 +365221,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bNf9btOS#96",
@@ -367650,8 +365380,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Pu8WbH7o#35",
@@ -367744,8 +365473,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "sacrifice",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZCPxTw2f#66",
@@ -367879,8 +365607,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B19gYJ5g#88",
@@ -368129,8 +365856,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "promotion",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U9eUDuOc#70",
@@ -368251,9 +365977,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "knight endgame",
-      "short",
-      "promotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/V1kBPgjR#124",
@@ -368424,8 +366148,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZgTVTOAd#79",
@@ -368550,8 +366273,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x0Z0BUXZ#87",
@@ -368687,8 +366409,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/O4qwhhWJ#118",
@@ -368869,8 +366590,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "pillsbury's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P11ep0dr#78",
@@ -369100,8 +366820,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q8GC9FRa#57",
@@ -369209,8 +366928,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gAoLzCGt#57",
@@ -369330,9 +367048,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "opera mate",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BrB2aoEJ#85",
@@ -369589,8 +367305,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rGxAa7G8#63",
@@ -369766,8 +367481,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1VhXowcG#61",
@@ -369876,8 +367590,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "queen rook endgame",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CQFQUDH9#149",
@@ -370091,8 +367804,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "long",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uPGWMbsP#63",
@@ -370219,8 +367931,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hMWeQF9Z#94",
@@ -370371,8 +368082,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "queenside attack",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cnEnIVek#52",
@@ -370500,8 +368210,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a3beZLzq#64",
@@ -370642,8 +368351,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JTASKDwC#73",
@@ -370771,8 +368479,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/711Ytfom#83",
@@ -370901,8 +368608,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FJIW37WA#71",
@@ -371030,8 +368736,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qMza2ahj#65",
@@ -371153,9 +368858,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "long",
-      "discovered check",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xvJlQtoU#104",
@@ -371563,9 +369266,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2r6u2m5M#63",
@@ -371676,8 +369377,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OH9hPTWY#74",
@@ -371798,8 +369498,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RAeU7njZ#88",
@@ -371935,8 +369634,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/afO2SYIF#105",
@@ -372096,8 +369794,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "id": "lWctK",
     "rating": 2046,
     "themes": [
-      "endgame",
-      "quiet move"
+      "endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MyTlCfGw#74",
@@ -372255,8 +369952,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "long",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sclw4XC1#29",
@@ -372334,8 +370030,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OVtkBvCl#39",
@@ -372454,8 +370149,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "opera mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GIziNyoJ#45",
@@ -372782,8 +370476,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KqgDGkAP#29",
@@ -372861,8 +370554,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3GtGNvH9#111",
@@ -373030,8 +370722,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SEsEnYuD#89",
@@ -373199,8 +370890,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YjSItIdD#20",
@@ -373268,8 +370958,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SWX56FHv#107",
@@ -373440,8 +371129,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tXbFgXQw#150",
@@ -373649,8 +371337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HwRoetOz#37",
@@ -373735,9 +371422,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "endgame",
       "long",
-      "skewer",
-      "discovered check",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qYqA9x64#68",
@@ -373953,8 +371638,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/f9EsSuqr#66",
@@ -374067,8 +371751,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NjKODy7Z#68",
@@ -374189,8 +371872,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/96L8itBo#83",
@@ -374321,8 +372003,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pzFV2KRB#45",
@@ -374539,8 +372220,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9f0AxdZK#94",
@@ -374770,8 +372450,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vfhaghPd#108",
@@ -375109,8 +372788,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7vUZnTtv#78",
@@ -375239,8 +372917,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XkFmfwyC#110",
@@ -375397,8 +373074,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "very long",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aBpjqwYu#49",
@@ -375516,8 +373192,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7m8cJTF8#58",
@@ -375626,8 +373301,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ojkjrvef#46",
@@ -375727,8 +373401,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pillsbury's mate",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/w3i1Cj1W#55",
@@ -375953,8 +373626,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QOtowom9#21",
@@ -376022,8 +373694,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lu8V8jUj#45",
@@ -376134,8 +373805,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qJxNAaFl#81",
@@ -376271,8 +373941,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QztqzzIA#106",
@@ -376427,8 +374096,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "fork",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/y9BjmuXo#58",
@@ -376554,8 +374222,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8ighPjFp#88",
@@ -376690,8 +374357,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9o6iex08#105",
@@ -376843,8 +374509,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cqpLnUBX#66",
@@ -376959,8 +374624,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AUSpyIK4#51",
@@ -377061,8 +374725,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jyiSJrW0#61",
@@ -377172,8 +374835,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YUnxowjS#91",
@@ -377320,8 +374982,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tgUnjWmV#89",
@@ -377486,8 +375147,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "pin",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3Afx4d1O#64",
@@ -377876,9 +375536,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "double check",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Brnsh3Kv#56",
@@ -377993,8 +375651,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kbohnZ7u#45",
@@ -378559,8 +376216,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rZMuZ89E#67",
@@ -378683,8 +376339,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Lrb5MUOe#62",
@@ -378812,8 +376467,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vL7SxaWg#32",
@@ -378901,8 +376555,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SSsSMoaP#99",
@@ -379064,8 +376717,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tg7ydJo0#55",
@@ -379169,8 +376821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lbL2hNV0#49",
@@ -379277,8 +376928,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JN2y70S4#108",
@@ -379434,8 +377084,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qafBnk4g#29",
@@ -379512,8 +377161,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LbeS1aJE#70",
@@ -379628,8 +377276,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MVkyAw50#99",
@@ -379776,8 +377423,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Lp3pQdG5#61",
@@ -379887,8 +377533,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U3qpMlP6#68",
@@ -380017,8 +377662,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vM6dFfy7#50",
@@ -380115,8 +377759,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0Pz8ucrF#86",
@@ -380277,8 +377920,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attraction",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/16i2lKQU#45",
@@ -380382,8 +378024,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "pillsbury's mate",
-      "quiet move"
+      "pillsbury's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KwcXBBVl#63",
@@ -380502,8 +378143,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fWI5zhYN#41",
@@ -380591,8 +378231,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LYC9GFrV#69",
@@ -380707,8 +378346,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "clearance",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/owtenCOy#33",
@@ -380810,9 +378448,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "fork",
       "long",
-      "middlegame",
-      "castling",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aFTWHcmH#41",
@@ -381038,8 +378674,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Z9x0PGiB#48",
@@ -381135,8 +378770,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DElswIBp#72",
@@ -381257,8 +378891,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B4gJiQBf#81",
@@ -381399,8 +379032,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JofPpByW#67",
@@ -381628,8 +379260,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "capturing defender",
       "fork",
       "opening",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xD2049UU#35",
@@ -381717,8 +379348,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tshh78Wm#77",
@@ -381860,8 +379490,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qcnaTSAw#74",
@@ -382115,8 +379744,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/24UX6LeG#94",
@@ -382269,8 +379897,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HsCg5r08#68",
@@ -382387,8 +380014,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ISKWqow4#61",
@@ -382504,8 +380130,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yMw7KCvN#83",
@@ -382799,8 +380424,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xsXcRjuo#82",
@@ -382929,8 +380553,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Csov79Mp#83",
@@ -383072,8 +380695,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c3bdsjRJ#61",
@@ -383183,8 +380805,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YPN2iFik#72",
@@ -383308,8 +380929,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "morphy's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xijcNr22#64",
@@ -383425,8 +381045,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fAlj2Lqr#37",
@@ -383809,8 +381428,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "promotion",
       "rook endgame",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3wp7POAp#93",
@@ -383980,8 +381598,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "pillsbury's mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3WNWu6bP#78",
@@ -384200,8 +381817,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qGlJKInQ#39",
@@ -384395,8 +382011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HX8Q0Y6G#93",
@@ -384537,8 +382152,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hd9nwLOC#58",
@@ -384654,8 +382268,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hC4sUbrr#40",
@@ -385055,8 +382668,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "deflection",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fEGzM0yD#51",
@@ -385156,8 +382768,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VdJ8sp0U#44",
@@ -385261,8 +382872,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tU7rWc5P#106",
@@ -385526,8 +383136,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "castling",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7NNypv2P#21",
@@ -385688,8 +383297,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "intermezzo",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VcJrGBBe#42",
@@ -385931,8 +383539,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "pillsbury's mate",
-      "quiet move"
+      "pillsbury's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rliVQ1Lm#69",
@@ -386239,8 +383846,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/v8D0VJCF#62",
@@ -386378,8 +383984,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j3YyfKiz#88",
@@ -386662,8 +384267,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j6eI4Omd#29",
@@ -386741,8 +384345,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IOiEyuof#60",
@@ -386860,8 +384463,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oLvAndbk#80",
@@ -387003,8 +384605,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yRw2L4VP#87",
@@ -387157,8 +384758,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Egx4e3dO#96",
@@ -387300,8 +384900,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8rqN8K3a#61",
@@ -387413,8 +385012,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "long",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rpfAKPGs#68",
@@ -387556,8 +385154,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ilfFRQxO#49",
@@ -387761,8 +385358,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UQOB6xJF#88",
@@ -387899,8 +385495,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "queenside attack",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XjQie5Xe#48",
@@ -388019,8 +385614,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W4DXhD2P#47",
@@ -388144,8 +385738,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "fork",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lm5ZDTcZ#65",
@@ -388374,8 +385967,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "opening",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YsKczRrk#21",
@@ -388444,8 +386036,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kWk6n57I#86",
@@ -388576,8 +386167,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/G6csaV1z#66",
@@ -388811,8 +386401,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ffdLiO0F#96",
@@ -388957,10 +386546,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LPrX0zC5#116",
@@ -389137,8 +386723,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HHdsZpWH#63",
@@ -389250,9 +386835,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WcpeWTt2#53",
@@ -389356,8 +386939,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zSIiRZlW#69",
@@ -389475,8 +387057,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "deflection",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oMhSTVFv#60",
@@ -389753,8 +387334,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "queenside attack",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i5fUHPJP#61",
@@ -389869,8 +387449,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7nvVa4hg#58",
@@ -389991,8 +387570,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "castling",
       "fork",
       "opening",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gqDrMNzd#23",
@@ -390091,8 +387669,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UzKk16jl#38",
@@ -390176,8 +387753,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yh1EwWu0#89",
@@ -390329,8 +387905,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zjjqDwbt#110",
@@ -390487,8 +388062,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uwKmS0H2#85",
@@ -390651,8 +388225,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iz2t4961#49",
@@ -390769,8 +388342,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kV8W7ax0#33",
@@ -390855,8 +388427,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "pin",
       "sacrifice",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MhST5yJ8#67",
@@ -391106,8 +388677,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zuYBB7lJ#70",
@@ -391222,8 +388792,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fOsp2DUb#44",
@@ -391315,8 +388884,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "sacrifice",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oKNZQvbV#63",
@@ -391461,8 +389029,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1MukeWAf#50",
@@ -391567,8 +389134,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t3hRXugH#51",
@@ -391666,8 +389232,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4ZM2ogKD#61",
@@ -391792,8 +389357,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nSfTz2V9#81",
@@ -391921,8 +389485,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "id": "CSn5E",
     "rating": 2084,
     "themes": [
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/04rcToiE#59",
@@ -392047,8 +389610,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WevZ2g74#91",
@@ -392188,8 +389750,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "exposed king",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rEg51nkx#70",
@@ -392336,8 +389897,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Fwsl0TiS#51",
@@ -392435,8 +389995,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "kingside attack",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iT94kOPg#57",
@@ -392567,8 +390126,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "super gm",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fo23e8ui#69",
@@ -392702,8 +390260,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "pawn endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q2iu1Xf4#111",
@@ -392985,8 +390542,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/blbUNa8d#48",
@@ -393179,8 +390735,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/idgBg6OC#75",
@@ -393314,8 +390869,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "capturing defender",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EonSBkh3#76",
@@ -393468,8 +391022,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "knight endgame",
       "master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HwcKlABX#110",
@@ -393626,8 +391179,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Gm13f9DC#40",
@@ -393715,8 +391267,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4s5B3gLx#75",
@@ -393871,8 +391422,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2rOgV573#109",
@@ -394029,8 +391579,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "intermezzo",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p6xYlUMS#53",
@@ -394145,8 +391694,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jNSEA5in#59",
@@ -394252,8 +391800,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Mkhvpa6y#69",
@@ -394368,8 +391915,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zNnPgKJ4#73",
@@ -394696,8 +392242,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/K04FLqC6#56",
@@ -394936,8 +392481,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iuCJtcfT#45",
@@ -395094,8 +392638,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OJQI6Dbf#75",
@@ -395221,8 +392764,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yIrLUgf1#40",
@@ -395327,8 +392869,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fkSpnnnv#74",
@@ -395475,8 +393016,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OlluGSpi#75",
@@ -395596,8 +393136,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NwF41tFe#58",
@@ -395702,8 +393241,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zeIahifu#56",
@@ -395807,8 +393345,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XrTvkV3t#79",
@@ -395952,8 +393489,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "queenside attack",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3k09sgpl#61",
@@ -396082,8 +393618,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VJ1UWvPx#65",
@@ -396207,8 +393742,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FDjISIZJ#50",
@@ -396307,9 +393841,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "discovered attack",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PQw9g9zA#45",
@@ -396404,8 +393936,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4ZR8K7lF#110",
@@ -396560,8 +394091,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fYwhWgkV#43",
@@ -396659,8 +394189,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YrmpFSXg#47",
@@ -396755,8 +394284,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6TEd8AZY#83",
@@ -396886,8 +394414,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/65bo4a7G#71",
@@ -397013,8 +394540,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wl1899Bb#36",
@@ -397204,8 +394730,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "long",
       "middlegame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Whtlk7GB#42",
@@ -397317,8 +394842,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "swallowstail mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PBnJQtWK#50",
@@ -397419,8 +394943,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "queenside attack",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eNF0eTNE#26",
@@ -397510,8 +395033,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "morphy's mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CiUfraA0#80",
@@ -397641,8 +395163,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TjlnTxvm#68",
@@ -397764,8 +395285,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uV8hHGMg#67",
@@ -397886,8 +395406,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yo1YA6K9#67",
@@ -398080,8 +395599,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BYbYYQo5#83",
@@ -398316,8 +395834,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/P7gee59Q#88",
@@ -398462,8 +395979,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TlmPEMHj#30",
@@ -398552,8 +396068,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jOD72COL#44",
@@ -398655,8 +396170,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "queen rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Pm8VB5AO#123",
@@ -398853,8 +396367,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ii6jsKzq#55",
@@ -398977,8 +396490,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ru4jYSpJ#73",
@@ -399110,8 +396622,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OGtEZYv7#84",
@@ -399242,8 +396753,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Rie6Tyjm#64",
@@ -399366,8 +396876,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oCnO99iu#113",
@@ -399527,8 +397036,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "swallowstail mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NjCZkb52#69",
@@ -399649,8 +397157,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iqo4fMMo#126",
@@ -399834,8 +397341,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/adZrCh6E#60",
@@ -399958,8 +397464,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/E3bVjxR6#49",
@@ -400057,8 +397562,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ewjdEYdQ#48",
@@ -400169,8 +397673,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Nz10sA0P#79",
@@ -400318,8 +397821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sC4U1s9o#52",
@@ -400419,8 +397921,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FCOypMv7#53",
@@ -400552,8 +398053,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JzER83nh#35",
@@ -400634,8 +398134,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7zW6UPf0#37",
@@ -400741,8 +398240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/e6XdyT8y#52",
@@ -400844,8 +398342,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RMpTpax7#53",
@@ -400947,8 +398444,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nm0vHPfb#86",
@@ -401101,8 +398597,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/siKAeacp#51",
@@ -401200,8 +398695,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QDQ0VxeN#84",
@@ -401332,8 +398826,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jnmiLssi#45",
@@ -401520,8 +399013,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CkZIRZKM#88",
@@ -401657,8 +399149,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RQJef2O5#87",
@@ -401798,8 +399289,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "rook endgame",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ESAXJfCu#88",
@@ -401934,8 +399424,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AxOoowuO#88",
@@ -402220,8 +399709,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AjOZaGN8#99",
@@ -402367,8 +399855,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "master vs master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NJXYxktN#78",
@@ -402494,8 +399981,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XSDGtZCF#132",
@@ -402676,8 +400162,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "master",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0VZEMoT0#68",
@@ -402790,8 +400275,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0Zt9FFCe#59",
@@ -403010,8 +400494,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7ImDXDoX#53",
@@ -403110,9 +400593,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kkTK8CXr#56",
@@ -403215,8 +400696,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zP8vFBxs#68",
@@ -403350,8 +400830,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sEbtzZxR#88",
@@ -403485,8 +400964,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rbNmBVLr#78",
@@ -403613,8 +401091,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "opening",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cOTR1qKc#25",
@@ -403696,8 +401173,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uxiTRqXY#46",
@@ -403806,8 +401282,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iSftouE4#64",
@@ -403928,8 +401403,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oGi0yyD2#97",
@@ -404073,8 +401547,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yflpBen2#44",
@@ -404179,8 +401652,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ehUIkFbh#96",
@@ -404331,8 +401803,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5E5xBDus#84",
@@ -404563,8 +402034,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "epaulette mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/m4UgwC60#93",
@@ -404703,8 +402173,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "exposed king",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rYlaydoO#49",
@@ -404821,8 +402290,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W0RTp0RR#67",
@@ -404949,8 +402417,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6g54ZVz0#54",
@@ -405053,8 +402520,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Z1oBNV2W#70",
@@ -405171,8 +402637,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DWSSfihr#70",
@@ -405331,8 +402796,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kZc4YhiY#40",
@@ -405512,8 +402976,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "crushing",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4K7V3Rcd#54",
@@ -405641,8 +403104,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sXaEgGWo#44",
@@ -405752,8 +403214,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dLNt1xCI#51",
@@ -405856,8 +403317,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KDL126hA#42",
@@ -405948,8 +403408,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aj91W0lN#61",
@@ -406220,8 +403679,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yUVbqLn7#95",
@@ -406366,8 +403824,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q71wkO3C#136",
@@ -406550,8 +404007,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q6Q2zgs1#59",
@@ -406665,8 +404121,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SzIDQAcO#61",
@@ -406899,8 +404354,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/asHkrSU0#64",
@@ -407084,8 +404538,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/i8MusZs8#27",
@@ -407177,8 +404630,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "short",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j6zMEUwi#99",
@@ -407348,8 +404800,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QhZF5KCY#65",
@@ -407481,8 +404932,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c1FttQF6#71",
@@ -407731,8 +405181,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PRIv5gIH#107",
@@ -407901,8 +405350,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "fork",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YDGSZNVl#17",
@@ -407982,8 +405430,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZOpm1inC#117",
@@ -408180,8 +405627,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QMMkwjzV#82",
@@ -408312,8 +405758,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Cu7tQzyO#31",
@@ -408393,8 +405838,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vCoFru9A#64",
@@ -408537,8 +405981,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QhSDfFRI#60",
@@ -408663,8 +406106,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uy805qyW#37",
@@ -408762,8 +406204,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wdzKVWtx#34",
@@ -408860,8 +406301,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rwLxZ6AS#26",
@@ -408935,8 +406375,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UeYX3Mat#45",
@@ -409036,8 +406475,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9HiiBK2I#63",
@@ -409148,8 +406586,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/er4HJcB1#31",
@@ -409226,8 +406663,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kNd8PgyD#62",
@@ -409335,8 +406771,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "rating": 2128,
     "themes": [
       "endgame",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fPSwy1aF#125",
@@ -409510,8 +406945,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/B3ksYHpk#67",
@@ -409627,8 +407061,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "queenside attack",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sePeOeH8#64",
@@ -409743,9 +407176,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "hanging piece",
-      "short",
-      "promotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fq1klqZW#85",
@@ -409885,8 +407316,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1DcsArlD#50",
@@ -409995,8 +407425,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4BpkbFtP#109",
@@ -410157,8 +407586,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "fork",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5TLgrPnM#55",
@@ -410285,8 +407713,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "queenside attack",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Rhz8MHGd#66",
@@ -410520,8 +407947,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/v65mk2lt#133",
@@ -410714,8 +408140,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "kingside attack",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sOIroMLU#50",
@@ -410833,8 +408258,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "one move",
-      "quiet move"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ae7K985d#94",
@@ -410974,8 +408398,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q091jI6T#55",
@@ -411078,8 +408501,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oXoZw6mw#76",
@@ -411219,9 +408641,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "middlegame",
       "sacrifice",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WZHzblZB#52",
@@ -411344,8 +408764,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HxsBMQNm#61",
@@ -411454,8 +408873,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IbBjFb85#63",
@@ -411593,9 +409011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/w5IecNoF#36",
@@ -411682,8 +409098,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "very long",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PZ8gU2xt#65",
@@ -411915,8 +409330,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gNJ820Iw#40",
@@ -412087,8 +409501,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sZz155pF#77",
@@ -412217,8 +409630,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "kingside attack",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QNBMtfAP#59",
@@ -412336,8 +409748,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zg4ctSXQ#104",
@@ -412488,8 +409899,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SYwUeIu9#88",
@@ -412805,8 +410215,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "sacrifice",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ded4JY5W#42",
@@ -412907,8 +410316,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gF4myuFi#39",
@@ -412996,8 +410404,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4aXQjlRR#52",
@@ -413266,8 +410673,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "queen rook endgame",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/r3TK0Ixd#84",
@@ -413431,8 +410837,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F0xkrWQl#89",
@@ -413590,8 +410995,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attacking f2 f7",
       "exposed king",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sQu2O1zd#37",
@@ -413675,8 +411079,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DUfaO8lW#63",
@@ -413805,8 +411208,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6DT4Exgp#115",
@@ -413967,8 +411369,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "one move",
-      "quiet move"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zkRAZcL6#75",
@@ -414089,8 +411490,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/V3TgGkwt#68",
@@ -414206,8 +411606,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "intermezzo",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xL68Pvak#54",
@@ -414307,8 +411706,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "intermezzo",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/k49X3117#77",
@@ -414451,8 +411849,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uRVIbopJ#55",
@@ -414554,8 +411951,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Cy7kxV0g#88",
@@ -414689,8 +412085,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZdVdBJk3#60",
@@ -414824,8 +412219,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AQkAsoMX#106",
@@ -414983,8 +412377,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "long",
       "queen rook endgame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MY9xXRxt#85",
@@ -415137,8 +412530,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ckhzLo3Z#106",
@@ -415291,8 +412683,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DRa8uyFz#49",
@@ -415388,8 +412779,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BXbYX4AA#86",
@@ -415763,8 +413153,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Vgf1SvD9#40",
@@ -415851,8 +413240,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FgpxRvyh#34",
@@ -416037,8 +413425,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/szHUyNmN#80",
@@ -416163,8 +413550,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QYUyTMw3#64",
@@ -416361,8 +413747,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "discovered check",
       "long",
-      "opening",
-      "quiet move"
+      "opening"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7DyPZZB2#17",
@@ -416444,8 +413829,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Q4CRmA8C#95",
@@ -416801,8 +414185,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Dp5Oh8BH#71",
@@ -416941,8 +414324,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xaK4wpOY#36",
@@ -417033,10 +414415,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "discovered attack",
       "long",
-      "middlegame",
-      "promotion",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sEaNjUr2#53",
@@ -417163,8 +414542,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "long",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PG4gnWuM#60",
@@ -417300,8 +414678,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "long",
       "master",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iKteakJF#110",
@@ -417460,8 +414837,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TkYVrk0s#59",
@@ -417566,8 +414942,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/F3qe298Z#69",
@@ -417774,8 +415149,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4jag9PHe#56",
@@ -417899,8 +415273,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vN7SSFf9#99",
@@ -418078,8 +415451,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c6WjMWHs#60",
@@ -418191,8 +415563,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0NbzB2zH#72",
@@ -418423,8 +415794,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2ZRrnkcH#43",
@@ -418535,8 +415905,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "triangle mate",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ilVNGvFi#73",
@@ -418669,8 +416038,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "endgame",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VpUL4v5U#69",
@@ -418912,8 +416280,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/efP5pSDz#55",
@@ -419023,8 +416390,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nIeT4hyI#98",
@@ -419168,8 +416534,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "defensive move",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5UvcNxbl#27",
@@ -419245,8 +416610,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DL4bco2R#60",
@@ -419370,8 +416734,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gSL3qAKb#81",
@@ -419509,8 +416872,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opening",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/o9jOEUrn#17",
@@ -419584,8 +416946,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "exposed king",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EbWitv7y#71",
@@ -419708,8 +417069,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EYmWgeKr#84",
@@ -419841,8 +417201,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ulaZQhb3#57",
@@ -419952,8 +417311,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bMmtnUGr#59",
@@ -420066,8 +417424,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LgYhddMt#43",
@@ -420160,8 +417517,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "master",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W1BIYHK9#130",
@@ -420339,8 +417695,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/H9sQHISD#82",
@@ -420467,8 +417822,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UGmY6I0T#16",
@@ -420529,8 +417883,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HLxyUFJd#98",
@@ -420676,8 +418029,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "long",
       "middlegame",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lMvFidGp#52",
@@ -420788,8 +418140,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OcWQhm6I#116",
@@ -420971,8 +418322,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "kingside attack",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/flJOrTF9#35",
@@ -421073,8 +418423,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NUQWyI20#97",
@@ -421218,8 +418567,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/athEh3cn#47",
@@ -421515,8 +418863,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cx0e6rnd#67",
@@ -421631,8 +418978,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SVFQsI9A#92",
@@ -421773,8 +419119,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bDUq2zTz#58",
@@ -421909,8 +419254,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lsSJefdJ#26",
@@ -422189,8 +419533,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ims45vI4#27",
@@ -422266,8 +419609,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "pawn endgame",
       "promotion",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YGghHEkL#86",
@@ -422439,8 +419781,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7emlActO#43",
@@ -422541,9 +419882,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "x-ray attack",
-      "promotion",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EKNGtRph#84",
@@ -422701,8 +420040,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BOAuMbFx#114",
@@ -422892,8 +420230,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j7ZbJT8m#61",
@@ -423017,8 +420354,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/A7hLNrlU#100",
@@ -423186,8 +420522,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zLA48iEt#44",
@@ -423284,8 +420619,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rUL0kygg#91",
@@ -423554,8 +420888,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/c6imTeiS#32",
@@ -423637,8 +420970,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opening",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cAAhMvMt#17",
@@ -423704,8 +421036,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Wa5ql75E#34",
@@ -423796,8 +421127,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "rook endgame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FHQAZd4j#86",
@@ -423940,8 +421270,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "opera mate",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uS60XX73#75",
@@ -424063,8 +421392,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2rj5qAqI#47",
@@ -424274,8 +421602,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IJcNezef#47",
@@ -424383,8 +421710,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Yr92HonY#38",
@@ -424470,8 +421796,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uWV1KoJW#31",
@@ -424552,8 +421877,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PFYfBTwA#48",
@@ -424661,8 +421985,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "promotion",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VVfyPJgF#85",
@@ -424806,8 +422129,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aKSIle2h#38",
@@ -424900,8 +422222,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "long",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/acYKIpih#41",
@@ -425017,8 +422338,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "morphy's mate",
-      "quiet move"
+      "morphy's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DzgYOJJj#86",
@@ -425278,8 +422598,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cVSVUxmw#104",
@@ -425449,8 +422768,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "queenside attack",
       "sacrifice",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0x8Fs4Be#47",
@@ -425547,8 +422865,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/buA1JvSf#69",
@@ -425670,8 +422987,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "long",
       "middlegame",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Vs37S2mX#37",
@@ -425772,8 +423088,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "swallowstail mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JBByACaO#47",
@@ -425872,8 +423187,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VnZkXkcb#105",
@@ -426125,8 +423439,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QOemsr0L#77",
@@ -426254,8 +423567,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rznMOssT#63",
@@ -426377,8 +423689,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/COKBNVlT#53",
@@ -426481,8 +423792,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oZjfIJTj#52",
@@ -426580,8 +423890,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gBKTjUk1#48",
@@ -426705,8 +424014,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UIC0TV0e#66",
@@ -426856,8 +424164,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AdjQija9#50",
@@ -427095,8 +424402,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/tWvW6lse#35",
@@ -427190,8 +424496,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/z1aw89hN#53",
@@ -427298,8 +424603,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JL8ytrg7#69",
@@ -427418,8 +424722,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yttCwJqo#69",
@@ -427541,8 +424844,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HmXlgrnH#57",
@@ -427656,8 +424958,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/OQdWUgQc#56",
@@ -427765,8 +425066,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yMb4Ydmn#29",
@@ -428037,8 +425337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qxqrJxhM#55",
@@ -428145,8 +425444,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/377Cl9rj#65",
@@ -428272,8 +425570,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Quu08Uh4#104",
@@ -428424,8 +425721,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uWQWZhAL#82",
@@ -428558,8 +425854,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gsthak3m#54",
@@ -428661,8 +425956,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SrWrz4Sh#31",
@@ -428742,8 +426036,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0D4kBwx4#53",
@@ -428844,8 +426137,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "long",
       "middlegame",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yex3xqLv#41",
@@ -429100,8 +426392,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ePv47u1g#55",
@@ -429212,8 +426503,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "endgame",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VujrBViz#75",
@@ -429358,8 +426648,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JAfWEuvx#71",
@@ -429585,9 +426874,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "fork",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nlaj0gDd#60",
@@ -429700,8 +426987,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jsVehYja#69",
@@ -429832,8 +427118,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bsOtIEWO#83",
@@ -429980,8 +427265,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Hr4FcmKD#57",
@@ -430097,8 +427381,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9YYVIBYt#60",
@@ -430209,8 +427492,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "quiet move",
       "sacrifice",
-      "very long",
-      "discovered check"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ma2d4J30#55",
@@ -430397,8 +427679,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "long",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JyjecXZZ#47",
@@ -430514,8 +427795,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "queen rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lToku7ei#91",
@@ -430691,8 +427971,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zusUzkp7#57",
@@ -430824,8 +428103,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xHP9Ez68#54",
@@ -430928,8 +428206,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NIrXeBuP#104",
@@ -431203,8 +428480,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "master",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/C0kKTLnA#113",
@@ -431368,9 +428644,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/34YZ4Ve9#53",
@@ -431472,8 +428746,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/I6hyb0YT#69",
@@ -431588,8 +428861,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5aO1KJht#56",
@@ -431709,8 +428981,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "pin",
       "queenside attack",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4RafmVva#48",
@@ -431809,8 +429080,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gqBcbrt2#56",
@@ -431927,8 +429197,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pGiVfnzl#52",
@@ -432030,8 +429299,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mMJFJapZ#59",
@@ -432143,8 +429411,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4SaHQtPu#142",
@@ -432341,8 +429608,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cslRYbQq#89",
@@ -432483,8 +429749,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0VF4bdSi#59",
@@ -432753,8 +430018,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XaJH34uo#73",
@@ -432882,8 +430146,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jDSd80wR#29",
@@ -432978,8 +430241,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "rook endgame",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4UjBEUxK#88",
@@ -433145,8 +430407,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "promotion",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/noNiPnRz#60",
@@ -433268,8 +430529,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vV773mvK#55",
@@ -433396,8 +430656,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gMRURozD#69",
@@ -433514,8 +430773,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kElHTwdr#65",
@@ -433645,8 +430903,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FhrVuliz#36",
@@ -433823,8 +431080,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j635E8g5#61",
@@ -434085,8 +431341,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jIMGKhPp#61",
@@ -434312,8 +431567,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/q9tOx2bh#27",
@@ -434390,8 +431644,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bwmUsuRu#83",
@@ -434532,8 +431785,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "fork",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5EqbtJGf#27",
@@ -434606,8 +431858,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "defensive move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RV3S9YCP#55",
@@ -434710,10 +431961,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/J0KGNIS9#99",
@@ -434890,8 +432138,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Cq61l3vg#75",
@@ -435106,8 +432353,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/d46ShpxM#67",
@@ -435227,8 +432473,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/V1ZkyITY#33",
@@ -435345,9 +432590,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5pRe9xVB#46",
@@ -435573,8 +432816,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SKMl0BqO#57",
@@ -435868,8 +433110,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y72nCW8Q#30",
@@ -435947,8 +433188,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "queen endgame",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ztdLMO84#84",
@@ -436088,8 +433328,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j54CAcJC#63",
@@ -436198,8 +433437,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lhkt2AqR#112",
@@ -436358,8 +433596,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FQVMgDAs#60",
@@ -436467,8 +433704,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SRatR5YQ#50",
@@ -436566,8 +433802,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6QnYRNng#76",
@@ -436689,8 +433924,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "intermezzo",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FJBrJvVo#53",
@@ -436809,8 +434043,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "queen endgame",
-      "quiet move"
+      "queen endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aP69SLaa#68",
@@ -436925,8 +434158,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9eZn7ng8#46",
@@ -437019,8 +434251,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XxfDhMb9#51",
@@ -437144,8 +434375,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/thWbv3jY#76",
@@ -437414,8 +434644,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wu6PT21p#34",
@@ -437504,8 +434733,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TtY8NrwH#88",
@@ -437673,8 +434901,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "quiet move",
-      "short",
-      "promotion"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3q2lsXe5#78",
@@ -437815,8 +435042,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ETQHdYGT#72",
@@ -437936,8 +435162,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/luKlxHKn#76",
@@ -438068,8 +435293,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a7mpb2sf#62",
@@ -438179,8 +435403,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eTuxw5fc#63",
@@ -438292,9 +435515,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "master",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Dm7S2qZT#62",
@@ -438432,8 +435653,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CRNOfOys#91",
@@ -438592,8 +435812,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rp83JT5p#69",
@@ -438714,8 +435933,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "promotion",
       "rook endgame",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2KpHx2iZ#107",
@@ -438898,8 +436116,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "kingside attack",
       "opening",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DAiNnjxF#31",
@@ -438975,8 +436192,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ChVbmsRW#26",
@@ -439052,9 +436268,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "sacrifice",
-      "smothered mate",
-      "discovered check",
-      "quiet move"
+      "smothered mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/23s3kcdp#24",
@@ -439125,8 +436339,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SVmps0pt#54",
@@ -439228,8 +436441,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3aS2HChB#75",
@@ -439353,8 +436565,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t8XxiM3M#68",
@@ -439469,8 +436680,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Wa7wFsqm#68",
@@ -439752,8 +436962,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pawn endgame",
       "very long",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vTNs3M4F#92",
@@ -439932,8 +437141,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oFs1dNbt#67",
@@ -440047,8 +437255,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BlIYshY5#82",
@@ -440196,8 +437403,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "opera mate",
       "sacrifice",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lKXEvZ2g#39",
@@ -440291,9 +437497,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "en passant",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2Da19apK#41",
@@ -440382,10 +437586,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "pawn endgame",
-      "very long",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JyBMQmYF#80",
@@ -440753,8 +437954,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hook mate",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Kpa6aRMU#68",
@@ -440876,8 +438076,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "interference",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AuBfweg1#47",
@@ -440983,8 +438182,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kill box mate",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kARqsBl2#67",
@@ -441109,8 +438307,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TUvhmnMc#88",
@@ -441261,8 +438458,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "morphy's mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XaFIfzaL#82",
@@ -441396,8 +438592,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MYJrHNxP#57",
@@ -441505,8 +438700,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "long",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/cWMbfv3r#80",
@@ -441635,8 +438829,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uS77LGnG#84",
@@ -441766,8 +438959,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8KM1MW11#36",
@@ -441850,8 +439042,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/05NF2rH2#52",
@@ -441956,8 +439147,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3spRmdOb#76",
@@ -442109,8 +439299,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UrwxEebA#67",
@@ -442358,8 +439547,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "queen endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jIomoXW3#98",
@@ -442511,8 +439699,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iAfqZWO1#69",
@@ -442791,8 +439978,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "quiet move",
       "rook endgame",
-      "short",
-      "promotion"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4aMGmvpr#101",
@@ -442966,8 +440152,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/48z9dQfr#39",
@@ -443069,8 +440254,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "knight endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rmFBmcIY#91",
@@ -443320,8 +440504,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "crushing",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yKv97hIP#56",
@@ -443425,8 +440608,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YmPiaD5U#78",
@@ -443673,8 +440855,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "pawn endgame",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LEpNij5b#91",
@@ -443830,8 +441011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CY9Ebr41#84",
@@ -443970,8 +441150,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZKdyZ004#70",
@@ -444183,9 +441362,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "fork",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bLU117Nv#35",
@@ -444411,8 +441588,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SDN8syRQ#37",
@@ -444501,9 +441677,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "attraction",
       "discovered attack",
       "endgame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0Gl2BxOf#71",
@@ -444647,8 +441821,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "pawn endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xHFoWA5I#109",
@@ -444823,8 +441996,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "long",
       "master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YDVsiRKJ#44",
@@ -444933,8 +442105,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/85g7TXg5#115",
@@ -445096,8 +442267,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "queen endgame",
       "short",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/12Z9Sl37#84",
@@ -445245,8 +442415,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hUSYseDU#55",
@@ -445477,8 +442646,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j34aC3OS#29",
@@ -445560,8 +442728,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2uOU9Ik2#42",
@@ -445665,8 +442832,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zyYut8pW#126",
@@ -445846,8 +443012,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "intermezzo",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dNuX7CAC#41",
@@ -445937,8 +443102,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "hanging piece",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SJqhaPpQ#57",
@@ -446075,8 +443239,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/u4QQ2BPx#45",
@@ -446168,8 +443331,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lbuxavzo#65",
@@ -446298,8 +443460,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lTtZSUks#72",
@@ -446422,8 +443583,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 5",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TQwvOROg#80",
@@ -446713,8 +443873,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/h3JbCSW0#65",
@@ -446827,8 +443986,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pnKc6RXu#87",
@@ -446992,8 +444150,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CfxiFtg8#69",
@@ -447117,8 +444274,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pQLH4Wgj#48",
@@ -447363,8 +444519,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WChXsKhI#42",
@@ -447560,8 +444715,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Plkclhf1#68",
@@ -447683,8 +444837,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NgVt0Anw#59",
@@ -447794,8 +444947,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/jrVoqFTy#86",
@@ -447929,8 +445081,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "trapped piece",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pZvUjgpS#55",
@@ -448053,8 +445204,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Covos1ge#56",
@@ -448160,8 +445310,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iRjDedXM#45",
@@ -448255,9 +445404,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "fork",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Bg3ErDTi#49",
@@ -448379,8 +445526,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "one move",
-      "quiet move"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oXMcuznh#39",
@@ -448464,8 +445610,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SsljNdqk#91",
@@ -448633,8 +445778,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9zJJ8nLm#45",
@@ -448727,8 +445871,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "exposed king",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mBxNMbhJ#58",
@@ -448835,8 +445978,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/T8y5JTe8#59",
@@ -448961,8 +446103,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fpMhtYH5#43",
@@ -449050,8 +446191,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "advantage",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BL0vW7vc#31",
@@ -449131,10 +446271,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 2",
-      "short",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZdpJaqgk#138",
@@ -449338,8 +446475,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "opera mate",
       "pin",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ectP4xs8#71",
@@ -449457,8 +446593,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nEZxd6Bq#62",
@@ -449567,8 +446702,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "hanging piece",
       "kingside attack",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/evOyFPgz#26",
@@ -449706,8 +446840,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "morphy's mate",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yOxWTt87#126",
@@ -449880,8 +447013,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "queenside attack",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/in5nXihI#44",
@@ -449974,8 +447106,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EeYxkV7p#65",
@@ -450086,8 +447217,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "exposed king",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Si6kblLa#101",
@@ -450382,8 +447512,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GGu9ghOB#86",
@@ -450517,8 +447646,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "queen rook endgame",
       "short",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ulff8Qf5#72",
@@ -450646,8 +447774,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "pin",
       "very long",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/daJn4xBX#68",
@@ -450793,8 +447920,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "interference",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GsyMxOn8#77",
@@ -450957,8 +448083,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/wB7EMJ3c#98",
@@ -451259,8 +448384,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "pin",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CC2ejkbx#58",
@@ -451491,8 +448615,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x3ZpRp1N#47",
@@ -451587,8 +448710,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Ee0lVMzT#44",
@@ -451683,8 +448805,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "pillsbury's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1N52npJF#61",
@@ -451794,8 +448915,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oEKMzSmt#61",
@@ -451906,8 +449026,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SNgU7ZZA#56",
@@ -452197,8 +449316,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2HfD0HI3#31",
@@ -452294,8 +449412,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "opening",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/t06WABYy#16",
@@ -452366,8 +449483,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AgddWaAf#63",
@@ -452514,8 +449630,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0I8Upjs7#35",
@@ -452599,8 +449714,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "pawn endgame",
-      "quiet move"
+      "pawn endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6X5QR2yV#84",
@@ -452758,8 +449872,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "capturing defender",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qOHwYCqH#28",
@@ -452862,8 +449975,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QPGyIlFy#62",
@@ -452973,8 +450085,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/57wMlZnJ#61",
@@ -453135,8 +450246,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "middlegame",
       "pin",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x5ky5tdb#47",
@@ -453228,8 +450338,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uB4Hq29a#46",
@@ -453349,8 +450458,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "long",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iQDqYYex#50",
@@ -453451,8 +450559,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FGTrSwT4#57",
@@ -453561,8 +450668,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DdKLrDIz#48",
@@ -453670,8 +450776,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "master vs master",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0xT9hNQP#62",
@@ -453787,8 +450892,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "capturing defender",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/TcMdXWK4#34",
@@ -453896,8 +451000,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "capturing defender",
       "crushing",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/6hRMGj58#39",
@@ -453990,8 +451093,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "long",
       "middlegame",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HDu9d1ck#37",
@@ -454187,9 +451289,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "discovered check",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2VqDaoYP#47",
@@ -454445,8 +451545,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/45xxzaQR#67",
@@ -454575,8 +451674,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "middlegame",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DWuGARo4#38",
@@ -454668,8 +451766,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "intermezzo",
       "sacrifice",
       "skewer",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PYfvFEFh#54",
@@ -454894,9 +451991,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "endgame",
       "exposed king",
-      "long",
-      "discovered check",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/s77HV71g#99",
@@ -455045,8 +452140,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WdzErjgq#72",
@@ -455167,8 +452261,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Rw8F8gWZ#47",
@@ -455394,8 +452487,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/j59u0K2m#45",
@@ -455494,8 +452586,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "very long",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lJX3Ulmq#76",
@@ -455626,8 +452717,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "sacrifice",
-      "swallowstail mate",
-      "quiet move"
+      "swallowstail mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/g5Xq0NIA#105",
@@ -455779,8 +452869,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "master",
-      "master vs master",
-      "quiet move"
+      "master vs master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/SJupQmI1#93",
@@ -455922,8 +453011,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/QyoLeRiL#58",
@@ -456164,8 +453252,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "attacking f2 f7",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/T3qd1rdi#33",
@@ -456245,8 +453332,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Nl6FhfdL#57",
@@ -456501,8 +453587,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master vs master",
       "middlegame",
       "sacrifice",
-      "super gm",
-      "quiet move"
+      "super gm"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qJjAbW90#48",
@@ -456622,8 +453707,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "very long",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gE8TglNd#81",
@@ -456966,8 +454050,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "queen endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/aZq9qRbp#130",
@@ -457153,8 +454236,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "hanging piece",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8DwPeq8h#37",
@@ -457237,8 +454319,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "collinear move",
       "endgame",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eHVlG9Dh#51",
@@ -457466,8 +454547,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "interference",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/4uMJBdzt#56",
@@ -457590,8 +454670,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/5sRX0QFk#61",
@@ -457719,8 +454798,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "rook endgame",
       "trapped piece",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ByVsS8xk#95",
@@ -457891,8 +454969,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/VlPoiGfZ#93",
@@ -458043,8 +455120,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/AbKPDfaD#49",
@@ -458140,8 +455216,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "master",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YQD4l9kT#66",
@@ -458262,8 +455337,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/heeDVkoC#36",
@@ -458350,8 +455424,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EwAdCXPB#65",
@@ -458478,8 +455551,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "bishop endgame",
       "endgame",
       "equality",
-      "one move",
-      "quiet move"
+      "one move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9QWz5SWb#131",
@@ -458653,8 +455725,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7GHb1Ub7#73",
@@ -458945,8 +456016,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "master",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8vsyMf3U#71",
@@ -459067,8 +456137,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "hanging piece",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/HAYqQBlH#46",
@@ -459193,8 +456262,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 5",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BsH8zOel#41",
@@ -459313,8 +456381,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 2",
       "opera mate",
       "short",
-      "vukovic mate",
-      "quiet move"
+      "vukovic mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rJRRyL9I#60",
@@ -459438,8 +456505,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "long",
       "master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/mD6C7Md1#47",
@@ -459552,8 +456618,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/bKQFZoAP#69",
@@ -459706,8 +456771,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "clearance",
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0QEoxqJH#45",
@@ -459804,8 +456868,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "queenside attack",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/dUErXc6W#38",
@@ -459893,8 +456956,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/po8LJNW3#72",
@@ -460043,8 +457105,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/W3Oyr4iy#60",
@@ -460167,8 +457228,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/MuB7pTKm#36",
@@ -460252,8 +457312,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/UDQ8sEKQ#77",
@@ -460381,8 +457440,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "promotion",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/0qIQ1DqV#93",
@@ -460672,8 +457730,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/kwDllfIg#54",
@@ -460774,8 +457831,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iLGJxnkU#57",
@@ -460894,8 +457950,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/eOVsdHvQ#38",
@@ -461224,8 +458279,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "checkmate",
       "mate in 3",
-      "triangle mate",
-      "quiet move"
+      "triangle mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qJ04IyFk#68",
@@ -461342,8 +458396,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "queen rook endgame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xzfGcsQQ#104",
@@ -461521,8 +458574,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ZStgCwRD#51",
@@ -461631,8 +458683,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pWIYiZ87#37",
@@ -461719,8 +458770,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WgEYqJFZ#65",
@@ -461834,9 +458884,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered attack",
       "long",
       "opening",
-      "sacrifice",
-      "discovered check",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fM5KYQ6U#23",
@@ -461911,8 +458959,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "underpromotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3nw4cnqU#73",
@@ -462047,8 +459094,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "castling",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NQES2rsY#26",
@@ -462134,8 +459180,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "endgame",
       "long",
-      "quiet move",
-      "discovered check"
+      "quiet move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3DHHF5ch#87",
@@ -462273,8 +459318,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/7ff7o5Z8#39",
@@ -462370,8 +459414,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "promotion",
       "short",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/p7aa5VH6#52",
@@ -462470,8 +459513,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/l4JYgYgz#89",
@@ -462610,8 +459652,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "sacrifice",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Y4quVw2Y#62",
@@ -462722,9 +459763,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 5",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/XXALcT9g#50",
@@ -462829,8 +459868,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "queen rook endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/IjHNv8Kg#86",
@@ -462981,10 +460019,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "long",
-      "double check",
-      "discovered check",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hgTiJWF6#55",
@@ -463089,8 +460124,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 2",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/PCvTLxIB#55",
@@ -463313,8 +460347,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FwCEDm2M#100",
@@ -463481,8 +460514,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "long",
       "master",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Fp4DiUKx#49",
@@ -463579,8 +460611,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "queen rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DDmkKTnp#108",
@@ -463754,9 +460785,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "skewer",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CPzsq2v4#42",
@@ -463874,8 +460903,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "queenside attack",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xqaxI6jh#41",
@@ -463964,8 +460992,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "long",
       "middlegame",
-      "skewer",
-      "quiet move"
+      "skewer"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Pja3uaxN#40",
@@ -464069,8 +461096,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "hanging piece",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JNhaaifv#75",
@@ -464193,8 +461219,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "en passant",
       "endgame",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/M49Q9oHs#66",
@@ -464308,8 +461333,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "swallowstail mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qB0Z1izi#83",
@@ -464567,8 +461591,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "sacrifice",
       "triangle mate",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DKsUK8vR#56",
@@ -464676,8 +461699,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/A3G2yU2R#50",
@@ -464775,8 +461797,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "queenside attack",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/br0H24Nr#48",
@@ -464893,8 +461914,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "knight endgame",
       "promotion",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/KiYGeAf4#95",
@@ -465074,8 +462094,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NDOfc5k6#68",
@@ -465194,8 +462213,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "middlegame",
-      "pin",
-      "quiet move"
+      "pin"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nhIfxXo2#34",
@@ -465290,8 +462308,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "discovered check",
       "endgame",
       "equality",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9sUYO1uc#90",
@@ -465446,8 +462463,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/pxyg1ZCx#47",
@@ -465544,8 +462560,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "interference",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/E9bU2Wmo#53",
@@ -465660,8 +462675,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/29qxFB1g#84",
@@ -465791,8 +462805,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "trapped piece",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Yl68Ia66#46",
@@ -465905,8 +462918,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "hanging piece",
       "knight endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Uc5FChTP#111",
@@ -466099,8 +463111,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rvZVAOKy#43",
@@ -466196,8 +463207,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hcVAG9oY#46",
@@ -466290,8 +463300,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/x6KC7Xee#60",
@@ -466397,8 +463406,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "interference",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/iSnm1JcE#29",
@@ -466493,8 +463501,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2kEI1xyT#48",
@@ -466629,8 +463636,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/CMz89Qeh#62",
@@ -466747,8 +463753,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "kingside attack",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/uajykcMG#35",
@@ -466836,8 +463841,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "interference",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/FGK46YjE#60",
@@ -466976,8 +463980,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "interference",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/N0MMqRdY#52",
@@ -467098,8 +464101,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 3",
       "middlegame",
       "morphy's mate",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sdk348o0#56",
@@ -467279,8 +464281,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/YG3z2Vyz#64",
@@ -467401,8 +464402,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/RwQ5zQb0#42",
@@ -467517,8 +464517,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "crushing",
       "endgame",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EBx4vJH7#92",
@@ -467658,8 +464657,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/WMIBJ54U#55",
@@ -467767,8 +464765,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "master",
-      "master vs master",
-      "quiet move"
+      "master vs master"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/gXQHDYIc#58",
@@ -467977,8 +464974,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "intermezzo",
       "long",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/hAdl9TUP#83",
@@ -468137,9 +465133,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 4",
       "middlegame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/M8tI75t3#52",
@@ -468260,8 +465254,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "checkmate",
       "mate in 3",
       "middlegame",
-      "pillsbury's mate",
-      "quiet move"
+      "pillsbury's mate"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EQ6bliVC#39",
@@ -468367,8 +465360,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Vr4pzOpV#69",
@@ -468483,8 +465475,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "rook endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1wWuAlnJ#138",
@@ -468677,8 +465668,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "kingside attack",
       "long",
       "middlegame",
-      "x-ray attack",
-      "quiet move"
+      "x-ray attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/76QQ1GYw#56",
@@ -468784,8 +465774,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "master",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/s3gUXkBU#62",
@@ -468904,8 +465893,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3xthgpvT#136",
@@ -469107,8 +466095,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "collinear move",
       "endgame",
       "equality",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/zgmudxXy#84",
@@ -469403,8 +466390,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "fork",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/72mULNXY#75",
@@ -469525,8 +466511,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/U4HQ7HHK#87",
@@ -469781,8 +466766,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "long",
-      "middlegame",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/1AzQGLv9#50",
@@ -469887,8 +466871,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "morphy's mate",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/GbDPUqkW#45",
@@ -470000,8 +466983,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "short",
       "underpromotion",
-      "zugzwang",
-      "quiet move"
+      "zugzwang"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Jr9u6wj0#118",
@@ -470166,8 +467148,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nO8qj0al#102",
@@ -470342,8 +467323,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/ENotNQAV#36",
@@ -470427,8 +467407,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "pin",
-      "queenside attack",
-      "quiet move"
+      "queenside attack"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/52jnNu3h#94",
@@ -470573,8 +467552,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "long",
       "middlegame",
-      "sacrifice",
-      "quiet move"
+      "sacrifice"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BJTz5Bm9#46",
@@ -470695,8 +467673,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/Kem9rrsX#55",
@@ -470952,9 +467929,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "promotion",
       "sacrifice",
       "underpromotion",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/btY1eFwE#89",
@@ -471127,8 +468102,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/EJzMtTeV#49",
@@ -471241,8 +468215,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "long",
-      "rook endgame",
-      "quiet move"
+      "rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/10Ze0oYB#111",
@@ -471402,8 +468375,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "checkmate",
       "mate in 4",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/3MmfgRHR#63",
@@ -471526,10 +468498,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "defensive move",
       "equality",
       "long",
-      "middlegame",
-      "promotion",
-      "underpromotion",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fab7EcxA#43",
@@ -471647,8 +468616,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "interference",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/qzgKwL1S#56",
@@ -471756,8 +468724,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "queen rook endgame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/JnpEXdeB#59",
@@ -472043,9 +469010,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "fork",
       "promotion",
       "queen rook endgame",
-      "very long",
-      "discovered check",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/lqQQWWJM#54",
@@ -472166,8 +469131,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "endgame",
       "equality",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/oGjW6fLx#52",
@@ -472298,9 +469262,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "hanging piece",
       "long",
-      "quiet move",
-      "promotion",
-      "underpromotion"
+      "quiet move"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nXUQIz95#95",
@@ -472456,8 +469418,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "long",
       "checkmate",
-      "mate in 3",
-      "quiet move"
+      "mate in 3"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/sbPGLRyW#86",
@@ -472590,8 +469551,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/fRb7OyRI#47",
@@ -472838,8 +469798,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advanced pawn",
       "endgame",
       "equality",
-      "long",
-      "quiet move"
+      "long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LFhxFeaY#37",
@@ -473114,8 +470073,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "promotion",
       "queen endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/a7MkjJwC#75",
@@ -473240,8 +470198,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "middlegame",
       "pin",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BLcSRtnz#34",
@@ -473327,8 +470284,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 4",
       "opera mate",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/NS0EsM5I#70",
@@ -473462,8 +470418,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "exposed king",
       "fork",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/xv9AAJnZ#88",
@@ -473614,8 +470569,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "equality",
       "pawn endgame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/v8wXA2n3#83",
@@ -473763,8 +470717,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "exposed king",
       "long",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/nwg4iAU6#97",
@@ -473927,8 +470880,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "deflection",
       "endgame",
       "long",
-      "queen rook endgame",
-      "quiet move"
+      "queen rook endgame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/yFH0Nq0i#142",
@@ -474118,8 +471070,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "equality",
       "interference",
       "middlegame",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/8h8v5nPa#38",
@@ -474210,8 +471161,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "master",
       "master vs master",
-      "promotion",
-      "quiet move"
+      "promotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/rnZ1wHTp#81",
@@ -474355,9 +471305,7 @@ export const expandedRawPuzzles: Puzzle[] = [
     "themes": [
       "equality",
       "middlegame",
-      "short",
-      "en passant",
-      "quiet move"
+      "short"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/vBBwhWZl#27",
@@ -474430,8 +471378,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "advantage",
       "middlegame",
       "short",
-      "trapped piece",
-      "quiet move"
+      "trapped piece"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/DRaNDSJf#50",
@@ -474545,8 +471492,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "endgame",
       "fork",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/BhVq5j2m#65",
@@ -474900,9 +471846,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "double check",
       "interference",
       "long",
-      "middlegame",
-      "discovered check",
-      "quiet move"
+      "middlegame"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/LA9SQ5jE#48",
@@ -475001,8 +471945,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "middlegame",
       "pin",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/2MnKGdbG#46",
@@ -475104,8 +472047,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "long",
       "middlegame",
       "promotion",
-      "underpromotion",
-      "quiet move"
+      "underpromotion"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/9nInw4J7#53",
@@ -475212,8 +472154,7 @@ export const expandedRawPuzzles: Puzzle[] = [
       "mate in 5",
       "middlegame",
       "sacrifice",
-      "very long",
-      "quiet move"
+      "very long"
     ],
     "source": "lichess-game",
     "sourceGameUrl": "https://lichess.org/V5nTqyVr#48",

@@ -32,6 +32,6 @@
 ## Uwagi i decyzje
 
 - Główna weryfikacja pozostała na `depth 16`, `MultiPV=2`; opcjonalny audyt `movetime 3000` nie był wymagany.
-- `derive-themes` ograniczono do pewników mechanicznych; tagi taktyczne (`fork`, `pin`, `skewer`, `sacrifice`, `backRankMate`) pozostały odłożone.
+- `derive-themes` ograniczono do pewników mechanicznych z ruchów rozwiązującego: `promotion`, `underpromotion`, `castling`, `en passant`, `double check`. Po audycie usunięto `discovered check` i `quiet move` oraz wcześniejsze tagowanie ruchów przeciwnika, bo generowały nadmiarowe tagi względem oryginalnych `Themes` Lichess. Tagi taktyczne (`fork`, `pin`, `skewer`, `sacrifice`, `backRankMate`) pozostały odłożone.
 - Docelowy wskaźnik 40% multi-line z planu okazał się nierealny bez psucia jakości: dużo zadań ma jedną linię (np. `mateIn1`/`oneMove`), a alternatywne obrony często prowadzą do pozycji z wieloma dobrymi ruchami rozwiązującego i są odrzucane. Faktyczny wynik to 1198 zadań multi-line (29%); próg w planie i testach obniżono do >=1000 / >=25%.
 - Istniejące 176 zadań zachowało kolejność i numery (pierwsze 176 pozycji).
