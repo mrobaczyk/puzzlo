@@ -3815,6 +3815,10 @@ const rejectedExistingPuzzleIds = new Set(['IzAUb', '11fKP', '00BCa', '00MQl']);
 const rejectedLineIdsByPuzzle = new Map<string, ReadonlySet<string>>([
   ['W5ezP', new Set(['branch-2'])],
 ]);
+const themeLabelAliases = new Map<string, string>([
+  ['mate in5', 'mate in 5'],
+  ['pillsburys mate', "pillsbury's mate"],
+]);
 
 const rawPuzzles: Puzzle[] = [...existingRawPuzzles, ...expandedRawPuzzles].filter(
   (puzzle) => !rejectedExistingPuzzleIds.has(puzzle.id),
@@ -3825,8 +3829,12 @@ export const puzzles: Puzzle[] = rawPuzzles.map((puzzle) => {
   const uniqueLines = pruneInterpositionDuplicates(puzzle.tree.lines).filter(
     (line) => !rejectedLineIds?.has(line.id),
   );
+  const themes = [
+    ...new Set(puzzle.themes.map((theme) => themeLabelAliases.get(theme) ?? theme)),
+  ];
   return {
     ...puzzle,
+    themes,
     tree: {
       lines: pruneRepeatedFinalMoves(uniqueLines, (line) =>
         puzzle.goal === 'draw'
