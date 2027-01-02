@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { readConfig } from './puzzle-expansion/config';
 import { runCorpusAudit } from './puzzle-expansion/audit-corpus';
+import type { EngineLimit } from './puzzle-expansion/types';
 import {
   runAll,
   runAudit,
@@ -45,14 +47,36 @@ async function main(): Promise<void> {
     case 'audit':
       await runAudit(config);
       break;
-    case 'audit-corpus':
+    case 'audit-corpus': {
+      const limitKind = process.env.PUZZLO_AUDIT_LIMIT_KIND ?? 'movetime';
+      const limit: EngineLimit =
+        limitKind === 'depth'
+          ? { kind: 'depth', depth: Number(process.env.PUZZLO_AUDIT_DEPTH ?? 22) }
+          : {
+              kind: 'movetime',
+              movetimeMs: Number(process.env.PUZZLO_AUDIT_MOVETIME ?? 3000),
+            };
+      const failedFrom = process.env.PUZZLO_AUDIT_ONLY_FAILED_FROM;
+      const onlyIds = failedFrom
+        ? (JSON.parse(readFileSync(failedFrom, 'utf8')) as {
+            failures: Array<{ id: string }>;
+          }).failures.map((failure) => failure.id)
+        : undefined;
       await runCorpusAudit({
         stockfishPath: config.stockfishPath,
         concurrency: Number(process.env.PUZZLO_AUDIT_CONCURRENCY ?? 12),
-        movetimeMs: Number(process.env.PUZZLO_AUDIT_MOVETIME ?? 3000),
+        limit,
+        ...(onlyIds ? { onlyIds } : {}),
+        ...(process.env.PUZZLO_AUDIT_WORKDIR
+          ? { workDir: process.env.PUZZLO_AUDIT_WORKDIR }
+          : {}),
+        ...(process.env.PUZZLO_AUDIT_TIMEOUT_MS
+          ? { timeoutMs: Number(process.env.PUZZLO_AUDIT_TIMEOUT_MS) }
+          : {}),
         ...(process.env.EXPANSION_DEADLINE ? { deadline: process.env.EXPANSION_DEADLINE } : {}),
       });
       break;
+    }
     case 'all':
       await runAll(config);
       break;

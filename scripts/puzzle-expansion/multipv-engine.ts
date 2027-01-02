@@ -8,6 +8,7 @@ export interface MultiPvEngineOptions {
   hashMb?: number;
   limit: EngineLimit;
   multipv: number;
+  timeoutMs?: number;
 }
 
 interface Waiter {
@@ -119,7 +120,11 @@ export class MultiPvEngine {
     const lines: string[] = [];
     this.analysisLines = lines;
     try {
-      const bestMove = this.waitFor((line) => line.startsWith('bestmove '), 'position analysis', 90_000);
+      const bestMove = this.waitFor(
+        (line) => line.startsWith('bestmove '),
+        'position analysis',
+        this.options.timeoutMs ?? 90_000,
+      );
       this.write(`position fen ${fen}\n`);
       this.write(`${limitCommand(this.limit)}\n`);
       await bestMove;

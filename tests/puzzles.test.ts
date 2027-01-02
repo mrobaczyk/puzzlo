@@ -24,7 +24,10 @@ describe('puzzle set', () => {
     );
     expect(new Set(puzzles.map((puzzle) => puzzle.id)).size).toBe(puzzles.length);
     expect(puzzles[0]!.id).toBe('lichess-tactic-02');
-    expect(puzzles[175]!.id).toBe('9Uusz');
+    expect(puzzles.some((puzzle) => puzzle.id === '9Uusz')).toBe(true);
+    expect(
+      puzzles.some((puzzle) => ['IzAUb', '11fKP', '00BCa', '00MQl'].includes(puzzle.id)),
+    ).toBe(false);
     expect(puzzles.some((puzzle) => /^test[1-8]$/.test(puzzle.id))).toBe(false);
     expect(() => validatePuzzleSet(puzzles)).not.toThrow();
   });

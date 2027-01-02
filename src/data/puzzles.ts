@@ -3811,10 +3811,20 @@ const existingRawPuzzles: Puzzle[] = [
   },
 ];
 
-const rawPuzzles: Puzzle[] = [...existingRawPuzzles, ...expandedRawPuzzles];
+const rejectedExistingPuzzleIds = new Set(['IzAUb', '11fKP', '00BCa', '00MQl']);
+const rejectedLineIdsByPuzzle = new Map<string, ReadonlySet<string>>([
+  ['W5ezP', new Set(['branch-2'])],
+]);
+
+const rawPuzzles: Puzzle[] = [...existingRawPuzzles, ...expandedRawPuzzles].filter(
+  (puzzle) => !rejectedExistingPuzzleIds.has(puzzle.id),
+);
 
 export const puzzles: Puzzle[] = rawPuzzles.map((puzzle) => {
-  const uniqueLines = pruneInterpositionDuplicates(puzzle.tree.lines);
+  const rejectedLineIds = rejectedLineIdsByPuzzle.get(puzzle.id);
+  const uniqueLines = pruneInterpositionDuplicates(puzzle.tree.lines).filter(
+    (line) => !rejectedLineIds?.has(line.id),
+  );
   return {
     ...puzzle,
     tree: {

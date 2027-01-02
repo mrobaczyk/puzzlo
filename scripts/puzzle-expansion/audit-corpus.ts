@@ -7,7 +7,7 @@ import { classifyWhiteScore } from '../../src/engine/evaluation';
 import type { Puzzle } from '../../src/domain/puzzle';
 import { MultiPvEngine } from './multipv-engine';
 import { isDrawAnalysis, isWinningAnalysis } from './verify';
-import type { MultiPvAnalysis, PvLine } from './types';
+import type { EngineLimit, MultiPvAnalysis, PvLine } from './types';
 
 const DIAGNOSIS_THRESHOLD_CP = 150;
 const WIN_THRESHOLD_CP = 300;
@@ -91,19 +91,25 @@ export async function runCorpusAudit(options: {
   stockfishPath?: string;
   concurrency?: number;
   movetimeMs?: number;
+  limit?: EngineLimit;
+  onlyIds?: readonly string[];
+  timeoutMs?: number;
   deadline?: string;
 }): Promise<void> {
   const stockfishPath = options.stockfishPath ?? process.env.STOCKFISH_PATH;
   if (!stockfishPath) throw new Error('Set STOCKFISH_PATH to run the corpus audit.');
   const paths = corpusAuditPaths(options.workDir);
   await mkdir(paths.dir, { recursive: true });
-  const movetimeMs = options.movetimeMs ?? 3000;
+  const limit: EngineLimit =
+    options.limit ?? { kind: 'movetime', movetimeMs: options.movetimeMs ?? 3000 };
   const concurrency = options.concurrency ?? 12;
-  const fens = collectAuditFens(puzzles);
+  const onlySet = options.onlyIds ? new Set(options.onlyIds) : undefined;
+  const puzzleList = onlySet ? puzzles.filter((puzzle) => onlySet.has(puzzle.id)) : puzzles;
+  const fens = collectAuditFens(puzzleList);
   const existing = await readAnalyses(paths.analysesPath);
   const pending = fens.filter((fen) => !existing.has(fen));
   console.log(
-    `[audit-corpus] puzzles=${puzzles.length} uniqueFens=${fens.length} cached=${existing.size} pending=${pending.length} movetime=${movetimeMs} workers=${concurrency}`,
+    `[audit-corpus] puzzles=${puzzleList.length} uniqueFens=${fens.length} cached=${existing.size} pending=${pending.length} limit=${JSON.stringify(limit)} workers=${concurrency}`,
   );
 
   if (pending.length > 0) {
@@ -124,8 +130,9 @@ export async function runCorpusAudit(options: {
           path: stockfishPath,
           threads: 1,
           hashMb: 128,
-          limit: { kind: 'movetime', movetimeMs },
+          limit,
           multipv: 2,
+          ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}),
         });
         try {
           await engine.initialize();
@@ -167,7 +174,7 @@ export async function runCorpusAudit(options: {
   const failures: Array<{ id: string; reasons: string[] }> = [];
   let passed = 0;
 
-  for (const puzzle of puzzles) {
+  for (const puzzle of puzzleList) {
     const reasons: string[] = [];
     const start = analyses.get(puzzle.start.fen);
     if (!start) {
@@ -321,14 +328,14 @@ export async function runCorpusAudit(options: {
   }
   const report = {
     generatedAt: new Date().toISOString(),
-    puzzles: puzzles.length,
+    puzzles: puzzleList.length,
     analyzedPositions: fens.length,
     passed,
     failed: failures.length,
-    passRate: passed / puzzles.length,
+    passRate: puzzleList.length > 0 ? passed / puzzleList.length : 0,
     engine: {
       name: 'Stockfish (STOCKFISH_PATH)',
-      limit: { kind: 'movetime', movetimeMs },
+      limit,
       multipv: 2,
       threads: 1,
       hashMb: 128,
@@ -338,6 +345,6 @@ export async function runCorpusAudit(options: {
   };
   await writeFile(paths.reportPath, JSON.stringify(report, null, 2), 'utf8');
   console.log(
-    `[audit-corpus] done: ${passed}/${puzzles.length} passed, ${failures.length} failed; report=${paths.reportPath}`,
+    `[audit-corpus] done: ${passed}/${puzzleList.length} passed, ${failures.length} failed; report=${paths.reportPath}`,
   );
 }
