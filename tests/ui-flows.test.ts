@@ -1913,6 +1913,16 @@ describe('UI flows', () => {
     await waitFor(() => document.querySelector('.inline-feedback') === null);
   });
 
+  it('shows incorrect assessment feedback inline under the instruction', async () => {
+    await boot('http://localhost:3000/?puzzle=VGmF0');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="white-advantage"]')!.click();
+    await waitFor(() => Boolean(document.querySelector('.inline-feedback')));
+    expect(document.querySelector('.inline-feedback')?.textContent).toBe(
+      "Incorrect. Correct answer: It's equal.",
+    );
+    expect(document.querySelector('.app-toast')).toBeNull();
+  });
+
   it('shows puzzle themes in the puzzle meta card after completion', async () => {
     const puzzle = puzzles.find((item) => item.id === 'VGmF0')!;
     await seedCompletedPuzzle('VGmF0');

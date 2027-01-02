@@ -274,6 +274,19 @@ function failedMoveMessage(move: FailedMove): string {
     : 'That move is not part of the solution.';
 }
 
+function assessmentFeedbackMessage(
+  selectedPuzzle: Puzzle,
+  feedback: AssessmentFeedback | undefined,
+): string | undefined {
+  if (!feedback || feedback.correct) return undefined;
+  if (feedback.kind === 'diagnosis') {
+    return `Incorrect. Correct answer: ${diagnosisLabel(selectedPuzzle.diagnosis, solvingSide())}.`;
+  }
+  return `Incorrect. Correct answer: ${
+    selectedPuzzle.goal === 'win' ? "You're winning." : 'You can draw.'
+  }`;
+}
+
 function clearLocalHintEntries(): void {
   hintEntries = hintEntries.filter(
     (entry) => entry.type !== undefined && hintScope(entry.type) === 'global',
@@ -601,6 +614,11 @@ function render(): void {
   const phaseInstructionMarkup = analysis.isActive()
     ? '<p>Play any legal moves to explore the position.</p>'
     : renderPhaseInstruction(puzzle, session);
+  const inlineFeedback = failedMove
+    ? failedMoveMessage(failedMove)
+    : puzzle
+      ? assessmentFeedbackMessage(puzzle, diagnosisFeedback)
+      : undefined;
 
   root.innerHTML = `
     <div class="app-shell">
@@ -647,7 +665,7 @@ function render(): void {
               : `<section class="board-panel" aria-label="Puzzle controls">
                   ${renderPhaseSteps(session, puzzle)}
                   ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
-                  ${failedMove ? `<p class="inline-feedback" role="alert">${escapeHtml(failedMoveMessage(failedMove))}</p>` : ''}
+                  ${inlineFeedback ? `<p class="inline-feedback" role="alert">${escapeHtml(inlineFeedback)}</p>` : ''}
                   <nav class="board-navigation" aria-label="Move history">
                     <div class="board-nav-left">
                       <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || navigationIndex <= 0 ? 'disabled' : ''}>◀</button>
@@ -1360,12 +1378,7 @@ async function handleDiagnosis(answer: Diagnosis): Promise<void> {
   const next = answerDiagnosis(session, answer, puzzle.diagnosis);
   const correct = Boolean(next.diagnosisSolved);
   diagnosisFeedback = { kind: 'diagnosis', answer, correct };
-  showFeedback(
-    correct
-      ? 'Correct. Continue to the blunder.'
-      : `Incorrect. Correct answer: ${diagnosisLabel(puzzle.diagnosis, solvingSide())}.`,
-    correct ? 'success' : 'error',
-  );
+  showFeedback('', 'neutral');
   session = correct ? next : { ...next, diagnosisSolved: true };
   render();
   await persistAction(previousPhase, correct);
@@ -1384,12 +1397,7 @@ async function handleOutcome(answer: 'win' | 'draw'): Promise<void> {
   const expected = puzzle.goal;
   const correct = answer === expected;
   diagnosisFeedback = { kind: 'outcome', answer, correct };
-  showFeedback(
-    correct
-      ? 'Correct. Continue to Solve.'
-      : `Incorrect. Correct answer: ${expected === 'win' ? "You're winning." : 'You can draw.'}`,
-    correct ? 'success' : 'error',
-  );
+  showFeedback('', 'neutral');
   session = {
     ...session,
     assessmentStage: 'outcome-done',
