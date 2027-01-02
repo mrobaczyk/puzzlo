@@ -12,11 +12,17 @@ Dodać osobną podstronę do przeglądania/filtrowania zbioru 4367 zadań i uruc
 
 ## Filtry
 
-- **Motywy**: lista 73 motywów pogrupowana jak na Lichess (Phases, Motifs, Advanced, Mates, Mate themes, Special moves, Goals, Lengths, Origin), wyszukiwarka motywów, licznik zadań per motyw.
+- **Motywy**: lista 73 motywów pogrupowana jak na Lichess (Phases, Motifs, Advanced, Mates, Mate themes, Special moves, Goals, Lengths, Origin), wyszukiwarka motywów, **licznik zadań przy każdym motywie**.
 - **Tryb łączenia**: przełącznik `OR` / `AND`:
   - `OR`: zadanie pasuje, jeśli ma **którykolwiek** z zaznaczonych motywów,
   - `AND`: zadanie pasuje, jeśli ma **wszystkie** zaznaczone motywy.
   - Dla zaawansowanych można później dodać grupy `(A OR B) AND C`, ale MVP: jeden tryb na cały zestaw (zgodny z istniejącym `filterPuzzles`).
+- **Dynamiczne liczniki motywów**:
+  - najpierw liczymy pulę bazową po filtrach nietematycznych (rating, goal, liczba bierek, długość, faza, origin, excludeCompleted);
+  - w `OR`: licznik przy motywie = liczba zadań z puli bazowej mających ten motyw; wynik seta = suma unii zaznaczonych,
+  - w `AND`: licznik przy każdym motywie = liczba zadań z puli bazowej, które mają **wszystkie już zaznaczone motywy + ten motyw** (czyli „ile zostanie, jeśli go dodasz”); dla zaznaczonych pokazuje aktualne przecięcie,
+  - liczniki przeliczają się natychmiast po każdym kliknięciu, zmianie `OR/AND` lub filtrze; wartości `0` w `AND` są **wyłączone** (nie można wybrać motywu, który wyzeruje set), a zestawy bez wyników mają zablokowany „Start selected set” i wyraźny komunikat „0 zadań — zmień filtry”,
+  - przy zmianie z `AND` na `OR` lub zmianie filtrów zaznaczenia prowadzące do zera są automatycznie korygowane/wyświetlane jako niedostępne, żeby nigdy nie uruchomić pustego seta.
 - **Liczba bierek** (po blunderze): `3–5`, `6–10`, `11–16`, `17–32` (można zaznaczyć wiele przedziałów = OR).
 - **Rating**: suwak/min-max (obecny zakres ~800–2600).
 - **Goal**: `all` / `win` / `draw`.
