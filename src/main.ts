@@ -16,7 +16,9 @@ import {
   testPuzzleUrlPath,
   testPuzzles,
 } from './data/test-puzzles';
-import { chooseRandomPuzzle } from './data/filter-puzzles';
+import { chooseRandomPuzzle, filterPuzzles } from './data/filter-puzzles';
+import { loadActiveSet } from './data/custom-sets';
+import { renderThemeSelector } from './ui/theme-selector';
 import { hintScope, type Diagnosis, type HintType, type Puzzle } from './domain/puzzle';
 import { boardGlyphShapes, type BoardGlyph } from './chess/board-glyph';
 import { applyUci, positionFromFen } from './chess/position';
@@ -631,6 +633,7 @@ function render(): void {
           ${storageFallback ? '<span class="topbar-notice topbar-notice-warning" role="status" title="IndexedDB is unavailable. Progress and attempts are kept only in this tab until you close it.">Progress not saved</span>' : ''}
           ${topbarNotice ? `<span class="topbar-notice" role="status">${escapeHtml(topbarNotice)}</span>` : ''}
           <span class="completed-count">${completedCount} completed</span>
+          <a class="topbar-link" href="${import.meta.env.BASE_URL}?select=themes">Choose themes</a>
         </div>
       </header>
 
@@ -1633,8 +1636,12 @@ async function handleJumpToPuzzle(number: number): Promise<void> {
 
 async function handleLoadPuzzle(): Promise<void> {
   const completedIds = await store.listCompletedIds();
+  const activeFilters = loadActiveSet();
+  const scoped = activeFilters ? filterPuzzles(puzzles, activeFilters, new Set()) : puzzles;
+  const scopedUncompleted = scoped.filter((item) => !completedIds.has(item.id));
+  const scopedPool = scopedUncompleted.length ? scopedUncompleted : scoped;
   const remaining = puzzles.filter((item) => !completedIds.has(item.id));
-  const matching = remaining.length ? remaining : puzzles;
+  const matching = scopedPool.length ? scopedPool : remaining.length ? remaining : puzzles;
   const selected = chooseRandomPuzzle(
     matching,
     matching.length > 1 ? puzzle?.id : undefined,
@@ -1823,7 +1830,31 @@ async function startApplication(): Promise<void> {
     return;
   }
 
-  const requested = new URLSearchParams(window.location.search).get('puzzle');
+  const searchParams = new URLSearchParams(window.location.search);
+  if (searchParams.get('select') === 'themes') {
+    const completedIds = new Set(
+      [...progressMap.values()]
+        .filter((record) => record.status === 'completed')
+        .map((record) => record.puzzleId),
+    );
+    renderThemeSelector(root, {
+      completedIds,
+      baseUrl: import.meta.env.BASE_URL,
+      onStartPuzzle: (puzzleId) => {
+        const selected = puzzles.find((item) => item.id === puzzleId);
+        if (!selected) return;
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('puzzle', selected.id);
+        window.history.replaceState(null, '', url);
+        setPuzzle(selected, progressMap.get(selected.id));
+        if (!progressMap.has(selected.id)) void persistProgress();
+      },
+    });
+    return;
+  }
+
+  const requested = searchParams.get('puzzle');
   if (requested) {
     const requestedNumber = Number(requested);
     const selected = Number.isInteger(requestedNumber)

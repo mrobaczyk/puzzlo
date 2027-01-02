@@ -7,6 +7,8 @@ import { applyUci, positionFromFen } from '../src/chess/position';
 import { boardGlyphSvg } from '../src/chess/board-glyph';
 import { puzzles } from '../src/data/puzzles';
 import { testPuzzles } from '../src/data/test-puzzles';
+import { filterPuzzles } from '../src/data/filter-puzzles';
+import { defaultPuzzleFilters } from '../src/data/custom-sets';
 import { answerDiagnosis, createSession, startTree } from '../src/session/session-machine';
 import { puzzleFingerprint } from '../src/session/resume';
 
@@ -1932,5 +1934,81 @@ describe('UI flows', () => {
     for (const theme of puzzle.themes) {
       expect(themes?.textContent).toContain(theme);
     }
+  });
+
+  it('renders the theme selector with dynamic counts and OR/AND matching', async () => {
+    localStorage.clear();
+    await boot('http://localhost:3000/?select=themes');
+    await waitFor(() => Boolean(document.querySelector('.selector-layout')));
+    expect(document.querySelector('.topbar-title')?.textContent).toBe('Puzzle selector');
+    expect(document.querySelectorAll('.theme-group')).toHaveLength(9);
+
+    const baseFilters = defaultPuzzleFilters();
+    const allCount = filterPuzzles(puzzles, baseFilters, new Set()).length;
+    expect(document.querySelector('#selector-count')?.textContent).toBe(String(allCount));
+
+    const forkButton = document.querySelector<HTMLButtonElement>(
+      '.theme-option[data-theme="fork"]',
+    )!;
+    const forkCount = filterPuzzles(
+      puzzles,
+      { ...baseFilters, themes: ['fork'], themeMode: 'or' },
+      new Set(),
+    ).length;
+    expect(forkButton.querySelector('.theme-count')?.textContent).toBe(String(forkCount));
+    forkButton.click();
+    expect(forkButton.classList.contains('is-selected')).toBe(true);
+    expect(document.querySelector('#selector-count')?.textContent).toBe(String(forkCount));
+
+    document.querySelector<HTMLButtonElement>('[data-theme-mode="and"]')!.click();
+    const pinButton = document.querySelector<HTMLButtonElement>(
+      '.theme-option[data-theme="pin"]',
+    )!;
+    const forkAndPinCount = filterPuzzles(
+      puzzles,
+      { ...baseFilters, themes: ['fork', 'pin'], themeMode: 'and' },
+      new Set(),
+    ).length;
+    expect(pinButton.querySelector('.theme-count')?.textContent).toBe(String(forkAndPinCount));
+    pinButton.click();
+    expect(document.querySelector('#selector-count')?.textContent).toBe(String(forkAndPinCount));
+    const zeroButton = [...document.querySelectorAll<HTMLButtonElement>('.theme-option')].find(
+      (button) =>
+        button.dataset.theme !== 'fork' &&
+        button.dataset.theme !== 'pin' &&
+        button.querySelector('.theme-count')?.textContent === '0',
+    );
+    if (zeroButton) {
+      expect(zeroButton.disabled).toBe(true);
+      expect(zeroButton.classList.contains('is-disabled')).toBe(true);
+    }
+
+    const minInput = document.querySelector<HTMLInputElement>('#rating-min')!;
+    const maxInput = document.querySelector<HTMLInputElement>('#rating-max')!;
+    minInput.value = '2600';
+    maxInput.value = '800';
+    minInput.dispatchEvent(new Event('input', { bubbles: true }));
+    maxInput.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(document.querySelector('#selector-count')?.textContent).toBe('0');
+    expect(document.querySelector<HTMLButtonElement>('#start-selected-set')!.disabled).toBe(true);
+    expect(document.querySelector<HTMLElement>('#selector-empty')?.hidden).toBe(false);
+  });
+
+  it('saves a custom set and starts training from the selected set', async () => {
+    localStorage.clear();
+    await boot('http://localhost:3000/?select=themes');
+    await waitFor(() => Boolean(document.querySelector('.selector-layout')));
+    document.querySelector<HTMLButtonElement>('.theme-option[data-theme="fork"]')!.click();
+    const nameInput = document.querySelector<HTMLInputElement>('#custom-set-name')!;
+    nameInput.value = 'Fork set';
+    document.querySelector<HTMLButtonElement>('#save-custom-set')!.click();
+    expect(document.querySelector('#custom-sets')?.textContent).toContain('Fork set');
+    expect(localStorage.getItem('puzzlo.customSets')).toContain('Fork set');
+
+    document.querySelector<HTMLButtonElement>('#start-selected-set')!.click();
+    await waitFor(() => Boolean(document.querySelector('.workbench')));
+    const selectedId = new URLSearchParams(window.location.search).get('puzzle');
+    const selected = puzzles.find((puzzle) => puzzle.id === selectedId);
+    expect(selected?.themes).toContain('fork');
   });
 });
