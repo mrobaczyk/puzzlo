@@ -82,7 +82,9 @@ export function finalMatingMoveSan(
  * Drops variations whose solver-move sequence is already covered by another
  * variation (equal or a prefix of a longer line). Different opponent replies
  * are not enough to keep a separate line when the player has to find the same
- * moves again.
+ * moves again. Only UCI moves are compared, so check/checkmate status is
+ * intentionally ignored (the same solver move may give check in one line and
+ * not in another).
  */
 export function pruneDuplicateSolverSequences<T extends VariationLineLike>(
   lines: readonly T[],

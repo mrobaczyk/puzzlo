@@ -47,7 +47,7 @@ describe('variation line pruning', () => {
     ]);
   });
 
-  it('drops shorter lines whose solver moves are a prefix of a longer line', () => {
+  it('drops shorter lines whose solver moves are a prefix of a longer line, ignoring check status', () => {
     const lines = [
       { id: 'main', moves: ['b2b1n', 'c3b2', 'b1a3', 'b2a3', 'b5c4'] },
       { id: 'branch-2', moves: ['b2b1n', 'c3c2', 'b1a3'] },
