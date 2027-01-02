@@ -31,6 +31,7 @@ Dodać osobną podstronę do przeglądania/filtrowania zbioru 4367 zadań i uruc
 - **Origin**: master / master vs master / super GM.
 - **Wyklucz ukończone**: checkbox (domyślnie włączony przy treningu).
 - **Wynik**: licznik „pasuje X z 4367” aktualizowany na żywo + pierwsze N wyników/karty z ID, ratingiem, goalem, motywami.
+- **Panel boczny z licznikiem**: obok listy motywów sticky panel podsumowania tworzonego setu — duży licznik „X zadań w secie”, liczba wybranych motywów, tryb OR/AND, aktywne filtry i przycisk „Start selected set”; na mobile panel zwija się nad listą/na dole.
 
 ## Custom sety
 

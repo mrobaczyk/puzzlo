@@ -1365,6 +1365,51 @@ describe('UI flows', () => {
     ).toBe(true);
   });
 
+  it('clears board glyphs while rewinding moves for the next line', async () => {
+    const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
+    const store = new IndexedDbProgressStore();
+    const puzzle = puzzles.find((item) => item.id === 'Rh3aa')!;
+    const session = {
+      ...startTree(answerDiagnosis(createSession(puzzle), puzzle.diagnosis, puzzle.diagnosis)),
+      activeLine: 0,
+      nextPly: 0,
+    };
+    await store.upsertProgress({
+      puzzleId: puzzle.id,
+      rating: puzzle.rating,
+      status: 'in-progress',
+      phase: 'tree',
+      attempts: 0,
+      hintsUsed: 0,
+      updatedAt: Date.now(),
+      session,
+      puzzleFingerprint: puzzleFingerprint(puzzle),
+    });
+    await boot('http://localhost:3000/?puzzle=Rh3aa');
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    const play = async (from: string, to: string) => {
+      ground.config.movable.events.after(from, to);
+      await new Promise((resolve) => setTimeout(resolve, 15));
+    };
+    await play('c7', 'c6');
+    await play('c6', 'd5');
+    await play('d5', 'd4');
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(true);
+
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(
+      ground.autoShapes.some(
+        (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
+      ),
+    ).toBe(false);
+    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+  });
+
   it('labels and transitions to the next line with a notice and branch arrow', async () => {
     const { IndexedDbProgressStore } = await import('../src/storage/progress-store');
     const store = new IndexedDbProgressStore();

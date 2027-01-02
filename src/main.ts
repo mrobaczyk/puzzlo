@@ -343,6 +343,7 @@ async function animateLineTransition(
   }
   for (const frame of frames) {
     if (token !== lineTransitionToken) return false;
+    ground?.setAutoShapes([]);
     setBoard(frame.position, false, frame.move, true, TRANSITION_ANIMATION_MS);
     await waitForBoardIdle(token, 1000);
     await wait(TRANSITION_FRAME_PAUSE_MS);
