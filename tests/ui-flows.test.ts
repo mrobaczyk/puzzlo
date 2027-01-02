@@ -1851,4 +1851,15 @@ describe('UI flows', () => {
     expect(progress?.session.solvedLines).toEqual([true]);
     expect(progress?.session.activeLine).toBeNull();
   });
+
+  it('shows puzzle themes in the puzzle meta card after completion', async () => {
+    const puzzle = puzzles.find((item) => item.id === 'VGmF0')!;
+    await seedCompletedPuzzle('VGmF0');
+    await boot('http://localhost:3000/?puzzle=VGmF0');
+    const themes = document.querySelector<HTMLElement>('.meta-card .puzzle-themes');
+    expect(themes).toBeTruthy();
+    for (const theme of puzzle.themes) {
+      expect(themes?.textContent).toContain(theme);
+    }
+  });
 });

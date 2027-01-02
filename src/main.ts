@@ -686,7 +686,7 @@ function render(): void {
 
           <div class="side-column">
             <aside class="session-card meta-card">
-              ${puzzle ? renderPuzzleMeta(puzzle) : ''}
+              ${puzzle ? renderPuzzleMeta(puzzle, session) : ''}
             </aside>
             <section class="interaction-panel" aria-label="${analysis.isActive() ? 'Engine analysis' : 'Move tree'}">
               ${phaseTreeMarkup}

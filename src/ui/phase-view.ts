@@ -338,7 +338,10 @@ export function renderSummaryActions(currentSession: SessionState | undefined): 
   </div>`;
 }
 
-export function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
+export function renderPuzzleMeta(
+  selectedPuzzle: Puzzle,
+  currentSession?: SessionState,
+): string {
   const puzzleNumber = puzzles.findIndex((item) => item.id === selectedPuzzle.id) + 1;
   const testIndex = testPuzzleIndex(selectedPuzzle);
   const sourceLink = lichessLink(selectedPuzzle);
@@ -348,12 +351,22 @@ export function renderPuzzleMeta(selectedPuzzle: Puzzle): string {
       : `<label class="puzzle-number" for="puzzle-jump">Puzzle
         <input id="puzzle-jump" class="puzzle-jump-input" type="number" min="1" max="${puzzles.length}" value="${puzzleNumber}" inputmode="numeric" aria-label="Go to puzzle number" />/${puzzles.length}
       </label>`;
+  const showThemes =
+    currentSession?.phase === 'complete' || currentSession?.phase === 'given-up';
+  const themesMarkup =
+    showThemes && selectedPuzzle.themes.length > 0
+      ? `<div class="puzzle-themes" aria-label="Puzzle themes">${[...selectedPuzzle.themes]
+          .sort((left, right) => left.localeCompare(right))
+          .map((theme) => `<span class="puzzle-theme">${escapeHtml(theme)}</span>`)
+          .join('')}</div>`
+      : '';
   return `
     <div class="puzzle-meta">
       ${numberMarkup}
       <span id="puzzle-rating" class="rating-pill">${selectedPuzzle.rating}</span>
       <a class="source-link" href="${escapeHtml(sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLink.label)} <span aria-hidden="true">↗</span></a>
     </div>
+    ${themesMarkup}
   `;
 }
 
