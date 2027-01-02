@@ -1330,9 +1330,9 @@ h2 {
   }
 
   .app-toast {
-    right: 8px;
-    bottom: 8px;
-    left: 8px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
     width: auto;
     max-width: none;
     transform: none;
