@@ -266,23 +266,6 @@ h2 {
   box-shadow: none;
 }
 
-.board-notice {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  z-index: 6;
-  padding: 6px 11px;
-  border: 1px solid var(--green);
-  border-radius: 999px;
-  background: rgba(19, 26, 21, 0.94);
-  color: #f1ffd7;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-  transform: translateX(-50%);
-}
-
 .board-resize-handle {
   position: absolute;
   right: 1px;
@@ -535,6 +518,14 @@ h2 {
 
 .board-panel .phase-content > p:not(.phase-kicker):last-child {
   margin-bottom: 0;
+}
+
+.inline-feedback {
+  margin: 0;
+  padding: 0;
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .board-panel #next-phase {
@@ -1239,7 +1230,7 @@ h2 {
   background: currentColor;
 }
 
-.error-toast {
+.app-toast {
   position: fixed;
   right: auto;
   bottom: 16px;
@@ -1247,14 +1238,28 @@ h2 {
   z-index: 50;
   max-width: min(440px, calc(100vw - 24px));
   padding: 10px 14px;
-  border: 1px solid #6b3b33;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #35221e;
-  color: var(--red);
+  background: var(--surface-raised);
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.45;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   transform: translateX(-50%);
+}
+
+.app-toast.is-error {
+  border-color: #6b3b33;
+  background: #35221e;
+  color: var(--red);
+}
+
+.app-toast.is-info,
+.app-toast.is-success {
+  border-color: var(--green);
+  background: rgba(19, 26, 21, 0.94);
+  color: #f1ffd7;
+  font-weight: 700;
 }
 
 .loading-state,
@@ -1324,7 +1329,7 @@ h2 {
     width: min(100% - 24px, 480px);
   }
 
-  .error-toast {
+  .app-toast {
     right: 8px;
     bottom: 8px;
     left: 8px;

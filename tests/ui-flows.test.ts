@@ -503,8 +503,8 @@ describe('UI flows', () => {
       () => document.querySelector('#next-phase')?.textContent === 'Next line (2/2)',
     );
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
-    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
-    const notice = document.querySelector('.board-notice')?.textContent ?? '';
+    await waitFor(() => Boolean(document.querySelector('.app-toast')), 2000);
+    const notice = document.querySelector('.app-toast')?.textContent ?? '';
     expect(notice).toContain('Line 2 of 2');
     expect(notice).toContain('c1=R');
     expect(notice).toContain('c1=Q');
@@ -642,7 +642,7 @@ describe('UI flows', () => {
       await waitFor(
         () => document.querySelector('#next-phase')?.textContent === 'Continue to Solve',
       );
-      expect(document.querySelector('#error-toast')).toBeNull();
+      expect(document.querySelector('#app-toast')).toBeNull();
     } finally {
       warn.mockRestore();
     }
@@ -1344,7 +1344,7 @@ describe('UI flows', () => {
       () => document.querySelector('#next-phase')?.textContent === 'Next line (4/4)',
     );
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
-    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    await waitFor(() => Boolean(document.querySelector('.app-toast')), 2000);
     expect(
       ground.autoShapes.some(
         (shape) =>
@@ -1407,7 +1407,7 @@ describe('UI flows', () => {
         (shape) => shape.customSvg?.html === boardGlyphSvg('correct', 0),
       ),
     ).toBe(false);
-    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    await waitFor(() => Boolean(document.querySelector('.app-toast')), 2000);
   });
 
   it('labels and transitions to the next line with a notice and branch arrow', async () => {
@@ -1451,11 +1451,11 @@ describe('UI flows', () => {
     document.querySelector<HTMLButtonElement>('#previous-move')!.click();
     expect(document.querySelector('.history-notice')).toBeTruthy();
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
-    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    await waitFor(() => Boolean(document.querySelector('.app-toast')), 2000);
     expect(document.querySelector('.history-notice')).toBeNull();
     expect(document.querySelector('.phase-step-count')?.textContent).toBe('2/3');
     expect(document.querySelectorAll('.phase-step:nth-child(2) .phase-step-line')[1]?.classList.contains('is-current')).toBe(true);
-    const notice = document.querySelector('.board-notice')?.textContent ?? '';
+    const notice = document.querySelector('.app-toast')?.textContent ?? '';
     expect(notice).toContain('Line 2 of 3');
     expect(notice).toMatch(/White plays \d+\. .+ instead of /);
     expect(document.querySelector('.analysis-panel')).toBeNull();
@@ -1594,7 +1594,7 @@ describe('UI flows', () => {
     ground.config.movable.events.after('a1', 'a2');
     await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Next line (2/2)');
     document.querySelector<HTMLButtonElement>('#next-phase')!.click();
-    await waitFor(() => Boolean(document.querySelector('.board-notice')), 2000);
+    await waitFor(() => Boolean(document.querySelector('.app-toast')), 2000);
 
     ground.config.movable.events.after('a1', 'a2');
     await waitFor(
@@ -1895,6 +1895,22 @@ describe('UI flows', () => {
     expect(progress?.phase).toBe('complete');
     expect(progress?.session.solvedLines).toEqual([true]);
     expect(progress?.session.activeLine).toBeNull();
+  });
+
+  it('shows failed move feedback inline near the retry button', async () => {
+    await boot('http://localhost:3000/?puzzle=VGmF0');
+    document.querySelector<HTMLButtonElement>('[data-diagnosis="balanced"]')!.click();
+    await waitFor(() => document.querySelector('#next-phase')?.textContent === 'Continue to Solve');
+    document.querySelector<HTMLButtonElement>('#next-phase')!.click();
+    await waitFor(() => Boolean(document.querySelector('.phase-step-count')));
+    const ground = harness.grounds[harness.grounds.length - 1]!;
+    ground.config.movable.events.after('a7', 'a6');
+    await waitFor(() => Boolean(document.querySelector('#retry-move')));
+    const feedback = document.querySelector<HTMLElement>('.inline-feedback');
+    expect(feedback?.textContent).toBe('That move is not part of the solution.');
+    expect(document.querySelector('.app-toast')).toBeNull();
+    document.querySelector<HTMLButtonElement>('#retry-move')!.click();
+    await waitFor(() => document.querySelector('.inline-feedback') === null);
   });
 
   it('shows puzzle themes in the puzzle meta card after completion', async () => {

@@ -161,8 +161,7 @@ let branchMoveArrows: DrawShape[] = [];
 let prophylaxisMoveAttempted = false;
 let nextMoveRevealed = false;
 let nextMoveHintedUci: string | undefined;
-let boardNotice = '';
-let boardNoticeTimer: ReturnType<typeof setTimeout> | undefined;
+
 
 const analysis = createAnalysisController({
   getPuzzle: () => puzzle,
@@ -265,22 +264,14 @@ function showTopbarNotice(message: string, durationMs = 3500): void {
   }, durationMs);
 }
 
-function clearBoardNotice(): void {
-  if (boardNoticeTimer !== undefined) {
-    clearTimeout(boardNoticeTimer);
-    boardNoticeTimer = undefined;
-  }
-  boardNotice = '';
+function showBoardNotice(message: string, durationMs = 2400): void {
+  showFeedback(message, 'info', durationMs);
 }
 
-function showBoardNotice(message: string, durationMs = 2400): void {
-  clearBoardNotice();
-  boardNotice = message;
-  boardNoticeTimer = setTimeout(() => {
-    boardNotice = '';
-    boardNoticeTimer = undefined;
-    if (root.isConnected) render();
-  }, durationMs);
+function failedMoveMessage(move: FailedMove): string {
+  return move.phase === 'prophylaxis'
+    ? 'This move does not prevent the blunder.'
+    : 'That move is not part of the solution.';
 }
 
 function clearLocalHintEntries(): void {
@@ -493,7 +484,7 @@ function setPuzzle(selected: Puzzle, saved?: PuzzleProgress): void {
   nextMoveRevealed = false;
   lastCompletedLineIndex = null;
   lastPlayedTreeToken = undefined;
-  clearBoardNotice();
+  showFeedback('', 'neutral');
   gameHistoryState.expanded = false;
   clearTopbarNotice();
   puzzle = selected;
@@ -630,7 +621,6 @@ function render(): void {
           <div class="board-column">
             <div class="board-frame">
               ${analysis.isActive() ? analysis.renderGauge() : ''}
-              ${boardNotice ? `<div class="board-notice" role="status">${escapeHtml(boardNotice)}</div>` : ''}
               <div
                 id="board"
                 class="cg-wrap"
@@ -657,6 +647,7 @@ function render(): void {
               : `<section class="board-panel" aria-label="Puzzle controls">
                   ${renderPhaseSteps(session, puzzle)}
                   ${phaseInstructionMarkup ? `<div id="phase-content" class="phase-content">${phaseInstructionMarkup}</div>` : ''}
+                  ${failedMove ? `<p class="inline-feedback" role="alert">${escapeHtml(failedMoveMessage(failedMove))}</p>` : ''}
                   <nav class="board-navigation" aria-label="Move history">
                     <div class="board-nav-left">
                       <button class="secondary-button" id="previous-move" aria-label="Previous move" ${failedMove || navigationIndex <= 0 ? 'disabled' : ''}>◀</button>
@@ -1549,19 +1540,19 @@ async function startNextLine(nextLine: number): Promise<void> {
     branchMoveArrows = branchArrowsForDifference(selectedPuzzle, difference);
     syncBoardToSession();
     const differenceNotice = branchDifferenceNotice(selectedPuzzle, difference);
-    showBoardNotice(
-      `Line ${nextLine + 1} of ${selectedPuzzle.tree.lines.length} - ${
-        differenceNotice ?? 'your move'
-      }`.replace(/\.$/, ''),
-      3200,
-    );
-    showFeedback('', 'neutral');
     try {
       await persistProgress();
     } catch (error) {
       reportError('Could not save progress', error);
     }
     render();
+    showFeedback('', 'neutral');
+    showBoardNotice(
+      `Line ${nextLine + 1} of ${selectedPuzzle.tree.lines.length} - ${
+        differenceNotice ?? 'your move'
+      }`.replace(/\.$/, ''),
+      3200,
+    );
   } finally {
     if (token === lineTransitionToken) lineTransitionInProgress = false;
   }
@@ -1581,15 +1572,15 @@ async function handleSelectLine(index: number): Promise<void> {
   branchMoveArrows = branchArrowsForDifference(puzzle, difference);
   syncBoardToSession();
   const differenceNotice = branchDifferenceNotice(puzzle, difference);
+  await persistAction('tree', true);
+  render();
+  showFeedback('', 'neutral');
   showBoardNotice(
     `Line ${index + 1} of ${puzzle.tree.lines.length} - ${
       differenceNotice ?? 'your move'
     }`.replace(/\.$/, ''),
     differenceNotice ? 3200 : 2400,
   );
-  showFeedback('', 'neutral');
-  await persistAction('tree', true);
-  render();
 }
 
 async function handleUseHint(): Promise<void> {
@@ -1726,7 +1717,7 @@ async function handleBoardMove(
         retryGlyph: retry.glyph,
       };
       boardGlyph = glyphs;
-      showFeedback('That move is not part of the solution. Click Retry to try again.', 'error');
+      showFeedback('', 'neutral');
       await persistAction('tree', false, moveUci);
       render();
       return;
@@ -1780,7 +1771,7 @@ async function handleBoardMove(
         retryGlyph: retry.glyph,
       };
       boardGlyph = glyphs;
-      showFeedback('This move does not prevent the blunder. Click Retry to try again.', 'error');
+      showFeedback('', 'neutral');
       await persistAction('prophylaxis', false, moveUci);
       render();
       return;

@@ -1,4 +1,6 @@
-let lastError = '';
+let toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+export type FeedbackTone = 'neutral' | 'error' | 'success' | 'info';
 
 export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
@@ -19,24 +21,33 @@ export function errorMessage(error: unknown): string {
 
 export function showFeedback(
   message: string,
-  tone: 'neutral' | 'error' | 'success' = 'neutral',
+  tone: FeedbackTone = 'neutral',
+  durationMs?: number,
 ): void {
-  lastError = tone === 'error' ? message : '';
-  const existing = document.querySelector<HTMLDivElement>('#error-toast');
-  if (!lastError) {
+  if (toastTimer !== undefined) {
+    clearTimeout(toastTimer);
+    toastTimer = undefined;
+  }
+  const existing = document.querySelector<HTMLDivElement>('#app-toast');
+  if (!message || tone === 'neutral' || tone === 'success') {
     existing?.remove();
     return;
   }
-  if (existing) {
-    existing.textContent = lastError;
-    return;
+  let toast = existing;
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'app-toast';
+    document.body.appendChild(toast);
   }
-  const toast = document.createElement('div');
-  toast.id = 'error-toast';
-  toast.className = 'error-toast';
-  toast.setAttribute('role', 'alert');
-  toast.textContent = lastError;
-  document.body.appendChild(toast);
+  toast.className = `app-toast is-${tone}`;
+  toast.setAttribute('role', tone === 'error' ? 'alert' : 'status');
+  toast.textContent = message;
+  if (durationMs !== undefined && durationMs > 0) {
+    toastTimer = setTimeout(() => {
+      toast?.remove();
+      toastTimer = undefined;
+    }, durationMs);
+  }
 }
 
 export function reportError(action: string, error: unknown): void {
