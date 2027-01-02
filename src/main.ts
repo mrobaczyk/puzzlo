@@ -1600,7 +1600,6 @@ async function handleUseHint(): Promise<void> {
   const result = useHint(session, puzzle);
   const nextCount = usedHintCount(result.state, puzzle);
   if (nextCount === previousCount || !result.hint || !result.hintType) {
-    showFeedback('You have used all available hints.', 'error');
     return;
   }
   session = result.state;
