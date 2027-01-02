@@ -149,6 +149,6 @@ export function describeFilters(filters: PuzzleFilters): string {
   if (filters.pieceCountBuckets && filters.pieceCountBuckets.length > 0) {
     parts.push(`${filters.pieceCountBuckets.join('/')} pieces`);
   }
-  if (filters.excludeCompleted) parts.push('uncompleted');
+  parts.push(filters.excludeCompleted ? 'uncompleted' : 'includes completed');
   return parts.join(' · ');
 }

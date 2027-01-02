@@ -1947,6 +1947,18 @@ describe('UI flows', () => {
     const allCount = filterPuzzles(puzzles, baseFilters, new Set()).length;
     expect(document.querySelector('#selector-count')?.textContent).toBe(String(allCount));
 
+    const checkmates = [
+      ...document.querySelectorAll<HTMLButtonElement>('.theme-option[data-theme="checkmate"]'),
+    ];
+    expect(checkmates).toHaveLength(2);
+    checkmates[0]!.click();
+    expect(checkmates.every((button) => button.classList.contains('is-selected'))).toBe(true);
+    expect(checkmates[0]!.querySelector('.theme-count')?.textContent).toBe(
+      checkmates[1]!.querySelector('.theme-count')?.textContent,
+    );
+    checkmates[0]!.click();
+    expect(checkmates.every((button) => !button.classList.contains('is-selected'))).toBe(true);
+
     const forkButton = document.querySelector<HTMLButtonElement>(
       '.theme-option[data-theme="fork"]',
     )!;
@@ -2004,6 +2016,13 @@ describe('UI flows', () => {
     document.querySelector<HTMLButtonElement>('#save-custom-set')!.click();
     expect(document.querySelector('#custom-sets')?.textContent).toContain('Fork set');
     expect(localStorage.getItem('puzzlo.customSets')).toContain('Fork set');
+    const savedItem = document.querySelector('.custom-set-item');
+    const pinButton = document.querySelector<HTMLButtonElement>(
+      '.theme-option[data-theme="pin"]',
+    )!;
+    pinButton.click();
+    pinButton.click();
+    expect(document.querySelector('.custom-set-item')).toBe(savedItem);
 
     document.querySelector<HTMLButtonElement>('#start-selected-set')!.click();
     await waitFor(() => Boolean(document.querySelector('.workbench')));

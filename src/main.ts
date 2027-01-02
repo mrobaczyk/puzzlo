@@ -1637,11 +1637,19 @@ async function handleJumpToPuzzle(number: number): Promise<void> {
 async function handleLoadPuzzle(): Promise<void> {
   const completedIds = await store.listCompletedIds();
   const activeFilters = loadActiveSet();
-  const scoped = activeFilters ? filterPuzzles(puzzles, activeFilters, new Set()) : puzzles;
-  const scopedUncompleted = scoped.filter((item) => !completedIds.has(item.id));
-  const scopedPool = scopedUncompleted.length ? scopedUncompleted : scoped;
-  const remaining = puzzles.filter((item) => !completedIds.has(item.id));
-  const matching = scopedPool.length ? scopedPool : remaining.length ? remaining : puzzles;
+  let matching: typeof puzzles;
+  if (activeFilters) {
+    const scoped = filterPuzzles(puzzles, activeFilters, completedIds);
+    const fallbackScoped = filterPuzzles(
+      puzzles,
+      { ...activeFilters, excludeCompleted: false },
+      completedIds,
+    );
+    matching = scoped.length ? scoped : fallbackScoped;
+  } else {
+    const remaining = puzzles.filter((item) => !completedIds.has(item.id));
+    matching = remaining.length ? remaining : puzzles;
+  }
   const selected = chooseRandomPuzzle(
     matching,
     matching.length > 1 ? puzzle?.id : undefined,

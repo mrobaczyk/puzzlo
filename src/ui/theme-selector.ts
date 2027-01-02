@@ -42,7 +42,7 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
   let customSets: CustomPuzzleSet[] = loadCustomSets();
 
   const themeList = allGroupedThemes();
-  const themeButtons = new Map<string, HTMLButtonElement>();
+  const themeButtons = new Map<string, HTMLButtonElement[]>();
 
   root.innerHTML = `
     <div class="app-shell selector-shell">
@@ -167,9 +167,9 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
   const pieceButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-piece-bucket]')];
 
   for (const button of root.querySelectorAll<HTMLButtonElement>('.theme-option')) {
-    themeButtons.set(button.dataset.theme!, button);
+    const theme = button.dataset.theme!;
+    themeButtons.set(theme, [...(themeButtons.get(theme) ?? []), button]);
   }
-  themeList.length; // keep grouped theme list in module scope for tests/debugging
 
   let currentCounts = new Map<string, number>();
   let currentResult: typeof puzzles = [];
@@ -256,7 +256,10 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
       let visibleCount = 0;
       for (const button of groupEl.querySelectorAll<HTMLButtonElement>('.theme-option')) {
         const theme = button.dataset.theme ?? '';
-        const visible = !term || theme.toLowerCase().includes(term);
+        const visible =
+          !term ||
+          theme.toLowerCase().includes(term) ||
+          formatThemeLabel(theme).toLowerCase().includes(term);
         button.classList.toggle('is-hidden', !visible);
         if (visible) visibleCount++;
       }
@@ -288,17 +291,18 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
 
   function update(): void {
     computeState();
-    for (const button of themeButtons.values()) {
-      const theme = button.dataset.theme!;
+    for (const [theme, buttons] of themeButtons) {
       const selected = filters.themes.includes(theme);
       const count = currentCounts.get(theme) ?? 0;
       const disabled = filters.themeMode === 'and' && !selected && count === 0;
-      button.classList.toggle('is-selected', selected);
-      button.classList.toggle('is-disabled', disabled);
-      button.setAttribute('aria-pressed', String(selected));
-      button.disabled = disabled;
-      const countSpan = button.querySelector<HTMLElement>('.theme-count');
-      if (countSpan) countSpan.textContent = String(count);
+      for (const button of buttons) {
+        button.classList.toggle('is-selected', selected);
+        button.classList.toggle('is-disabled', disabled);
+        button.setAttribute('aria-pressed', String(selected));
+        button.disabled = disabled;
+        const countSpan = button.querySelector<HTMLElement>('.theme-count');
+        if (countSpan) countSpan.textContent = String(count);
+      }
     }
     for (const button of modeButtons) {
       const active = button.dataset.themeMode === filters.themeMode;
@@ -323,7 +327,6 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
     }
     setMessageEl.textContent = message;
     updateThemeVisibility();
-    renderCustomSets();
   }
 
   themeSearch.addEventListener('input', () => {
@@ -410,6 +413,7 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
     persistCustomSets(customSets);
     setNameInput.value = '';
     message = 'Saved set.';
+    renderCustomSets();
     update();
   });
 
@@ -431,10 +435,12 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
       customSets = customSets.filter((item) => item.id !== deleteButton.dataset.deleteSet);
       persistCustomSets(customSets);
       message = 'Deleted set.';
+      renderCustomSets();
       update();
     }
   });
 
   syncControls();
+  renderCustomSets();
   update();
 }
