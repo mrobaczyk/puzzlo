@@ -1,4 +1,5 @@
 import { readConfig } from './puzzle-expansion/config';
+import { runCorpusAudit } from './puzzle-expansion/audit-corpus';
 import {
   runAll,
   runAudit,
@@ -43,6 +44,14 @@ async function main(): Promise<void> {
       break;
     case 'audit':
       await runAudit(config);
+      break;
+    case 'audit-corpus':
+      await runCorpusAudit({
+        stockfishPath: config.stockfishPath,
+        concurrency: Number(process.env.PUZZLO_AUDIT_CONCURRENCY ?? 12),
+        movetimeMs: Number(process.env.PUZZLO_AUDIT_MOVETIME ?? 3000),
+        ...(process.env.EXPANSION_DEADLINE ? { deadline: process.env.EXPANSION_DEADLINE } : {}),
+      });
       break;
     case 'all':
       await runAll(config);
