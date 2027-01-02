@@ -19,12 +19,13 @@ describe('puzzle set', () => {
     expect(puzzles.filter((puzzle) => puzzle.goal === 'win').length).toBeGreaterThanOrEqual(1000);
     expect(puzzles.filter((puzzle) => puzzle.goal === 'draw').length).toBeGreaterThanOrEqual(500);
     const multiLine = puzzles.filter((puzzle) => puzzle.tree.lines.length > 1).length;
-    expect(multiLine).toBeGreaterThanOrEqual(1000);
-    expect(multiLine / puzzles.length).toBeGreaterThanOrEqual(0.25);
+    expect(multiLine).toBeGreaterThanOrEqual(500);
+    expect(multiLine / puzzles.length).toBeGreaterThanOrEqual(0.15);
     expect(puzzles.reduce((total, puzzle) => total + puzzle.tree.lines.length, 0)).toBeGreaterThanOrEqual(
       4000,
     );
     expect(new Set(puzzles.map((puzzle) => puzzle.id)).size).toBe(puzzles.length);
+    expect(puzzles.find((puzzle) => puzzle.id === 'zUEZB')?.tree.lines).toHaveLength(1);
     expect(puzzles[0]!.id).toBe('0FAkv');
     expect(puzzles.some((puzzle) => puzzle.id === '9Uusz')).toBe(true);
     expect(puzzles.some((puzzle) => puzzle.id.startsWith('lichess-tactic-'))).toBe(false);

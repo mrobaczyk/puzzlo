@@ -3,6 +3,7 @@ import { expandedRawPuzzles } from './expanded-puzzles';
 import {
   finalMatingMoveSan,
   finalMoveSan,
+  pruneDuplicateSolverSequences,
   pruneInterpositionDuplicates,
   pruneRepeatedFinalMoves,
 } from '../chess/variation-lines';
@@ -3830,9 +3831,13 @@ const themeLabelAliases = new Map<string, string>([
   ['pillsburys mate', "pillsbury's mate"],
 ]);
 
-const rawPuzzles: Puzzle[] = [...existingRawPuzzles, ...expandedRawPuzzles].filter(
-  (puzzle) => !rejectedExistingPuzzleIds.has(puzzle.id),
-);
+const rawPuzzles: Puzzle[] = [
+  ...existingRawPuzzles,
+  ...expandedRawPuzzles.map((puzzle) => ({
+    ...puzzle,
+    tree: { lines: pruneDuplicateSolverSequences(puzzle.tree.lines) },
+  })),
+].filter((puzzle) => !rejectedExistingPuzzleIds.has(puzzle.id));
 
 export const puzzles: Puzzle[] = rawPuzzles.map((puzzle) => {
   const rejectedLineIds = rejectedLineIdsByPuzzle.get(puzzle.id);

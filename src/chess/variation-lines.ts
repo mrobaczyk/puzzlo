@@ -78,6 +78,29 @@ export function finalMatingMoveSan(
   return position.isCheckmate() ? san : undefined;
 }
 
+/**
+ * Drops variations whose solver-move sequence is already covered by another
+ * variation (equal or a prefix of a longer line). Different opponent replies
+ * are not enough to keep a separate line when the player has to find the same
+ * moves again.
+ */
+export function pruneDuplicateSolverSequences<T extends VariationLineLike>(
+  lines: readonly T[],
+): T[] {
+  const solverSequences = lines.map((line) =>
+    line.moves.filter((_, moveIndex) => moveIndex % 2 === 0),
+  );
+  return lines.filter((_, index) => {
+    const sequence = solverSequences[index]!;
+    return !solverSequences.some((other, otherIndex) => {
+      if (otherIndex === index || other.length < sequence.length) return false;
+      const isPrefix = sequence.every((move, moveIndex) => other[moveIndex] === move);
+      if (!isPrefix) return false;
+      return other.length > sequence.length || otherIndex < index;
+    });
+  });
+}
+
 export function pruneRepeatedFinalMoves<T extends VariationLineLike>(
   lines: readonly T[],
   finalKey: (line: T) => string | undefined,

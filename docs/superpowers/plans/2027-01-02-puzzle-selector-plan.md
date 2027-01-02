@@ -23,7 +23,7 @@ Dodać osobną podstronę do przeglądania/filtrowania zbioru 4367 zadań i uruc
   - w `AND`: licznik przy każdym motywie = liczba zadań z puli bazowej, które mają **wszystkie już zaznaczone motywy + ten motyw** (czyli „ile zostanie, jeśli go dodasz”); dla zaznaczonych pokazuje aktualne przecięcie,
   - liczniki przeliczają się natychmiast po każdym kliknięciu, zmianie `OR/AND` lub filtrze; wartości `0` w `AND` są **wyłączone** (nie można wybrać motywu, który wyzeruje set), a zestawy bez wyników mają zablokowany „Start selected set” i wyraźny komunikat „0 zadań — zmień filtry”,
   - przy zmianie z `AND` na `OR` lub zmianie filtrów zaznaczenia prowadzące do zera są automatycznie korygowane/wyświetlane jako niedostępne, żeby nigdy nie uruchomić pustego seta.
-- **Liczba bierek** (po blunderze): `3–5`, `6–10`, `11–16`, `17–32` (można zaznaczyć wiele przedziałów = OR).
+- **Liczba bierek** (w pozycji startowej zadania): `3–5`, `6–10`, `11–16`, `17–32` (można zaznaczyć wiele przedziałów = OR).
 - **Rating**: suwak/min-max (obecny zakres ~800–2600).
 - **Goal**: `all` / `win` / `draw`.
 - **Długość**: one move / short / long / very long (to już tagi w `themes`, ale wygodniej jako osobny filtr).

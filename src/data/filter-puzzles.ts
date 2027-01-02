@@ -1,5 +1,5 @@
 import type { Puzzle, PuzzleGoal } from '../domain/puzzle';
-import { applyUci, positionFromFen } from '../chess/position';
+import { positionFromFen } from '../chess/position';
 
 export type PieceCountBucket = '3-5' | '6-10' | '11-16' | '17-32';
 
@@ -25,12 +25,10 @@ export interface PuzzleFilters {
 
 const pieceCountCache = new WeakMap<Puzzle, number>();
 
-export function pieceCountAfterBlunder(puzzle: Puzzle): number {
+export function pieceCountForPuzzle(puzzle: Puzzle): number {
   const cached = pieceCountCache.get(puzzle);
   if (cached !== undefined) return cached;
-  const position = positionFromFen(puzzle.start.fen);
-  applyUci(position, puzzle.start.blunderUci);
-  const count = position.board.occupied.size();
+  const count = positionFromFen(puzzle.start.fen).board.occupied.size();
   pieceCountCache.set(puzzle, count);
   return count;
 }
@@ -43,7 +41,7 @@ export function pieceCountBucketForCount(count: number): PieceCountBucket {
 }
 
 export function pieceCountBucketForPuzzle(puzzle: Puzzle): PieceCountBucket {
-  return pieceCountBucketForCount(pieceCountAfterBlunder(puzzle));
+  return pieceCountBucketForCount(pieceCountForPuzzle(puzzle));
 }
 
 export function filterPuzzles(

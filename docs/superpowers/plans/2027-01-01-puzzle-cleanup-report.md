@@ -18,5 +18,6 @@
   - `movetime 3000`: **429 / 456** PASS,
   - `depth 22`: **428 / 456** PASS,
   - łącznie odrzucono **32** zamienniki, przyjęto **421**.
-- Wynik końcowy po usunięciu 5 starych ręcznych `lichess-tactic-*`: **4367 zadań** (3725 win / 642 draw), **1287 multi-line** (29,5%), **6204 linii**, wszystkie 73 motywy pokryte; wszystkie zadania mają 5-znakowe ID Lichess i `source: 'lichess-game'`.
+- Wynik końcowy po usunięciu 5 starych ręcznych `lichess-tactic-*` i deduplikacji linii o tym samym/zawierającym się ciągu ruchów rozwiązującego (m.in. `zUEZB`): **4367 zadań** (3725 win / 642 draw), **823 multi-line** (18,8%), **5344 linii**, wszystkie 73 motywy pokryte; wszystkie zadania mają 5-znakowe ID Lichess i `source: 'lichess-game'`.
+- Liczba bierek w selektorze liczona jest w pozycji startowej zadania (przed blunderem), żeby nie było rozjazdu typu `zUEZB`: 6 bierek w Assess, 5 po blunderze.
 - 4 istniejące odrzucone zadania są wykluczone w `src/data/puzzles.ts`; gałąź `W5ezP/branch-2` jest usunięta.

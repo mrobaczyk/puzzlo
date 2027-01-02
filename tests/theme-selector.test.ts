@@ -81,6 +81,24 @@ describe('theme selector data', () => {
     expect(buckets.reduce((total, bucket) => total + bucket.length, 0)).toBe(puzzles.length);
   });
 
+  it('counts pieces in the puzzle start position for bucket filters', () => {
+    const puzzle = puzzles.find((item) => item.id === 'zUEZB');
+    expect(puzzle).toBeTruthy();
+    const base = { ...defaultPuzzleFilters(), excludeCompleted: false };
+    const small = filterPuzzles(
+      puzzles,
+      { ...base, pieceCountBuckets: ['3-5'] },
+      new Set(),
+    );
+    expect(small.some((item) => item.id === 'zUEZB')).toBe(false);
+    const sixToTen = filterPuzzles(
+      puzzles,
+      { ...base, pieceCountBuckets: ['6-10'] },
+      new Set(),
+    );
+    expect(sixToTen.some((item) => item.id === 'zUEZB')).toBe(true);
+  });
+
   it('persists custom sets and the active set', () => {
     const storage = memoryStorage();
     const filters = normalizeFilters({

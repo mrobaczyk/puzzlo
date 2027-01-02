@@ -1,5 +1,6 @@
 import { makeFen } from 'chessops/fen';
 import { applyUci, positionFromFen } from '../../src/chess/position';
+import { pruneDuplicateSolverSequences } from '../../src/chess/variation-lines';
 import type { PuzzleGoal, PuzzleLine } from '../../src/domain/puzzle';
 import { isDrawAnalysis, isWinningAnalysis } from './verify';
 import type { AnalyzeAtFen } from './types';
@@ -67,7 +68,7 @@ export function dedupeLines(
     }
     result.push({ ...line, moves: [...line.moves] });
   }
-  return result;
+  return pruneDuplicateSolverSequences(result);
 }
 
 export function alternativeDefenses(

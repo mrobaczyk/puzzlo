@@ -96,8 +96,8 @@ export function renderThemeSelector(root: HTMLElement, options: ThemeSelectorOpt
             </div>
             <div class="selector-control-row">
               <div class="selector-field">
-                <span>Pieces on board (after blunder)</span>
-                <div class="piece-buckets" role="group" aria-label="Piece count after blunder">
+                <span>Pieces on board (start position)</span>
+                <div class="piece-buckets" role="group" aria-label="Piece count in start position">
                   ${PIECE_COUNT_BUCKETS.map(
                     (bucket) =>
                       `<button type="button" class="piece-bucket" data-piece-bucket="${bucket.id}" aria-pressed="false">${bucket.label}</button>`,

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { pruneInterpositionDuplicates } from '../src/chess/variation-lines';
+import {
+  pruneDuplicateSolverSequences,
+  pruneInterpositionDuplicates,
+} from '../src/chess/variation-lines';
 import { puzzles } from '../src/data/puzzles';
 
 describe('variation line pruning', () => {
@@ -42,6 +45,14 @@ describe('variation line pruning', () => {
       'second',
       'third',
     ]);
+  });
+
+  it('drops shorter lines whose solver moves are a prefix of a longer line', () => {
+    const lines = [
+      { id: 'main', moves: ['b2b1n', 'c3b2', 'b1a3', 'b2a3', 'b5c4'] },
+      { id: 'branch-2', moves: ['b2b1n', 'c3c2', 'b1a3'] },
+    ];
+    expect(pruneDuplicateSolverSequences(lines).map((line) => line.id)).toEqual(['main']);
   });
 
   it('keeps the longer line and drops the interposition-free duplicate', () => {
